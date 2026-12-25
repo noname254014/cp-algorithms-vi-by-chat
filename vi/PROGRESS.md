@@ -2,18 +2,18 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 15,5%** (29.554 / 190.068 từ, 34 / 171 file)
+**Đã dịch: 18,0%** (34.134 / 190.068 từ, 35 / 171 file)
 
 **Đã soát: 6,0%** (11.437 từ)
 
-`[######..................................]`
+`[#######.................................]`
 
 ## Theo chủ đề
 
 | Chủ đề | Đã dịch | File |
 |---|---:|---:|
 | Khung trang | 100,0% | 6/6 |
-| Đại số | 85,9% | 28/29 |
+| Đại số | 100,0% | 29/29 |
 | Cấu trúc dữ liệu | 0,0% | 0/10 |
 | Quy hoạch động | 0,0% | 0/7 |
 | Xử lý xâu | 0,0% | 0/12 |
@@ -36,8 +36,8 @@
 | [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Đã dịch | 7/7 | 5.007 | grok-4.5 |  |
 | [P05](packages/P05.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 3.480 | grok-4.7 |  |
 | [P06](packages/P06.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 2.956 | grok-4.7 grok-4.7 |  |
-| [P07](packages/P07.md) | Đại số | Chủ đề khác | Đang làm | 1/2 | 5.277 | grok-4.7 |  |
-| [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Chưa làm | 0/3 | 5.944 |  |  |
+| [P07](packages/P07.md) | Đại số | Chủ đề khác | Đã dịch | 2/2 | 5.277 | grok-4.7 |  |
+| [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Đang làm | 0/3 | 5.944 |  |  |
 | [P09](packages/P09.md) | Cấu trúc dữ liệu | Cây | Chưa làm | 0/2 | 3.642 |  |  |
 | [P10](packages/P10.md) | Cấu trúc dữ liệu | Cây | Chưa làm | 0/1 | 8.565 |  |  |
 | [P11](packages/P11.md) | Cấu trúc dữ liệu | Cây, Nâng cao | Chưa làm | 0/4 | 6.573 |  |  |
@@ -82,3 +82,4 @@
 | 2026-12-25 19:09 | grok-4.7 | P07 | 15,5% | 6,0% | [2026-12-25-1909-grok-4-7.md](log/2026-12-25-1909-grok-4-7.md) |
 | 2026-12-25 20:00 | grok-4.7 | P07 | 15,5% | 6,0% | [2026-12-25-2000-grok-4-7.md](log/2026-12-25-2000-grok-4-7.md) |
 | 2026-12-25 21:10 | grok-4.7 | P07 | ~16,0% | 6,0% | [2026-12-25-2110-grok-4-7.md](log/2026-12-25-2110-grok-4-7.md) |
+| 2026-12-25 22:00 | grok-4.7 | P07 | ~18,0% | 6,0% | [2026-12-25-2200-grok-4-7.md](log/2026-12-25-2200-grok-4-7.md) |
