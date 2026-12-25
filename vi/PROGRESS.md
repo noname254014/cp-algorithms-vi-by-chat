@@ -39,7 +39,7 @@
 | [P07](packages/P07.md) | Đại số | Chủ đề khác | Đã dịch | 2/2 | 5.277 | grok-4.7 |  |
 | [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Đã dịch | 3/3 | 5.944 | grok-4.7 |  |
 | [P09](packages/P09.md) | Cấu trúc dữ liệu | Cây | Đã dịch | 2/2 | 3.642 | grok-4.7 |  |
-| [P10](packages/P10.md) | Cấu trúc dữ liệu | Cây | Chưa làm | 0/1 | 8.565 |  |  |
+| [P10](packages/P10.md) | Cấu trúc dữ liệu | Cây | Đang làm | 0/1 | 8.565 |  |  |
 | [P11](packages/P11.md) | Cấu trúc dữ liệu | Cây, Nâng cao | Chưa làm | 0/4 | 6.573 |  |  |
 | [P12](packages/P12.md) | Quy hoạch động | Cơ bản, Tối ưu quy hoạch động, Bài toán | Chưa làm | 0/7 | 6.848 |  |  |
 | [P13](packages/P13.md) | Xử lý xâu | Nền tảng | Chưa làm | 0/3 | 4.708 |  |  |
