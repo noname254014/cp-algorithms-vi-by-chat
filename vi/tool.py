@@ -45,6 +45,11 @@ MATH = re.compile(
     re.S,
 )
 TEXT_CMD = re.compile(r"\\(text|textrm|textit|textbf|mbox)\s*\{(?:[^{}]|\{[^{}]*\})*\}")
+# Đuôi số thứ tự tiếng Anh (n^{th}) không có trong bản tiếng Việt.
+ORDINAL = re.compile(
+    r"\^(?:\{\s*(?:\\(?:text|textrm|mathrm)\s*\{\s*(?:st|nd|rd|th)\s*\}|(?:st|nd|rd|th))\s*\}"
+    r"|\\(?:text|textrm|mathrm)\s*\{\s*(?:st|nd|rd|th)\s*\})"
+)
 MD_LINK = re.compile(r"\]\(\s*<?([^\s<>()]+(?:\([^\s()]*\)[^\s<>()]*)*)>?(?:\s+\"[^\"\n]*\")?\s*\)")
 HTML_LINK = re.compile(r"\b(?:href|src)\s*=\s*[\"']([^\"']*)[\"']")
 BARE_URL = re.compile(r"https?://[^\s<>()\[\]\"'`]+(?:\([^\s()]*\)[^\s<>()\[\]\"'`]*)*")
@@ -135,7 +140,7 @@ def math_list(prose):
     text = INLINE_CODE.sub(" ", prose)
     out = []
     for match in MATH.finditer(text):
-        value = TEXT_CMD.sub(lambda m: "\\%s{}" % m.group(1), match.group(0))
+        value = TEXT_CMD.sub(lambda m: "\\%s{}" % m.group(1), ORDINAL.sub("", match.group(0)))
         out.append(re.sub(r"\s+", "", value))
     return out
 

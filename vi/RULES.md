@@ -10,7 +10,7 @@
 ## 2. Giữ nguyên, không dịch
 
 - Code. Chỉ được dịch comment.
-- Công thức LaTeX. Chỉ được dịch chữ thường trong `\text{...}`, ví dụ `\text{if}` thành `\text{nếu}`. Tên toán tử như `gcd`, `lcm`, `mod` giữ nguyên.
+- Công thức LaTeX. Chỉ được dịch chữ thường trong `\text{...}`, ví dụ `\text{if}` thành `\text{nếu}`. Tên toán tử như `gcd`, `lcm`, `mod` giữ nguyên. Đuôi số thứ tự tiếng Anh thì bỏ: `$n^{\text{th}}$` viết thành "thứ $n$".
 - URL, đường dẫn, ảnh và anchor `{ #... }`.
 - Front matter, trừ giá trị của `title`.
 - Tên bài tập trên các trang chấm bài, tên người, tên công cụ, tên thư viện.
