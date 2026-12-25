@@ -3,30 +3,30 @@ tags:
   - Original
 ---
 
-# Number of divisors / sum of divisors
+# Số lượng ước / tổng các ước { #number-of-divisors-sum-of-divisors }
 
-In this article we discuss how to compute the number of divisors $d(n)$ and the sum of divisors $\sigma(n)$ of a given number $n$.
+Trong bài viết này, ta bàn cách tính số lượng ước $d(n)$ và tổng các ước $\sigma(n)$ của một số $n$ cho trước.
 
-## Number of divisors
+## Số lượng ước { #number-of-divisors }
 
-The prime factors of a divisor $d$, including their multiplicities, have to form a submultiset of the prime factors of $n$; e.g. $6 = 2 \cdot 3$ is a divisor of $60 = 2^2 \cdot 3 \cdot 5$.
-So we only need to count all different submultisets of the prime factorization of $n$.
+Các thừa số nguyên tố của một ước $d$, tính cả bội số (số lần xuất hiện), bắt buộc phải tạo thành một tập đa phần tử con (submultiset) của tập các thừa số nguyên tố của $n$; ví dụ $6 = 2 \cdot 3$ là ước của $60 = 2^2 \cdot 3 \cdot 5$.
+Vì vậy, ta chỉ cần đếm số tập đa phần tử con khác nhau của phân tích thừa số nguyên tố của $n$.
 
-A set with $x$ distinct elements has $2^x$ subsets.
-In our case, however, some prime factors may appear multiple times in the prime factorization of $n$, so we are choosing from a multiset rather than a set.
+Một tập hợp có $x$ phần tử phân biệt có $2^x$ tập con.
+Tuy nhiên trong trường hợp của chúng ta, một số thừa số nguyên tố có thể xuất hiện nhiều lần trong phân tích của $n$, nên ta đang chọn từ một tập đa phần tử (multiset) chứ không phải một tập hợp thông thường.
 
-If a prime factor $p$ appears $e$ times in the prime factorization of $n$, then we can use the factor $p$ up to $e$ times in the submultiset.
-Which means we have $e+1$ choices.
+Nếu một thừa số nguyên tố $p$ xuất hiện $e$ lần trong phân tích thừa số nguyên tố của $n$, ta có thể lấy thừa số $p$ tối đa $e$ lần trong tập đa phần tử con.
+Điều đó nghĩa là ta có $e+1$ lựa chọn.
 
-Therefore if the prime factorization of $n$ is $p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}$, where $p_i$ are distinct prime numbers, then the number of divisors is:
+Do đó nếu phân tích thừa số nguyên tố của $n$ là $p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}$, trong đó các $p_i$ là các số nguyên tố phân biệt, thì số lượng ước là:
 
 $$d(n) = (e_1 + 1) \cdot (e_2 + 1) \cdots (e_k + 1)$$
 
-A way of thinking about it is the following:
+Một cách hình dung khác như sau:
 
-* If there is only one distinct prime divisor $n = p_1^{e_1}$, then there are obviously $e_1 + 1$ divisors ($1, p_1, p_1^2, \dots, p_1^{e_1}$).
+* Nếu chỉ có một ước nguyên tố phân biệt $n = p_1^{e_1}$, thì hiển nhiên có $e_1 + 1$ ước ($1, p_1, p_1^2, \dots, p_1^{e_1}$).
 
-* If there are two distinct prime divisors $n = p_1^{e_1} \cdot p_2^{e_2}$, then you can arrange all divisors in form of a tabular.
+* Nếu có hai ước nguyên tố phân biệt $n = p_1^{e_1} \cdot p_2^{e_2}$, ta có thể sắp xếp tất cả các ước thành dạng bảng.
 
 $$\begin{array}{c|ccccc}
 & 1 & p_2 & p_2^2 & \dots & p_2^{e_2} \\\\\hline
@@ -37,9 +37,9 @@ p_1^2 & p_1^2 & p_1^2 \cdot p_2 & p_1^2 \cdot p_2^2 & \dots & p_1^2 \cdot p_2^{e
 p_1^{e_1} & p_1^{e_1} & p_1^{e_1} \cdot p_2 & p_1^{e_1} \cdot p_2^2 & \dots & p_1^{e_1} \cdot p_2^{e_2} \\\\
 \end{array}$$
 
-So the number of divisors is trivially $(e_1 + 1) \cdot (e_2 + 1)$.
+Nên số lượng ước hiển nhiên là $(e_1 + 1) \cdot (e_2 + 1)$.
 
-* A similar argument can be made if there are more than two distinct prime factors.
+* Lập luận tương tự áp dụng khi có nhiều hơn hai thừa số nguyên tố phân biệt.
 
 
 ```cpp
@@ -62,23 +62,23 @@ long long numberOfDivisors(long long num) {
 }
 ```
 
-## Sum of divisors
+## Tổng các ước { #sum-of-divisors }
 
-We can use the same argument of the previous section.
+Ta có thể dùng cùng lập luận của mục trước.
 
-* If there is only one distinct prime divisor $n = p_1^{e_1}$, then the sum is:
+* Nếu chỉ có một ước nguyên tố phân biệt $n = p_1^{e_1}$, thì tổng là:
 
 $$1 + p_1 + p_1^2 + \dots + p_1^{e_1} = \frac{p_1^{e_1 + 1} - 1}{p_1 - 1}$$
 
-* If there are two distinct prime divisors $n = p_1^{e_1} \cdot p_2^{e_2}$, then we can make the same table as before.
-  The only difference is that now we want to compute the sum instead of counting the elements.
-  It is easy to see, that the sum of each combination can be expressed as:
+* Nếu có hai ước nguyên tố phân biệt $n = p_1^{e_1} \cdot p_2^{e_2}$, ta lập cùng bảng như trước.
+  Điểm khác duy nhất là giờ ta muốn tính tổng thay vì đếm số phần tử.
+  Dễ thấy tổng của mọi tổ hợp có thể viết dưới dạng:
 
 $$\left(1 + p_1 + p_1^2 + \dots + p_1^{e_1}\right) \cdot \left(1 + p_2 + p_2^2 + \dots + p_2^{e_2}\right)$$
 
 $$ = \frac{p_1^{e_1 + 1} - 1}{p_1 - 1} \cdot \frac{p_2^{e_2 + 1} - 1}{p_2 - 1}$$
 
-* In general, for $n = p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}$ we receive the formula:
+* Tổng quát, với $n = p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}$, ta thu được công thức:
 
 $$\sigma(n) = \frac{p_1^{e_1 + 1} - 1}{p_1 - 1} \cdot \frac{p_2^{e_2 + 1} - 1}{p_2 - 1} \cdots \frac{p_k^{e_k + 1} - 1}{p_k - 1}$$
 
@@ -109,20 +109,20 @@ long long SumOfDivisors(long long num) {
 }
 ```
 
-## Multiplicative functions
+## Hàm nhân tính { #multiplicative-functions }
 
-A multiplicative function is a function $f(x)$ which satisfies
+Một hàm nhân tính (multiplicative function) là hàm $f(x)$ thỏa mãn
 
 $$f(a \cdot b) = f(a) \cdot f(b)$$
 
-if $a$ and $b$ are coprime.
+nếu $a$ và $b$ nguyên tố cùng nhau.
 
-Both $d(n)$ and $\sigma(n)$ are multiplicative functions.
+Cả $d(n)$ và $\sigma(n)$ đều là các hàm nhân tính.
 
-Multiplicative functions have a huge variety of interesting properties, which can be very useful in number theory problems.
-For instance the Dirichlet convolution of two multiplicative functions is also multiplicative.
+Các hàm nhân tính có rất nhiều tính chất thú vị, có thể rất hữu ích trong các bài toán lý thuyết số.
+Chẳng hạn tích chập Dirichlet (Dirichlet convolution) của hai hàm nhân tính cũng là một hàm nhân tính.
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
   - [SPOJ - COMDIV](https://www.spoj.com/problems/COMDIV/)
   - [SPOJ - DIVSUM](https://www.spoj.com/problems/DIVSUM/)
