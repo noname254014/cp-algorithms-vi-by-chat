@@ -68,3 +68,9 @@
 | [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Chưa làm | 0/7 | 5.939 |  |  |
 | [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Chưa làm | 0/6 | 4.173 |  |  |
 | [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Chưa làm | 0/2 | 846 |  |  |
+
+## Lịch sử phiên
+
+| Thời điểm | Người làm | Gói | Đã dịch | Đã soát | Nhật ký |
+|---|---|---|---:|---:|---|
+| 2026-12-25 16:33 | gemini-1 | P02 | 6,0% | 0,0% | [2026-12-25-1633-gemini-1.md](log/2026-12-25-1633-gemini-1.md) |

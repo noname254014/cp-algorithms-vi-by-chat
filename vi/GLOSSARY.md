@@ -43,6 +43,7 @@ Dùng đúng cột "Tiếng Việt" để các bài nhất quán. Thêm dòng m�
 | pointer / reference | con trỏ / tham chiếu |
 | built-in | có sẵn |
 | standard library | thư viện chuẩn |
+| probabilistic / deterministic | xác suất / tất định |
 
 ## Số học và đại số
 
@@ -68,6 +69,16 @@ Dùng đúng cột "Tiếng Việt" để các bài nhất quán. Thêm dòng m�
 | determinant / rank | định thức / hạng |
 | permutation / combination | hoán vị / tổ hợp |
 | binomial coefficient | hệ số nhị thức |
+| proper multiple | bội thực sự |
+| segmented sieve | sàng phân đoạn |
+| prime factorization | phân tích thừa số nguyên tố |
+| trial division | chia thử |
+| wheel factorization | phân tích bánh xe |
+| primality test | kiểm tra tính nguyên tố |
+| Fermat witness / Fermat liar | nhân chứng Fermat / kẻ nói dối Fermat |
+| strong liar | kẻ nói dối mạnh |
+| Carmichael number | số Carmichael |
+| birthday paradox | nghịch lý ngày sinh |
 
 ## Dãy và xâu
 
