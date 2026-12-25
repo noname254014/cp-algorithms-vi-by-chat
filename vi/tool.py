@@ -448,6 +448,16 @@ def logs():
     return rows
 
 
+def log_pct(value):
+    """Nhật ký có thể bị sửa tay (ví dụ `~16`): đọc số nếu được, không thì giữ nguyên chữ."""
+    text = str(value).strip()
+    try:
+        number = float(text.lstrip("~").rstrip("%").replace(",", "."))
+    except ValueError:
+        return text
+    return ("~" if text.startswith("~") else "") + vn_pct(number)
+
+
 def write_progress(pkgs):
     total, done, reviewed, files, files_done = totals(pkgs)
     percent, percent_reviewed = pct(done, total), pct(reviewed, total)
@@ -499,7 +509,7 @@ def write_progress(pkgs):
         for row in history:
             out.append(
                 f"| {row.get('date', '')} | {row.get('who', '')} | {row.get('packages', '')} "
-                f"| {vn_pct(float(row.get('translated', 0)))} | {vn_pct(float(row.get('reviewed', 0)))} "
+                f"| {log_pct(row.get('translated', 0))} | {log_pct(row.get('reviewed', 0))} "
                 f"| [{row['file']}](log/{row['file']}) |"
             )
     (VI / "PROGRESS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
