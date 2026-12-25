@@ -2,27 +2,27 @@
 tags:
   - Original
 ---
-# Bit manipulation
+# Thao tác bit { #bit-manipulation }
 
-## Binary number
+## Số nhị phân { #binary-number }
 
-A **binary number** is a number expressed in the base-2 numeral system or binary numeral system, it is a method of mathematical expression which uses only two symbols: typically "0" (zero) and "1" (one).
+Một **số nhị phân** là số được biểu diễn trong hệ đếm cơ số 2 hay hệ đếm nhị phân, là phương pháp biểu diễn toán học chỉ dùng hai ký hiệu: thường là "0" (không) và "1" (một).
 
-We say that a certain bit is **set**, if it is one, and **cleared** if it is zero.
+Ta nói một bit nào đó được **bật** (set) nếu nó bằng một, và **tắt** (cleared) nếu nó bằng không.
 
-The binary number $(a_k a_{k-1} \dots a_1 a_0)_2$ represents the number:
+Số nhị phân $(a_k a_{k-1} \dots a_1 a_0)_2$ biểu diễn số:
 
 $$(a_k a_{k-1} \dots a_1 a_0)_2 = a_k \cdot 2^k + a_{k-1} \cdot 2^{k-1} + \dots + a_1 \cdot 2^1 + a_0 \cdot 2^0.$$
 
-For instance the binary number $1101_2$ represents the number $13$:
+Ví dụ số nhị phân $1101_2$ biểu diễn số $13$:
 
 $$\begin{align}
 1101_2 &= 1 \cdot 2^3 + 1 \cdot 2^2 + 0 \cdot 2^1 + 1 \cdot 2^0 \\
        &= 1\cdot 8 + 1 \cdot 4 + 0 \cdot 2 + 1 \cdot 1 = 13
 \end{align}$$
 
-Computers represent integers as binary numbers.
-Positive integers (both signed and unsigned) are just represented with their binary digits, and negative signed numbers (which can be positive and negative) are usually represented with the [Two's complement](https://en.wikipedia.org/wiki/Two%27s_complement).
+Máy tính biểu diễn số nguyên dưới dạng số nhị phân.
+Số nguyên dương (cả có dấu và không dấu) được biểu diễn chỉ bằng các chữ số nhị phân của chúng, còn số nguyên có dấu âm (có thể dương hoặc âm) thường được biểu diễn bằng [bù hai](https://en.wikipedia.org/wiki/Two%27s_complement).
 
 ```cpp
 unsigned int unsigned_number = 13;
@@ -35,28 +35,28 @@ int negative_signed_number = -13;
 assert(negative_signed_number == 0b1111'1111'1111'1111'1111'1111'1111'0011);
 ```
 
-CPUs are very fast manipulating those bits with specific operations.
-For some problems we can take these binary number representations to our advantage, and speed up the execution time.
-And for some problems (typically in combinatorics or dynamic programming) where we want to track which objects we already picked from a given set of objects, we can just use an large enough integer where each digit represents an object and depending on if we pick or drop the object we set or clear the digit.
+CPU thao tác các bit này rất nhanh với các phép toán chuyên biệt.
+Với một số bài toán ta có thể tận dụng biểu diễn số nhị phân này để tăng tốc thời gian chạy.
+Và với một số bài toán (thường trong tổ hợp hoặc quy hoạch động) khi ta muốn theo dõi những đối tượng nào đã được chọn từ một tập cho trước, ta chỉ cần dùng một số nguyên đủ lớn trong đó mỗi chữ số đại diện cho một đối tượng và tùy theo việc chọn hay bỏ đối tượng ta bật hoặc tắt chữ số đó.
 
-## Bit operators
+## Các toán tử bit { #bit-operators }
 
-All those introduced operators are instant (same speed as an addition) on a CPU for fixed-length integers.
+Tất cả các toán tử được giới thiệu dưới đây đều tức thời (cùng tốc độ với phép cộng) trên CPU với số nguyên độ dài cố định.
 
-### Bitwise operators
+### Các toán tử bitwise { #bitwise-operators }
 
--   $\&$ : The bitwise AND operator compares each bit of its first operand with the corresponding bit of its second operand. 
-    If both bits are 1, the corresponding result bit is set to 1. Otherwise, the corresponding result bit is set to 0.
+-   $\&$ : Toán tử AND bitwise so sánh từng bit của toán hạng thứ nhất với bit tương ứng của toán hạng thứ hai. 
+    Nếu cả hai bit đều là 1, bit kết quả tương ứng được bật thành 1. Ngược lại, bit kết quả tương ứng được đặt thành 0.
  	
--   $|$ : The bitwise inclusive OR operator compares each bit of its first operand with the corresponding bit of its second operand.
-    If one of the two bits is 1, the corresponding result bit is set to 1. Otherwise, the corresponding result bit is set to 0.
+-   $|$ : Toán tử OR inclusive bitwise so sánh từng bit của toán hạng thứ nhất với bit tương ứng của toán hạng thứ hai.
+    Nếu một trong hai bit là 1, bit kết quả tương ứng được bật thành 1. Ngược lại, bit kết quả tương ứng được đặt thành 0.
 
--   $\oplus$ : The bitwise exclusive OR (XOR) operator compares each bit of its first operand with the corresponding bit of its second operand.
-    If one bit is 0 and the other bit is 1, the corresponding result bit is set to 1. Otherwise, the corresponding result bit is set to 0.
+-   $\oplus$ : Toán tử exclusive OR (XOR) bitwise so sánh từng bit của toán hạng thứ nhất với bit tương ứng của toán hạng thứ hai.
+    Nếu một bit là 0 và bit kia là 1, bit kết quả tương ứng được bật thành 1. Ngược lại, bit kết quả tương ứng được đặt thành 0.
 
--   $\sim$ : The bitwise complement (NOT) operator flips each bit of a number, if a bit is set the operator will clear it, if it is cleared the operator sets it.
+-   $\sim$ : Toán tử bù bitwise (NOT) đảo từng bit của một số, nếu bit được bật thì toán tử sẽ tắt nó, nếu bị tắt thì toán tử sẽ bật nó.
 
-Examples:
+Ví dụ:
 
 ```
 n         = 01011000
@@ -85,38 +85,38 @@ n         = 01011000
 ~n        = 10100111
 ```
 
-### Shift operators
+### Các toán tử dịch { #shift-operators }
 
-There are two operators for shifting bits.
+Có hai toán tử để dịch bit.
 
--   $\gg$ Shifts a number to the right by removing the last few binary digits of the number.
-    Each shift by one represents an integer division by 2, so a right shift by $k$ represents an integer division by $2^k$.
+-   $\gg$ Dịch một số sang phải bằng cách loại bỏ vài chữ số nhị phân cuối của số.
+    Mỗi lần dịch một vị trí tương đương với phép chia nguyên cho 2, nên dịch phải $k$ vị trí tương đương với phép chia nguyên cho $2^k$.
 
-    E.g. $5 \gg 2 = 101_2 \gg 2 = 1_2 = 1$ which is the same as $\frac{5}{2^2} = \frac{5}{4} = 1$.
-    For a computer though shifting some bits is a lot faster than doing divisions.
+    Ví dụ $5 \gg 2 = 101_2 \gg 2 = 1_2 = 1$ giống với $\frac{5}{2^2} = \frac{5}{4} = 1$.
+    Tuy nhiên với máy tính thì dịch bit nhanh hơn rất nhiều so với thực hiện phép chia.
 
--   $\ll$ Shifts a number to left by appending zero digits.
-    In similar fashion to a right shift by $k$, a left shift by $k$ represents a multiplication by $2^k$.
+-   $\ll$ Dịch một số sang trái bằng cách thêm các chữ số không.
+    Tương tự với dịch phải $k$ vị trí, dịch trái $k$ vị trí tương đương với phép nhân với $2^k$.
 
-    E.g. $5 \ll 3 = 101_2 \ll 3 = 101000_2 = 40$ which is the same as $5 \cdot 2^3 = 5 \cdot 8 = 40$.
+    Ví dụ $5 \ll 3 = 101_2 \ll 3 = 101000_2 = 40$ giống với $5 \cdot 2^3 = 5 \cdot 8 = 40$.
 
-    Notice however that for a fixed-length integer that means dropping the most left digits, and if you shift too much you end up with the number $0$.
+    Lưu ý rằng với số nguyên độ dài cố định điều này có nghĩa là loại bỏ các chữ số ngoài cùng bên trái, và nếu dịch quá nhiều bạn sẽ được số $0$.
 
 
-## Useful tricks
+## Các mẹo hữu ích { #useful-tricks }
 
-### Set/flip/clear a bit
+### Bật/đảo/tắt một bit { #setflipclear-a-bit }
 
-Using bitwise shifts and some basic bitwise operations we can easily set, flip or clear a bit.
-$1 \ll x$ is a number with only the $x$-th bit set, while $\sim(1 \ll x)$ is a number with all bits set except the $x$-th bit.
+Dùng dịch bit và một số phép toán bitwise cơ bản ta có thể dễ dàng bật, đảo hoặc tắt một bit.
+$1 \ll x$ là số chỉ có bit thứ $x$ được bật, trong khi $\sim(1 \ll x)$ là số có tất cả các bit được bật trừ bit thứ $x$.
 
-- $n ~|~ (1 \ll x)$ sets the $x$-th bit in the number $n$
-- $n ~\oplus~ (1 \ll x)$ flips the $x$-th bit in the number $n$
-- $n ~\&~ \sim(1 \ll x)$ clears the $x$-th bit in the number $n$
+- $n ~|~ (1 \ll x)$ bật bit thứ $x$ trong số $n$
+- $n ~\oplus~ (1 \ll x)$ đảo bit thứ $x$ trong số $n$
+- $n ~\&~ \sim(1 \ll x)$ tắt bit thứ $x$ trong số $n$
 
-### Check if a bit is set
+### Kiểm tra một bit có được bật không { #check-if-a-bit-is-set }
 
-The value of the $x$-th bit can be checked by shifting the number $x$ positions to the right, so that the $x$-th bit is at the unit place, after which we can extract it by performing a bitwise & with 1.
+Giá trị của bit thứ $x$ có thể được kiểm tra bằng cách dịch số $x$ vị trí sang phải, để bit thứ $x$ nằm ở vị trí đơn vị, sau đó ta có thể trích xuất nó bằng phép AND bitwise với 1.
 
 ``` cpp
 bool is_set(unsigned int number, int x) {
@@ -124,10 +124,10 @@ bool is_set(unsigned int number, int x) {
 }
 ```
 
-### Check if the number is divisible by a power of 2
+### Kiểm tra số có chia hết cho lũy thừa của 2 không { #check-if-the-number-is-divisible-by-a-power-of-2 }
 
-Using the and operation, we can check if a number $n$ is even because $n ~\&~ 1 = 0$ if $n$ is even, and $n ~\&~ 1 = 1$ if $n$ is odd.
-More generally, $n$ is divisible by $2^{k}$ exactly when $n ~\&~ (2^{k} − 1) = 0$.
+Dùng phép AND, ta có thể kiểm tra số $n$ có chẵn không vì $n ~\&~ 1 = 0$ nếu $n$ chẵn, và $n ~\&~ 1 = 1$ nếu $n$ lẻ.
+Tổng quát hơn, $n$ chia hết cho $2^{k}$ đúng khi $n ~\&~ (2^{k} − 1) = 0$.
 
 ``` cpp
 bool isDivisibleByPowerOf2(int n, int k) {
@@ -136,15 +136,15 @@ bool isDivisibleByPowerOf2(int n, int k) {
 }
 ```
 
-We can calculate $2^{k}$ by left shifting 1 by $k$ positions.
-The trick works, because $2^k - 1$ is a number that consists of exactly $k$ ones.
-And a number that is divisible by $2^k$ must have zero digits in those places.
+Ta có thể tính $2^{k}$ bằng cách dịch trái 1 đi $k$ vị trí.
+Mẹo hoạt động vì $2^k - 1$ là số gồm đúng $k$ chữ số 1.
+Và một số chia hết cho $2^k$ phải có các chữ số không ở những vị trí đó.
 
-### Check if an integer is a power of 2
+### Kiểm tra số nguyên có phải lũy thừa của 2 không { #check-if-an-integer-is-a-power-of-2 }
 
-A power of two is a number that has only a single bit in it (e.g. $32 = 0010~0000_2$), while the predecessor of that number has that digit not set and all the digits after it set ($31 = 0001~1111_2$).
-So the bitwise AND of a number with it's predecessor will always be 0, as they don't have any common digits set.
-You can easily check that this only happens for the power of twos and for the number $0$ which already has no digit set.
+Một lũy thừa của hai là số chỉ có đúng một bit được bật (ví dụ $32 = 0010~0000_2$), trong khi số đứng trước nó có bit đó tắt và tất cả các bit sau nó được bật ($31 = 0001~1111_2$).
+Vì vậy phép AND bitwise của một số với số đứng trước nó luôn bằng 0, vì chúng không có chữ số nào chung được bật.
+Bạn có thể dễ dàng kiểm tra rằng điều này chỉ xảy ra với các lũy thừa của hai và với số $0$ vốn đã không có chữ số nào được bật.
 
 ``` cpp
 bool isPowerOfTwo(unsigned int n) {
@@ -152,13 +152,13 @@ bool isPowerOfTwo(unsigned int n) {
 }
 ```
 
-### Clear the right-most set bit
+### Tắt bit được bật ngoài cùng bên phải { #clear-the-right-most-set-bit }
 
-The expression $n ~\&~ (n-1)$ can be used to turn off the rightmost set bit of a number $n$.
-This works because the expression $n-1$ flips all bits after the rightmost set bit of $n$, including the rightmost set bit.
-So all those digits are different from the original number, and by doing a bitwise AND they are all set to 0, giving you the original number $n$ with the rightmost set bit flipped.
+Biểu thức $n ~\&~ (n-1)$ có thể được dùng để tắt bit được bật ngoài cùng bên phải của số $n$.
+Điều này hoạt động vì biểu thức $n-1$ đảo tất cả các bit sau bit được bật ngoài cùng bên phải của $n$, bao gồm cả bit được bật ngoài cùng bên phải đó.
+Vì vậy tất cả các chữ số đó khác với số gốc, và khi thực hiện AND bitwise chúng đều được đặt thành 0, cho ta số gốc $n$ với bit được bật ngoài cùng bên phải bị đảo.
 
-For example, consider the number $52 = 0011~0100_2$:
+Ví dụ, xét số $52 = 0011~0100_2$:
 
 ```
 n         = 00110100
@@ -167,11 +167,11 @@ n-1       = 00110011
 n & (n-1) = 00110000
 ```
 
-### Brian Kernighan's algorithm
+### Thuật toán Brian Kernighan { #brian-kernighans-algorithm }
 
-We can count the number of bits set with the above expression.
+Ta có thể đếm số bit được bật bằng biểu thức trên.
 
-The idea is to consider only the set bits of an integer by turning off its rightmost set bit (after counting it), so the next iteration of the loop considers the Next Rightmost bit.
+Ý tưởng là chỉ xét các bit được bật của một số nguyên bằng cách tắt bit được bật ngoài cùng bên phải của nó (sau khi đếm), để lần lặp tiếp theo của vòng lặp xét bit được bật ngoài cùng bên phải tiếp theo.
 
 ``` cpp
 int countSetBits(int n)
@@ -186,10 +186,10 @@ int countSetBits(int n)
 }
 ```
 
-### Count set bits upto $n$
-To count the number of set bits of all numbers upto the number $n$ (inclusive), we can run the Brian Kernighan's algorithm on all numbers upto $n$. But this will result in a "Time Limit Exceeded" in contest submissions. 
+### Đếm số bit được bật đến $n$ { #count-set-bits-upto-n }
+Để đếm số bit được bật của tất cả các số đến số $n$ (bao gồm), ta có thể chạy thuật toán Brian Kernighan trên tất cả các số đến $n$. Nhưng điều này sẽ dẫn đến "Time Limit Exceeded" trong các bài nộp contest. 
 
-We can use the fact that for numbers upto $2^x$ (i.e. from $1$ to $2^x - 1$) there are $x \cdot 2^{x-1}$ set bits. This can be visualised as follows.
+Ta có thể dùng thực tế rằng với các số đến $2^x$ (tức từ $1$ đến $2^x - 1$) có $x \cdot 2^{x-1}$ bit được bật. Điều này có thể hình dung như sau.
 ```
 0 ->   0 0 0 0
 1 ->   0 0 0 1
@@ -202,14 +202,14 @@ We can use the fact that for numbers upto $2^x$ (i.e. from $1$ to $2^x - 1$) the
 8 ->   1 0 0 0
 ```
 
-We can see that the all the columns except the leftmost have $4$ (i.e. $2^2$) set bits each, i.e. upto the number $2^3 - 1$, the number of set bits is $3 \cdot 2^{3-1}$.
+Ta thấy rằng tất cả các cột trừ cột ngoài cùng bên trái đều có $4$ (tức $2^2$) bit được bật mỗi cột, tức đến số $2^3 - 1$, số bit được bật là $3 \cdot 2^{3-1}$.
 
-With the new knowledge in hand we can come up with the following algorithm:
+Với kiến thức mới này ta có thể đưa ra thuật toán sau:
 
-- Find the largest exponent $x$ such that $2^x$ is lesser than or equal to the given number.
-- Calculate the number of set bits from $1$ to $2^x - 1$ by using the formula $x \cdot 2^{x-1}$.
-- Count the no. of set bits in the most significant bit from $2^x$ to $n$ and add it.
-- Subtract $2^x$ from $n$ and repeat the above steps using the new $n$.
+- Tìm số mũ lớn nhất $x$ sao cho $2^x$ nhỏ hơn hoặc bằng số đã cho.
+- Tính số bit được bật từ $1$ đến $2^x - 1$ bằng công thức $x \cdot 2^{x-1}$.
+- Đếm số bit được bật ở bit quan trọng nhất từ $2^x$ đến $n$ và cộng vào.
+- Trừ $2^x$ khỏi $n$ và lặp lại các bước trên với $n$ mới.
 
 ```cpp
 long long popcount_sum(unsigned n) {
@@ -224,36 +224,36 @@ long long popcount_sum(unsigned n) {
 }
 ```
 
-### Additional tricks
+### Các mẹo bổ sung { #additional-tricks }
 
-- $n ~\&~ (n + 1)$ clears all trailing ones: $0011~0111_2 \rightarrow 0011~0000_2$.
-- $n ~|~ (n + 1)$ sets the last cleared bit: $0011~0101_2 \rightarrow 0011~0111_2$.
-- $n ~\&~ -n$ extracts the last set bit: $0011~0100_2 \rightarrow 0000~0100_2$.
+- $n ~\&~ (n + 1)$ tắt tất cả các bit 1 đuôi: $0011~0111_2 \rightarrow 0011~0000_2$.
+- $n ~|~ (n + 1)$ bật bit bị tắt cuối cùng: $0011~0101_2 \rightarrow 0011~0111_2$.
+- $n ~\&~ -n$ trích xuất bit được bật cuối cùng: $0011~0100_2 \rightarrow 0000~0100_2$.
 
-Many more can be found in the book [Hacker's Delight](https://en.wikipedia.org/wiki/Hacker%27s_Delight).
+Nhiều mẹo khác có thể tìm thấy trong cuốn sách [Hacker's Delight](https://en.wikipedia.org/wiki/Hacker%27s_Delight).
 
-### Language and compiler support
+### Hỗ trợ ngôn ngữ và trình biên dịch { #language-and-compiler-support }
 
-C++ supports some of those operations since C++20 via the [bit](https://en.cppreference.com/w/cpp/header/bit) standard library:
+C++ hỗ trợ một số phép toán đó từ C++20 thông qua thư viện chuẩn [bit](https://en.cppreference.com/w/cpp/header/bit):
 
-- `has_single_bit`: checks if the number is a power of two
-- `bit_ceil` / `bit_floor`: round up/down to the next power of two
-- `rotl` / `rotr`: rotate the bits in the number
-- `countl_zero` / `countr_zero` / `countl_one` / `countr_one`: count the leading/trailing zeros/ones
-- `popcount`: count the number of set bits
+- `has_single_bit`: kiểm tra số có phải lũy thừa của hai không
+- `bit_ceil` / `bit_floor`: làm tròn lên/xuống lũy thừa của hai gần nhất
+- `rotl` / `rotr`: xoay các bit trong số
+- `countl_zero` / `countr_zero` / `countl_one` / `countr_one`: đếm số không/một đứng đầu/đuôi
+- `popcount`: đếm số bit được bật
 
-Additionally, there are also predefined functions in some compilers that help working with bits.
-E.g. GCC defines a list at [Built-in Functions Provided by GCC](https://gcc.gnu.org/onlinedocs/gcc/Other-Builtins.html) that also work in older versions of C++:
+Ngoài ra, một số trình biên dịch cũng có các hàm định sẵn hỗ trợ làm việc với bit.
+Ví dụ GCC định nghĩa danh sách tại [Built-in Functions Provided by GCC](https://gcc.gnu.org/onlinedocs/gcc/Other-Builtins.html) cũng hoạt động với các phiên bản C++ cũ hơn:
 
-- `__builtin_popcount(unsigned int)` returns the number of set bits (`__builtin_popcount(0b0001'0010'1100) == 4`)
-- `__builtin_ffs(int)` finds the index of the first (most right) set bit (`__builtin_ffs(0b0001'0010'1100) == 3`)
-- `__builtin_clz(unsigned int)` the count of leading zeros (`__builtin_clz(0b0001'0010'1100) == 23`)
-- `__builtin_ctz(unsigned int)` the count of trailing zeros (`__builtin_ctz(0b0001'0010'1100) == 2`)
-- ` __builtin_parity(x)` the parity (even or odd) of the number of ones in the bit representation
+- `__builtin_popcount(unsigned int)` trả về số bit được bật (`__builtin_popcount(0b0001'0010'1100) == 4`)
+- `__builtin_ffs(int)` tìm chỉ số của bit được bật đầu tiên (ngoài cùng bên phải) (`__builtin_ffs(0b0001'0010'1100) == 3`)
+- `__builtin_clz(unsigned int)` đếm số không đứng đầu (`__builtin_clz(0b0001'0010'1100) == 23`)
+- `__builtin_ctz(unsigned int)` đếm số không đứng đuôi (`__builtin_ctz(0b0001'0010'1100) == 2`)
+- ` __builtin_parity(x)` tính parity (chẵn hoặc lẻ) của số lượng bit 1 trong biểu diễn bit
 
-_Note that some of the operations (both the C++20 functions and the Compiler Built-in ones) might be quite slow in GCC if you don't enable a specific compiler target with `#pragma GCC target("popcnt")`._
+_Lưu ý rằng một số phép toán (cả các hàm C++20 và các Built-in của trình biên dịch) có thể khá chậm trong GCC nếu bạn không bật target trình biên dịch cụ thể bằng `#pragma GCC target("popcnt")`._
 
-## Practice Problems
+## Bài tập thực hành { #practice-problems }
 
 * [Codeforces - Raising Bacteria](https://codeforces.com/problemset/problem/579/A)
 * [Codeforces - Fedor and New Game](https://codeforces.com/problemset/problem/467/B)
