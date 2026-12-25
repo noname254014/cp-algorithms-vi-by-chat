@@ -2,18 +2,18 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 13,6%** (25.901 / 190.068 từ, 32 / 171 file)
+**Đã dịch: 15,2%** (28.857 / 190.068 từ, 33 / 171 file)
 
 **Đã soát: 6,0%** (11.437 từ)
 
-`[#####...................................]`
+`[######..................................]`
 
 ## Theo chủ đề
 
 | Chủ đề | Đã dịch | File |
 |---|---:|---:|
 | Khung trang | 100,0% | 6/6 |
-| Đại số | 74,7% | 26/29 |
+| Đại số | 83,8% | 27/29 |
 | Cấu trúc dữ liệu | 0,0% | 0/10 |
 | Quy hoạch động | 0,0% | 0/7 |
 | Xử lý xâu | 0,0% | 0/12 |
@@ -35,7 +35,7 @@
 | [P03](packages/P03.md) | Đại số | Hàm số học, Số học modulo | Đã dịch | 9/9 | 5.977 | gemini-1 |  |
 | [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Đã dịch | 7/7 | 5.007 | grok-4.5 |  |
 | [P05](packages/P05.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 3.480 | grok-4.7 |  |
-| [P06](packages/P06.md) | Đại số | Chủ đề khác | Đang làm | 0/1 | 2.956 |  |  |
+| [P06](packages/P06.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 2.956 | grok-4.7 grok-4.7 |  |
 | [P07](packages/P07.md) | Đại số | Chủ đề khác | Chưa làm | 0/2 | 5.277 |  |  |
 | [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Chưa làm | 0/3 | 5.944 |  |  |
 | [P09](packages/P09.md) | Cấu trúc dữ liệu | Cây | Chưa làm | 0/2 | 3.642 |  |  |
@@ -77,3 +77,4 @@
 | 2026-12-25 16:52 | gemini-1 | P03 | 9,2% | 0,0% | [2026-12-25-1652-gemini-1.md](log/2026-12-25-1652-gemini-1.md) |
 | 2026-12-25 17:29 | grok-4.5 | P04 | 11,8% | 0,0% | [2026-12-25-1729-grok-4-5.md](log/2026-12-25-1729-grok-4-5.md) |
 | 2026-12-25 17:45 | grok-4.7 | P05 | 12,0% | 0,0% | [2026-12-25-1745-grok-4-7.md](log/2026-12-25-1745-grok-4-7.md) |
+| 2026-12-25 18:13 | grok-4.7 | P06 | 15,2% | 6,0% | [2026-12-25-1813-grok-4-7.md](log/2026-12-25-1813-grok-4-7.md) |
