@@ -107,6 +107,10 @@ $$a_1' = b_1$$
 
 $$b_1' = a_1 - q \cdot b_1$$
 
+<!-- vi:them -->
+> **Ghi chú của người dịch:** $q$ ở đây phải hiểu là thương nguyên khi chia $a_1$ cho $b_1$, đúng như `a1 / b1` trong mã. Nếu $q$ là phân số $\frac{a_1}{b_1}$ thì $b_1'$ luôn bằng $0$.
+<!-- /vi:them -->
+
 Để bất biến thứ nhất được giữ, đẳng thức sau phải đúng:
 
 $$x' \cdot a + y' \cdot b = a_1' = b_1$$
