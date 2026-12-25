@@ -1,3 +1,9 @@
+# Bản dịch tiếng Việt: đọc trước
+
+Fork này dịch cp-algorithms sang tiếng Việt. Đọc [vi/README.md](vi/README.md) trước khi làm gì. Khi người dùng nói "tiếp", làm theo quy trình trong file đó.
+
+Phần bên dưới là hướng dẫn của dự án gốc. Nếu mâu thuẫn với [vi/RULES.md](vi/RULES.md), làm theo `vi/RULES.md`.
+
 # Working on cp-algorithms
 
 cp-algorithms teaches algorithms for competitive programming. Prefer a clear
