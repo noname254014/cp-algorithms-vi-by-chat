@@ -4,50 +4,50 @@ tags:
 e_maxx_link: fenwick_tree
 ---
 
-# Fenwick Tree
+# Cây Fenwick { #fenwick-tree }
 
-Let $f$ be some group operation (a binary associative function over a set with an identity element and inverse elements) and $A$ be an array of integers of length $N$.
-Denote $f$'s infix notation as $*$; that is, $f(x,y) = x*y$ for arbitrary integers $x,y$.
-(Since this is associative, we will omit parentheses for order of application of $f$ when using infix notation.)
+Giả sử $f$ là một phép toán nhóm (một hàm nhị phân kết hợp trên một tập có phần tử đơn vị và các phần tử nghịch đảo) và $A$ là một mảng các số nguyên có độ dài $N$.
+Ký hiệu ký pháp trung tố của $f$ là $*$; nghĩa là $f(x,y) = x*y$ cho các số nguyên bất kỳ $x,y$.
+(Vì phép toán này kết hợp, chúng ta sẽ bỏ dấu ngoặc cho thứ tự áp dụng $f$ khi dùng ký pháp trung tố.)
 
-The Fenwick tree is a data structure which:
+Cây Fenwick là một cấu trúc dữ liệu:
 
-* calculates the value of function $f$ in the given range $[l, r]$ (i.e. $A_l * A_{l+1} * \dots * A_r$) in $O(\log N)$ time
-* updates the value of an element of $A$ in $O(\log N)$ time
-* requires $O(N)$ memory (the same amount required for $A$)
-* is easy to use and code, especially in the case of multidimensional arrays
+* tính giá trị của hàm $f$ trên khoảng cho trước $[l, r]$ (tức $A_l * A_{l+1} * \dots * A_r$) trong thời gian $O(\log N)$
+* cập nhật giá trị của một phần tử của $A$ trong thời gian $O(\log N)$
+* yêu cầu $O(N)$ bộ nhớ (cùng lượng yêu cầu cho $A$)
+* dễ sử dụng và mã hóa, đặc biệt trong trường hợp mảng nhiều chiều
 
-The most common application of a Fenwick tree is _calculating the sum of a range_.
-For example, using addition over the set of integers as the group operation, i.e. $f(x,y) = x + y$: the binary operation, $*$, is $+$ in this case, so $A_l * A_{l+1} * \dots * A_r = A_l + A_{l+1} + \dots + A_{r}$.
+Ứng dụng phổ biến nhất của cây Fenwick là _tính tổng trên một khoảng_.
+Ví dụ, dùng phép cộng trên tập số nguyên làm phép toán nhóm, tức $f(x,y) = x + y$: phép toán nhị phân $* $ là $+$ trong trường hợp này, nên $A_l * A_{l+1} * \dots * A_r = A_l + A_{l+1} + \dots + A_{r}$.
 
-The Fenwick tree is also called a **Binary Indexed Tree** (BIT).
-It was first described in a paper titled "A new data structure for cumulative frequency tables" (Peter M. Fenwick, 1994).
+Cây Fenwick còn được gọi là **Binary Indexed Tree** (BIT).
+Nó lần đầu được mô tả trong bài báo "A new data structure for cumulative frequency tables" (Peter M. Fenwick, 1994).
 
-## Description
+## Mô tả { #description }
 
-### Overview
+### Tổng quan { #overview }
 
-For the sake of simplicity, we will assume that function $f$ is defined as $f(x,y) = x + y$ over the integers.
+Để đơn giản, chúng ta giả sử hàm $f$ được định nghĩa là $f(x,y) = x + y$ trên các số nguyên.
 
-Suppose we are given an array of integers, $A[0 \dots N-1]$.
-(Note that we are using zero-based indexing.)
-A Fenwick tree is just an array, $T[0 \dots N-1]$, where each element is equal to the sum of elements of $A$ in some range, $[g(i), i]$:
+Giả sử chúng ta được cho một mảng số nguyên $A[0 \dots N-1]$.
+(Lưu ý chúng ta dùng chỉ số bắt đầu từ 0.)
+Cây Fenwick chỉ là một mảng $T[0 \dots N-1]$, trong đó mỗi phần tử bằng tổng các phần tử của $A$ trên một khoảng nào đó $[g(i), i]$:
 
 $$T_i = \sum_{j = g(i)}^{i}{A_j}$$
 
-where $g$ is some function that satisfies $0 \le g(i) \le i$.
-We will define $g$ in the next few paragraphs.
+trong đó $g$ là một hàm thỏa mãn $0 \le g(i) \le i$.
+Chúng ta sẽ định nghĩa $g$ trong các đoạn tiếp theo.
 
-The data structure is called a tree because there is a nice representation of it in the form of a tree, although we don't need to model an actual tree with nodes and edges.
-We only need to maintain the array $T$ to handle all queries.
+Cấu trúc dữ liệu được gọi là cây vì có một biểu diễn đẹp dạng cây, mặc dù chúng ta không cần mô hình hóa một cây thực sự với các nút và cạnh.
+Chúng ta chỉ cần duy trì mảng $T$ để xử lý mọi truy vấn.
 
-**Note:** The Fenwick tree presented here uses zero-based indexing.
-Many people use a version of the Fenwick tree that uses one-based indexing.
-As such, you will also find an alternative implementation which uses one-based indexing in the implementation section.
-Both versions are equivalent in terms of time and memory complexity.
+**Lưu ý:** Cây Fenwick trình bày ở đây dùng chỉ số bắt đầu từ 0.
+Nhiều người dùng phiên bản cây Fenwick dùng chỉ số bắt đầu từ 1.
+Do đó, bạn cũng sẽ thấy một cài đặt thay thế dùng chỉ số bắt đầu từ 1 trong phần cài đặt.
+Cả hai phiên bản tương đương về độ phức tạp thời gian và bộ nhớ.
 
-Now we can write some pseudo-code for the two operations mentioned above.
-Below, we get the sum of elements of $A$ in the range $[0, r]$ and update (increase) some element $A_i$:
+Bây giờ chúng ta có thể viết một số mã giả cho hai phép toán đã nêu.
+Dưới đây, chúng ta lấy tổng các phần tử của $A$ trên khoảng $[0, r]$ và cập nhật (tăng) một phần tử $A_i$:
 
 ```python
 def sum(int r):
@@ -62,33 +62,33 @@ def increase(int i, int delta):
         t[j] += delta
 ```
 
-The function `sum` works as follows:
+Hàm `sum` hoạt động như sau:
 
-1. First, it adds the sum of the range $[g(r), r]$ (i.e. $T[r]$) to the `result`.
-2. Then, it "jumps" to the range $[g(g(r)-1), g(r)-1]$ and adds this range's sum to the `result`.
-3. This continues until it "jumps" from $[0, g(g( \dots g(r)-1 \dots -1)-1)]$ to $[g(-1), -1]$; this is where the `sum` function stops jumping.
+1. Đầu tiên, nó cộng tổng của khoảng $[g(r), r]$ (tức $T[r]$) vào `result`.
+2. Sau đó, nó "nhảy" đến khoảng $[g(g(r)-1), g(r)-1]$ và cộng tổng khoảng này vào `result`.
+3. Tiếp tục cho đến khi nó "nhảy" từ $[0, g(g( \dots g(r)-1 \dots -1)-1)]$ đến $[g(-1), -1]$; đây là nơi hàm `sum` dừng nhảy.
 
-The function `increase` works with the same analogy, but it "jumps" in the direction of increasing indices:
+Hàm `increase` hoạt động theo cách tương tự, nhưng nó "nhảy" theo hướng tăng chỉ số:
 
-1. The sum for each range of the form $[g(j), j]$ which satisfies the condition $g(j) \le i \le j$ is increased by `delta`; that is, `t[j] += delta`.
-Therefore, it updates all elements in $T$ that correspond to ranges in which $A_i$ lies.
+1. Tổng cho mỗi khoảng dạng $[g(j), j]$ thỏa mãn điều kiện $g(j) \le i \le j$ được tăng thêm `delta`; tức là `t[j] += delta`.
+Do đó, nó cập nhật tất cả các phần tử trong $T$ tương ứng với các khoảng mà $A_i$ nằm trong đó.
 
-The complexity of both `sum` and `increase` depend on the function $g$.
-There are many ways to choose the function $g$ such that $0 \le g(i) \le i$ for all $i$.
-For instance, the function $g(i) = i$ works, which yields $T = A$ (in which case, the summation queries are slow).
-We could also take the function $g(i) = 0$.
-This would correspond to prefix sum arrays (in which case, finding the sum of the range $[0, i]$ will only take constant time; however, updates are slow).
-The clever part of the algorithm for Fenwick trees is how it uses a special definition of the function $g$ which can handle both operations in $O(\log N)$ time.
+Độ phức tạp của cả `sum` và `increase` phụ thuộc vào hàm $g$.
+Có nhiều cách chọn hàm $g$ sao cho $0 \le g(i) \le i$ với mọi $i$.
+Ví dụ, hàm $g(i) = i$ hoạt động, cho $T = A$ (trong trường hợp này, các truy vấn tổng chậm).
+Chúng ta cũng có thể lấy hàm $g(i) = 0$.
+Điều này tương ứng với mảng tổng tiền tố (trong trường hợp này, tìm tổng khoảng $[0, i]$ chỉ mất thời gian hằng số; tuy nhiên cập nhật chậm).
+Phần thông minh của thuật toán cây Fenwick là cách nó dùng một định nghĩa đặc biệt của hàm $g$ có thể xử lý cả hai phép toán trong thời gian $O(\log N)$.
 
-### Definition of $g(i)$
+### Định nghĩa của $g(i)$ { #definition-of-gi }
 
-The computation of $g(i)$ is defined using the following simple operation:
-we replace all trailing $1$ bits in the binary representation of $i$ with $0$ bits.
+Việc tính $g(i)$ được định nghĩa bằng phép toán đơn giản sau:
+chúng ta thay tất cả các bit 1 cuối trong biểu diễn nhị phân của $i$ bằng các bit 0.
 
-In other words, if the least significant digit of $i$ in binary is $0$, then $g(i) = i$.
-And otherwise the least significant digit is a $1$, and we take this $1$ and all other trailing $1$s and flip them.
+Nói cách khác, nếu chữ số ít quan trọng nhất của $i$ trong nhị phân là $0$, thì $g(i) = i$.
+Và nếu không thì chữ số ít quan trọng nhất là $1$, và chúng ta lấy bit 1 này và tất cả các bit 1 cuối khác và lật chúng.
 
-For instance we get
+Ví dụ chúng ta có
 
 $$\begin{align}
 g(11) = g(1011_2) = 1000_2 &= 8 \\\\
@@ -98,17 +98,17 @@ g(14) = g(1110_2) = 1110_2 &= 14 \\\\
 g(15) = g(1111_2) = 0000_2 &= 0 \\\\
 \end{align}$$
 
-There exists a simple implementation using bitwise operations for the non-trivial operation described above:
+Có một cài đặt đơn giản dùng phép toán bit cho phép toán không tầm thường đã mô tả:
 
 $$g(i) = i ~\&~ (i+1),$$
 
-where $\&$ is the bitwise AND operator. It is not hard to convince yourself that this solution does the same thing as the operation described above.
+trong đó $\&$ là toán tử AND bit. Không khó để thuyết phục bạn rằng giải pháp này làm cùng việc như phép toán đã mô tả.
 
-Now, we just need to find a way to iterate over all $j$'s, such that $g(j) \le i \le j$.
+Bây giờ, chúng ta chỉ cần tìm cách lặp qua tất cả các $j$ sao cho $g(j) \le i \le j$.
 
-It is easy to see that we can find all such $j$'s by starting with $i$ and flipping the last unset bit.
-We will call this operation $h(j)$.
-For example, for $i = 10$ we have:
+Dễ thấy rằng chúng ta có thể tìm tất cả các $j$ như vậy bằng cách bắt đầu từ $i$ và lật bit chưa được đặt cuối cùng.
+Chúng ta sẽ gọi phép toán này là $h(j)$.
+Ví dụ, với $i = 10$ chúng ta có:
 
 $$\begin{align}
 10 &= 0001010_2 \\\\
@@ -119,30 +119,30 @@ h(31) = 63 &= 0111111_2 \\\\
 \vdots &
 \end{align}$$
 
-Unsurprisingly, there also exists a simple way to perform $h$ using bitwise operations:
+Không ngạc nhiên, cũng có cách đơn giản thực hiện $h$ dùng phép toán bit:
 
 $$h(j) = j ~|~ (j+1),$$
 
-where $|$ is the bitwise OR operator.
+trong đó $|$ là toán tử OR bit.
 
-The following image shows a possible interpretation of the Fenwick tree as tree.
-The nodes of the tree show the ranges they cover.
+Hình sau cho thấy một cách diễn giải có thể của cây Fenwick dạng cây.
+Các nút của cây cho thấy các khoảng chúng bao phủ.
 
 <div style="text-align: center;">
   <img src="binary_indexed_tree.png" alt="Binary Indexed Tree">
 </div>
 
-## Implementation
+## Cài đặt { #implementation }
 
-### Finding sum in one-dimensional array
+### Tìm tổng trong mảng một chiều { #finding-sum-in-one-dimensional-array }
 
-Here we present an implementation of the Fenwick tree for sum queries and single updates.
+Đây là cài đặt cây Fenwick cho truy vấn tổng và cập nhật đơn.
 
-The normal Fenwick tree can only answer sum queries of the type $[0, r]$ using `sum(int r)`, however we can also answer other queries of the type $[l, r]$ by computing two sums $[0, r]$ and $[0, l-1]$ and subtract them.
-This is handled in the `sum(int l, int r)` method.
+Cây Fenwick thông thường chỉ có thể trả lời truy vấn tổng kiểu $[0, r]$ bằng `sum(int r)`, tuy nhiên chúng ta cũng có thể trả lời các truy vấn khác kiểu $[l, r]$ bằng cách tính hai tổng $[0, r]$ và $[0, l-1]$ rồi trừ chúng.
+Điều này được xử lý trong phương thức `sum(int l, int r)`.
 
-Also this implementation supports two constructors.
-You can create a Fenwick tree initialized with zeros, or you can convert an existing array into the Fenwick form.
+Cài đặt này cũng hỗ trợ hai hàm tạo.
+Bạn có thể tạo cây Fenwick khởi tạo bằng các số 0, hoặc chuyển đổi một mảng hiện có thành dạng Fenwick.
 
 
 ```{.cpp file=fenwick_sum}
@@ -178,13 +178,13 @@ struct FenwickTree {
 };
 ```
 
-### Linear construction
+### Xây dựng tuyến tính { #linear-construction }
 
-The above implementation requires $O(N \log N)$ time.
-It's possible to improve that to $O(N)$ time.
+Cài đặt trên yêu cầu thời gian $O(N \log N)$.
+Có thể cải thiện thành $O(N)$.
 
-The idea is, that the number $a[i]$ at index $i$ will contribute to the range stored in $bit[i]$, and to all ranges that the index $i | (i + 1)$ contributes to.
-So by adding the numbers in order, you only have to push the current sum further to the next range, where it will then get pushed further to the next range, and so on.
+Ý tưởng là số $a[i]$ tại chỉ số $i$ sẽ đóng góp vào khoảng lưu trong $bit[i]$, và vào tất cả các khoảng mà chỉ số $i | (i + 1)$ đóng góp.
+Bằng cách cộng các số theo thứ tự, bạn chỉ cần đẩy tổng hiện tại xa hơn đến khoảng tiếp theo, nơi nó sẽ được đẩy tiếp đến khoảng sau, và cứ thế.
 
 ```cpp
 FenwickTree(vector<int> const &a) : FenwickTree(a.size()){
@@ -196,11 +196,11 @@ FenwickTree(vector<int> const &a) : FenwickTree(a.size()){
 }
 ```
 
-### Finding minimum of $[0, r]$ in one-dimensional array
+### Tìm min của $[0, r]$ trong mảng một chiều { #finding-minimum-of-0-r-in-one-dimensional-array }
 
-It is obvious that there is no easy way of finding minimum of range $[l, r]$ using Fenwick tree, as Fenwick tree can only answer queries of type $[0, r]$.
-Additionally, each time a value is `update`'d, the new value has to be smaller than the current value.
-Both significant limitations are because the $min$ operation together with the set of integers doesn't form a group, as there are no inverse elements.
+Rõ ràng không có cách dễ để tìm min của khoảng $[l, r]$ bằng cây Fenwick, vì cây Fenwick chỉ có thể trả lời truy vấn kiểu $[0, r]$.
+Ngoài ra, mỗi lần một giá trị được `update`, giá trị mới phải nhỏ hơn giá trị hiện tại.
+Cả hai hạn chế quan trọng này là vì phép toán $min$ cùng với tập số nguyên không tạo thành nhóm, vì không có phần tử nghịch đảo.
 
 ```{.cpp file=fenwick_min}
 struct FenwickTreeMin {
@@ -232,14 +232,14 @@ struct FenwickTreeMin {
 };
 ```
 
-Note: it is possible to implement a Fenwick tree that can handle arbitrary minimum range queries and arbitrary updates.
-The paper [Efficient Range Minimum Queries using Binary Indexed Trees](http://ioinformatics.org/oi/pdf/v9_2015_39_44.pdf) describes such an approach.
-However with that approach you need to maintain a second binary indexed tree over the data, with a slightly different structure, since one tree is not enough to store the values of all elements in the array.
-The implementation is also a lot harder compared to the normal implementation for sums.
+Lưu ý: có thể cài đặt cây Fenwick xử lý truy vấn min khoảng bất kỳ và cập nhật bất kỳ.
+Bài báo [Efficient Range Minimum Queries using Binary Indexed Trees](http://ioinformatics.org/oi/pdf/v9_2015_39_44.pdf) mô tả cách tiếp cận như vậy.
+Tuy nhiên với cách đó bạn cần duy trì một cây chỉ số nhị phân thứ hai trên dữ liệu, với cấu trúc hơi khác, vì một cây không đủ để lưu giá trị của tất cả phần tử trong mảng.
+Cài đặt cũng khó hơn nhiều so với cài đặt thông thường cho tổng.
 
-### Finding sum in two-dimensional array
+### Tìm tổng trong mảng hai chiều { #finding-sum-in-two-dimensional-array }
 
-As claimed before, it is very easy to implement Fenwick Tree for multidimensional array.
+Như đã nêu, rất dễ cài đặt cây Fenwick cho mảng nhiều chiều.
 
 ```cpp
 struct FenwickTree2D {
@@ -264,11 +264,11 @@ struct FenwickTree2D {
 };
 ```
 
-### One-based indexing approach
+### Cách tiếp cận chỉ số bắt đầu từ 1 { #one-based-indexing-approach }
 
-For this approach we change the requirements and definition for $T[]$ and $g()$ a little bit.
-We want $T[i]$ to store the sum of $[g(i)+1; i]$.
-This changes the implementation a little bit, and allows for a similar nice definition for $g(i)$:
+Trong cách này chúng ta thay đổi yêu cầu và định nghĩa cho $T[]$ và $g()$ một chút.
+Chúng ta muốn $T[i]$ lưu tổng của $[g(i)+1; i]$.
+Điều này thay đổi cài đặt một chút, và cho phép định nghĩa đẹp tương tự cho $g(i)$:
 
 ```python
 def sum(int r):
@@ -283,8 +283,8 @@ def increase(int i, int delta):
         t[j] += delta
 ```
 
-The computation of $g(i)$ is defined as:
-toggling of the last set $1$ bit in the binary representation of $i$.
+Việc tính $g(i)$ được định nghĩa là:
+lật bit 1 được đặt cuối cùng trong biểu diễn nhị phân của $i$.
 
 $$\begin{align}
 g(7) = g(111_2) = 110_2 &= 6 \\\\
@@ -292,17 +292,17 @@ g(6) = g(110_2) = 100_2 &= 4 \\\\
 g(4) = g(100_2) = 000_2 &= 0 \\\\
 \end{align}$$
 
-The last set bit can be extracted using $i ~\&~ (-i)$, so the operation can be expressed as:
+Bit được đặt cuối cùng có thể trích bằng $i ~\&~ (-i)$, nên phép toán có thể biểu diễn là:
 
 $$g(i) = i - (i ~\&~ (-i)).$$
 
-And it's not hard to see, that you need to change all values $T[j]$ in the sequence $i,~ h(i),~ h(h(i)),~ \dots$ when you want to update $A[j]$, where $h(i)$ is defined as:
+Và không khó để thấy rằng bạn cần thay đổi tất cả giá trị $T[j]$ trong dãy $i,~ h(i),~ h(h(i)),~ \dots$ khi muốn cập nhật $A[j]$, trong đó $h(i)$ được định nghĩa là:
 
 $$h(i) = i + (i ~\&~ (-i)).$$
 
-As you can see, the main benefit of this approach is that the binary operations complement each other very nicely.
+Như bạn thấy, lợi ích chính của cách này là các phép toán nhị phân bổ sung cho nhau rất đẹp.
 
-The following implementation can be used like the other implementations, however it uses one-based indexing internally.
+Cài đặt sau có thể dùng như các cài đặt khác, tuy nhiên nó dùng chỉ số bắt đầu từ 1 bên trong.
 
 ```{.cpp file=fenwick_sum_onebased}
 struct FenwickTreeOneBasedIndexing {
@@ -338,33 +338,33 @@ struct FenwickTreeOneBasedIndexing {
 };
 ```
 
-## Range operations
+## Các phép toán khoảng { #range-operations }
 
-A Fenwick tree can support the following range operations:
+Cây Fenwick có thể hỗ trợ các phép toán khoảng sau:
 
-1. Point Update and Range Query
-2. Range Update and Point Query
-3. Range Update and Range Query
+1. Cập nhật điểm và truy vấn khoảng
+2. Cập nhật khoảng và truy vấn điểm
+3. Cập nhật khoảng và truy vấn khoảng
 
-### 1. Point Update and Range Query
+### 1. Cập nhật điểm và truy vấn khoảng { #1-point-update-and-range-query }
 
-This is just the ordinary Fenwick tree as explained above.
+Đây chính là cây Fenwick thông thường như đã giải thích ở trên.
 
-### 2. Range Update and Point Query
+### 2. Cập nhật khoảng và truy vấn điểm { #2-range-update-and-point-query }
 
-Using simple tricks we can also do the reverse operations: increasing ranges and querying for single values.
+Dùng một số mẹo đơn giản chúng ta cũng có thể làm các phép toán ngược: tăng các khoảng và truy vấn giá trị đơn.
 
-Let the Fenwick tree be initialized with zeros.
-Suppose that we want to increment the interval $[l, r]$ by $x$.
-We make two point update operations on Fenwick tree which are `add(l, x)` and `add(r+1, -x)`.
+Giả sử cây Fenwick được khởi tạo bằng các số 0.
+Giả sử chúng ta muốn tăng khoảng $[l, r]$ thêm $x$.
+Chúng ta thực hiện hai phép cập nhật điểm trên cây Fenwick là `add(l, x)` và `add(r+1, -x)`.
 
-If we want to get the value of $A[i]$, we just need to take the prefix sum using the ordinary range sum method.
-To see why this is true, we can just focus on the previous increment operation again.
-If $i < l$, then the two update operations have no effect on the query and we get the sum $0$.
-If $i \in [l, r]$, then we get the answer $x$ because of the first update operation.
-And if $i > r$, then the second update operation will cancel the effect of first one.
+Nếu muốn lấy giá trị của $A[i]$, chúng ta chỉ cần lấy tổng tiền tố dùng phương pháp tổng khoảng thông thường.
+Để thấy tại sao đúng, chúng ta tập trung vào phép tăng trước đó.
+Nếu $i < l$, thì hai phép cập nhật không ảnh hưởng đến truy vấn và chúng ta được tổng $0$.
+Nếu $i \in [l, r]$, thì chúng ta được kết quả $x$ vì phép cập nhật đầu tiên.
+Và nếu $i > r$, thì phép cập nhật thứ hai sẽ hủy hiệu ứng của phép đầu tiên.
 
-The following implementation uses one-based indexing.
+Cài đặt sau dùng chỉ số bắt đầu từ 1.
 
 ```cpp
 void add(int idx, int val) {
@@ -385,15 +385,15 @@ int point_query(int idx) {
 }
 ```
 
-Note: of course it is also possible to increase a single point $A[i]$ with `range_add(i, i, val)`.
+Lưu ý: tất nhiên cũng có thể tăng một điểm đơn $A[i]$ bằng `range_add(i, i, val)`.
 
-### 3. Range Update and Range Query
+### 3. Cập nhật khoảng và truy vấn khoảng { #3-range-update-and-range-query }
 
-To support both range updates and range queries we will use two BITs namely $B_1[]$ and $B_2[]$, initialized with zeros.
+Để hỗ trợ cả cập nhật khoảng và truy vấn khoảng chúng ta sẽ dùng hai BIT tên $B_1[]$ và $B_2[]$, khởi tạo bằng các số 0.
 
-Suppose that we want to increment the interval $[l, r]$ by the value $x$.
-Similarly as in the previous method, we perform two point updates on $B_1$: `add(B1, l, x)` and `add(B1, r+1, -x)`.
-And we also update $B_2$. The details will be explained later.
+Giả sử chúng ta muốn tăng khoảng $[l, r]$ thêm giá trị $x$.
+Tương tự như phương pháp trước, chúng ta thực hiện hai cập nhật điểm trên $B_1$: `add(B1, l, x)` và `add(B1, r+1, -x)`.
+Và chúng ta cũng cập nhật $B_2$. Chi tiết sẽ được giải thích sau.
 
 ```python
 def range_add(l, r, x):
@@ -402,7 +402,7 @@ def range_add(l, r, x):
     add(B2, l, x*(l-1))
     add(B2, r+1, -x*r)
 ```
-After the range update $(l, r, x)$ the range sum query should return the following values:
+Sau cập nhật khoảng $(l, r, x)$ truy vấn tổng khoảng nên trả về các giá trị sau:
 
 $$
 sum[0, i]=
@@ -413,8 +413,8 @@ x \cdot (r-l+1) & i > r \\\\
 \end{cases}
 $$
 
-We can write the range sum as difference of two terms, where we use $B_1$ for first term and $B_2$ for second term.
-The difference of the queries will give us prefix sum over $[0, i]$.
+Chúng ta có thể viết tổng khoảng thành hiệu của hai số hạng, dùng $B_1$ cho số hạng đầu và $B_2$ cho số hạng thứ hai.
+Hiệu của các truy vấn sẽ cho chúng ta tổng tiền tố trên $[0, i]$.
 
 $$\begin{align}
 sum[0, i] &= sum(B_1, i) \cdot i - sum(B_2, i) \\\\
@@ -426,10 +426,10 @@ x \cdot i - x \cdot (l-1) & l \le i \le r \\\\
 \end{align}
 $$
 
-The last expression is exactly equal to the required terms.
-Thus we can use $B_2$ for shaving off extra terms when we multiply $B_1[i]\times i$.
+Biểu thức cuối chính xác bằng các số hạng yêu cầu.
+Do đó chúng ta có thể dùng $B_2$ để cắt bớt các số hạng thừa khi nhân $B_1[i]\times i$.
 
-We can find arbitrary range sums by computing the prefix sums for $l-1$ and $r$ and taking the difference of them again.
+Chúng ta có thể tìm tổng khoảng bất kỳ bằng cách tính tổng tiền tố cho $l-1$ và $r$ rồi lấy hiệu của chúng.
 
 ```python
 def add(b, idx, x):
@@ -457,7 +457,7 @@ def range_sum(l, r):
     return prefix_sum(r) - prefix_sum(l-1)
 ```
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
 * [UVA 12086 - Potentiometers](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=24&page=show_problem&problem=3238)
 * [LOJ 1112 - Curious Robin Hood](http://www.lightoj.com/volume_showproblem.php?problem=1112)
@@ -496,8 +496,8 @@ def range_sum(l, r):
 * [CSES - Forest Queries II](https://cses.fi/problemset/task/1739/)
 * [Latin American Regionals 2017 - Fundraising](http://matcomgrader.com/problem/9346/fundraising/)
 
-## Other sources
+## Các nguồn khác { #other-sources }
 
-* [Fenwick tree on Wikipedia](http://en.wikipedia.org/wiki/Fenwick_tree)
-* [Binary indexed trees tutorial on TopCoder](https://www.topcoder.com/community/data-science/data-science-tutorials/binary-indexed-trees/)
-* [Range updates and queries ](https://programmingcontests.quora.com/Tutorial-Range-Updates-in-Fenwick-Tree)
+* [Cây Fenwick trên Wikipedia](http://en.wikipedia.org/wiki/Fenwick_tree)
+* [Hướng dẫn cây chỉ số nhị phân trên TopCoder](https://www.topcoder.com/community/data-science/data-science-tutorials/binary-indexed-trees/)
+* [Cập nhật và truy vấn khoảng ](https://programmingcontests.quora.com/Tutorial-Range-Updates-in-Fenwick-Tree)
