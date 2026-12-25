@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 2,0%** (3.822 / 190.068 từ, 8 / 171 file)
+**Đã dịch: 2,3%** (4.337 / 190.068 từ, 9 / 171 file)
 
 **Đã soát: 0,0%** (0 từ)
 
@@ -13,7 +13,7 @@
 | Chủ đề | Đã dịch | File |
 |---|---:|---:|
 | Khung trang | 100,0% | 6/6 |
-| Đại số | 6,8% | 2/29 |
+| Đại số | 8,4% | 3/29 |
 | Cấu trúc dữ liệu | 0,0% | 0/10 |
 | Quy hoạch động | 0,0% | 0/7 |
 | Xử lý xâu | 0,0% | 0/12 |
@@ -30,7 +30,7 @@
 | Gói | Chủ đề | Nội dung | Trạng thái | File | Từ | Người dịch | Người soát |
 |---|---|---|---|---:|---:|---|---|
 | [P00](packages/P00.md) | Khung trang | Trang chủ, mục lục, trang nhỏ | Đã dịch | 6/6 | 1.609 | claude-sonnet-5-6 |  |
-| [P01](packages/P01.md) | Đại số | Nền tảng | Đang làm | 2/5 | 4.620 |  |  |
+| [P01](packages/P01.md) | Đại số | Nền tảng | Đang làm | 3/5 | 4.620 |  |  |
 | [P02](packages/P02.md) | Đại số | Số nguyên tố | Chưa làm | 0/4 | 5.208 |  |  |
 | [P03](packages/P03.md) | Đại số | Hàm số học, Số học modulo | Chưa làm | 0/9 | 5.977 |  |  |
 | [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Chưa làm | 0/7 | 5.007 |  |  |
