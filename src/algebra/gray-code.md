@@ -4,18 +4,18 @@ tags:
 e_maxx_link: gray_code
 ---
 
-# Gray code
+# Mã Gray { #gray-code }
 
-Gray code is a binary numeral system where two successive values differ in only one bit. 
+Mã Gray là một hệ đếm nhị phân trong đó hai giá trị liên tiếp chỉ khác nhau ở đúng một bit. 
 
-Denote by $G(n)$ the representation of the number $n$ using the Gray code. The sequence of Gray codes for 3-bit numbers is: 000, 001, 011, 010, 110, 111, 101, 100, so $G(4) = (110)_2 = 6$. 
-For example, $G(3) = (010)_2$ and $G(4) = (110)_2$ differ at exactly one bit, the leftmost bit. Similarly, $G(4) = (110)_2$ and $G(5) = (111)_2$ differ at exactly one bit, the rightmost one. This is true for all successive numbers. 
+Ký hiệu $G(n)$ là biểu diễn của số $n$ dùng mã Gray. Dãy các mã Gray cho các số 3 bit là: 000, 001, 011, 010, 110, 111, 101, 100, nên $G(4) = (110)_2 = 6$. 
+Ví dụ, $G(3) = (010)_2$ và $G(4) = (110)_2$ khác nhau đúng ở một bit, bit ngoài cùng bên trái. Tương tự, $G(4) = (110)_2$ và $G(5) = (111)_2$ khác nhau đúng ở một bit, bit ngoài cùng bên phải. Điều này đúng với mọi cặp số liên tiếp. 
 
-This code was invented by Frank Gray in 1953.
+Mã này được Frank Gray phát minh năm 1953.
 
-## Finding Gray code
+## Tìm mã Gray { #finding-gray-code }
 
-Let's look at the bits of number $n$ and the bits of number $G(n)$. Notice that $i$-th bit of $G(n)$ equals 1 only when $i$-th bit of $n$ equals 1 and $i + 1$-th bit equals 0 or the other way around ($i$-th bit equals 0 and $i + 1$-th bit equals 1). Thus, $G(n) = n \oplus (n >> 1)$:  
+Hãy nhìn vào các bit của số $n$ và các bit của số $G(n)$. Chú ý rằng bit thứ $i$ của $G(n)$ bằng 1 chỉ khi bit thứ $i$ của $n$ bằng 1 và bit thứ $i + 1$ bằng 0 hoặc ngược lại (bit thứ $i$ bằng 0 và bit thứ $i + 1$ bằng 1). Vì vậy, $G(n) = n \oplus (n >> 1)$:  
 
 ```cpp
 int g (int n) {
@@ -23,11 +23,11 @@ int g (int n) {
 }
 ```
 
-## Finding inverse Gray code
+## Tìm mã Gray ngược { #finding-inverse-gray-code }
 
-Given Gray code $g$, restore the original number $n$.
+Cho mã Gray $g$, khôi phục số gốc $n$.
 
-We will move from the most significant bits to the least significant ones (the least significant bit has index 1 and the most significant bit has index $k$). The relation between the bits $n_i$ of number $n$ and the bits $g_i$ of number $g$:
+Ta sẽ đi từ các bit quan trọng nhất đến các bit ít quan trọng nhất (bit ít quan trọng nhất có chỉ số 1 và bit quan trọng nhất có chỉ số $k$). Quan hệ giữa các bit $n_i$ của số $n$ và các bit $g_i$ của số $g$:
 
 $$\begin{align}
   n_k &= g_k, \\
@@ -37,7 +37,7 @@ $$\begin{align}
   \vdots
 \end{align}$$
 
-The easiest way to write it in code is:
+Cách dễ nhất để viết nó trong mã là:
 
 ```cpp
 int rev_g (int g) {
@@ -48,28 +48,27 @@ int rev_g (int g) {
 }
 ```
 
-## Practical applications
-Gray codes have some useful applications, sometimes quite unexpected:
+## Ứng dụng thực tế { #practical-applications }
+Mã Gray có một số ứng dụng hữu ích, đôi khi khá bất ngờ:
 
-*   Gray code of $n$ bits forms a Hamiltonian cycle on a hypercube, where each bit corresponds to one dimension. 
+*   Mã Gray $n$ bit tạo thành một chu trình Hamilton trên siêu khối, trong đó mỗi bit tương ứng với một chiều. 
 
-*   Gray codes are used to minimize the errors in digital-to-analog signals conversion (for example, in sensors). 
+*   Mã Gray được dùng để giảm thiểu lỗi trong chuyển đổi tín hiệu số-sang-tương tự (ví dụ, trong các cảm biến). 
 
-*   Gray code can be used to solve the Towers of Hanoi problem.
-    Let $n$ denote number of disks. Start with Gray code of length $n$ which
-    consists of all zeroes ($G(0)$) and move between consecutive Gray codes (from $G(i)$ to $G(i+1)$).
-    Let $i$-th bit of current Gray code represent $i$-th disk 
-    (the least significant bit corresponds to the smallest disk and the most significant bit to the biggest disk). 
-    Since exactly one bit changes on each step, we can treat changing $i$-th bit as moving $i$-th disk.
-    Notice that there is exactly one move option for each disk (except the smallest one) on each step (except start and finish positions).
-    There are always two move options for the smallest disk but there is a strategy which will always lead to answer:
-    if $n$ is odd then sequence of the smallest disk moves looks like $f \to t \to r \to f \to t \to r \to ...$
-    where $f$ is the initial rod, $t$ is the terminal rod and $r$ is the remaining rod, and 
-    if $n$ is even: $f \to r \to t \to f \to r \to t \to ...$.
+*   Mã Gray có thể được dùng để giải bài toán Tháp Hà Nội.
+    Gọi $n$ là số đĩa. Bắt đầu với mã Gray độ dài $n$ gồm toàn số không ($G(0)$) và di chuyển giữa các mã Gray liên tiếp (từ $G(i)$ đến $G(i+1)$).
+    Gọi bit thứ $i$ của mã Gray hiện tại đại diện cho đĩa thứ $i$ 
+    (bit ít quan trọng nhất tương ứng với đĩa nhỏ nhất và bit quan trọng nhất với đĩa lớn nhất). 
+    Vì đúng một bit thay đổi ở mỗi bước, ta có thể coi việc thay đổi bit thứ $i$ là di chuyển đĩa thứ $i$.
+    Chú ý rằng có đúng một lựa chọn di chuyển cho mỗi đĩa (trừ đĩa nhỏ nhất) ở mỗi bước (trừ vị trí bắt đầu và kết thúc).
+    Luôn có hai lựa chọn di chuyển cho đĩa nhỏ nhất nhưng có một chiến lược sẽ luôn dẫn đến lời giải:
+    nếu $n$ lẻ thì dãy các nước đi của đĩa nhỏ nhất trông như $f \to t \to r \to f \to t \to r \to ...$
+    trong đó $f$ là cột ban đầu, $t$ là cột đích và $r$ là cột còn lại, và 
+    nếu $n$ chẵn: $f \to r \to t \to f \to r \to t \to ...$.
 
-*   Gray codes are also used in genetic algorithms theory.
+*   Mã Gray cũng được dùng trong lý thuyết thuật toán di truyền.
 
 
-## Practice Problems
+## Bài tập thực hành { #practice-problems }
 *   <a href="https://cses.fi/problemset/task/2205">Gray Code &nbsp;&nbsp;&nbsp;&nbsp; [Difficulty: easy]</a>
 *   <a href="http://codeforces.com/problemsets/acmsguru/problem/99999/249">SGU #249 <b>"Matrix"</b> &nbsp;&nbsp;&nbsp;&nbsp; [Difficulty: medium]</a>
