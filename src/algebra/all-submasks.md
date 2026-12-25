@@ -4,13 +4,13 @@ tags:
 e_maxx_link: all_submasks
 ---
 
-# Submask Enumeration
+# Liệt kê submask { #submask-enumeration }
 
-## Enumerating all submasks of a given mask
+## Liệt kê tất cả submask của một mask cho trước { #enumerating-all-submasks-of-a-given-mask }
 
-Given a bitmask $m$, you want to efficiently iterate through all of its submasks, that is, masks $s$ in which only bits that were included in mask $m$ are set.
+Cho một bitmask $m$, bạn muốn duyệt hiệu quả qua tất cả các submask của nó, tức các mask $s$ trong đó chỉ các bit đã có trong mask $m$ được bật.
 
-Consider the implementation of this algorithm, based on tricks with bit operations:
+Xét cài đặt của thuật toán này, dựa trên các mẹo với phép toán bit:
 
 ```cpp
 int s = m;
@@ -20,14 +20,14 @@ while (s > 0) {
 }
 ```
 
-or, using a more compact `for` statement:
+hoặc, dùng câu lệnh `for` gọn hơn:
 
 ```cpp
 for (int s=m; s; s=(s-1)&m)
  ... you can use s ...
 ```
 
-In both variants of the code, the submask equal to zero will not be processed. We can either process it outside the loop, or use a less elegant design, for example:
+Trong cả hai biến thể của mã, submask bằng không sẽ không được xử lý. Ta có thể xử lý nó bên ngoài vòng lặp, hoặc dùng thiết kế kém thanh lịch hơn, ví dụ:
 
 ```cpp
 for (int s=m; ; s=(s-1)&m) {
@@ -36,17 +36,17 @@ for (int s=m; ; s=(s-1)&m) {
 }
 ```
 
-Let us examine why the above code visits all submasks of $m$, without repetition, and in descending order.
+Hãy xét tại sao đoạn mã trên duyệt tất cả submask của $m$, không lặp lại, và theo thứ tự giảm dần.
 
-Suppose we have a current bitmask $s$, and we want to move on to the next bitmask. By subtracting from the mask $s$ one unit, we will remove the rightmost set bit and all bits to the right of it will become 1. Then we remove all the "extra" one bits that are not included in the mask $m$ and therefore can't be a part of a submask. We do this removal by using the bitwise operation `(s-1) & m`. As a result, we "cut" mask $s-1$ to determine the highest value that it can take, that is, the next submask after $s$ in descending order.
+Giả sử ta có bitmask hiện tại $s$, và muốn chuyển sang bitmask tiếp theo. Bằng cách trừ mask $s$ đi một đơn vị, ta sẽ loại bỏ bit được bật ngoài cùng bên phải và tất cả các bit bên phải nó sẽ trở thành 1. Sau đó ta loại bỏ tất cả các bit 1 "thừa" không có trong mask $m$ và do đó không thể là một phần của submask. Ta thực hiện việc loại bỏ này bằng phép toán bitwise `(s-1) & m`. Kết quả là, ta "cắt" mask $s-1$ để xác định giá trị cao nhất mà nó có thể nhận, tức submask tiếp theo sau $s$ theo thứ tự giảm dần.
 
-Thus, this algorithm generates all submasks of this mask in descending order, performing only two operations per iteration.
+Như vậy, thuật toán này sinh tất cả submask của mask này theo thứ tự giảm dần, chỉ thực hiện hai phép toán mỗi lần lặp.
 
-A special case is when $s = 0$. After executing $s-1$ we get a mask where all bits are set (bit representation of -1), and after `(s-1) & m` we will have that $s$ will be equal to $m$. Therefore, with the mask $s = 0$ be careful — if the loop does not end at zero, the algorithm may enter an infinite loop.
+Một trường hợp đặc biệt là khi $s = 0$. Sau khi thực hiện $s-1$ ta được mask trong đó tất cả các bit được bật (biểu diễn bit của -1), và sau `(s-1) & m` ta sẽ có $s$ bằng $m$. Do đó, với mask $s = 0$ hãy cẩn thận — nếu vòng lặp không kết thúc ở không, thuật toán có thể rơi vào vòng lặp vô hạn.
 
-## Iterating through all masks with their submasks. Complexity $O(3^n)$
+## Duyệt qua tất cả mask cùng với các submask của chúng. Độ phức tạp $O(3^n)$ { #iterating-through-all-masks-with-their-submasks-complexity-o3n }
 
-In many problems, especially those that use bitmask dynamic programming, you want to iterate through all bitmasks and for each mask, iterate through all of its submasks:
+Trong nhiều bài toán, đặc biệt những bài dùng quy hoạch động bitmask, bạn muốn duyệt qua tất cả bitmask và với mỗi mask, duyệt qua tất cả submask của nó:
 
 ```cpp
 for (int m=0; m<(1<<n); ++m)
@@ -54,23 +54,23 @@ for (int m=0; m<(1<<n); ++m)
  ... s and m ...
 ```
 
-Let's prove that the inner loop will execute a total of $O(3^n)$ iterations.
+Hãy chứng minh rằng vòng lặp trong sẽ thực hiện tổng cộng $O(3^n)$ lần lặp.
 
-**First proof**: Consider the $i$-th bit. There are exactly three options for it:
+**Chứng minh thứ nhất**: Xét bit thứ $i$. Có đúng ba lựa chọn cho nó:
 
-1. it is not included in the mask $m$ (and therefore not included in submask $s$),
-2. it is included in $m$, but not included in $s$, or
-3. it is included in both $m$ and $s$.
+1. nó không được đưa vào mask $m$ (và do đó không được đưa vào submask $s$),
+2. nó được đưa vào $m$, nhưng không được đưa vào $s$, hoặc
+3. nó được đưa vào cả $m$ và $s$.
 
-As there are a total of $n$ bits, there will be $3^n$ different combinations.
+Vì có tổng cộng $n$ bit, sẽ có $3^n$ tổ hợp khác nhau.
 
-**Second proof**: Note that if mask $m$ has $k$ enabled bits, then it will have $2^k$ submasks. As we have a total of $\binom{n}{k}$ masks with $k$ enabled bits (see [binomial coefficients](../combinatorics/binomial-coefficients.md)), then the total number of combinations for all masks will be:
+**Chứng minh thứ hai**: Chú ý rằng nếu mask $m$ có $k$ bit được bật, thì nó sẽ có $2^k$ submask. Vì ta có tổng cộng $\binom{n}{k}$ mask với $k$ bit được bật (xem [hệ số nhị thức](../combinatorics/binomial-coefficients.md)), thì tổng số tổ hợp cho tất cả mask sẽ là:
 
 $$\sum_{k=0}^n \binom{n}{k} \cdot 2^k$$
 
-To calculate this number, note that the sum above is equal to the expansion of $(1+2)^n$ using the binomial theorem. Therefore, we have $3^n$ combinations, as we wanted to prove.
+Để tính số này, chú ý rằng tổng trên bằng khai triển của $(1+2)^n$ dùng định lý nhị thức. Do đó, ta có $3^n$ tổ hợp, như ta muốn chứng minh.
 
-## Practice Problems
+## Bài tập thực hành { #practice-problems }
 
 * [Atcoder - Close Group](https://atcoder.jp/contests/abc187/tasks/abc187_f)
 * [Codeforces - Nuclear Fusion](http://codeforces.com/problemset/problem/71/E)
