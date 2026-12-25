@@ -4,46 +4,46 @@ tags:
 e_maxx_link: prime_sieve_linear
 ---
 
-# Linear Sieve
+# Sàng tuyến tính { #linear-sieve }
 
-Given a number $n$, find all prime numbers in a segment $[2;n]$.
+Cho một số $n$, hãy tìm tất cả các số nguyên tố trong đoạn $[2;n]$.
 
-The standard way of solving a task is to use [the sieve of Eratosthenes](sieve-of-eratosthenes.md). This algorithm is very simple, but it has runtime $O(n \log \log n)$.
+Cách chuẩn để giải bài toán này là dùng [sàng Eratosthenes](sieve-of-eratosthenes.md). Thuật toán đó rất đơn giản nhưng có thời gian chạy $O(n \log \log n)$.
 
-Although there are a lot of known algorithms with sublinear runtime (i.e. $o(n)$), the algorithm described below is interesting by its simplicity: it isn't any more complex than the classic sieve of Eratosthenes.
+Dù có nhiều thuật toán đã biết với thời gian chạy dưới tuyến tính (tức là $o(n)$), thuật toán được mô tả dưới đây vẫn thú vị nhờ tính đơn giản: nó không hề phức tạp hơn sàng Eratosthenes cổ điển.
 
-Besides, the algorithm given here calculates **factorizations of all numbers** in the segment $[2; n]$ as a side effect, and that can be helpful in many practical applications.
+Bên cạnh đó, thuật toán này còn tính luôn **phân tích thừa số nguyên tố của mọi số** trong đoạn $[2; n]$ như một hệ quả phụ, điều rất hữu ích trong nhiều ứng dụng thực tế.
 
-The weakness of the given algorithm is in using more memory than the classic sieve of Eratosthenes': it requires an array of $n$ numbers, while for the classic sieve of Eratosthenes it is enough to have $n$ bits of memory (which is 32 times less).
+Điểm yếu của thuật toán là tốn nhiều bộ nhớ hơn sàng Eratosthenes cổ điển: nó cần một mảng gồm $n$ số, trong khi sàng Eratosthenes cổ điển chỉ cần $n$ bit bộ nhớ (ít hơn 32 lần).
 
-Thus, it makes sense to use the described algorithm only until for numbers of order $10^7$ and not greater.
+Vì vậy, thuật toán này chỉ hợp lý để dùng với các số cỡ $10^7$ trở xuống.
 
-The algorithm is due to Paul Pritchard. It is a variant of Algorithm 3.3 in (Pritchard, 1987: see references in the end of the article).
+Thuật toán này do Paul Pritchard đề xuất. Đây là một biến thể của Thuật toán 3.3 trong (Pritchard, 1987: xem tài liệu tham khảo cuối bài).
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-Our goal is to calculate **minimum prime factor** $lp [i]$ for every number $i$ in the segment $[2; n]$.
+Mục tiêu của chúng ta là tính **ước nguyên tố nhỏ nhất** $lp [i]$ cho mỗi số $i$ trong đoạn $[2; n]$.
 
-Besides, we need to store the list of all the found prime numbers - let's call it $pr []$.
+Bên cạnh đó, ta cần lưu danh sách tất cả các số nguyên tố đã tìm được - ta gọi danh sách đó là $pr []$.
 
-We'll initialize the values $lp [i]$ with zeros, which means that we assume all numbers are prime. During the algorithm execution this array will be filled gradually.
+Ta khởi tạo các giá trị $lp [i]$ bằng 0, nghĩa là tạm coi mọi số đều là số nguyên tố. Trong quá trình chạy thuật toán, mảng này sẽ được điền dần.
 
-Now we'll go through the numbers from 2 to $n$. We have two cases for the current number $i$:
+Bây giờ ta duyệt qua các số từ 2 đến $n$. Với số hiện tại $i$, có hai trường hợp:
 
-- $lp[i] = 0$ - that means that $i$ is prime, i.e. we haven't found any smaller factors for it.  
-  Hence, we assign $lp [i] = i$ and add $i$ to the end of the list $pr[]$.
+- $lp[i] = 0$ - nghĩa là $i$ là số nguyên tố, tức ta chưa tìm thấy ước nào nhỏ hơn của nó.  
+  Do đó, ta gán $lp [i] = i$ và thêm $i$ vào cuối danh sách $pr[]$.
 
-- $lp[i] \neq 0$ - that means that $i$ is composite, and its minimum prime factor is $lp [i]$.
+- $lp[i] \neq 0$ - nghĩa là $i$ là hợp số, và ước nguyên tố nhỏ nhất của nó là $lp [i]$.
 
-In both cases we update values of $lp []$ for the numbers that are divisible by $i$. However, our goal is to learn to do so as to set a value $lp []$ at most once for every number. We can do it as follows:
+Trong cả hai trường hợp, ta đều cập nhật giá trị $lp []$ cho các số chia hết cho $i$. Tuy nhiên, mục tiêu của ta là làm sao để mỗi số chỉ bị gán giá trị $lp []$ tối đa một lần. Ta có thể thực hiện như sau:
 
-Let's consider numbers $x_j = i \cdot p_j$, where $p_j$ are all prime numbers less than or equal to $lp [i]$ (this is why we need to store the list of all prime numbers).
+Xét các số $x_j = i \cdot p_j$, trong đó $p_j$ là tất cả các số nguyên tố nhỏ hơn hoặc bằng $lp [i]$ (đây là lý do ta cần lưu danh sách mọi số nguyên tố).
 
-We'll set a new value $lp [x_j] = p_j$ for all numbers of this form.
+Ta sẽ gán giá trị mới $lp [x_j] = p_j$ cho tất cả các số có dạng này.
 
-The proof of correctness of this algorithm and its runtime can be found after the implementation.
+Chứng minh tính đúng đắn và thời gian chạy của thuật toán nằm ở phần sau phần cài đặt.
 
-## Implementation
+## Cài đặt { #implementation }
 
 ```cpp
 const int N = 10000000;
@@ -64,35 +64,35 @@ for (int i=2; i <= N; ++i) {
 }
 ```
 
-## Correctness Proof
+## Chứng minh tính đúng đắn { #correctness-proof }
 
-We need to prove that the algorithm sets all values $lp []$ correctly, and that every value will be set exactly once. Hence, the algorithm will have linear runtime, since all the remaining actions of the algorithm, obviously, work for $O (n)$.
+Ta cần chứng minh thuật toán gán đúng mọi giá trị $lp []$, và mỗi giá trị được gán đúng một lần. Từ đó suy ra thuật toán chạy trong thời gian tuyến tính, vì tất cả các thao tác còn lại của thuật toán hiển nhiên chỉ tốn $O (n)$.
 
-Notice that every number $i$ has exactly one representation in form:
+Nhận xét rằng mỗi số $i$ có duy nhất một cách biểu diễn dưới dạng:
 
 $$i = lp [i] \cdot x,$$
 
-where $lp [i]$ is the minimal prime factor of $i$, and the number $x$ doesn't have any prime factors less than $lp [i]$, i.e.
+trong đó $lp [i]$ là ước nguyên tố nhỏ nhất của $i$, và số $x$ không có ước nguyên tố nào nhỏ hơn $lp [i]$, tức là
 
 $$lp [i] \le lp [x].$$
 
-Now, let's compare this with the actions of our algorithm: in fact, for every $x$ it goes through all prime numbers it could be multiplied by, i.e. all prime numbers up to $lp [x]$ inclusive, in order to get the numbers in the form given above.
+Bây giờ hãy so sánh điều đó với các bước của thuật toán: thực chất, với mỗi $x$, thuật toán duyệt qua tất cả các số nguyên tố có thể nhân với nó, tức là mọi số nguyên tố nhỏ hơn hoặc bằng $lp [x]$, để tạo ra các số có dạng trên.
 
-Hence, the algorithm will go through every composite number exactly once, setting the correct values $lp []$ there. Q.E.D.
+Vì vậy, thuật toán sẽ đi qua mỗi hợp số đúng một lần và gán đúng giá trị $lp []$ cho nó. Điều phải chứng minh.
 
-## Runtime and Memory
+## Thời gian chạy và bộ nhớ { #runtime-and-memory }
 
-Although the running time of $O(n)$ is better than $O(n \log \log n)$ of the classic sieve of Eratosthenes, the difference between them is not so big.
-In practice the linear sieve runs about as fast as a typical implementation of the sieve of Eratosthenes.
+Mặc dù thời gian chạy $O(n)$ tốt hơn $O(n \log \log n)$ của sàng Eratosthenes cổ điển, sự khác biệt giữa chúng không quá lớn.
+Trên thực tế, sàng tuyến tính chạy nhanh xấp xỉ một cài đặt thông thường của sàng Eratosthenes.
 
-In comparison to optimized versions of the sieve of Erathosthenes, e.g. the segmented sieve, it is much slower.
+So với các phiên bản tối ưu của sàng Eratosthenes, chẳng hạn sàng phân đoạn, nó chậm hơn nhiều.
 
-Considering the memory requirements of this algorithm - an array $lp []$ of length $n$, and an array of $pr []$ of length  $\frac n {\ln n}$, this algorithm seems to be worse than the classic sieve in every way.
+Xét đến yêu cầu bộ nhớ của thuật toán - một mảng $lp []$ độ dài $n$ và một mảng $pr []$ độ dài $\frac n {\ln n}$, thuật toán này dường như thua kém sàng cổ điển về mọi mặt.
 
-However, its redeeming quality is that this algorithm calculates an array $lp []$, which allows us to find factorization of any number in the segment $[2; n]$ in the time of the size order of this factorization. Moreover, using just one extra array will allow us to avoid divisions when looking for factorization.
+Tuy nhiên, điểm gỡ lại của nó là thuật toán tính ra mảng $lp []$, cho phép ta phân tích thừa số nguyên tố của bất kỳ số nào trong đoạn $[2; n]$ trong thời gian tỷ lệ với số lượng thừa số của phép phân tích đó. Hơn nữa, chỉ cần dùng thêm một mảng phụ nữa là ta có thể tránh hoàn toàn phép chia khi phân tích thừa số.
 
-Knowing the factorizations of all numbers is very useful for some tasks, and this algorithm is one of the few which allow to find them in linear time.
+Biết phân tích thừa số của tất cả các số rất hữu ích trong một số bài toán, và đây là một trong số ít thuật toán cho phép tính chúng trong thời gian tuyến tính.
 
-## References
+## Tài liệu tham khảo { #references }
 
 - Paul Pritchard, **Linear Prime-Number Sieves: a Family Tree**, Science of Computer Programming, vol. 9 (1987), pp.17-35.
