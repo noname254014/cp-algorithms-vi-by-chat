@@ -4,63 +4,63 @@ tags:
 e_maxx_link: dsu
 ---
 
-# Disjoint Set Union
+# Các tập rời nhau { #disjoint-set-union }
 
-This article discusses the data structure **Disjoint Set Union** or **DSU**.
-Often it is also called **Union Find** because of its two main operations.
+Bài này thảo luận cấu trúc dữ liệu **Các tập rời nhau** (Disjoint Set Union) hay **DSU**.
+Thường nó cũng được gọi là **Union Find** vì hai thao tác chính của nó.
 
-This data structure provides the following capabilities.
-We are given several elements, each of which is a separate set.
-A DSU will have an operation to combine any two sets, and it will be able to tell in which set a specific element is.
-The classical version also introduces a third operation, it can create a set from a new element.
+Cấu trúc dữ liệu này cung cấp các khả năng sau.
+Ta được cho nhiều phần tử, mỗi phần tử là một tập riêng.
+Một DSU sẽ có thao tác kết hợp bất kỳ hai tập, và có thể cho biết một phần tử cụ thể nằm trong tập nào.
+Phiên bản cổ điển còn giới thiệu thao tác thứ ba, nó có thể tạo một tập từ một phần tử mới.
 
-Thus the basic interface of this data structure consists of only three operations:
+Như vậy giao diện cơ bản của cấu trúc dữ liệu này chỉ gồm ba thao tác:
 
-- `make_set(v)` - creates a new set consisting of the new element `v`
-- `union_sets(a, b)` - merges the two specified sets (the set in which the element `a` is located, and the set in which the element `b` is located)
-- `find_set(v)` - returns the representative (also called leader) of the set that contains the element `v`.
-This representative is an element of its corresponding set.
-It is selected in each set by the data structure itself (and can change over time, namely after `union_sets` calls).
-This representative can be used to check if two elements are part of the same set or not.
-`a` and `b` are exactly in the same set, if `find_set(a) == find_set(b)`.
-Otherwise they are in different sets.
+- `make_set(v)` - tạo một tập mới gồm phần tử mới `v`
+- `union_sets(a, b)` - gộp hai tập được chỉ định (tập chứa phần tử `a` và tập chứa phần tử `b`)
+- `find_set(v)` - trả về đại diện (còn gọi là leader) của tập chứa phần tử `v`.
+Đại diện này là một phần tử của tập tương ứng.
+Nó được chọn trong mỗi tập bởi chính cấu trúc dữ liệu (và có thể thay đổi theo thời gian, cụ thể sau các lời gọi `union_sets`).
+Đại diện này có thể dùng để kiểm tra hai phần tử có thuộc cùng một tập hay không.
+`a` và `b` đúng là cùng một tập nếu `find_set(a) == find_set(b)`.
+Ngược lại chúng ở các tập khác nhau.
 
-As described in more detail later, the data structure allows you to do each of these operations in almost $O(1)$ time on average.
+Như mô tả chi tiết hơn sau, cấu trúc dữ liệu cho phép thực hiện mỗi thao tác này trong thời gian gần như $O(1)$ trung bình.
 
-Also in one of the subsections an alternative structure of a DSU is explained, which achieves a slower average complexity of $O(\log n)$, but can be more powerful than the regular DSU structure.
+Cũng trong một mục con, một cấu trúc thay thế của DSU được giải thích, đạt độ phức tạp trung bình chậm hơn $O(\log n)$, nhưng có thể mạnh hơn cấu trúc DSU thông thường.
 
-## Build an efficient data structure
+## Xây dựng cấu trúc dữ liệu hiệu quả { #build-an-efficient-data-structure }
 
-We will store the sets in the form of **trees**: each tree will correspond to one set.
-And the root of the tree will be the representative/leader of the set.
+Ta sẽ lưu các tập dưới dạng **cây**: mỗi cây tương ứng với một tập.
+Và gốc của cây sẽ là đại diện/leader của tập.
 
-In the following image you can see the representation of such trees.
+Trong hình sau bạn có thể thấy cách biểu diễn các cây như vậy.
 
-![Example-image of the set representation with trees](DSU_example.png)
+![Hình ví dụ biểu diễn tập bằng cây](DSU_example.png)
 
-In the beginning, every element starts as a single set, therefore each vertex is its own tree.
-Then we combine the set containing the element 1 and the set containing the element 2.
-Then we combine the set containing the element 3 and the set containing the element 4.
-And in the last step, we combine the set containing the element 1 and the set containing the element 3.
+Ban đầu, mỗi phần tử bắt đầu như một tập đơn, do đó mỗi đỉnh là cây của chính nó.
+Sau đó ta gộp tập chứa phần tử 1 và tập chứa phần tử 2.
+Sau đó ta gộp tập chứa phần tử 3 và tập chứa phần tử 4.
+Và ở bước cuối, ta gộp tập chứa phần tử 1 và tập chứa phần tử 3.
 
-For the implementation this means that we will have to maintain an array `parent` that stores a reference to its immediate ancestor in the tree.
+Với cài đặt điều này có nghĩa ta sẽ phải duy trì một mảng `parent` lưu tham chiếu đến tổ tiên trực tiếp của nó trong cây.
 
-### Naive implementation
+### Cài đặt trực tiếp { #naive-implementation }
 
-We can already write the first implementation of the Disjoint Set Union data structure.
-It will be pretty inefficient at first, but later we can improve it using two optimizations, so that it will take nearly constant time for each function call.
+Ta đã có thể viết cài đặt đầu tiên của cấu trúc dữ liệu Các tập rời nhau.
+Nó sẽ khá không hiệu quả lúc đầu, nhưng sau đó ta có thể cải thiện bằng hai tối ưu, để mỗi lời gọi hàm mất gần như thời gian hằng số.
 
-As we said, all the information about the sets of elements will be kept in an array `parent`.
+Như đã nói, mọi thông tin về các tập phần tử sẽ được giữ trong mảng `parent`.
 
-To create a new set (operation `make_set(v)`), we simply create a tree with root in the vertex `v`, meaning that it is its own ancestor.
+Để tạo một tập mới (thao tác `make_set(v)`), ta đơn giản tạo một cây có gốc tại đỉnh `v`, nghĩa là nó là tổ tiên của chính nó.
 
-To combine two sets (operation `union_sets(a, b)`), we first find the representative of the set in which `a` is located, and the representative of the set in which `b` is located.
-If the representatives are identical, that we have nothing to do, the sets are already merged.
-Otherwise, we can simply specify that one of the representatives is the parent of the other representative - thereby combining the two trees.
+Để gộp hai tập (thao tác `union_sets(a, b)`), trước tiên ta tìm đại diện của tập chứa `a`, và đại diện của tập chứa `b`.
+Nếu các đại diện giống nhau, thì ta không cần làm gì, các tập đã được gộp.
+Ngược lại, ta có thể đơn giản chỉ định một trong các đại diện là cha của đại diện kia - từ đó gộp hai cây.
 
-Finally the implementation of the find representative function (operation `find_set(v)`):
-we simply climb the ancestors of the vertex `v` until we reach the root, i.e. a vertex such that the reference to the ancestor leads to itself.
-This operation is easily implemented recursively.
+Cuối cùng cài đặt hàm tìm đại diện (thao tác `find_set(v)`):
+ta đơn giản leo lên các tổ tiên của đỉnh `v` cho đến khi đến gốc, tức là một đỉnh sao cho tham chiếu đến tổ tiên dẫn về chính nó.
+Thao tác này dễ dàng cài đặt đệ quy.
 
 ```cpp
 void make_set(int v) {
@@ -81,26 +81,26 @@ void union_sets(int a, int b) {
 }
 ```
 
-However this implementation is inefficient.
-It is easy to construct an example, so that the trees degenerate into long chains.
-In that case each call `find_set(v)` can take $O(n)$ time.
+Tuy nhiên cài đặt này không hiệu quả.
+Dễ dàng xây dựng một ví dụ sao cho các cây suy biến thành các chuỗi dài.
+Trong trường hợp đó mỗi lời gọi `find_set(v)` có thể mất thời gian $O(n)$.
 
-This is far away from the complexity that we want to have (nearly constant time).
-Therefore we will consider two optimizations that will allow to significantly accelerate the work.
+Điều này còn xa độ phức tạp ta muốn có (gần thời gian hằng số).
+Do đó ta sẽ xét hai tối ưu cho phép tăng tốc đáng kể công việc.
 
-### Path compression optimization
+### Tối ưu nén đường { #path-compression-optimization }
 
-This optimization is designed for speeding up `find_set`.
+Tối ưu này được thiết kế để tăng tốc `find_set`.
 
-If we call `find_set(v)` for some vertex `v`, we actually find the representative `p` for all vertices that we visit on the path between `v` and the actual representative `p`.
-The trick is to make the paths for all those nodes shorter, by setting the parent of each visited vertex directly to `p`.
+Nếu ta gọi `find_set(v)` cho một đỉnh `v` nào đó, thực ra ta tìm đại diện `p` cho mọi đỉnh ta ghé thăm trên đường từ `v` đến đại diện thực sự `p`.
+Mẹo là làm cho các đường của mọi nút đó ngắn hơn, bằng cách đặt cha của mỗi đỉnh đã ghé trực tiếp thành `p`.
 
-You can see the operation in the following image.
-On the left there is a tree, and on the right side there is the compressed tree after calling `find_set(7)`, which shortens the paths for the visited nodes 7, 5, 3 and 2.
+Bạn có thể thấy thao tác trong hình sau.
+Bên trái là một cây, và bên phải là cây đã nén sau khi gọi `find_set(7)`, rút ngắn các đường cho các nút đã ghé 7, 5, 3 và 2.
 
-![Path compression of call find_set(7)](DSU_path_compression.png)
+![Nén đường của lời gọi find_set(7)](DSU_path_compression.png)
 
-The new implementation of `find_set` is as follows:
+Cài đặt mới của `find_set` như sau:
 
 ```cpp
 int find_set(int v) {
@@ -110,26 +110,26 @@ int find_set(int v) {
 }
 ```
 
-The simple implementation does what was intended:
-first find the representative of the set (root vertex), and then in the process of stack unwinding the visited nodes are attached directly to the representative.
+Cài đặt đơn giản thực hiện đúng ý định:
+trước tiên tìm đại diện của tập (đỉnh gốc), rồi trong quá trình giải stack các nút đã ghé được gắn trực tiếp vào đại diện.
 
-This simple modification of the operation already achieves the time complexity $O(\log n)$ per call on average (here without proof).
-There is a second modification, that will make it even faster.
+Sửa đổi đơn giản này của thao tác đã đạt độ phức tạp thời gian $O(\log n)$ mỗi lời gọi trung bình (ở đây không chứng minh).
+Có một sửa đổi thứ hai, sẽ làm nó còn nhanh hơn.
 
-### Union by size / rank
-In this optimization we will change the `union_set` operation.
-To be precise, we will change which tree gets attached to the other one.
-In the naive implementation the second tree always got attached to the first one.
-In practice that can lead to trees containing chains of length $O(n)$.
-With this optimization we will avoid this by choosing very carefully which tree gets attached.
+### Gộp theo kích thước / hạng { #union-by-size-rank }
+Trong tối ưu này ta sẽ thay đổi thao tác `union_set`.
+Cụ thể, ta sẽ thay đổi cây nào được gắn vào cây kia.
+Trong cài đặt trực tiếp cây thứ hai luôn được gắn vào cây thứ nhất.
+Trong thực tế điều đó có thể dẫn đến các cây chứa các chuỗi độ dài $O(n)$.
+Với tối ưu này ta sẽ tránh điều đó bằng cách chọn rất cẩn thận cây nào được gắn.
 
-There are many possible heuristics that can be used.
-Most popular are the following two approaches:
-In the first approach we use the size of the trees as rank, and in the second one we use the depth of the tree (more precisely, the upper bound on the tree depth, because the depth will get smaller when applying path compression).
+Có nhiều heuristic có thể dùng.
+Phổ biến nhất là hai cách sau:
+Trong cách thứ nhất ta dùng kích thước của các cây làm hạng, và trong cách thứ hai ta dùng độ sâu của cây (chính xác hơn, cận trên của độ sâu cây, vì độ sâu sẽ nhỏ đi khi áp dụng nén đường).
 
-In both approaches the essence of the optimization is the same: we attach the tree with the lower rank to the one with the bigger rank.
+Trong cả hai cách bản chất của tối ưu là giống nhau: ta gắn cây có hạng thấp hơn vào cây có hạng cao hơn.
 
-Here is the implementation of union by size:
+Đây là cài đặt gộp theo kích thước:
 
 ```cpp
 void make_set(int v) {
@@ -149,7 +149,7 @@ void union_sets(int a, int b) {
 }
 ```
 
-And here is the implementation of union by rank based on the depth of the trees:
+Và đây là cài đặt gộp theo hạng dựa trên độ sâu của các cây:
 
 ```cpp
 void make_set(int v) {
@@ -169,33 +169,33 @@ void union_sets(int a, int b) {
     }
 }
 ```
-Both optimizations are equivalent in terms of time and space complexity. So in practice you can use any of them.
+Cả hai tối ưu tương đương về độ phức tạp thời gian và không gian. Nên trong thực tế bạn có thể dùng cái nào cũng được.
 
-### Time complexity
+### Độ phức tạp thời gian { #time-complexity }
 
-As mentioned before, if we combine both optimizations - path compression with union by size / rank - we will reach nearly constant time queries.
-It turns out, that the final amortized time complexity is $O(\alpha(n))$, where $\alpha(n)$ is the inverse Ackermann function, which grows very slowly.
-In fact it grows so slowly, that it doesn't exceed $4$ for all reasonable $n$ (approximately $n < 10^{600}$).
+Như đã đề cập trước, nếu ta kết hợp cả hai tối ưu - nén đường với gộp theo kích thước / hạng - ta sẽ đạt các truy vấn gần thời gian hằng số.
+Hóa ra độ phức tạp thời gian khấu hao cuối cùng là $O(\alpha(n))$, trong đó $\alpha(n)$ là hàm Ackermann nghịch đảo, tăng rất chậm.
+Thực tế nó tăng chậm đến mức không vượt quá $4$ với mọi $n$ hợp lý (xấp xỉ $n < 10^{600}$).
 
-Amortized complexity is the total time per operation, evaluated over a sequence of multiple operations.
-The idea is to guarantee the total time of the entire sequence, while allowing single operations to be much slower than the amortized time.
-E.g. in our case a single call might take $O(\log n)$ in the worst case, but if we do $m$ such calls back to back we will end up with an average time of $O(\alpha(n))$.
+Độ phức tạp khấu hao là tổng thời gian mỗi thao tác, đánh giá trên một dãy nhiều thao tác.
+Ý tưởng là đảm bảo tổng thời gian của toàn bộ dãy, đồng thời cho phép các thao tác đơn lẻ chậm hơn nhiều so với thời gian khấu hao.
+Ví dụ trong trường hợp của ta một lời gọi đơn có thể mất $O(\log n)$ trong trường hợp xấu nhất, nhưng nếu ta làm $m$ lời gọi liên tiếp ta sẽ có thời gian trung bình $O(\alpha(n))$.
 
-We will also not present a proof for this time complexity, since it is quite long and complicated.
+Ta cũng sẽ không trình bày chứng minh cho độ phức tạp thời gian này, vì nó khá dài và phức tạp.
 
-Also, it's worth mentioning that DSU with union by size / rank, but without path compression works in $O(\log n)$ time per query.
+Cũng đáng nhắc rằng DSU với gộp theo kích thước / hạng, nhưng không có nén đường hoạt động trong thời gian $O(\log n)$ mỗi truy vấn.
 
-### Linking by index / coin-flip linking
+### Liên kết theo chỉ số / liên kết tung đồng xu { #linking-by-index-coin-flip-linking }
 
-Both union by rank and union by size require that you store additional data for each set, and maintain these values during each union operation.
-There exists also a randomized algorithm, that simplifies the union operation a little bit: linking by index.
+Cả gộp theo hạng và gộp theo kích thước đều yêu cầu lưu dữ liệu bổ sung cho mỗi tập, và duy trì các giá trị này trong mỗi thao tác gộp.
+Cũng tồn tại một thuật toán ngẫu nhiên, đơn giản hóa thao tác gộp một chút: liên kết theo chỉ số.
 
-We assign each set a random value called the index, and we attach the set with the smaller index to the one with the larger one.
-It is likely that a bigger set will have a bigger index than the smaller set, therefore this operation is closely related to union by size.
-In fact it can be proven, that this operation has the same time complexity as union by size.
-However in practice it is slightly slower than union by size.
+Ta gán mỗi tập một giá trị ngẫu nhiên gọi là chỉ số, và ta gắn tập có chỉ số nhỏ hơn vào tập có chỉ số lớn hơn.
+Có khả năng một tập lớn hơn sẽ có chỉ số lớn hơn tập nhỏ hơn, do đó thao tác này liên quan chặt chẽ với gộp theo kích thước.
+Thực tế có thể chứng minh rằng thao tác này có cùng độ phức tạp thời gian như gộp theo kích thước.
+Tuy nhiên trong thực tế nó hơi chậm hơn gộp theo kích thước.
 
-You can find a proof of the complexity and even more union techniques [here](http://www.cis.upenn.edu/~sanjeev/papers/soda14_disjoint_set_union.pdf).
+Bạn có thể tìm chứng minh độ phức tạp và thậm chí nhiều kỹ thuật gộp hơn [ở đây](http://www.cis.upenn.edu/~sanjeev/papers/soda14_disjoint_set_union.pdf).
 
 ```cpp
 void make_set(int v) {
@@ -214,10 +214,10 @@ void union_sets(int a, int b) {
 }
 ```
 
-It's a common misconception that just flipping a coin, to decide which set we attach to the other, has the same complexity.
-However that's not true.
-The paper linked above conjectures that coin-flip linking combined with path compression has complexity $\Omega\left(n \frac{\log n}{\log \log n}\right)$.
-And in benchmarks it performs a lot worse than union by size/rank or linking by index.
+Một quan niệm sai phổ biến là chỉ tung đồng xu để quyết định gắn tập nào vào tập kia có cùng độ phức tạp.
+Tuy nhiên điều đó không đúng.
+Bài báo liên kết ở trên phỏng đoán rằng liên kết tung đồng xu kết hợp với nén đường có độ phức tạp $\Omega\left(n \frac{\log n}{\log \log n}\right)$.
+Và trong các benchmark nó hoạt động kém hơn nhiều so với gộp theo kích thước/hạng hoặc liên kết theo chỉ số.
 
 ```cpp
 void union_sets(int a, int b) {
@@ -231,72 +231,72 @@ void union_sets(int a, int b) {
 }
 ```
 
-## Applications and various improvements
+## Ứng dụng và các cải tiến khác { #applications-and-various-improvements }
 
-In this section we consider several applications of the data structure, both the trivial uses and some improvements to the data structure.
+Trong mục này ta xét một số ứng dụng của cấu trúc dữ liệu, cả các dùng trực tiếp và một số cải tiến cho cấu trúc dữ liệu.
 
-### Connected components in a graph
+### Thành phần liên thông trong đồ thị { #connected-components-in-a-graph }
 
-This is one of the obvious applications of DSU.
+Đây là một trong những ứng dụng hiển nhiên của DSU.
 
-Formally the problem is defined in the following way:
-Initially we have an empty graph.
-We have to add vertices and undirected edges, and answer queries of the form $(a, b)$ - "are the vertices $a$ and $b$ in the same connected component of the graph?"
+Về mặt hình thức bài toán được định nghĩa như sau:
+Ban đầu ta có một đồ thị rỗng.
+Ta phải thêm các đỉnh và các cạnh vô hướng, và trả lời các truy vấn dạng $(a, b)$ - "các đỉnh $a$ và $b$ có ở cùng một thành phần liên thông của đồ thị không?"
 
-Here we can directly apply the data structure, and get a solution that handles an addition of a vertex or an edge and a query in nearly constant time on average.
+Ở đây ta có thể áp dụng trực tiếp cấu trúc dữ liệu, và nhận được lời giải xử lý việc thêm một đỉnh hoặc một cạnh và một truy vấn trong thời gian gần hằng số trung bình.
 
-This application is quite important, because nearly the same problem appears in [Kruskal's algorithm for finding a minimum spanning tree](../graph/mst_kruskal.md).
-Using DSU we can [improve](../graph/mst_kruskal_with_dsu.md) the $O(m \log n + n^2)$ complexity to $O(m \log n)$.
+Ứng dụng này khá quan trọng, vì gần như cùng bài toán xuất hiện trong [thuật toán Kruskal để tìm cây khung nhỏ nhất](../graph/mst_kruskal.md).
+Dùng DSU ta có thể [cải thiện](../graph/mst_kruskal_with_dsu.md) độ phức tạp $O(m \log n + n^2)$ thành $O(m \log n)$.
 
-### Search for connected components in an image
+### Tìm thành phần liên thông trong một ảnh { #search-for-connected-components-in-an-image }
 
-One of the applications of DSU is the following task:
-there is an image of $n \times m$ pixels.
-Originally all are white, but then a few black pixels are drawn.
-You want to determine the size of each white connected component in the final image.
+Một trong những ứng dụng của DSU là bài toán sau:
+có một ảnh $n \times m$ pixel.
+Ban đầu tất cả là trắng, nhưng sau đó một vài pixel đen được vẽ.
+Bạn muốn xác định kích thước của mỗi thành phần liên thông trắng trong ảnh cuối cùng.
 
-For the solution we simply iterate over all white pixels in the image, for each cell iterate over its four neighbors, and if the neighbor is white call `union_sets`.
-Thus we will have a DSU with $n m$ nodes corresponding to image pixels.
-The resulting trees in the DSU are the desired connected components.
+Với lời giải ta đơn giản duyệt mọi pixel trắng trong ảnh, với mỗi ô duyệt bốn ô láng giềng, và nếu ô láng giềng trắng thì gọi `union_sets`.
+Như vậy ta sẽ có một DSU với $n m$ nút tương ứng với các pixel ảnh.
+Các cây kết quả trong DSU là các thành phần liên thông mong muốn.
 
-The problem can also be solved by [DFS](../graph/depth-first-search.md) or [BFS](../graph/breadth-first-search.md), but the method described here has an advantage:
-it can process the matrix row by row (i.e. to process a row we only need the previous and the current row, and only need a DSU built for the elements of one row) in $O(\min(n, m))$ memory.
+Bài toán cũng có thể giải bằng [DFS](../graph/depth-first-search.md) hoặc [BFS](../graph/breadth-first-search.md), nhưng phương pháp mô tả ở đây có một ưu điểm:
+nó có thể xử lý ma trận theo từng hàng (tức là để xử lý một hàng ta chỉ cần hàng trước và hàng hiện tại, và chỉ cần một DSU xây cho các phần tử của một hàng) trong bộ nhớ $O(\min(n, m))$.
 
-### Store additional information for each set
+### Lưu thông tin bổ sung cho mỗi tập { #store-additional-information-for-each-set }
 
-DSU allows you to easily store additional information in the sets.
+DSU cho phép bạn dễ dàng lưu thông tin bổ sung trong các tập.
 
-A simple example is the size of the sets:
-storing the sizes was already described in the Union by size section (the information was stored by the current representative of the set).
+Một ví dụ đơn giản là kích thước của các tập:
+việc lưu kích thước đã được mô tả trong mục Gộp theo kích thước (thông tin được lưu bởi đại diện hiện tại của tập).
 
-In the same way - by storing it at the representative nodes - you can also store any other information about the sets.
+Cùng cách - bằng cách lưu ở các nút đại diện - bạn cũng có thể lưu bất kỳ thông tin nào khác về các tập.
 
-### Compress jumps along a segment / Painting subarrays offline
+### Nén các bước nhảy dọc một đoạn / Tô màu các đoạn con ngoại tuyến { #compress-jumps-along-a-segment-painting-subarrays-offline }
 
-One common application of the DSU is the following:
-There is a set of vertices, and each vertex has an outgoing edge to another vertex.
-With DSU you can find the end point, to which we get after following all edges from a given starting point, in almost constant time.
+Một ứng dụng phổ biến của DSU là sau:
+Có một tập các đỉnh, và mỗi đỉnh có một cạnh đi ra đến một đỉnh khác.
+Với DSU bạn có thể tìm điểm cuối, đến đó sau khi đi theo mọi cạnh từ một điểm bắt đầu cho trước, trong thời gian gần hằng số.
 
-A good example of this application is the **problem of painting subarrays**.
-We have a segment of length $L$, each element initially has the color 0.
-We have to repaint the subarray $[l, r]$ with the color $c$ for each query $(l, r, c)$.
-At the end we want to find the final color of each cell.
-We assume that we know all the queries in advance, i.e. the task is offline.
+Một ví dụ tốt của ứng dụng này là **bài toán tô màu các đoạn con**.
+Ta có một đoạn độ dài $L$, mỗi phần tử ban đầu có màu 0.
+Ta phải tô lại đoạn con $[l, r]$ bằng màu $c$ cho mỗi truy vấn $(l, r, c)$.
+Cuối cùng ta muốn tìm màu cuối cùng của mỗi ô.
+Ta giả định biết trước mọi truy vấn, tức là bài toán ngoại tuyến (offline).
 
-For the solution we can make a DSU, which for each cell stores a link to the next unpainted cell.
-Thus initially each cell points to itself.
-After painting one requested repaint of a segment, all cells from that segment will point to the cell after the segment.
+Với lời giải ta có thể tạo một DSU, mà với mỗi ô lưu một liên kết đến ô chưa tô tiếp theo.
+Như vậy ban đầu mỗi ô trỏ về chính nó.
+Sau khi tô một yêu cầu tô lại của một đoạn, mọi ô từ đoạn đó sẽ trỏ đến ô sau đoạn.
 
-Now to solve this problem, we consider the queries **in the reverse order**: from last to first.
-This way when we execute a query, we only have to paint exactly the unpainted cells in the subarray $[l, r]$.
-All other cells already contain their final color.
-To quickly iterate over all unpainted cells, we use the DSU.
-We find the left-most unpainted cell inside of a segment, repaint it, and with the pointer we move to the next empty cell to the right.
+Bây giờ để giải bài toán này, ta xét các truy vấn **theo thứ tự ngược**: từ cuối đến đầu.
+Như vậy khi ta thực hiện một truy vấn, ta chỉ phải tô đúng các ô chưa tô trong đoạn con $[l, r]$.
+Mọi ô khác đã chứa màu cuối cùng của chúng.
+Để duyệt nhanh mọi ô chưa tô, ta dùng DSU.
+Ta tìm ô chưa tô trái nhất bên trong một đoạn, tô lại nó, và với con trỏ ta di chuyển đến ô trống tiếp theo bên phải.
 
-Here we can use the DSU with path compression, but we cannot use union by rank / size (because it is important who becomes the leader after the merge).
-Therefore the complexity will be $O(\log n)$ per union (which is also quite fast).
+Ở đây ta có thể dùng DSU với nén đường, nhưng không thể dùng gộp theo hạng / kích thước (vì quan trọng ai trở thành leader sau khi gộp).
+Do đó độ phức tạp sẽ là $O(\log n)$ mỗi gộp (cũng khá nhanh).
 
-Implementation:
+Cài đặt:
 
 ```cpp
 for (int i = 0; i <= L; i++) {
@@ -314,20 +314,20 @@ for (int i = m-1; i >= 0; i--) {
 }
 ```
 
-There is an optimization:
-We can use union by rank / size, if we store the next unpainted cell in an additional array `end[]`.
-Then we can merge two sets into one according to their heuristics, and we obtain the solution in $O(\alpha(n))$.
+Có một tối ưu:
+Ta có thể dùng gộp theo hạng / kích thước, nếu ta lưu ô chưa tô tiếp theo trong một mảng bổ sung `end[]`.
+Khi đó ta có thể gộp hai tập thành một theo heuristic của chúng, và ta nhận được lời giải trong $O(\alpha(n))$.
 
-### Support distances up to representative
+### Hỗ trợ khoảng cách đến đại diện { #support-distances-up-to-representative }
 
-Sometimes in specific applications of the DSU you need to maintain the distance between a vertex and the representative of its set (i.e. the path length in the tree from the current node to the root of the tree).
+Đôi khi trong các ứng dụng cụ thể của DSU bạn cần duy trì khoảng cách giữa một đỉnh và đại diện của tập của nó (tức là độ dài đường trong cây từ nút hiện tại đến gốc của cây).
 
-If we don't use path compression, the distance is just the number of recursive calls.
-But this will be inefficient.
+Nếu ta không dùng nén đường, khoảng cách chỉ là số lần gọi đệ quy.
+Nhưng điều này sẽ không hiệu quả.
 
-However it is possible to do path compression, if we store the **distance to the parent** as additional information for each node.
+Tuy nhiên có thể thực hiện nén đường, nếu ta lưu **khoảng cách đến cha** như thông tin bổ sung cho mỗi nút.
 
-In the implementation it is convenient to use an array of pairs for `parent[]` and the function `find_set` now returns two numbers: the representative of the set, and the distance to it.
+Trong cài đặt thuận tiện dùng một mảng các cặp cho `parent[]` và hàm `find_set` bây giờ trả về hai số: đại diện của tập, và khoảng cách đến nó.
 
 ```cpp
 void make_set(int v) {
@@ -357,33 +357,33 @@ void union_sets(int a, int b) {
 }
 ```
 
-### Support the parity of the path length / Checking bipartiteness online
+### Hỗ trợ tính chẵn lẻ của độ dài đường / Kiểm tra tính hai phía trực tuyến { #support-the-parity-of-the-path-length-checking-bipartiteness-online }
 
-In the same way as computing the path length to the leader, it is possible to maintain the parity of the length of the path before it.
-Why is this application in a separate paragraph?
+Cùng cách như tính độ dài đường đến leader, có thể duy trì tính chẵn lẻ của độ dài đường trước đó.
+Tại sao ứng dụng này ở một đoạn riêng?
 
-The unusual requirement of storing the parity of the path comes up in the following task:
-initially we are given an empty graph, it can be added edges, and we have to answer queries of the form "is the connected component containing this vertex **bipartite**?".
+Yêu cầu bất thường lưu tính chẵn lẻ của đường xuất hiện trong bài toán sau:
+ban đầu ta được cho một đồ thị rỗng, có thể thêm các cạnh, và ta phải trả lời các truy vấn dạng "thành phần liên thông chứa đỉnh này có **hai phía** không?".
 
-To solve this problem, we make a DSU for storing of the components and store the parity of the path up to the representative for each vertex.
-Thus we can quickly check if adding an edge leads to a violation of the bipartiteness or not:
-namely if the ends of the edge lie in the same connected component and have the same parity length to the leader, then adding this edge will produce a cycle of odd length, and the component will lose the bipartiteness property.
+Để giải bài toán này, ta tạo một DSU để lưu các thành phần và lưu tính chẵn lẻ của đường đến đại diện cho mỗi đỉnh.
+Như vậy ta có thể kiểm tra nhanh liệu thêm một cạnh có dẫn đến vi phạm tính hai phía hay không:
+cụ thể nếu các đầu của cạnh nằm trong cùng một thành phần liên thông và có cùng tính chẵn lẻ độ dài đến leader, thì thêm cạnh này sẽ tạo một chu trình độ dài lẻ, và thành phần sẽ mất tính chất hai phía.
 
-The only difficulty that we face is to compute the parity in the `union_find` method.
+Khó khăn duy nhất ta đối mặt là tính tính chẵn lẻ trong phương thức `union_find`.
 
-If we add an edge $(a, b)$ that connects two connected components into one, then when you attach one tree to another we need to adjust the parity.
+Nếu ta thêm một cạnh $(a, b)$ nối hai thành phần liên thông thành một, thì khi gắn một cây vào cây khác ta cần điều chỉnh tính chẵn lẻ.
 
-Let's derive a formula, which computes the parity issued to the leader of the set that will get attached to another set.
-Let $x$ be the parity of the path length from vertex $a$ up to its leader $A$, and $y$ as the parity of the path length from vertex $b$ up to its leader $B$, and $t$ the desired parity that we have to assign to $B$ after the merge.
-The path consists of the three parts:
-from $B$ to $b$, from $b$ to $a$, which is connected by one edge and therefore has parity $1$, and from $a$ to $A$.
-Therefore we receive the formula ($\oplus$ denotes the XOR operation):
+Hãy suy ra một công thức, tính tính chẵn lẻ được gán cho leader của tập sẽ được gắn vào tập khác.
+Gọi $x$ là tính chẵn lẻ của độ dài đường từ đỉnh $a$ đến leader $A$ của nó, và $y$ là tính chẵn lẻ của độ dài đường từ đỉnh $b$ đến leader $B$ của nó, và $t$ tính chẵn lẻ mong muốn ta phải gán cho $B$ sau khi gộp.
+Đường gồm ba phần:
+từ $B$ đến $b$, từ $b$ đến $a$, được nối bởi một cạnh và do đó có tính chẵn lẻ $1$, và từ $a$ đến $A$.
+Do đó ta nhận công thức ($\oplus$ biểu thị phép XOR):
 
 $$t = x \oplus y \oplus 1$$
 
-Thus regardless of how many joins we perform, the parity of the edges is carried from one leader to another.
+Như vậy bất kể ta thực hiện bao nhiêu lần nối, tính chẵn lẻ của các cạnh được mang từ một leader sang leader khác.
 
-We give the implementation of the DSU that supports parity. As in the previous section we use a pair to store the ancestor and the parity. In addition for each set we store in the array `bipartite[]` whether it is still bipartite or not.
+Ta đưa cài đặt của DSU hỗ trợ tính chẵn lẻ. Như trong mục trước ta dùng một cặp để lưu tổ tiên và tính chẵn lẻ. Ngoài ra với mỗi tập ta lưu trong mảng `bipartite[]` liệu nó còn hai phía hay không.
 
 ```cpp
 void make_set(int v) {
@@ -428,19 +428,19 @@ bool is_bipartite(int v) {
 }
 ```
 
-### Offline RMQ (range minimum query) in $O(\alpha(n))$ on average / Arpa's trick { #arpa data-toc-label="Offline RMQ / Arpa's trick"}
+### RMQ ngoại tuyến (truy vấn cực tiểu trên đoạn) trong $O(\alpha(n))$ trung bình / Mẹo của Arpa { #arpa data-toc-label="Offline RMQ / Arpa's trick"}
 
-We are given an array `a[]` and we have to compute some minima in given segments of the array.
+Ta được cho một mảng `a[]` và phải tính một số cực tiểu trong các đoạn cho trước của mảng.
 
-The idea to solve this problem with DSU is the following:
-We will iterate over the array and when we are at the `i`th element we will answer all queries `(L, R)` with `R == i`.
-To do this efficiently we will keep a DSU using the first `i` elements with the following structure: the parent of an element is the next smaller element to the right of it.
-Then using this structure the answer to a query will be the `a[find_set(L)]`, the smallest number to the right of `L`.
+Ý tưởng giải bài toán này bằng DSU như sau:
+Ta sẽ duyệt mảng và khi ở phần tử thứ `i` ta sẽ trả lời mọi truy vấn `(L, R)` với `R == i`.
+Để làm hiệu quả ta sẽ giữ một DSU dùng các phần tử đầu tiên `i` với cấu trúc sau: cha của một phần tử là phần tử nhỏ hơn tiếp theo bên phải nó.
+Sau đó dùng cấu trúc này đáp án của một truy vấn sẽ là `a[find_set(L)]`, số nhỏ nhất bên phải của `L`.
 
-This approach obviously only works offline, i.e. if we know all queries beforehand.
+Cách tiếp cận này rõ ràng chỉ hoạt động ngoại tuyến, tức là nếu ta biết trước mọi truy vấn.
 
-It is easy to see that we can apply path compression.
-And we can also use Union by rank, if we store the actual leader in an separate array.
+Dễ thấy ta có thể áp dụng nén đường.
+Và ta cũng có thể dùng Gộp theo hạng, nếu ta lưu leader thực sự trong một mảng riêng.
 
 ```cpp
 struct Query {
@@ -451,7 +451,7 @@ vector<int> answer;
 vector<vector<Query>> container;
 ```
 
-`container[i]` contains all queries with `R == i`.
+`container[i]` chứa mọi truy vấn với `R == i`.
 
 ```cpp
 stack<int> s;
@@ -467,39 +467,39 @@ for (int i = 0; i < n; i++) {
 }
 ```
 
-Nowadays this algorithm is known as Arpa's trick.
-It is named after AmirReza Poorakhavan, who independently discovered and popularized this technique.
-Although this algorithm existed already before his discovery.
+Ngày nay thuật toán này được biết đến như mẹo của Arpa.
+Nó được đặt tên theo AmirReza Poorakhavan, người độc lập khám phá và phổ biến kỹ thuật này.
+Mặc dù thuật toán này đã tồn tại trước khám phá của ông.
 
-### Offline LCA (lowest common ancestor in a tree) in $O(\alpha(n))$ on average {data-toc-label="Offline LCA"}
+### LCA ngoại tuyến (tổ tiên chung gần nhất trong một cây) trong $O(\alpha(n))$ trung bình { #offline-lca-lowest-common-ancestor-in-a-tree-in-oalphan-on-average data-toc-label="Offline LCA" }
 
-The algorithm for finding the LCA is discussed in the article [Lowest Common Ancestor - Tarjan's off-line algorithm](../graph/lca_tarjan.md).
-This algorithm compares favorable with other algorithms for finding the LCA due to its simplicity (especially compared to an optimal algorithm like the one from [Farach-Colton and Bender](../graph/lca_farachcoltonbender.md)).
+Thuật toán tìm LCA được thảo luận trong bài [Tổ tiên chung gần nhất - thuật toán ngoại tuyến của Tarjan](../graph/lca_tarjan.md).
+Thuật toán này so sánh thuận lợi với các thuật toán khác để tìm LCA nhờ tính đơn giản của nó (đặc biệt so với một thuật toán tối ưu như cái từ [Farach-Colton và Bender](../graph/lca_farachcoltonbender.md)).
 
-### Storing the DSU explicitly in a set list / Applications of this idea when merging various data structures
+### Lưu DSU tường minh trong danh sách tập / Ứng dụng của ý tưởng này khi gộp các cấu trúc dữ liệu khác nhau { #storing-the-dsu-explicitly-in-a-set-list-applications-of-this-idea-when-merging-various-data-structures }
 
-One of the alternative ways of storing the DSU is the preservation of each set in the form of an **explicitly stored list of its elements**.
-At the same time each element also stores the reference to the representative of his set.
+Một trong những cách thay thế lưu DSU là bảo toàn mỗi tập dưới dạng một **danh sách tường minh các phần tử của nó**.
+Đồng thời mỗi phần tử cũng lưu tham chiếu đến đại diện của tập của nó.
 
-At first glance this looks like an inefficient data structure:
-by combining two sets we will have to add one list to the end of another and have to update the leadership in all elements of one of the lists.
+Thoạt nhìn điều này trông như một cấu trúc dữ liệu không hiệu quả:
+bằng cách gộp hai tập ta sẽ phải thêm một danh sách vào cuối danh sách khác và phải cập nhật leadership trong mọi phần tử của một trong các danh sách.
 
-However it turns out, the use of a **weighting heuristic** (similar to Union by size) can significantly reduce the asymptotic complexity:
-$O(m + n \log n)$ to perform $m$ queries on the $n$ elements.
+Tuy nhiên hóa ra, việc dùng một **heuristic trọng số** (tương tự Gộp theo kích thước) có thể giảm đáng kể độ phức tạp tiệm cận:
+$O(m + n \log n)$ để thực hiện $m$ truy vấn trên $n$ phần tử.
 
-Under weighting heuristic we mean, that we will always **add the smaller of the two sets to the bigger set**.
-Adding one set to another is easy to implement in `union_sets` and will take time proportional to the size of the added set.
-And the search for the leader in `find_set` will take $O(1)$ with this method of storing.
+Dưới heuristic trọng số ta hiểu rằng ta sẽ luôn **thêm tập nhỏ hơn trong hai tập vào tập lớn hơn**.
+Thêm một tập vào tập khác dễ cài đặt trong `union_sets` và sẽ mất thời gian tỷ lệ với kích thước của tập được thêm.
+Và tìm leader trong `find_set` sẽ mất $O(1)$ với cách lưu này.
 
-Let us prove the **time complexity** $O(m + n \log n)$ for the execution of $m$ queries.
-We will fix an arbitrary element $x$ and count how often it was touched in the merge operation `union_sets`.
-When the element $x$ gets touched the first time, the size of the new set will be at least $2$.
-When it gets touched the second time, the resulting set will have size of at least $4$, because the smaller set gets added to the bigger one.
-And so on.
-This means, that $x$ can only be moved in at most $\log n$ merge operations.
-Thus the sum over all vertices gives $O(n \log n)$ plus $O(1)$ for each request.
+Hãy chứng minh **độ phức tạp thời gian** $O(m + n \log n)$ cho việc thực hiện $m$ truy vấn.
+Ta sẽ cố định một phần tử tùy ý $x$ và đếm nó bị chạm bao nhiêu lần trong thao tác gộp `union_sets`.
+Khi phần tử $x$ bị chạm lần đầu, kích thước của tập mới sẽ ít nhất $2$.
+Khi nó bị chạm lần thứ hai, tập kết quả sẽ có kích thước ít nhất $4$, vì tập nhỏ hơn được thêm vào tập lớn hơn.
+Và cứ thế.
+Điều này có nghĩa $x$ chỉ có thể được di chuyển trong nhiều nhất $\log n$ thao tác gộp.
+Như vậy tổng trên mọi đỉnh cho $O(n \log n)$ cộng $O(1)$ cho mỗi yêu cầu.
 
-Here is an implementation:
+Đây là một cài đặt:
 
 ```cpp
 vector<int> lst[MAXN];
@@ -530,60 +530,60 @@ void union_sets(int a, int b) {
 }
 ```
 
-This idea of adding the smaller part to a bigger part can also be used in a lot of solutions that have nothing to do with DSU.
+Ý tưởng thêm phần nhỏ hơn vào phần lớn hơn này cũng có thể dùng trong rất nhiều lời giải không liên quan đến DSU.
 
-For example consider the following **problem**:
-we are given a tree, each leaf has a number assigned (same number can appear multiple times on different leaves).
-We want to compute the number of different numbers in the subtree for every node of the tree.
+Ví dụ xét **bài toán** sau:
+ta được cho một cây, mỗi lá có một số được gán (cùng một số có thể xuất hiện nhiều lần trên các lá khác nhau).
+Ta muốn tính số các số khác nhau trong cây con cho mọi nút của cây.
 
-Applying to this task the same idea it is possible to obtain this solution:
-we can implement a [DFS](../graph/depth-first-search.md), which will return a pointer to a set of integers - the list of numbers in that subtree.
-Then to get the answer for the current node (unless of course it is a leaf), we call DFS for all children of that node, and merge all the received sets together.
-The size of the resulting set will be the answer for the current node.
-To efficiently combine multiple sets we just apply the above-described recipe:
-we merge the sets by simply adding smaller ones to larger.
-In the end we get a $O(n \log^2 n)$ solution, though the usual justification needs care here.
-It is tempting to say that a number is added to a set only $O(\log n)$ times because the set holding it doubles on every move, but that is not true when the sets hold **distinct** numbers: merging a set of size $k$ into a larger one can leave the result no bigger than it already was, so nothing doubles.
-What we can count instead is the number of insertion *attempts*, since a duplicate still costs a lookup.
-A subtree's set has at most as many elements as the subtree has vertices, and merging into the child with the most distinct numbers costs no more than merging into the child with the largest subtree.
-For that rule the doubling argument does hold, applied to vertices rather than to values: a vertex lies in the smaller subtree at most $O(\log n)$ times, because the combined subtree is at least twice the smaller one.
-That gives $O(n \log n)$ insertions, each costing $O(\log n)$ in a `set`.
+Áp dụng cùng ý tưởng vào bài toán này có thể nhận được lời giải sau:
+ta có thể cài đặt một [DFS](../graph/depth-first-search.md), sẽ trả về một con trỏ đến một tập các số nguyên - danh sách các số trong cây con đó.
+Sau đó để lấy đáp án cho nút hiện tại (trừ khi tất nhiên nó là lá), ta gọi DFS cho mọi con của nút đó, và gộp mọi tập nhận được lại với nhau.
+Kích thước của tập kết quả sẽ là đáp án cho nút hiện tại.
+Để gộp hiệu quả nhiều tập ta chỉ áp dụng công thức đã mô tả ở trên:
+ta gộp các tập bằng cách đơn giản thêm các tập nhỏ hơn vào các tập lớn hơn.
+Cuối cùng ta nhận được một lời giải $O(n \log^2 n)$, mặc dù biện minh thông thường cần cẩn thận ở đây.
+Thật hấp dẫn khi nói rằng một số được thêm vào một tập chỉ $O(\log n)$ lần vì tập giữ nó nhân đôi mỗi lần di chuyển, nhưng điều đó không đúng khi các tập giữ các số **khác biệt**: gộp một tập kích thước $k$ vào một tập lớn hơn có thể để lại kết quả không lớn hơn nó đã là, nên không có gì nhân đôi.
+Thay vào đó ta có thể đếm số lần *thử* chèn, vì một bản sao vẫn tốn một lần tra cứu.
+Một tập của cây con có nhiều nhất số phần tử bằng số đỉnh của cây con, và gộp vào con có nhiều số khác biệt nhất tốn không nhiều hơn gộp vào con có cây con lớn nhất.
+Với quy tắc đó lập luận nhân đôi vẫn đúng, áp dụng cho các đỉnh chứ không phải các giá trị: một đỉnh nằm trong cây con nhỏ hơn nhiều nhất $O(\log n)$ lần, vì cây con kết hợp ít nhất gấp đôi cây con nhỏ hơn.
+Điều đó cho $O(n \log n)$ lần chèn, mỗi lần tốn $O(\log n)$ trong một `set`.
 
-### Storing the DSU by maintaining a clear tree structure / Online bridge finding in $O(\alpha(n))$ on average  {data-toc-label="Storing the DSU by maintaining a clear tree structure / Online bridge finding"}
+### Lưu DSU bằng cách duy trì cấu trúc cây rõ ràng / Tìm cầu trực tuyến trong $O(\alpha(n))$ trung bình { #storing-the-dsu-by-maintaining-a-clear-tree-structure-online-bridge-finding-in-oalphan-on-average data-toc-label="Storing the DSU by maintaining a clear tree structure / Online bridge finding" }
 
-One of the most powerful applications of DSU is that it allows you to store both as **compressed and uncompressed trees**.
-The compressed form can be used for merging of trees and for the verification if two vertices are in the same tree, and the uncompressed form can be used - for example - to search for paths between two given vertices, or other traversals of the tree structure.
+Một trong những ứng dụng mạnh nhất của DSU là nó cho phép bạn lưu cả dưới dạng **cây nén và không nén**.
+Dạng nén có thể dùng để gộp các cây và để kiểm tra hai đỉnh có ở cùng một cây không, và dạng không nén có thể dùng - ví dụ - để tìm đường giữa hai đỉnh cho trước, hoặc các duyệt khác của cấu trúc cây.
 
-In the implementation this means that in addition to the compressed ancestor array `parent[]` we will need to keep the array of uncompressed ancestors `real_parent[]`.
-It is trivial that maintaining this additional array will not worsen the complexity:
-changes in it only occur when we merge two trees, and only in one element.
+Trong cài đặt điều này có nghĩa ngoài mảng tổ tiên nén `parent[]` ta sẽ cần giữ mảng các tổ tiên không nén `real_parent[]`.
+Hiển nhiên việc duy trì mảng bổ sung này sẽ không làm xấu đi độ phức tạp:
+các thay đổi trong nó chỉ xảy ra khi ta gộp hai cây, và chỉ ở một phần tử.
 
-On the other hand when applied in practice, we often need to connect trees using a specified edge other that using the two root nodes.
-This means that we have no other choice but to re-root one of the trees (make the ends of the edge the new root of the tree).
+Mặt khác khi áp dụng trong thực tế, ta thường cần nối các cây bằng một cạnh được chỉ định khác với việc dùng hai nút gốc.
+Điều này có nghĩa ta không còn lựa chọn nào khác ngoài việc re-root một trong các cây (làm các đầu của cạnh thành gốc mới của cây).
 
-At first glance it seems that this re-rooting is very costly and will greatly worsen the time complexity.
-Indeed, for rooting a tree at vertex $v$ we must go from the vertex to the old root and change directions in `parent[]` and `real_parent[]` for all nodes on that path.
+Thoạt nhìn có vẻ việc re-root này rất tốn kém và sẽ làm xấu đi độ phức tạp thời gian rất nhiều.
+Thật vậy, để root một cây tại đỉnh $v$ ta phải đi từ đỉnh đến gốc cũ và đổi hướng trong `parent[]` và `real_parent[]` cho mọi nút trên đường đó.
 
-However in reality it isn't so bad, we can just re-root the smaller of the two trees similar to the ideas in the previous sections, and get $O(\log n)$ on average.
+Tuy nhiên trong thực tế không tệ đến vậy, ta chỉ có thể re-root cây nhỏ hơn trong hai cây tương tự các ý tưởng trong các mục trước, và nhận $O(\log n)$ trung bình.
 
-More details (including proof of the time complexity) can be found in the article [Finding Bridges Online](../graph/bridge-searching-online.md).
+Chi tiết hơn (bao gồm chứng minh độ phức tạp thời gian) có thể tìm trong bài [Tìm cầu trực tuyến](../graph/bridge-searching-online.md).
 
-## Historical retrospective
+## Nhìn lại lịch sử { #historical-retrospective }
 
-The data structure DSU has been known for a long time.
+Cấu trúc dữ liệu DSU đã được biết đến từ lâu.
 
-This way of storing this structure in the form **of a forest of trees** was apparently first described by Galler and Fisher in 1964 (Galler, Fisher, "An Improved Equivalence Algorithm), however the complete analysis of the time complexity was conducted much later.
+Cách lưu cấu trúc này dưới dạng **rừng các cây** dường như được mô tả lần đầu bởi Galler và Fisher năm 1964 (Galler, Fisher, "An Improved Equivalence Algorithm"), tuy nhiên phân tích đầy đủ độ phức tạp thời gian được tiến hành muộn hơn nhiều.
 
-The optimizations path compression and Union by rank has been developed by McIlroy and Morris, and independently of them also by Tritter.
+Các tối ưu nén đường và Gộp theo hạng đã được phát triển bởi McIlroy và Morris, và độc lập với họ cũng bởi Tritter.
 
-Hopcroft and Ullman showed in 1973 the time complexity $O(\log^\star n)$ (Hopcroft, Ullman "Set-merging algorithms") - here $\log^\star$ is the **iterated logarithm** (this is a slow-growing function, but still not as slow as the inverse Ackermann function).
+Hopcroft và Ullman đã chỉ ra năm 1973 độ phức tạp thời gian $O(\log^\star n)$ (Hopcroft, Ullman "Set-merging algorithms") - ở đây $\log^\star$ là **logarit lặp** (đây là một hàm tăng chậm, nhưng vẫn không chậm bằng hàm Ackermann nghịch đảo).
 
-For the first time the evaluation of $O(\alpha(n))$ was shown in 1975 (Tarjan "Efficiency of a Good But Not Linear Set Union Algorithm").
-Later in 1985 he, along with Leeuwen, published multiple complexity analyses for several different rank heuristics and ways of compressing the path (Tarjan, Leeuwen "Worst-case Analysis of Set Union Algorithms").
+Lần đầu tiên đánh giá $O(\alpha(n))$ được chỉ ra năm 1975 (Tarjan "Efficiency of a Good But Not Linear Set Union Algorithm").
+Sau đó năm 1985 ông, cùng với Leeuwen, đã xuất bản nhiều phân tích độ phức tạp cho một số heuristic hạng khác nhau và cách nén đường (Tarjan, Leeuwen "Worst-case Analysis of Set Union Algorithms").
 
-Finally in 1989 Fredman and Sachs proved that in the adopted model of computation **any** algorithm for the disjoint set union problem has to work in at least $O(\alpha(n))$ time on average (Fredman, Saks, "The cell probe complexity of dynamic data structures").
+Cuối cùng năm 1989 Fredman và Saks đã chứng minh rằng trong mô hình tính toán được chấp nhận **bất kỳ** thuật toán nào cho bài toán các tập rời nhau phải hoạt động trong ít nhất thời gian $O(\alpha(n))$ trung bình (Fredman, Saks, "The cell probe complexity of dynamic data structures").
 
-## Problems
+## Bài tập { #problems }
 
 * [TIMUS - Anansi's Cobweb](http://acm.timus.ru/problem.aspx?space=1&num=1671)
 * [Codeforces - Roads not only in Berland](http://codeforces.com/contest/25/problem/D)
@@ -594,4 +594,3 @@ Finally in 1989 Fredman and Sachs proved that in the adopted model of computatio
 * [Toph - Unbelievable Array](https://toph.co/p/unbelievable-array)
 * [HackerEarth - Lexicographically minimal string](https://www.hackerearth.com/practice/data-structures/disjoint-data-strutures/basics-of-disjoint-data-structures/practice-problems/algorithm/lexicographically-minimal-string-6edc1406/description/)
 * [HackerEarth - Fight in Ninja World](https://www.hackerearth.com/practice/algorithms/graphs/breadth-first-search/practice-problems/algorithm/containers-of-choclates-1/)
-

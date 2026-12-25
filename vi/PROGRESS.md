@@ -2,11 +2,11 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 18,9%** (35.946 / 190.068 từ, 37 / 171 file)
+**Đã dịch: 21,1%** (40.078 / 190.068 từ, 38 / 171 file)
 
 **Đã soát: 6,0%** (11.437 từ)
 
-`[#######.................................]`
+`[########................................]`
 
 ## Theo chủ đề
 
@@ -14,7 +14,7 @@
 |---|---:|---:|
 | Khung trang | 100,0% | 6/6 |
 | Đại số | 100,0% | 29/29 |
-| Cấu trúc dữ liệu | 7,3% | 2/10 |
+| Cấu trúc dữ liệu | 24,0% | 3/10 |
 | Quy hoạch động | 0,0% | 0/7 |
 | Xử lý xâu | 0,0% | 0/12 |
 | Đại số tuyến tính | 0,0% | 0/4 |
@@ -37,7 +37,7 @@
 | [P05](packages/P05.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 3.480 | grok-4.7 |  |
 | [P06](packages/P06.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 2.956 | grok-4.7 grok-4.7 |  |
 | [P07](packages/P07.md) | Đại số | Chủ đề khác | Đã dịch | 2/2 | 5.277 | grok-4.7 |  |
-| [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Đang làm | 2/3 | 5.944 |  |  |
+| [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Đã dịch | 3/3 | 5.944 | grok-4.7 |  |
 | [P09](packages/P09.md) | Cấu trúc dữ liệu | Cây | Chưa làm | 0/2 | 3.642 |  |  |
 | [P10](packages/P10.md) | Cấu trúc dữ liệu | Cây | Chưa làm | 0/1 | 8.565 |  |  |
 | [P11](packages/P11.md) | Cấu trúc dữ liệu | Cây, Nâng cao | Chưa làm | 0/4 | 6.573 |  |  |
