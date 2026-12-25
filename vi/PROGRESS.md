@@ -35,7 +35,7 @@
 | [P03](packages/P03.md) | Đại số | Hàm số học, Số học modulo | Đã dịch | 9/9 | 5.977 | gemini-1 |  |
 | [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Đã dịch | 7/7 | 5.007 | grok-4.5 |  |
 | [P05](packages/P05.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 3.480 | grok-4.7 |  |
-| [P06](packages/P06.md) | Đại số | Chủ đề khác | Chưa làm | 0/1 | 2.956 |  |  |
+| [P06](packages/P06.md) | Đại số | Chủ đề khác | Đang làm | 0/1 | 2.956 |  |  |
 | [P07](packages/P07.md) | Đại số | Chủ đề khác | Chưa làm | 0/2 | 5.277 |  |  |
 | [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Chưa làm | 0/3 | 5.944 |  |  |
 | [P09](packages/P09.md) | Cấu trúc dữ liệu | Cây | Chưa làm | 0/2 | 3.642 |  |  |
