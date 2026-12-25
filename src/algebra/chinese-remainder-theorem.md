@@ -4,13 +4,13 @@ tags:
 e_maxx_link: chinese_theorem
 ---
 
-# Chinese Remainder Theorem
+# Định lý thặng dư Trung Hoa { #chinese-remainder-theorem }
 
-The Chinese Remainder Theorem (which will be referred to as CRT in the rest of this article) was discovered by Chinese mathematician Sun Zi.
+Định lý thặng dư Trung Hoa (gọi tắt là CRT trong phần còn lại của bài viết) được nhà toán học Trung Hoa Tôn Tử (Sun Zi) phát hiện.
 
-## Formulation
+## Phát biểu { #formulation }
 
-Let $m = m_1 \cdot m_2 \cdots m_k$, where $m_i$ are pairwise coprime. In addition to $m_i$, we are also given a system of congruences
+Đặt $m = m_1 \cdot m_2 \cdots m_k$, trong đó các $m_i$ nguyên tố cùng nhau từng đôi một. Ngoài các $m_i$, ta còn được cho một hệ đồng dư
 
 $$\left\{\begin{array}{rcl}
     a & \equiv & a_1 \pmod{m_1} \\
@@ -19,9 +19,9 @@ $$\left\{\begin{array}{rcl}
     a & \equiv & a_k \pmod{m_k}
 \end{array}\right.$$
 
-where $a_i$ are some given constants. The original form of CRT then states that the given system of congruences always has *one and exactly one* solution modulo $m$.
+trong đó $a_i$ là các hằng số cho trước. Dạng gốc của CRT khẳng định rằng hệ đồng dư trên luôn có *một và chỉ một* nghiệm theo modulo $m$.
 
-E.g. the system of congruences
+Ví dụ, hệ đồng dư
 
 $$\left\{\begin{array}{rcl}
     a & \equiv & 2 \pmod{3} \\
@@ -29,17 +29,17 @@ $$\left\{\begin{array}{rcl}
     a & \equiv & 2 \pmod{7}
 \end{array}\right.$$
 
-has the solution $23$ modulo $105$, because $23 \bmod{3} = 2$, $23 \bmod{5} = 3$, and $23 \bmod{7} = 2$.
-We can write down every solution as $23 + 105\cdot k$ for $k \in \mathbb{Z}$.
+có nghiệm là $23$ theo modulo $105$, vì $23 \bmod{3} = 2$, $23 \bmod{5} = 3$, và $23 \bmod{7} = 2$.
+Ta có thể viết mọi nghiệm dưới dạng $23 + 105\cdot k$ với $k \in \mathbb{Z}$.
 
 
-### Corollary
+### Hệ quả { #corollary }
 
-A consequence of the CRT is that the equation
+Một hệ quả của CRT là phương trình
 
 $$x \equiv a \pmod{m}$$
 
-is equivalent to the system of equations
+tương đương với hệ phương trình
 
 $$\left\{\begin{array}{rcl}
     x & \equiv & a_1 \pmod{m_1} \\
@@ -47,11 +47,11 @@ $$\left\{\begin{array}{rcl}
     x & \equiv & a_k \pmod{m_k}
 \end{array}\right.$$
 
-(As above, assume that $m = m_1 m_2 \cdots m_k$ and $m_i$ are pairwise coprime).
+(Như ở trên, giả sử $m = m_1 m_2 \cdots m_k$ và các $m_i$ nguyên tố cùng nhau từng đôi một).
 
-## Solution for Two Moduli
+## Lời giải cho hai modulo { #solution-for-two-moduli }
 
-Consider a system of two equations for coprime $m_1, m_2$:
+Xét hệ hai phương trình với hai số nguyên tố cùng nhau $m_1, m_2$:
 
 $$
 \left\{\begin{align}
@@ -60,18 +60,18 @@ $$
 \end{align}\right.
 $$
 
-We want to find a solution for $a \pmod{m_1 m_2}$. Using the [Extended Euclidean Algorithm](extended-euclid-algorithm.md) we can find Bézout coefficients $n_1, n_2$ such that
+Ta muốn tìm nghiệm cho $a \pmod{m_1 m_2}$. Dùng [thuật toán Euclid mở rộng](extended-euclid-algorithm.md), ta có thể tìm các hệ số Bézout $n_1, n_2$ sao cho
 
 $$n_1 m_1 + n_2 m_2 = 1.$$
 
-In fact $n_1$ and $n_2$ are just the [modular inverses](module-inverse.md) of $m_1$ and $m_2$ modulo $m_2$ and $m_1$.
-We have $n_1 m_1 \equiv 1 \pmod{m_2}$ so $n_1 \equiv m_1^{-1} \pmod{m_2}$, and vice versa $n_2 \equiv m_2^{-1} \pmod{m_1}$. 
+Thực chất $n_1$ và $n_2$ chính là các [nghịch đảo modulo](module-inverse.md) của $m_1$ và $m_2$ lần lượt theo modulo $m_2$ và $m_1$.
+Ta có $n_1 m_1 \equiv 1 \pmod{m_2}$ nên $n_1 \equiv m_1^{-1} \pmod{m_2}$, và ngược lại $n_2 \equiv m_2^{-1} \pmod{m_1}$.
 
-With those two coefficients we can define a solution:
+Với hai hệ số đó, ta có thể định nghĩa một nghiệm:
 
 $$a = a_1 n_2 m_2 + a_2 n_1 m_1 \bmod{m_1 m_2}$$
 
-It's easy to verify that this is indeed a solution by computing $a \bmod{m_1}$ and $a \bmod{m_2}$.
+Dễ dàng kiểm chứng đây thực sự là nghiệm bằng cách tính $a \bmod{m_1}$ và $a \bmod{m_2}$.
 
 $$
 \begin{array}{rcll}
@@ -82,32 +82,32 @@ a & \equiv & a_1 n_2 m_2 + a_2 n_1 m_1 & \pmod{m_1}\\
 \end{array}
 $$
 
-Notice, that the Chinese Remainder Theorem also guarantees, that only 1 solution exists modulo $m_1 m_2$.
-This is also easy to prove.
+Lưu ý rằng định lý thặng dư Trung Hoa cũng đảm bảo chỉ tồn tại duy nhất 1 nghiệm theo modulo $m_1 m_2$.
+Điều này cũng dễ chứng minh.
 
-Lets assume that you have two different solutions $x$ and $y$.
-Because $x \equiv a_i \pmod{m_i}$ and $y \equiv a_i \pmod{m_i}$, it follows that $x − y \equiv 0 \pmod{m_i}$ and therefore $x − y \equiv 0 \pmod{m_1 m_2}$ or equivalently $x \equiv y \pmod{m_1 m_2}$.
-So $x$ and $y$ are actually the same solution.
+Giả sử có hai nghiệm khác nhau là $x$ và $y$.
+Vì $x \equiv a_i \pmod{m_i}$ và $y \equiv a_i \pmod{m_i}$, suy ra $x − y \equiv 0 \pmod{m_i}$ và do đó $x − y \equiv 0 \pmod{m_1 m_2}$, hay tương đương $x \equiv y \pmod{m_1 m_2}$.
+Vậy $x$ và $y$ thực chất là cùng một nghiệm.
 
-## Solution for General Case
+## Lời giải cho trường hợp tổng quát { #solution-for-general-case }
 
-### Inductive Solution
+### Lời giải quy nạp { #inductive-solution }
 
-As $m_1 m_2$ is coprime to $m_3$, we can inductively repeatedly apply the solution for two moduli for any number of moduli.
-First you compute $b_2 := a \pmod{m_1 m_2}$ using the first two congruences,
-then you can compute $b_3 := a \pmod{m_1 m_2 m_3}$ using the congruences $a \equiv b_2 \pmod{m_1 m_2}$ and $a \equiv a_3 \pmod {m_3}$, etc.
+Vì $m_1 m_2$ nguyên tố cùng nhau với $m_3$, ta có thể lặp lại lời giải cho hai modulo theo quy nạp với số lượng modulo tùy ý.
+Đầu tiên ta tính $b_2 := a \pmod{m_1 m_2}$ từ hai đồng dư đầu,
+sau đó tính $b_3 := a \pmod{m_1 m_2 m_3}$ từ hai đồng dư $a \equiv b_2 \pmod{m_1 m_2}$ và $a \equiv a_3 \pmod {m_3}$, cứ tiếp tục như vậy.
 
-### Direct Construction
+### Xây dựng trực tiếp { #direct-construction }
 
-A direct construction similar to Lagrange interpolation is possible.
+Ta cũng có thể xây dựng trực tiếp theo cách tương tự nội suy Lagrange.
 
-Let $M_i := \prod_{j \neq i} m_j$, the product of all moduli but $m_i$, and $N_i$ the modular inverses $N_i := M_i^{-1} \bmod{m_i}$.
-Then a solution to the system of congruences is:
+Đặt $M_i := \prod_{j \neq i} m_j$ là tích mọi modulo trừ $m_i$, và $N_i$ là nghịch đảo modulo $N_i := M_i^{-1} \bmod{m_i}$.
+Khi đó một nghiệm của hệ đồng dư là:
 
 $$a \equiv \sum_{i=1}^k a_i M_i N_i \pmod{m_1 m_2 \cdots m_k}$$
 
-We can check this is indeed a solution, by computing $a \bmod{m_i}$ for all $i$.
-Because $M_j$ is a multiple of $m_i$ for $i \neq j$ we have
+Ta có thể kiểm chứng đây đúng là nghiệm bằng cách tính $a \bmod{m_i}$ với mọi $i$.
+Vì $M_j$ là bội của $m_i$ với mọi $i \neq j$, ta có
 
 $$\begin{array}{rcll}
 a & \equiv & \sum_{j=1}^k a_j M_j N_j & \pmod{m_i} \\
@@ -116,7 +116,7 @@ a & \equiv & \sum_{j=1}^k a_j M_j N_j & \pmod{m_i} \\
   & \equiv & a_i                      & \pmod{m_i}
 \end{array}$$
 
-### Implementation
+### Cài đặt { #implementation }
 
 ```{.cpp file=chinese_remainder_theorem}
 struct Congruence {
@@ -140,27 +140,27 @@ long long chinese_remainder_theorem(vector<Congruence> const& congruences) {
 }
 ```
 
-## Solution for not coprime moduli
+## Lời giải khi các modulo không nguyên tố cùng nhau { #solution-for-not-coprime-moduli }
 
-As mentioned, the algorithm above only works for coprime moduli $m_1, m_2, \dots m_k$.
+Như đã nêu, thuật toán trên chỉ hoạt động với các modulo nguyên tố cùng nhau $m_1, m_2, \dots m_k$.
 
-In the not coprime case, a system of congruences has exactly one solution modulo $\text{lcm}(m_1, m_2, \dots, m_k)$, or has no solution at all.
+Trong trường hợp không nguyên tố cùng nhau, hệ đồng dư có đúng một nghiệm theo modulo $\text{lcm}(m_1, m_2, \dots, m_k)$, hoặc vô nghiệm hoàn toàn.
 
-E.g. in the following system, the first congruence implies that the solution is odd, and the second congruence implies that the solution is even.
-It's not possible that a number is both odd and even, therefore there is clearly no solution.
+Ví dụ trong hệ dưới đây, đồng dư thứ nhất suy ra nghiệm là số lẻ, còn đồng dư thứ hai suy ra nghiệm là số chẵn.
+Một số không thể vừa lẻ vừa chẵn, nên hệ rõ ràng vô nghiệm.
 
 $$\left\{\begin{align}
     a & \equiv 1 \pmod{4} \\
     a & \equiv 2 \pmod{6}
 \end{align}\right.$$
 
-It is pretty simple to determine if a system has a solution.
-And if it has one, we can use the original algorithm to solve a slightly modified system of congruences.
+Khá đơn giản để xác định một hệ có nghiệm hay không.
+Và nếu có nghiệm, ta có thể dùng thuật toán gốc để giải một hệ đồng dư đã chỉnh sửa đôi chút.
 
-A single congruence $a \equiv a_i \pmod{m_i}$ is equivalent to the system of congruences $a \equiv a_i \pmod{p_j^{n_j}}$ where $p_1^{n_1} p_2^{n_2}\cdots p_k^{n_k}$ is the prime factorization of $m_i$.
+Một đồng dư đơn lẻ $a \equiv a_i \pmod{m_i}$ tương đương với hệ đồng dư $a \equiv a_i \pmod{p_j^{n_j}}$, trong đó $p_1^{n_1} p_2^{n_2}\cdots p_k^{n_k}$ là phân tích thừa số nguyên tố của $m_i$.
 
-With this fact, we can modify the system of congruences into a system, that only has prime powers as moduli.
-E.g. the above system of congruences is equivalent to:
+Nhờ tính chất này, ta có thể biến đổi hệ đồng dư thành một hệ chỉ có các lũy thừa nguyên tố làm modulo.
+Chẳng hạn, hệ đồng dư trên tương đương với:
 
 $$\left\{\begin{array}{ll}
     a \equiv 1          & \pmod{4} \\
@@ -168,26 +168,26 @@ $$\left\{\begin{array}{ll}
     a \equiv 2          & \pmod{3}
 \end{array}\right.$$
 
-Because originally some moduli had common factors, we will get some congruences moduli based on the same prime, however possibly with different prime powers.
+Do ban đầu một số modulo có ước chung, ta sẽ nhận được vài đồng dư theo cùng một số nguyên tố, nhưng có thể với các lũy thừa khác nhau.
 
-You can observe, that the congruence with the highest prime power modulus will be the strongest congruence of all congruences based on the same prime number.
-Either it will give a contradiction with some other congruence, or it will imply already all other congruences.
+Có thể nhận thấy rằng đồng dư có modulo là lũy thừa nguyên tố lớn nhất sẽ là đồng dư mạnh nhất trong tất cả các đồng dư cùng cơ số nguyên tố đó.
+Hoặc nó sẽ mâu thuẫn với một đồng dư nào đó khác, hoặc nó sẽ kéo theo luôn mọi đồng dư còn lại.
 
-In our case, the first congruence $a \equiv 1 \pmod{4}$ implies $a \equiv 1 \pmod{2}$, and therefore contradicts the second congruence $a \equiv 0 \pmod{2}$.
-Therefore this system of congruences has no solution.
+Trong ví dụ của ta, đồng dư đầu tiên $a \equiv 1 \pmod{4}$ suy ra $a \equiv 1 \pmod{2}$, do đó mâu thuẫn với đồng dư thứ hai $a \equiv 0 \pmod{2}$.
+Vì vậy hệ đồng dư này vô nghiệm.
 
-If there are no contradictions, then the system of equation has a solution.
-We can ignore all congruences except the ones with the highest prime power moduli.
-These moduli are now coprime, and therefore we can solve this one with the algorithm discussed in the sections above.
+Nếu không có mâu thuẫn nào, thì hệ phương trình có nghiệm.
+Ta có thể bỏ qua tất cả các đồng dư trừ những đồng dư có modulo là lũy thừa nguyên tố cao nhất.
+Các modulo này lúc này đã nguyên tố cùng nhau từng đôi, nên ta có thể giải hệ bằng thuật toán đã bàn ở các mục trước.
 
-E.g. the following system has a solution modulo $\text{lcm}(10, 12) = 60$.
+Ví dụ, hệ dưới đây có nghiệm theo modulo $\text{lcm}(10, 12) = 60$.
 
 $$\left\{\begin{align}
     a & \equiv 3 \pmod{10} \\
     a & \equiv 5 \pmod{12}
 \end{align}\right.$$
 
-The system of congruence is equivalent to the system of congruences:
+Hệ đồng dư này tương đương với hệ đồng dư:
 
 $$\left\{\begin{align}
     a & \equiv 3 \equiv 1 \pmod{2} \\
@@ -196,8 +196,8 @@ $$\left\{\begin{align}
     a & \equiv 5 \equiv 2 \pmod{3}
 \end{align}\right.$$
 
-The only congruence with same prime modulo are $a \equiv 1 \pmod{4}$ and $a \equiv 1 \pmod{2}$.
-The first one already implies the second one, so we can ignore the second one, and solve the following system with coprime moduli instead:
+Cặp đồng dư duy nhất có cùng cơ số nguyên tố là $a \equiv 1 \pmod{4}$ và $a \equiv 1 \pmod{2}$.
+Đồng dư thứ nhất đã suy ra đồng dư thứ hai, nên ta có thể bỏ qua đồng dư thứ hai và giải hệ sau với các modulo nguyên tố cùng nhau:
 
 $$\left\{\begin{align}
     a & \equiv 3 \equiv 3 \pmod{5} \\
@@ -205,25 +205,25 @@ $$\left\{\begin{align}
     a & \equiv 5 \equiv 2 \pmod{3}
 \end{align}\right.$$
 
-It has the solution $53 \pmod{60}$, and indeed $53 \bmod{10} = 3$ and $53 \bmod{12} = 5$.
+Hệ này có nghiệm $53 \pmod{60}$, và thật vậy $53 \bmod{10} = 3$ và $53 \bmod{12} = 5$.
 
-## Garner's Algorithm
+## Thuật toán Garner { #garners-algorithm }
 
-Another consequence of the CRT is that we can represent big numbers using an array of small integers.
+Một hệ quả khác của CRT là ta có thể biểu diễn các số lớn bằng một mảng các số nguyên nhỏ.
 
-Instead of doing a lot of computations with very large numbers numbers, which might be expensive (think of doing divisions with 1000-digit numbers), you can pick a couple of coprime moduli and represent the large number as a system of congruences, and perform all operations on the system of equations.
-Any number $a$ less than $m_1 m_2 \cdots m_k$ can be represented as an array $a_1, \ldots, a_k$, where $a \equiv a_i \pmod{m_i}$.
+Thay vì thực hiện nhiều phép tính với những con số rất lớn, vốn có thể tốn kém (hãy nghĩ đến việc chia hai số có 1000 chữ số), bạn có thể chọn một vài modulo nguyên tố cùng nhau, biểu diễn số lớn thành một hệ đồng dư, và thực hiện mọi phép toán trên hệ phương trình đó.
+Bất kỳ số $a$ nào nhỏ hơn $m_1 m_2 \cdots m_k$ đều có thể biểu diễn thành mảng $a_1, \ldots, a_k$, trong đó $a \equiv a_i \pmod{m_i}$.
 
-By using the above algorithm, you can again reconstruct the large number whenever you need it.
+Bằng cách dùng thuật toán trên, bạn có thể khôi phục lại số lớn bất cứ khi nào cần.
 
-Alternatively you can represent the number in the **mixed radix** representation:
+Ngoài ra, bạn có thể biểu diễn số trong **hệ cơ số hỗn hợp** (mixed radix):
 
-$$a = x_1 + x_2 m_1 + x_3 m_1 m_2 + \ldots + x_k m_1 \cdots m_{k-1} \text{ with }x_i \in [0, m_i)$$
+$$a = x_1 + x_2 m_1 + x_3 m_1 m_2 + \ldots + x_k m_1 \cdots m_{k-1} \text{ với }x_i \in [0, m_i)$$
 
-Garner's algorithm, which is discussed in the dedicated article [Garner's algorithm](garners-algorithm.md), computes the coefficients $x_i$.
-And with those coefficients you can restore the full number.
+Thuật toán Garner, được bàn trong bài viết riêng [Thuật toán Garner](garners-algorithm.md), giúp tính các hệ số $x_i$.
+Và với các hệ số đó, bạn có thể khôi phục lại toàn bộ số ban đầu.
 
-## Practice Problems:
+## Bài tập luyện tập: { #practice-problems }
 
 * [Google Code Jam - Golf Gophers](https://github.com/google/coding-competitions-archive/blob/main/codejam/2019/round_1a/golf_gophers/statement.pdf)
 * [Hackerrank - Number of sequences](https://www.hackerrank.com/contests/w22/challenges/number-of-sequences)
