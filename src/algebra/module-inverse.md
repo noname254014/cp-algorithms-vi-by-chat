@@ -4,40 +4,40 @@ tags:
 e_maxx_link: reverse_element
 ---
 
-# Modular Multiplicative Inverse
+# Nghịch đảo modulo { #modular-multiplicative-inverse }
 
-## Definition
+## Định nghĩa { #definition }
 
-A [modular multiplicative inverse](http://en.wikipedia.org/wiki/Modular_multiplicative_inverse) of an integer $a$ is an integer $x$ such that $a \cdot x$ is congruent to $1$ modular some modulus $m$.
-To write it in a formal way: we want to find an integer $x$ so that 
+[Nghịch đảo modulo](http://en.wikipedia.org/wiki/Modular_multiplicative_inverse) (modular multiplicative inverse) của một số nguyên $a$ là một số nguyên $x$ sao cho $a \cdot x$ đồng dư với $1$ theo một modulo $m$ nào đó.
+Viết một cách hình thức: ta muốn tìm số nguyên $x$ sao cho
 
 $$a \cdot x \equiv 1 \mod m.$$
 
-We will also denote $x$ simply with $a^{-1}$.
+Ta cũng sẽ ký hiệu ngắn gọn $x$ là $a^{-1}$.
 
-We should note that the modular inverse does not always exist. For example, let $m = 4$, $a = 2$. 
-By checking all possible values modulo $m$, it should become clear that we cannot find $a^{-1}$ satisfying the above equation. 
-It can be proven that the modular inverse exists if and only if $a$ and $m$ are relatively prime (i.e. $\gcd(a, m) = 1$).
+Cần lưu ý rằng nghịch đảo modulo không phải lúc nào cũng tồn tại. Ví dụ, lấy $m = 4$, $a = 2$.
+Bằng cách kiểm tra mọi giá trị có thể theo modulo $m$, rõ ràng ta không thể tìm được $a^{-1}$ thỏa mãn đẳng thức trên.
+Có thể chứng minh rằng nghịch đảo modulo tồn tại khi và chỉ khi $a$ và $m$ nguyên tố cùng nhau (tức là $\gcd(a, m) = 1$).
 
-In this article, we present two methods for finding the modular inverse in case it exists, and one method for finding the modular inverse for all numbers in linear time.
+Trong bài viết này, ta trình bày hai phương pháp tìm nghịch đảo modulo khi nó tồn tại, và một phương pháp tìm nghịch đảo modulo cho tất cả các số trong thời gian tuyến tính.
 
-## Finding the Modular Inverse using Extended Euclidean algorithm
+## Tìm nghịch đảo modulo bằng thuật toán Euclid mở rộng { #finding-the-modular-inverse-using-extended-euclidean-algorithm }
 
-Consider the following equation (with unknown $x$ and $y$):
+Xét phương trình sau (với ẩn $x$ và $y$):
 
 $$a \cdot x + m \cdot y = 1$$
 
-This is a [Linear Diophantine equation in two variables](linear-diophantine-equation.md).
-As shown in the linked article, when $\gcd(a, m) = 1$, the equation has a solution which can be found using the [extended Euclidean algorithm](extended-euclid-algorithm.md).
-Note that $\gcd(a, m) = 1$ is also the condition for the modular inverse to exist.
+Đây là một [phương trình Diophantine tuyến tính hai ẩn](linear-diophantine-equation.md).
+Như đã trình bày trong bài viết liên kết, khi $\gcd(a, m) = 1$, phương trình có nghiệm và có thể tìm bằng [thuật toán Euclid mở rộng](extended-euclid-algorithm.md).
+Lưu ý rằng $\gcd(a, m) = 1$ cũng chính là điều kiện để nghịch đảo modulo tồn tại.
 
-Now, if we take modulo $m$ of both sides, we can get rid of $m \cdot y$, and the equation becomes:
+Bây giờ, nếu lấy modulo $m$ cả hai vế, ta có thể loại bỏ $m \cdot y$, và phương trình trở thành:
 
 $$a \cdot x \equiv 1 \mod m$$
 
-Thus, the modular inverse of $a$ is $x$.
+Như vậy, nghịch đảo modulo của $a$ là $x$.
 
-The implementation is as follows:
+Cài đặt như sau:
 
 ```cpp
 int x, y;
@@ -51,40 +51,40 @@ else {
 }
 ```
 
-Notice that the way we modify `x`.
-The resulting `x` from the extended Euclidean algorithm may be negative, so `x % m` might also be negative, and we first have to add `m` to make it positive.
+Hãy lưu ý cách ta chỉnh lại `x`.
+Giá trị `x` trả về từ thuật toán Euclid mở rộng có thể âm, nên `x % m` cũng có thể âm, và ta phải cộng thêm `m` trước rồi mới lấy modulo để đảm bảo kết quả dương.
 
 <div id="fermat-euler"></div>
-## Finding the Modular Inverse using Binary Exponentiation
+## Tìm nghịch đảo modulo bằng lũy thừa nhị phân { #finding-the-modular-inverse-using-binary-exponentiation }
 
-Another method for finding modular inverse is to use Euler's theorem, which states that the following congruence is true if $a$ and $m$ are relatively prime:
+Một phương pháp khác để tìm nghịch đảo modulo là dùng định lý Euler, phát biểu rằng đồng dư sau đúng nếu $a$ và $m$ nguyên tố cùng nhau:
 
 $$a^{\phi (m)} \equiv 1 \mod m$$
 
-$\phi$ is [Euler's Totient function](phi-function.md).
-Again, note that $a$ and $m$ being relative prime was also the condition for the modular inverse to exist.
+$\phi$ là [hàm phi Euler](phi-function.md).
+Một lần nữa, lưu ý rằng việc $a$ và $m$ nguyên tố cùng nhau cũng chính là điều kiện để nghịch đảo modulo tồn tại.
 
-If $m$ is a prime number, this simplifies to [Fermat's little theorem](http://en.wikipedia.org/wiki/Fermat's_little_theorem):
+Nếu $m$ là số nguyên tố, đẳng thức này rút gọn thành [định lý nhỏ Fermat](http://en.wikipedia.org/wiki/Fermat's_little_theorem):
 
 $$a^{m - 1} \equiv 1 \mod m$$
 
-Multiply both sides of the above equations by $a^{-1}$, and we get:
+Nhân cả hai vế của các đẳng thức trên với $a^{-1}$, ta thu được:
 
-* For an arbitrary (but coprime) modulus $m$: $a ^ {\phi (m) - 1} \equiv a ^{-1} \mod m$
-* For a prime modulus $m$: $a ^ {m - 2} \equiv a ^ {-1} \mod m$
+* Với modulo $m$ tùy ý (nhưng nguyên tố cùng nhau với $a$): $a ^ {\phi (m) - 1} \equiv a ^{-1} \mod m$
+* Với modulo $m$ nguyên tố: $a ^ {m - 2} \equiv a ^ {-1} \mod m$
 
-From these results, we can easily find the modular inverse using the [binary exponentiation algorithm](binary-exp.md), which works in $O(\log m)$ time.
+Từ các kết quả này, ta có thể dễ dàng tìm nghịch đảo modulo bằng [thuật toán lũy thừa nhị phân](binary-exp.md) với thời gian $O(\log m)$.
 
-Even though this method is easier to understand than the method described in previous paragraph, in the case when $m$ is not a prime number, we need to calculate Euler phi function, which involves factorization of $m$, which might be very hard. If the prime factorization of $m$ is known, then the complexity of this method is $O(\log m)$.
+Dù phương pháp này dễ hiểu hơn phương pháp ở mục trước, trong trường hợp $m$ không phải số nguyên tố, ta cần tính hàm phi Euler — việc đòi hỏi phân tích thừa số nguyên tố của $m$, có thể rất khó. Nếu đã biết phân tích thừa số nguyên tố của $m$, độ phức tạp của phương pháp này là $O(\log m)$.
 
 <div id="finding-the-modular-inverse-using-euclidean-division"></div>
-## Finding the modular inverse for prime moduli using Euclidean Division
+## Tìm nghịch đảo modulo với modulo nguyên tố bằng phép chia Euclid { #finding-the-modular-inverse-for-prime-moduli-using-euclidean-division }
 
-Given a prime modulus $m > a$ (or we can apply modulo to make it smaller in 1 step), according to [Euclidean Division](https://en.wikipedia.org/wiki/Euclidean_division)
+Cho modulo nguyên tố $m > a$ (hoặc ta có thể lấy modulo để làm $a$ nhỏ hơn trong 1 bước), theo [phép chia Euclid](https://en.wikipedia.org/wiki/Euclidean_division)
 
 $$m = k \cdot a + r$$
 
-where $k = \left\lfloor \frac{m}{a} \right\rfloor$ and $r = m \bmod a$, then
+trong đó $k = \left\lfloor \frac{m}{a} \right\rfloor$ và $r = m \bmod a$, khi đó
 
 $$
 \begin{align*}
@@ -95,11 +95,9 @@ $$
 \end{align*}
 $$
 
-Note that this reasoning does not hold if $m$ is not prime, since the existence of $a^{-1}$ does not imply the existence of $r^{-1}$
-in the general case. To see this, lets try to calculate $5^{-1}$ modulo $12$ with the above formula. We would like to arrive at $5$,
-since $5 \cdot 5 \equiv 1 \bmod 12$. However, $12 = 2 \cdot 5 + 2$, and we have $k=2$ and $r=2$, with $2$ being not invertible modulo $12$.
+Lưu ý rằng lập luận này không đúng nếu $m$ không phải số nguyên tố, vì việc $a^{-1}$ tồn tại không kéo theo $r^{-1}$ tồn tại trong trường hợp tổng quát. Để thấy rõ điều này, hãy thử tính $5^{-1}$ modulo $12$ bằng công thức trên. Ta mong muốn nhận được $5$, vì $5 \cdot 5 \equiv 1 \bmod 12$. Tuy nhiên, $12 = 2 \cdot 5 + 2$, cho ta $k=2$ và $r=2$, trong khi $2$ không khả nghịch theo modulo $12$.
 
-If the modulus is prime however, all $a$ with $0 < a < m$ are invertible modulo $m$, and we can have the following recursive function (in C++) for computing the modular inverse for number $a$ with respect to $m$
+Tuy nhiên, nếu modulo là số nguyên tố, mọi $a$ thỏa mãn $0 < a < m$ đều khả nghịch theo modulo $m$, và ta có thể viết hàm đệ quy sau (bằng C++) để tính nghịch đảo modulo của $a$ theo modulo $m$
 
 ```{.cpp file=modular_inverse_euclidean_division}
 int inv(int a) {
@@ -107,12 +105,12 @@ int inv(int a) {
 }
 ```
 
-The exact time complexity of the this recursion is not known. It's is somewhere between $O(\frac{\log m}{\log\log m})$ and $O(m^{\frac{1}{3} - \frac{2}{177} + \epsilon})$.
-See [On the length of Pierce expansions](https://arxiv.org/abs/2211.08374).
-In practice this implementation is fast, e.g. for the modulus $10^9 + 7$ it will always finish in less than 50 iterations.
+Độ phức tạp thời gian chính xác của phép đệ quy này vẫn chưa được biết. Nó nằm đâu đó giữa $O(\frac{\log m}{\log\log m})$ và $O(m^{\frac{1}{3} - \frac{2}{177} + \epsilon})$.
+Xem [On the length of Pierce expansions](https://arxiv.org/abs/2211.08374).
+Trong thực tế cách cài đặt này chạy nhanh, chẳng hạn với modulo $10^9 + 7$ nó luôn kết thúc trong chưa đến 50 lần gọi.
 
 <div id="mod-inv-all-num"></div>
-Applying this formula, we can also precompute the modular inverse for every number in the range $[1, m-1]$ in $O(m)$.
+Áp dụng công thức này, ta cũng có thể tiền xử lý nghịch đảo modulo cho mọi số trong đoạn $[1, m-1]$ trong thời gian $O(m)$.
 
 ```{.cpp file=modular_inverse_euclidean_division_all}
 inv[1] = 1;
@@ -120,10 +118,10 @@ for(int a = 2; a < m; ++a)
     inv[a] = m - (long long)(m/a) * inv[m%a] % m;
 ```
 
-## Finding the modular inverse for array of numbers modulo $m$
+## Tìm nghịch đảo modulo cho một mảng các số modulo $m$ { #finding-the-modular-inverse-for-array-of-numbers-modulo-m }
 
-Suppose we are given an array and we want to find modular inverse for all numbers in it (all of them are invertible).
-Instead of computing the inverse for every number, we can expand the fraction by the prefix product (excluding itself) and suffix product (excluding itself), and end up only computing a single inverse instead.
+Giả sử ta được cho một mảng và muốn tìm nghịch đảo modulo cho tất cả các số trong mảng (mọi số đều khả nghịch).
+Thay vì tính nghịch đảo cho từng số, ta có thể nhân cả tử và mẫu của phân số với tích tiền tố (không tính chính nó) và tích hậu tố (không tính chính nó), để cuối cùng chỉ cần tính đúng một nghịch đảo duy nhất.
 
 $$
 \begin{align}
@@ -132,8 +130,8 @@ x_i^{-1} &= \frac{1}{x_i} = \frac{\overbrace{x_1 \cdot x_2 \cdots x_{i-1}}^{\tex
 \end{align}
 $$
 
-In the code we can just make a prefix product array (exclude itself, start from the identity element), compute the modular inverse for the product of all numbers and then multiply it by the prefix product and suffix product (exclude itself).
-The suffix product is computed by iterating from the back to the front.
+Trong mã nguồn, ta chỉ cần tạo một mảng tích tiền tố (không tính chính nó, bắt đầu từ phần tử đơn vị), tính nghịch đảo modulo cho tích tất cả các số, rồi nhân nó với tích tiền tố và tích hậu tố (không tính chính nó).
+Tích hậu tố được tính bằng cách duyệt ngược từ cuối về đầu.
 
 ```cpp
 std::vector<int> invs(const std::vector<int> &a, int m) {
@@ -156,7 +154,7 @@ std::vector<int> invs(const std::vector<int> &a, int m) {
 }
 ```
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
 * [UVa 11904 - One Unit Machine](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3055)
 * [Hackerrank - Longest Increasing Subsequence Arrays](https://www.hackerrank.com/contests/world-codesprint-5/challenges/longest-increasing-subsequence-arrays)
