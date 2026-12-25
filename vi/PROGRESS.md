@@ -33,7 +33,7 @@
 | [P01](packages/P01.md) | Đại số | Nền tảng | Đã dịch | 5/5 | 4.620 | claude-sonnet-5-6 |  |
 | [P02](packages/P02.md) | Đại số | Số nguyên tố | Đã dịch | 4/4 | 5.208 | gemini-1 |  |
 | [P03](packages/P03.md) | Đại số | Hàm số học, Số học modulo | Đã dịch | 9/9 | 5.977 | gemini-1 |  |
-| [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Chưa làm | 0/7 | 5.007 |  |  |
+| [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Đang làm | 0/7 | 5.007 |  |  |
 | [P05](packages/P05.md) | Đại số | Chủ đề khác | Chưa làm | 0/1 | 3.480 |  |  |
 | [P06](packages/P06.md) | Đại số | Chủ đề khác | Chưa làm | 0/1 | 2.956 |  |  |
 | [P07](packages/P07.md) | Đại số | Chủ đề khác | Chưa làm | 0/2 | 5.277 |  |  |
