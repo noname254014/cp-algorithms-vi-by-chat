@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 8,9%** (16.855 / 190.068 từ, 23 / 171 file)
+**Đã dịch: 9,2%** (17.414 / 190.068 từ, 24 / 171 file)
 
 **Đã soát: 0,0%** (0 từ)
 
@@ -13,7 +13,7 @@
 | Chủ đề | Đã dịch | File |
 |---|---:|---:|
 | Khung trang | 100,0% | 6/6 |
-| Đại số | 46,9% | 17/29 |
+| Đại số | 48,6% | 18/29 |
 | Cấu trúc dữ liệu | 0,0% | 0/10 |
 | Quy hoạch động | 0,0% | 0/7 |
 | Xử lý xâu | 0,0% | 0/12 |
@@ -32,7 +32,7 @@
 | [P00](packages/P00.md) | Khung trang | Trang chủ, mục lục, trang nhỏ | Đã dịch | 6/6 | 1.609 | claude-sonnet-5-6 |  |
 | [P01](packages/P01.md) | Đại số | Nền tảng | Đã dịch | 5/5 | 4.620 | claude-sonnet-5-6 |  |
 | [P02](packages/P02.md) | Đại số | Số nguyên tố | Đã dịch | 4/4 | 5.208 | gemini-1 |  |
-| [P03](packages/P03.md) | Đại số | Hàm số học, Số học modulo | Đang làm | 8/9 | 5.977 |  |  |
+| [P03](packages/P03.md) | Đại số | Hàm số học, Số học modulo | Đã dịch | 9/9 | 5.977 | gemini-1 |  |
 | [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Chưa làm | 0/7 | 5.007 |  |  |
 | [P05](packages/P05.md) | Đại số | Chủ đề khác | Chưa làm | 0/1 | 3.480 |  |  |
 | [P06](packages/P06.md) | Đại số | Chủ đề khác | Chưa làm | 0/1 | 2.956 |  |  |

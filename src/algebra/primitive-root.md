@@ -4,63 +4,67 @@ tags:
 e_maxx_link: primitive_root
 ---
 
-# Primitive Root
+# Căn nguyên thủy { #primitive-root }
 
-## Definition
+## Định nghĩa { #definition }
 
-In modular arithmetic, a number $g$ is called a `primitive root modulo n` if every number coprime to $n$ is congruent to a power of $g$ modulo $n$. Mathematically, $g$ is a `primitive root modulo n` if and only if for any integer $a$ such that $\gcd(a, n) = 1$, there exists an integer $k$ such that:
+Trong số học modulo, một số $g$ được gọi là *căn nguyên thủy modulo n* (primitive root modulo n) nếu mọi số nguyên tố cùng nhau với $n$ đều đồng dư với một lũy thừa của $g$ theo modulo $n$. Về mặt toán học, $g$ là *căn nguyên thủy modulo n* khi và chỉ khi với mọi số nguyên $a$ thỏa mãn $\gcd(a, n) = 1$, tồn tại một số nguyên $k$ sao cho:
 
 $g^k \equiv a \pmod n$.
 
-$k$ is then called the `index` or `discrete logarithm` of $a$ to the base $g$ modulo $n$. $g$ is also called the `generator` of the multiplicative group of integers modulo $n$.
+Khi đó $k$ được gọi là *chỉ số* (index) hay *logarit rời rạc* (discrete logarithm) của $a$ cơ số $g$ modulo $n$. $g$ còn được gọi là *phần tử sinh* (generator) của nhóm nhân các số nguyên modulo $n$.
 
-In particular, for the case where $n$ is a prime, the powers of primitive root runs through all numbers from $1$ to $n-1$.
+Đặc biệt, trong trường hợp $n$ là số nguyên tố, các lũy thừa của căn nguyên thủy quét qua toàn bộ các số từ $1$ đến $n-1$.
 
-## Existence
+## Điều kiện tồn tại { #existence }
 
-Primitive root modulo $n$ exists if and only if:
+Căn nguyên thủy modulo $n$ tồn tại khi và chỉ khi:
 
-* $n$ is 1, 2, 4, or
-* $n$ is power of an odd prime number $(n = p^k)$, or
-* $n$ is twice power of an odd prime number $(n = 2 \cdot p^k)$.
+* $n$ bằng 1, 2, 4, hoặc
+* $n$ là lũy thừa của một số nguyên tố lẻ $(n = p^k)$, hoặc
+* $n$ bằng hai lần lũy thừa của một số nguyên tố lẻ $(n = 2 \cdot p^k)$.
 
-This theorem was proved by Gauss in 1801.
+Định lý này được Gauss chứng minh năm 1801.
 
-## Relation with the Euler function
+## Mối liên hệ với hàm Euler { #relation-with-the-euler-function }
 
-Let $g$ be a primitive root modulo $n$. Then we can show that the smallest number $k$ for which $g^k \equiv 1 \pmod n$ is equal $\phi (n)$. Moreover, the reverse is also true, and this fact will be used in this article to find a primitive root.
+Giả sử $g$ là một căn nguyên thủy modulo $n$. Khi đó ta có thể chứng minh số nguyên dương $k$ nhỏ nhất thỏa mãn $g^k \equiv 1 \pmod n$ bằng $\phi (n)$. Hơn nữa, chiều ngược lại cũng đúng, và tính chất này sẽ được dùng trong bài viết để tìm một căn nguyên thủy.
 
-Furthermore, the number of primitive roots modulo $n$, if there are any, is equal to $\phi (\phi (n) )$.
+Ngoài ra, số lượng căn nguyên thủy modulo $n$, nếu có tồn tại, bằng $\phi (\phi (n) )$.
 
-## Algorithm for finding a primitive root
+## Thuật toán tìm căn nguyên thủy { #algorithm-for-finding-a-primitive-root }
 
-A naive algorithm is to consider all numbers in range $[1, n-1]$. And then check if each one is a primitive root, by calculating all its power to see if they are all different. This algorithm has complexity $O(g \cdot n)$, which would be too slow. In this section, we propose a faster algorithm using several well-known theorems.
+Thuật toán trực tiếp là xét tất cả các số trong đoạn $[1, n-1]$, rồi kiểm tra từng số có phải căn nguyên thủy hay không bằng cách tính mọi lũy thừa của nó xem chúng có đôi một khác nhau hết hay không. Thuật toán này có độ phức tạp $O(g \cdot n)$, quá chậm. Trong mục này, ta đề xuất một thuật toán nhanh hơn dựa trên một số định lý quen thuộc.
 
-From previous section, we know that if the smallest number $k$ for which $g^k \equiv 1 \pmod n$ is $\phi (n)$, then $g$ is a primitive root. Since for any number $a$ relative prime to $n$, we know from Euler's theorem that $a ^ { \phi (n) } \equiv 1 \pmod n$, then to check if $g$ is primitive root, it is enough to check that for all $d$ less than $\phi (n)$, $g^d \not \equiv 1 \pmod n$. However, this algorithm is still too slow.
+Từ mục trước, ta biết rằng nếu số $k$ nhỏ nhất sao cho $g^k \equiv 1 \pmod n$ là $\phi (n)$, thì $g$ là căn nguyên thủy. Vì với mọi số $a$ nguyên tố cùng nhau với $n$, định lý Euler cho ta $a ^ { \phi (n) } \equiv 1 \pmod n$, nên để kiểm tra $g$ có phải căn nguyên thủy hay không, ta chỉ cần kiểm tra với mọi $d$ nhỏ hơn $\phi (n)$ rằng $g^d \not \equiv 1 \pmod n$. Tuy nhiên, thuật toán này vẫn còn quá chậm.
 
-From Lagrange's theorem, we know that the index of 1 of any number modulo $n$ must be a divisor of $\phi (n)$. Thus, it is sufficient to verify for all proper divisor $d \mid \phi (n)$ that $g^d \not \equiv 1 \pmod n$. This is already a much faster algorithm, but we can still do better.
+Theo định lý Lagrange, ta biết bậc nhân (chỉ số của 1) của mọi số theo modulo $n$ phải là ước của $\phi (n)$. Do đó, chỉ cần kiểm tra với mọi ước thực sự $d \mid \phi (n)$ rằng $g^d \not \equiv 1 \pmod n$. Thuật toán này đã nhanh hơn nhiều, nhưng ta vẫn có thể làm tốt hơn nữa.
 
-Factorize $\phi (n) = p_1 ^ {a_1} \cdots p_s ^ {a_s}$. We prove that in the previous algorithm, it is sufficient to consider only the values of $d$ which have the form $\frac { \phi (n) } {p_j}$. Indeed, let $d$ be any proper divisor of $\phi (n)$. Then, obviously, there exists such $j$ that $d \mid \frac { \phi (n) } {p_j}$, i.e. $d \cdot k = \frac { \phi (n) } {p_j}$. However, if $g^d \equiv 1 \pmod n$, we would get:
+Phân tích thừa số nguyên tố $\phi (n) = p_1 ^ {a_1} \cdots p_s ^ {a_s}$. Ta chứng minh rằng trong thuật toán trước, chỉ cần xét các giá trị $d$ có dạng $\frac { \phi (n) } {p_j}$. Thật vậy, giả sử $d$ là một ước thực sự bất kỳ của $\phi (n)$. Khi đó hiển nhiên tồn tại $j$ sao cho $d \mid \frac { \phi (n) } {p_j}$, tức là $d \cdot k = \frac { \phi (n) } {p_j}$. Tuy nhiên, nếu $g^d \equiv 1 \pmod n$, ta sẽ có:
 
 $g ^ { \frac { \phi (n)} {p_j} } \equiv g ^ {d \cdot k} \equiv (g^d) ^k \equiv 1^k \equiv 1 \pmod n$.
 
-i.e. among the numbers of the form $\frac {\phi (n)} {p_i}$, there would be at least one such that the conditions were not met.
+nghĩa là trong số các giá trị dạng $\frac {\phi (n)} {p_i}$, sẽ có ít nhất một giá trị không thỏa mãn điều kiện.
 
-Now we have a complete algorithm for finding the primitive root:
+Bây giờ ta có một thuật toán hoàn chỉnh để tìm căn nguyên thủy:
 
-* First, find $\phi (n)$ and factorize it.
-* Then iterate through all numbers $g \in [1, n]$, and for each number, to check if it is primitive root, we do the following:
+* Trước tiên, tính $\phi (n)$ và phân tích nó ra thừa số nguyên tố.
+* Sau đó duyệt qua tất cả các số $g \in [1, n]$, và với mỗi số, để kiểm tra xem nó có phải căn nguyên thủy hay không, ta làm như sau:
 
-    * Calculate all $g ^ { \frac {\phi (n)} {p_i}} \pmod n$.
-    * If all the calculated values are different from $1$, then $g$ is a primitive root.
+    * Tính tất cả các giá trị $g ^ { \frac {\phi (n)} {p_i}} \pmod n$.
+    * Nếu tất cả các giá trị tính được đều khác $1$, thì $g$ là một căn nguyên thủy.
 
-    Running time of this algorithm is $O(Ans \cdot \log \phi (n) \cdot \log n)$ (assume that $\phi (n)$ has $\log \phi (n)$ divisors).
+    Thời gian chạy của thuật toán là $O(Ans \cdot \log \phi (n) \cdot \log n)$ (giả sử $\phi (n)$ có $\log \phi (n)$ ước).
 
-Shoup (1990, 1992) proved, assuming the [generalized Riemann hypothesis](http://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis), that $g$ is $O(\log^6 p)$.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Khi $n$ không phải số nguyên tố, cần kiểm tra thêm điều kiện $\gcd(g, n) = 1$ (đồng thời giả sử $n$ thuộc các dạng tồn tại căn nguyên thủy ở mục trên). Nếu bỏ qua điều kiện $\gcd(g, n) = 1$, chẳng hạn với $n = 6$ ($\phi(6) = 2$), số $g = 2$ vẫn cho $2^{\phi(6)/2} \equiv 2 \not\equiv 1 \pmod 6$ dù $2$ không nguyên tố cùng nhau với $6$ và không phải căn nguyên thủy modulo $6$.
+<!-- /vi:them -->
 
-## Implementation
+Shoup (1990, 1992) đã chứng minh rằng, dưới [giả thuyết Riemann mở rộng](http://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis), $g$ có bậc $O(\log^6 p)$.
 
-The following code assumes that the modulo `p` is a prime number. To make it works for any value of `p`, we must add calculation of $\phi (p)$. 
+## Cài đặt { #implementation }
+
+Đoạn mã sau giả sử modulo `p` là một số nguyên tố. Để nó hoạt động với giá trị `p` bất kỳ, ta phải bổ sung bước tính $\phi (p)$.
 
 ```cpp
 int powmod (int a, int b, int p) {
