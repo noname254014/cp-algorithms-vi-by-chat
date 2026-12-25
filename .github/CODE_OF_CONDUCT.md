@@ -1,3 +1,3 @@
-# Code of conduct
+# Quy tắc ứng xử
 
-We endorse and follow the code of conduct of the International Olympiad of Informatics, available at the [IOI website](https://ioinformatics.org/page/code-of-conduct).
+Chúng tôi ủng hộ và tuân theo quy tắc ứng xử của Olympic Tin học Quốc tế (IOI), được đăng trên [trang web của IOI](https://ioinformatics.org/page/code-of-conduct).

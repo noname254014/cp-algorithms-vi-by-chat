@@ -1,4 +1,8 @@
-# Algorithms for Competitive Programming
+# Thuật toán cho Lập trình Thi đấu
+
+<!-- vi:them -->
+> **Bản dịch tiếng Việt không chính thức** của [cp-algorithms](https://cp-algorithms.com/), do AI dịch. Nội dung gốc thuộc về các tác giả cp-algorithms, theo giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), và bản dịch dùng cùng giấy phép. Phần đã dịch và đã soát: [vi/PROGRESS.md](https://github.com/noname254014/cp-algorithms-vi-by-chat/blob/main/vi/PROGRESS.md). Trang chưa dịch vẫn là tiếng Anh.
+<!-- /vi:them -->
 
 [![Contributors](https://img.shields.io/github/contributors/cp-algorithms/cp-algorithms.svg)](https://github.com/cp-algorithms/cp-algorithms/graphs/contributors)
 [![Pull Requests](https://img.shields.io/github/issues-pr/cp-algorithms/cp-algorithms.svg)](https://github.com/cp-algorithms/cp-algorithms/pulls)
@@ -6,60 +10,60 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/cp-algorithms/cp-algorithms/test.yml)](https://github.com/cp-algorithms/cp-algorithms/actions?query=branch%3Amain+workflow%3Atest)
 [![Translation Progress](https://img.shields.io/badge/translation_progress-89.0%25-yellowgreen.svg)](https://github.com/cp-algorithms/cp-algorithms/wiki/Translation-Progress)
 
-This project translates [e-maxx.ru/algo](https://e-maxx.ru/algo) into English.
-It describes algorithms and data structures that are popular in competitive programming.
-We also extend the translated articles and add new ones.
+Dự án này dịch [e-maxx.ru/algo](https://e-maxx.ru/algo) sang tiếng Anh.
+Nội dung mô tả các thuật toán và cấu trúc dữ liệu phổ biến trong lập trình thi đấu.
+Chúng tôi cũng mở rộng các bài đã dịch và bổ sung bài mới.
 
-We're an ad-free, volunteer-run website that's free for everyone. Users can contribute articles or help sponsor bounties on articles for greater algorithmic coverage. Your help is greatly appreciated.
+Chúng tôi là một trang web không quảng cáo, do tình nguyện viên vận hành và miễn phí cho mọi người. Người dùng có thể đóng góp bài viết hoặc tài trợ tiền thưởng cho các bài viết để trang bao quát được nhiều thuật toán hơn. Chúng tôi rất trân trọng sự giúp đỡ của bạn.
 
-Compiled pages are published at [https://cp-algorithms.com/](https://cp-algorithms.com/).
+Các trang đã biên dịch được đăng tại [https://cp-algorithms.com/](https://cp-algorithms.com/).
 
-## Become a Contributor
+## Trở thành người đóng góp
 
-- [How to Contribute](https://cp-algorithms.com/contrib.html)
-- [Code of Conduct](https://cp-algorithms.com/code_of_conduct.html)
-- [Article Preview](https://cp-algorithms.com/preview.html)
+- [Cách đóng góp](https://cp-algorithms.com/contrib.html)
+- [Quy tắc ứng xử](https://cp-algorithms.com/code_of_conduct.html)
+- [Xem trước bài viết](https://cp-algorithms.com/preview.html)
 
-## Sponsor Us
+## Tài trợ cho chúng tôi
 
-- [Become a Financial Supporter](https://github.com/sponsors/cp-algorithms)
+- [Trở thành nhà tài trợ](https://github.com/sponsors/cp-algorithms)
 
-## Changelog
+## Nhật ký thay đổi
 
-- December, 2026: [Article Preview](https://cp-algorithms.com/preview.html) now renders Markdown in your browser as you type. You can scroll the source and preview together and save the preview as a PDF.
-- August, 2025: Overhaul of CP-Algorithms [donation system](https://github.com/sponsors/cp-algorithms). Please consider supporting us, so that we can grow!
-- August, 2025: Launched a [Discord server](https://discord.gg/HZ5AecN3KX)!
-- October, 2024: Welcome new maintainers: [jxu](https://github.com/jxu), [mhayter](https://github.com/mhayter) and [kostero](https://github.com/kostero)!
-- October, 15, 2024: GitHub pages based mirror is now served at [https://gh.cp-algorithms.com/](https://gh.cp-algorithms.com/), and an auxiliary competitive programming library is available at [https://lib.cp-algorithms.com/](https://lib.cp-algorithms.com/).
-- July 16, 2024: Major overhaul of the [Finding strongly connected components / Building condensation graph](https://cp-algorithms.com/graph/strongly-connected-components.html) article.
-- June 26, 2023: Added automatic RSS feeds for [new articles](https://cp-algorithms.com/feed_rss_created.xml) and [updates in articles](https://cp-algorithms.com/feed_rss_updated.xml).
-- December 20, 2022: The repository name and the owning organizations were renamed! Now the repo is located at [https://github.com/cp-algorithms/cp-algorithms](https://github.com/cp-algorithms/cp-algorithms). It is recommended to update the upstream link in your local repositories, if you have any.
-- October 31, 2022: It is now possible to select and copy $\LaTeX$ source code of formulas within the articles.
-- June 8, 2022: Tags are enabled. Each article is now tagged as translated or original. All tags are listed in the [tag index](https://cp-algorithms.com/tags.html). For translated articles, clicking on `From: X` tag would lead to the original article.
-- June 7, 2022: Date of last commit and author list with contribution percentage is tracked for each page.
-- June 5, 2022: Enabled content tabs and sidebar navigation. The navigation is moved to a [separate page](https://cp-algorithms.com/navigation.html) and its structure should be adjusted in [navigation.md](https://github.com/cp-algorithms/cp-algorithms/blob/main/src/navigation.md) whenever a new article is created or an old one is moved.
-- January 16, 2022: Switched to the [MkDocs](https://www.mkdocs.org/) site generator with the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme, which give the website a more modern look, brings a couple of new features (dark mode, better search, ...), makes the website more stable (in terms of rendering math formulas), and makes it easier to contribute.
+- Tháng 12/2026: [Xem trước bài viết](https://cp-algorithms.com/preview.html) nay hiển thị Markdown ngay trên trình duyệt trong lúc bạn gõ. Bạn có thể cuộn phần nguồn và phần xem trước cùng lúc, và lưu bản xem trước thành PDF.
+- Tháng 8/2025: Đại tu [hệ thống quyên góp](https://github.com/sponsors/cp-algorithms) của CP-Algorithms. Hãy cân nhắc ủng hộ để chúng tôi có thể phát triển!
+- Tháng 8/2025: Mở [máy chủ Discord](https://discord.gg/HZ5AecN3KX)!
+- Tháng 10/2024: Chào mừng những người bảo trì mới: [jxu](https://github.com/jxu), [mhayter](https://github.com/mhayter) và [kostero](https://github.com/kostero)!
+- 15/10/2024: Bản sao (mirror) chạy trên GitHub Pages hiện được phục vụ tại [https://gh.cp-algorithms.com/](https://gh.cp-algorithms.com/), và một thư viện lập trình thi đấu bổ trợ có tại [https://lib.cp-algorithms.com/](https://lib.cp-algorithms.com/).
+- 16/7/2024: Đại tu bài [Tìm thành phần liên thông mạnh / Dựng đồ thị cô đọng](https://cp-algorithms.com/graph/strongly-connected-components.html).
+- 26/6/2023: Thêm nguồn cấp RSS tự động cho [bài viết mới](https://cp-algorithms.com/feed_rss_created.xml) và [bài viết được cập nhật](https://cp-algorithms.com/feed_rss_updated.xml).
+- 20/12/2022: Tên kho mã và tổ chức sở hữu đã được đổi! Kho hiện nằm tại [https://github.com/cp-algorithms/cp-algorithms](https://github.com/cp-algorithms/cp-algorithms). Nếu bạn có kho mã cục bộ, nên cập nhật liên kết upstream.
+- 31/10/2022: Nay đã có thể chọn và sao chép mã nguồn $\LaTeX$ của công thức trong các bài viết.
+- 8/6/2022: Đã bật thẻ (tag). Mỗi bài nay được gắn thẻ là bài dịch hoặc bài gốc. Mọi thẻ được liệt kê trong [chỉ mục thẻ](https://cp-algorithms.com/tags.html). Với bài dịch, bấm vào thẻ `From: X` sẽ dẫn tới bài gốc.
+- 7/6/2022: Mỗi trang được theo dõi ngày commit cuối và danh sách tác giả kèm tỷ lệ đóng góp.
+- 5/6/2022: Bật tab nội dung và thanh điều hướng bên. Phần điều hướng được chuyển sang một [trang riêng](https://cp-algorithms.com/navigation.html), và cấu trúc của nó cần được chỉnh trong [navigation.md](https://github.com/cp-algorithms/cp-algorithms/blob/main/src/navigation.md) mỗi khi có bài mới hoặc bài cũ bị di chuyển.
+- 16/1/2022: Chuyển sang trình tạo trang [MkDocs](https://www.mkdocs.org/) với giao diện [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), giúp trang web trông hiện đại hơn, có thêm vài tính năng mới (chế độ tối, tìm kiếm tốt hơn, ...), ổn định hơn (về việc hiển thị công thức toán) và giúp việc đóng góp dễ dàng hơn.
 
-### New articles
+### Bài viết mới
 
-- (9 June 2026) [Minimum cut - Stoer-Wagner algorithm](https://cp-algorithms.com/graph/stoer_wagner_mincut.html)
-- (28 March 2026) [Centroid decomposition](https://cp-algorithms.com/graph/centroid_decomposition.html)
-- (19 August 2025) [Minimum Enclosing Circle](https://cp-algorithms.com/geometry/enclosing-circle.html)
-- (21 May 2025) [Simulated Annealing](https://cp-algorithms.com/num_methods/simulated_annealing.html)
-- (12 July 2024) [Manhattan distance](https://cp-algorithms.com/geometry/manhattan-distance.html)
-- (8 June 2024) [Knapsack Problem](https://cp-algorithms.com/dynamic_programming/knapsack.html)
-- (28 January 2024) [Introduction to Dynamic Programming](https://cp-algorithms.com/dynamic_programming/intro-to-dp.html)
-- (8 December 2023) [Hungarian Algorithm](https://cp-algorithms.com/graph/hungarian-algorithm.html)
-- (10 September 2023) [Tortoise and Hare Algorithm](https://cp-algorithms.com/others/tortoise_and_hare.html)
-- (12 July 2023) [Finding faces of a planar graph](https://cp-algorithms.com/geometry/planar.html)
-- (18 April 2023) [Bit manipulation](https://cp-algorithms.com/algebra/bit-manipulation.html)
-- (17 October 2022) [Binary Search](https://cp-algorithms.com/num_methods/binary_search.html)
-- (17 October 2022) [MEX (Minimum Excluded element in an array)](https://cp-algorithms.com/sequences/mex.html)
-- (12 May 2022) [Factoring Exponentiation](https://cp-algorithms.com/algebra/factoring-exp.html)
-- (7 May 2022) [Knuth's Optimization](https://cp-algorithms.com/dynamic_programming/knuth-optimization.html)
-- (31 March 2022) [Continued fractions](https://cp-algorithms.com/algebra/continued-fractions.html)
+- (9/6/2026) [Lát cắt nhỏ nhất - Thuật toán Stoer-Wagner](https://cp-algorithms.com/graph/stoer_wagner_mincut.html)
+- (28/3/2026) [Phân tách trọng tâm (Centroid Decomposition)](https://cp-algorithms.com/graph/centroid_decomposition.html)
+- (19/8/2025) [Đường tròn bao nhỏ nhất](https://cp-algorithms.com/geometry/enclosing-circle.html)
+- (21/5/2025) [Mô phỏng luyện kim (Simulated Annealing)](https://cp-algorithms.com/num_methods/simulated_annealing.html)
+- (12/7/2024) [Khoảng cách Manhattan](https://cp-algorithms.com/geometry/manhattan-distance.html)
+- (8/6/2024) [Bài toán cái túi](https://cp-algorithms.com/dynamic_programming/knapsack.html)
+- (28/1/2024) [Nhập môn quy hoạch động](https://cp-algorithms.com/dynamic_programming/intro-to-dp.html)
+- (8/12/2023) [Thuật toán Hungary](https://cp-algorithms.com/graph/hungarian-algorithm.html)
+- (10/9/2023) [Thuật toán Rùa và Thỏ](https://cp-algorithms.com/others/tortoise_and_hare.html)
+- (12/7/2023) [Tìm các mặt của đồ thị phẳng](https://cp-algorithms.com/geometry/planar.html)
+- (18/4/2023) [Thao tác trên bit](https://cp-algorithms.com/algebra/bit-manipulation.html)
+- (17/10/2022) [Tìm kiếm nhị phân](https://cp-algorithms.com/num_methods/binary_search.html)
+- (17/10/2022) [MEX (phần tử nhỏ nhất không xuất hiện trong mảng)](https://cp-algorithms.com/sequences/mex.html)
+- (12/5/2022) [Phân tích thừa số để tính lũy thừa](https://cp-algorithms.com/algebra/factoring-exp.html)
+- (7/5/2022) [Tối ưu Knuth](https://cp-algorithms.com/dynamic_programming/knuth-optimization.html)
+- (31/3/2022) [Liên phân số](https://cp-algorithms.com/algebra/continued-fractions.html)
 
-Full list of updates: [Commit History](https://github.com/cp-algorithms/cp-algorithms/commits/main)
+Toàn bộ cập nhật: [Lịch sử commit](https://github.com/cp-algorithms/cp-algorithms/commits/main)
 
-Full list of articles: [Navigation](https://cp-algorithms.com/navigation.html)
+Toàn bộ bài viết: [Mục lục](https://cp-algorithms.com/navigation.html)
 

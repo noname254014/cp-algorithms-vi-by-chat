@@ -1,5 +1,5 @@
-# Tags
+# Thẻ { #tags }
 
-This file contains a global index of all tags used on the pages.
+Trang này chứa chỉ mục chung của mọi thẻ được dùng trên các trang.
 
 <!-- material/tags -->
