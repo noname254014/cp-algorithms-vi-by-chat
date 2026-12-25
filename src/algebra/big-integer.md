@@ -4,37 +4,37 @@ tags:
 e_maxx_link: big_integer
 ---
 
-# Arbitrary-Precision Arithmetic
+# Số học độ chính xác tùy ý { #arbitrary-precision-arithmetic }
 
-Arbitrary-Precision arithmetic, also known as "bignum" or simply "long arithmetic" is a set of data structures and algorithms which allows to process much greater numbers than can be fit in standard data types. Here are several types of arbitrary-precision arithmetic.
+Số học độ chính xác tùy ý, còn được biết đến với tên "bignum" hoặc đơn giản là "số học dài" là tập hợp các cấu trúc dữ liệu và thuật toán cho phép xử lý các số lớn hơn nhiều so với những gì có thể chứa trong các kiểu dữ liệu chuẩn. Dưới đây là một số loại số học độ chính xác tùy ý.
 
-## Classical Integer Long Arithmetic
+## Số học dài số nguyên cổ điển { #classical-integer-long-arithmetic }
 
-The main idea is that the number is stored as an array of its "digits" in some base. Several most frequently used bases are decimal, powers of decimal ($10^4$ or $10^9$) and binary.
+Ý tưởng chính là số được lưu dưới dạng mảng các "chữ số" của nó trong một cơ số nào đó. Một số cơ số được dùng thường xuyên nhất là thập phân, lũy thừa của thập phân ($10^4$ hoặc $10^9$) và nhị phân.
 
-Operations on numbers in this form are performed using "school" algorithms of column addition, subtraction, multiplication and division. It's also possible to use fast multiplication algorithms: fast Fourier transform and Karatsuba algorithm.
+Các phép toán trên số ở dạng này được thực hiện bằng các thuật toán "nhà trường" của phép cộng cột, trừ, nhân và chia. Cũng có thể dùng các thuật toán nhân nhanh: biến đổi Fourier nhanh và thuật toán Karatsuba.
 
-Here we describe long arithmetic for only non-negative integers. To extend the algorithms to handle negative integers one has to introduce and maintain additional "negative number" flag or use two's complement integer representation.
+Ở đây ta mô tả số học dài chỉ cho số nguyên không âm. Để mở rộng các thuật toán xử lý số nguyên âm ta phải đưa vào và duy trì cờ "số âm" bổ sung hoặc dùng biểu diễn số nguyên bù hai.
 
-### Data Structure
+### Cấu trúc dữ liệu { #data-structure }
 
-We'll store numbers as a `vector<int>`, in which each element is a single "digit" of the number.
+Ta sẽ lưu số dưới dạng `vector<int>`, trong đó mỗi phần tử là một "chữ số" đơn của số.
 
 ```cpp
 typedef vector<int> lnum;
 ```
 
-To improve performance we'll use $10^9$ as the base, so that each "digit" of the long number contains 9 decimal digits at once.
+Để cải thiện hiệu năng ta sẽ dùng $10^9$ làm cơ số, để mỗi "chữ số" của số dài chứa 9 chữ số thập phân cùng lúc.
 
 ```cpp
 const int base = 1000*1000*1000;
 ```
 
-Digits will be stored in order from least to most significant. All operations will be implemented so that after each of them the result doesn't have any leading zeros, as long as operands didn't have any leading zeros either. All operations which might result in a number with leading zeros should be followed by code which removes them. Note that in this representation there are two valid notations for number zero: an empty vector, and a vector with a single zero digit.
+Các chữ số sẽ được lưu theo thứ tự từ ít quan trọng đến quan trọng nhất. Tất cả các phép toán sẽ được cài đặt sao cho sau mỗi phép toán kết quả không có số 0 đứng đầu, miễn là các toán hạng cũng không có số 0 đứng đầu. Tất cả các phép toán có thể dẫn đến số có số 0 đứng đầu nên được theo sau bởi đoạn mã loại bỏ chúng. Lưu ý rằng trong biểu diễn này có hai ký hiệu hợp lệ cho số không: vector rỗng, và vector với một chữ số không duy nhất.
 
-### Output
+### Xuất { #output }
 
-Printing the long integer is the easiest operation. First we print the last element of the vector (or 0 if the vector is empty), followed by the rest of the elements padded with leading zeros if necessary so that they are exactly 9 digits long.
+In số nguyên dài là phép toán dễ nhất. Trước hết ta in phần tử cuối của vector (hoặc 0 nếu vector rỗng), tiếp theo là các phần tử còn lại được đệm số 0 đứng đầu nếu cần để chúng đúng 9 chữ số.
 
 ```cpp
 printf ("%d", a.empty() ? 0 : a.back());
@@ -42,11 +42,11 @@ for (int i=(int)a.size()-2; i>=0; --i)
 	printf ("%09d", a[i]);
 ```
 
-Note that we cast `a.size()` to integer to avoid unsigned integer underflow if vector contains less than 2 elements.
+Lưu ý rằng ta ép `a.size()` sang số nguyên để tránh underflow số nguyên không dấu nếu vector chứa ít hơn 2 phần tử.
 
-### Input
+### Nhập { #input }
 
-To read a long integer, read its notation into a `string` and then convert it to "digits":
+Để đọc một số nguyên dài, đọc ký hiệu của nó vào `string` rồi chuyển thành các "chữ số":
 
 ```cpp
 for (int i=(int)s.length(); i>0; i-=9)
@@ -56,7 +56,7 @@ for (int i=(int)s.length(); i>0; i-=9)
 		a.push_back (atoi (s.substr (i-9, 9).c_str()));
 ```
 
-If we use an array of `char` instead of a `string`, the code will be even shorter:
+Nếu ta dùng mảng `char` thay vì `string`, mã sẽ còn ngắn hơn:
 
 ```cpp
 for (int i=(int)strlen(s); i>0; i-=9) {
@@ -65,16 +65,16 @@ for (int i=(int)strlen(s); i>0; i-=9) {
 }
 ```
 
-If the input can contain leading zeros, they can be removed as follows:
+Nếu đầu vào có thể chứa số 0 đứng đầu, chúng có thể được loại bỏ như sau:
 
 ```cpp
 while (a.size() > 1 && a.back() == 0)
 	a.pop_back();
 ```
 
-### Addition
+### Cộng { #addition }
 
-Increment long integer $a$ by $b$ and store result in $a$:
+Tăng số nguyên dài $a$ thêm $b$ và lưu kết quả vào $a$:
 
 ```cpp
 int carry = 0;
@@ -87,9 +87,9 @@ for (size_t i=0; i<max(a.size(),b.size()) || carry; ++i) {
 }
 ```
 
-### Subtraction
+### Trừ { #subtraction }
 
-Decrement long integer $a$ by $b$ ($a \ge b$) and store result in $a$:
+Giảm số nguyên dài $a$ đi $b$ ($a \ge b$) và lưu kết quả vào $a$:
 
 ```cpp
 int carry = 0;
@@ -102,11 +102,11 @@ while (a.size() > 1 && a.back() == 0)
 	a.pop_back();
 ```
 
-Note that after performing subtraction we remove leading zeros to keep up with the premise that our long integers don't have leading zeros.
+Lưu ý rằng sau khi thực hiện phép trừ ta loại bỏ số 0 đứng đầu để giữ đúng tiền đề rằng các số nguyên dài của ta không có số 0 đứng đầu.
 
-### Multiplication by short integer
+### Nhân với số nguyên ngắn { #multiplication-by-short-integer }
 
-Multiply long integer $a$ by short integer $b$ ($b < base$) and store result in $a$:
+Nhân số nguyên dài $a$ với số nguyên ngắn $b$ ($b < base$) và lưu kết quả vào $a$:
 
 ```cpp
 int carry = 0;
@@ -121,11 +121,11 @@ while (a.size() > 1 && a.back() == 0)
 	a.pop_back();
 ```
 
-Additional optimization: If runtime is extremely important, you can try to replace two divisions with one by finding only integer result of division (variable `carry`) and then use it to find modulo using multiplication. This usually makes the code faster, though not dramatically.
+Tối ưu bổ sung: Nếu thời gian chạy cực kỳ quan trọng, bạn có thể thử thay hai phép chia bằng một bằng cách chỉ tìm kết quả nguyên của phép chia (biến `carry`) rồi dùng nó để tìm modulo bằng phép nhân. Điều này thường làm mã nhanh hơn, dù không đáng kể.
 
-### Multiplication by long integer
+### Nhân với số nguyên dài { #multiplication-by-long-integer }
 
-Multiply long integers $a$ and $b$ and store result in $c$:
+Nhân các số nguyên dài $a$ và $b$ và lưu kết quả vào $c$:
 
 ```cpp
 lnum c (a.size()+b.size());
@@ -139,9 +139,9 @@ while (c.size() > 1 && c.back() == 0)
 	c.pop_back();
 ```
 
-### Division by short integer
+### Chia cho số nguyên ngắn { #division-by-short-integer }
 
-Divide long integer $a$ by short integer $b$ ($b < base$), store integer result in $a$ and remainder in `carry`:
+Chia số nguyên dài $a$ cho số nguyên ngắn $b$ ($b < base$), lưu kết quả nguyên vào $a$ và số dư vào `carry`:
 
 ```cpp
 int carry = 0;
@@ -154,43 +154,43 @@ while (a.size() > 1 && a.back() == 0)
 	a.pop_back();
 ```
 
-## Long Integer Arithmetic for Factorization Representation
+## Số học dài số nguyên cho biểu diễn phân tích thừa số { #long-integer-arithmetic-for-factorization-representation }
 
-The idea is to store the integer as its factorization, i.e. the powers of primes which divide it.
+Ý tưởng là lưu số nguyên dưới dạng phân tích thừa số của nó, tức các lũy thừa của các số nguyên tố chia hết nó.
 
-This approach is very easy to implement, and allows to do multiplication and division easily (asymptotically faster than the classical method), but not addition or subtraction. It is also very memory-efficient compared to the classical approach.
+Cách tiếp cận này rất dễ cài đặt, và cho phép thực hiện phép nhân và chia dễ dàng (nhanh tiệm cận hơn phương pháp cổ điển), nhưng không phải cộng hoặc trừ. Nó cũng rất hiệu quả bộ nhớ so với cách tiếp cận cổ điển.
 
-This method is often used for calculations modulo non-prime number M; in this case a number is stored as powers of divisors of M which divide the number, plus the remainder modulo M.
+Phương pháp này thường được dùng cho các tính toán modulo số không nguyên tố M; trong trường hợp này một số được lưu dưới dạng các lũy thừa của các ước của M chia hết số đó, cộng với số dư modulo M.
 
-## Long Integer Arithmetic in prime modulos (Garner Algorithm)
+## Số học dài số nguyên trong các modulo nguyên tố (Thuật toán Garner) { #long-integer-arithmetic-in-prime-modulos-garner-algorithm }
 
-The idea is to choose a set of prime numbers (typically they are small enough to fit into standard integer data type) and to store an integer as a vector of remainders from division of the integer by each of those primes.
+Ý tưởng là chọn một tập các số nguyên tố (thường chúng đủ nhỏ để vừa với kiểu dữ liệu số nguyên chuẩn) và lưu một số nguyên dưới dạng vector các số dư từ phép chia số nguyên cho mỗi số nguyên tố đó.
 
-Chinese remainder theorem states that this representation is sufficient to uniquely restore any number from 0 to product of these primes minus one. [Garner algorithm](garners-algorithm.md) allows to restore the number from such representation to normal integer.
+Định lý thặng dư Trung Hoa khẳng định rằng biểu diễn này đủ để khôi phục duy nhất bất kỳ số nào từ 0 đến tích của các số nguyên tố này trừ một. [Thuật toán Garner](garners-algorithm.md) cho phép khôi phục số từ biểu diễn như vậy về số nguyên thông thường.
 
-This method allows to save memory compared to the classical approach (though the savings are not as dramatic as in factorization representation). Besides, it allows to perform fast addition, subtraction and multiplication in time proportional to the number of prime numbers used as modulos (see [Chinese remainder theorem](chinese-remainder-theorem.md) article for implementation).
+Phương pháp này cho phép tiết kiệm bộ nhớ so với cách tiếp cận cổ điển (dù mức tiết kiệm không ấn tượng như trong biểu diễn phân tích thừa số). Ngoài ra, nó cho phép thực hiện cộng, trừ và nhân nhanh trong thời gian tỷ lệ với số lượng số nguyên tố dùng làm modulo (xem bài [định lý thặng dư Trung Hoa](chinese-remainder-theorem.md) để biết cài đặt).
 
-The tradeoff is that converting the integer back to normal form is rather laborious and requires implementing classical arbitrary-precision arithmetic with multiplication. Besides, this method doesn't support division.
+Đánh đổi là việc chuyển số nguyên trở lại dạng thông thường khá công phu và đòi hỏi cài đặt số học độ chính xác tùy ý cổ điển với phép nhân. Ngoài ra, phương pháp này không hỗ trợ phép chia.
 
-## Fractional Arbitrary-Precision Arithmetic
+## Số học độ chính xác tùy ý phân số { #fractional-arbitrary-precision-arithmetic }
 
-Fractions occur in programming competitions less frequently than integers, and long arithmetic is much trickier to implement for fractions, so programming competitions feature only a small subset of fractional long arithmetic.
+Phân số xuất hiện trong các kỳ thi lập trình ít thường xuyên hơn số nguyên, và số học dài khó cài đặt hơn nhiều với phân số, nên các kỳ thi lập trình chỉ có một tập con nhỏ của số học dài phân số.
 
-### Arithmetic in Irreducible Fractions
+### Số học trong phân số tối giản { #arithmetic-in-irreducible-fractions }
 
-A number is represented as an irreducible fraction $\frac{a}{b}$, where $a$ and $b$ are integers. All operations on fractions can be represented as operations on integer numerators and denominators of these fractions. Usually this requires using classical arbitrary-precision arithmetic for storing numerator and denominator, but sometimes a built-in 64-bit integer data type suffices.
+Một số được biểu diễn dưới dạng phân số tối giản $\frac{a}{b}$, trong đó $a$ và $b$ là số nguyên. Tất cả các phép toán trên phân số có thể được biểu diễn dưới dạng các phép toán trên tử số và mẫu số nguyên của các phân số này. Thường điều này đòi hỏi dùng số học độ chính xác tùy ý cổ điển để lưu tử số và mẫu số, nhưng một số kiểu dữ liệu số nguyên lớn hơn có thể đủ.
 
-### Storing Floating Point Position as Separate Type
+### Lưu vị trí dấu chấm động dưới dạng kiểu riêng { #storing-floating-point-position-as-separate-type }
 
-Sometimes a problem requires handling very small or very large numbers without allowing overflow or underflow. Built-in double data type uses 8-10 bytes and allows values of the exponent in $[-308; 308]$ range, which sometimes might be insufficient.
+Đôi khi một bài toán đòi hỏi xử lý các số rất nhỏ hoặc rất lớn mà không cho phép tràn hoặc dưới tràn. Kiểu dữ liệu double tích hợp dùng 8-10 byte và cho phép giá trị số mũ trong khoảng $[-308; 308]$, đôi khi có thể không đủ.
 
-The approach is very simple: a separate integer variable is used to store the value of the exponent, and after each operation the floating-point number is normalized, i.e. returned to $[0.1; 1)$ interval by adjusting the exponent accordingly. 
+Cách tiếp cận rất đơn giản: một biến số nguyên riêng được dùng để lưu giá trị của số mũ, và sau mỗi phép toán số dấu chấm động được chuẩn hóa, tức được đưa trở lại khoảng $[0.1; 1)$ bằng cách điều chỉnh số mũ tương ứng. 
 
-When two such numbers are multiplied or divided, their exponents should be added or subtracted, respectively. When numbers are added or subtracted, they have to be brought to common exponent first by multiplying one of them by 10 raised to the power equal to the difference of exponent values.
+Khi hai số như vậy được nhân hoặc chia, số mũ của chúng phải được cộng hoặc trừ, tương ứng. Khi các số được cộng hoặc trừ, chúng phải được đưa về số mũ chung trước bằng cách nhân một trong chúng với 10 lũy thừa bằng hiệu các giá trị số mũ.
 
-As a final note, the exponent base doesn't have to equal 10. Based on the internal representation of floating-point numbers, it makes most sense to use 2 as the exponent base.
+Ghi chú cuối, cơ số của số mũ không nhất thiết phải bằng 10. Dựa trên biểu diễn nội bộ của số dấu chấm động, hợp lý nhất là dùng 2 làm cơ số số mũ.
 
-## Practice Problems
+## Bài tập thực hành { #practice-problems }
 
 
 * [UVA - How Many Fibs?](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1124)
