@@ -4,73 +4,73 @@ tags:
 e_maxx_link: discrete_log
 ---
 
-# Discrete Logarithm
+# Logarit rời rạc { #discrete-logarithm }
 
-The discrete logarithm is an integer $x$ satisfying the equation
+Logarit rời rạc (discrete logarithm) là số nguyên $x$ thỏa mãn phương trình
 
 $$a^x \equiv b \pmod m$$
 
-for given integers $a$, $b$ and $m$.
+với các số nguyên $a$, $b$ và $m$ cho trước.
 
-The discrete logarithm does not always exist, for instance there is no solution to $2^x \equiv 3 \pmod 7$. There is no simple condition to determine if the discrete logarithm exists.
+Logarit rời rạc không phải lúc nào cũng tồn tại; ví dụ phương trình $2^x \equiv 3 \pmod 7$ vô nghiệm. Không có điều kiện đơn giản nào để xác định liệu logarit rời rạc có tồn tại hay không.
 
-In this article, we describe the **Baby-step giant-step** algorithm, an algorithm to compute the discrete logarithm proposed by Shanks in 1971, which has the time complexity $O(\sqrt{m})$. This is a **meet-in-the-middle** algorithm because it uses the technique of separating tasks in half.
+Trong bài viết này, ta mô tả thuật toán **Baby-step giant-step** (bước nhỏ bước lớn), một thuật toán tính logarit rời rạc do Shanks đề xuất năm 1971, có độ phức tạp thời gian $O(\sqrt{m})$. Đây là thuật toán **gặp nhau ở giữa** (meet-in-the-middle) vì nó dùng kỹ thuật chia bài toán làm đôi.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-Consider the equation:
+Xét phương trình:
 
 $$a^x \equiv b \pmod m,$$
 
-where $a$ and $m$ are relatively prime.
+trong đó $a$ và $m$ nguyên tố cùng nhau.
 
-Let $x = np - q$, where $n$ is some pre-selected constant (we will describe how to select $n$ later). $p$ is known as **giant step**, since increasing it by one increases $x$ by $n$. Similarly, $q$ is known as **baby step**.
+Đặt $x = np - q$, với $n$ là một hằng số chọn trước (ta sẽ nói cách chọn $n$ ở sau). $p$ được gọi là **bước lớn** (giant step), vì tăng $p$ lên một đơn vị làm $x$ tăng lên $n$. Tương tự, $q$ được gọi là **bước nhỏ** (baby step).
 
-Obviously, any number $x$ in the interval $[0; m)$ can be represented in this form, where $p \in [1; \lceil \frac{m}{n} \rceil ]$ and $q \in [0; n]$.
+Hiển nhiên mọi số $x$ trong nửa khoảng $[0; m)$ đều có thể biểu diễn dưới dạng này, với $p \in [1; \lceil \frac{m}{n} \rceil ]$ và $q \in [0; n]$.
 
-Then, the equation becomes:
+Khi đó phương trình trở thành:
 
 $$a^{np - q} \equiv b \pmod m.$$
 
-Using the fact that $a$ and $m$ are relatively prime, we obtain:
+Sử dụng tính chất $a$ và $m$ nguyên tố cùng nhau, ta thu được:
 
 $$a^{np} \equiv ba^q \pmod m$$
 
-This new equation can be rewritten in a simplified form:
+Phương trình mới này có thể viết lại dưới dạng đơn giản hơn:
 
 $$f_1(p) = f_2(q).$$
 
-This problem can be solved using the meet-in-the-middle method as follows:
+Bài toán này có thể giải bằng phương pháp gặp nhau ở giữa như sau:
 
-* Calculate $f_1$ for all possible arguments $p$. Sort the array of value-argument pairs.
-* For all possible arguments $q$, calculate $f_2$ and look for the corresponding $p$ in the sorted array using binary search.
+* Tính $f_1$ với mọi đối số $p$ có thể. Sắp xếp mảng các cặp giá trị - đối số.
+* Với mọi đối số $q$ có thể, tính $f_2$ rồi tìm $p$ tương ứng trong mảng đã sắp xếp bằng tìm kiếm nhị phân.
 
-## Complexity
+## Độ phức tạp { #complexity }
 
-We can calculate $f_1(p)$ in $O(\log m)$ using the [binary exponentiation algorithm](binary-exp.md). Similarly for $f_2(q)$.
+Ta có thể tính $f_1(p)$ trong $O(\log m)$ bằng [thuật toán lũy thừa nhị phân](binary-exp.md). Tương tự đối với $f_2(q)$.
 
-In the first step of the algorithm, we need to calculate $f_1$ for every possible argument $p$ and then sort the values. Thus, this step has complexity:
+Ở bước đầu tiên của thuật toán, ta cần tính $f_1$ cho mọi đối số $p$ có thể rồi sắp xếp các giá trị. Do đó, bước này có độ phức tạp:
 
 $$O\left(\left\lceil \frac{m}{n} \right\rceil \left(\log m + \log \left\lceil \frac{m}{n} \right\rceil \right)\right) = O\left( \left\lceil \frac {m}{n} \right\rceil \log m\right)$$
 
-In the second step of the algorithm, we need to calculate $f_2(q)$ for every possible argument $q$ and then do a binary search on the array of values of $f_1$, thus this step has complexity:
+Ở bước thứ hai của thuật toán, ta cần tính $f_2(q)$ cho mọi đối số $q$ có thể rồi tìm kiếm nhị phân trên mảng các giá trị của $f_1$, do đó bước này có độ phức tạp:
 
 $$O\left(n \left(\log m + \log \frac{m}{n} \right) \right) = O\left(n \log m\right).$$
 
-Now, when we add these two complexities, we get $\log m$ multiplied by the sum of $n$ and $m/n$, which is minimal when $n = m/n$, which means, to achieve optimal performance, $n$ should be chosen such that:
+Bây giờ khi cộng hai độ phức tạp này lại, ta được $\log m$ nhân với tổng của $n$ và $m/n$, đạt giá trị nhỏ nhất khi $n = m/n$; nghĩa là để đạt hiệu năng tối ưu, $n$ nên được chọn sao cho:
 
 $$n = \sqrt{m}.$$
 
-Then, the complexity of the algorithm becomes:
+Khi đó độ phức tạp của thuật toán trở thành:
 
 $$O(\sqrt {m} \log m).$$
 
-## Implementation
+## Cài đặt { #implementation }
 
-### The simplest implementation
+### Cài đặt đơn giản nhất { #the-simplest-implementation }
 
-In the following code, the function `powmod` calculates $a^b \pmod m$ and the function `solve` produces a proper solution to the problem.
-It returns $-1$ if there is no solution and returns one of the possible solutions otherwise.
+Trong đoạn mã sau, hàm `powmod` tính $a^b \pmod m$ và hàm `solve` tìm nghiệm phù hợp cho bài toán.
+Nó trả về $-1$ nếu vô nghiệm và trả về một trong các nghiệm có thể nếu có nghiệm.
 
 ```cpp
 int powmod(int a, int b, int m) {
@@ -102,37 +102,37 @@ int solve(int a, int b, int m) {
 }
 ```
 
-In this code, we used `map` from the C++ standard library to store the values of $f_1$.
-Internally, `map` uses a red-black tree to store values.
-Thus this code is a little bit slower than if we had used an array and binary searched, but is much easier to write.
+Trong đoạn mã này, ta dùng `map` của thư viện chuẩn C++ để lưu các giá trị của $f_1$.
+Bên trong, `map` sử dụng cây đỏ - đen để lưu trữ giá trị.
+Vì vậy đoạn mã này chậm hơn một chút so với dùng mảng rồi tìm kiếm nhị phân, nhưng dễ viết hơn nhiều.
 
-Notice that our code assumes $0^0 = 1$, i.e. the code will compute $0$ as solution for the equation $0^x \equiv 1 \pmod m$ and also as solution for $0^x \equiv 0 \pmod 1$.
-This is an often used convention in algebra, but it's also not universally accepted in all areas.
-Sometimes $0^0$ is simply undefined.
-If you don't like our convention, then you need to handle the case $a=0$ separately:
+Lưu ý rằng đoạn mã của ta giả định $0^0 = 1$, tức là sẽ trả về $0$ làm nghiệm cho phương trình $0^x \equiv 1 \pmod m$ và cũng là nghiệm cho $0^x \equiv 0 \pmod 1$.
+Đây là quy ước thường dùng trong đại số, nhưng không phải được chấp nhận thống nhất ở mọi lĩnh vực.
+Đôi khi $0^0$ đơn giản là không xác định.
+Nếu không muốn dùng quy ước này, bạn cần xử lý riêng trường hợp $a=0$:
 
 ```cpp
     if (a == 0)
         return b == 0 ? 1 : -1;
 ```
 
-Another thing to note is that, if there are multiple arguments $p$ that map to the same value of $f_1$, we only store one such argument.
-This works in this case because we only want to return one possible solution.
-If we need to return all possible solutions, we need to change `map<int, int>` to, say, `map<int, vector<int>>`.
-We also need to change the second step accordingly.
+Một điều nữa cần lưu ý là nếu có nhiều đối số $p$ cho cùng một giá trị $f_1$, ta chỉ lưu một đối số như vậy.
+Cách này ổn trong trường hợp này vì ta chỉ cần trả về một nghiệm có thể.
+Nếu cần trả về mọi nghiệm có thể, ta cần đổi `map<int, int>` thành, chẳng hạn, `map<int, vector<int>>`.
+Và cũng cần sửa bước thứ hai cho phù hợp.
 
-## Improved implementation
+## Cài đặt cải tiến { #improved-implementation }
 
-A possible improvement is to get rid of binary exponentiation.
-This can be done by keeping a variable that is multiplied by $a$ each time we increase $q$ and a variable that is multiplied by $a^n$ each time we increase $p$.
-With this change, the complexity of the algorithm is still the same, but now the $\log$ factor is only for the `map`.
-Instead of a `map`, we can also use a hash table (`unordered_map` in C++) which has the average time complexity $O(1)$ for inserting and searching.
+Một cải tiến có thể làm là bỏ đi phép lũy thừa nhị phân.
+Điều này thực hiện được bằng cách giữ một biến nhân thêm với $a$ mỗi lần tăng $q$, và một biến nhân thêm với $a^n$ mỗi lần tăng $p$.
+Với thay đổi này, độ phức tạp của thuật toán vẫn như cũ, nhưng lúc này thừa số $\log$ chỉ còn đến từ `map`.
+Thay vì `map`, ta cũng có thể dùng bảng băm (`unordered_map` trong C++) với độ phức tạp trung bình $O(1)$ cho thao tác chèn và tìm kiếm.
 
-Problems often ask for the minimum $x$ which satisfies the solution.  
-It is possible to get all answers and take the minimum, or reduce the first found answer using [Euler's theorem](phi-function.md#application), but we can be smart about the order in which we calculate values and ensure the first answer we find is the minimum.
+Các bài toán thường yêu cầu tìm giá trị $x$ nhỏ nhất thỏa mãn phương trình.  
+Ta có thể lấy tất cả nghiệm rồi chọn giá trị nhỏ nhất, hoặc rút gọn nghiệm đầu tiên tìm được bằng [định lý Euler](phi-function.md#application), nhưng ta cũng có thể khéo léo sắp xếp thứ tự tính giá trị để đảm bảo nghiệm đầu tiên tìm được chính là nghiệm nhỏ nhất.
 
 ```{.cpp file=discrete_log}
-// Returns minimum x for which a ^ x % m = b % m, a and m are coprime.
+// Trả về x nhỏ nhất sao cho a ^ x % m = b % m, với a và m nguyên tố cùng nhau.
 int solve(int a, int b, int m) {
     a %= m, b %= m;
     int n = sqrt(m) + 1;
@@ -158,14 +158,14 @@ int solve(int a, int b, int m) {
 }
 ```
 
-The complexity is $O(\sqrt{m})$ using `unordered_map`.
+Độ phức tạp là $O(\sqrt{m})$ khi dùng `unordered_map`.
 
-## When $a$ and $m$ are not coprime { data-toc-label='When a and m are not coprime' }
-Let $g = \gcd(a, m)$, and $g > 1$. Clearly $a^x \bmod m$ for every $x \ge 1$ will be divisible by $g$.
+## Khi $a$ và $m$ không nguyên tố cùng nhau { #when-a-and-m-are-not-coprime data-toc-label='Khi a và m không nguyên tố cùng nhau' }
+Đặt $g = \gcd(a, m)$ và $g > 1$. Rõ ràng với mọi $x \ge 1$, $a^x \bmod m$ luôn chia hết cho $g$.
 
-If $g \nmid b$, there is no solution for $x$.
+Nếu $g \nmid b$, phương trình vô nghiệm đối với $x$.
 
-If $g \mid b$, let $a = g \alpha, b = g \beta, m = g \nu$.
+Nếu $g \mid b$, đặt $a = g \alpha, b = g \beta, m = g \nu$.
 
 $$
 \begin{aligned}
@@ -175,10 +175,10 @@ a^x & \equiv b \mod m \\\
 \end{aligned}
 $$
 
-The baby-step giant-step algorithm can be easily extended to solve $ka^{x} \equiv b \pmod m$ for $x$.
+Thuật toán baby-step giant-step có thể dễ dàng mở rộng để giải phương trình $ka^{x} \equiv b \pmod m$ theo $x$.
 
 ```{.cpp file=discrete_log_extended}
-// Returns minimum x for which a ^ x % m = b % m.
+// Trả về x nhỏ nhất sao cho a ^ x % m = b % m.
 int solve(int a, int b, int m) {
     a %= m, b %= m;
     int k = 1, add = 0, g;
@@ -213,15 +213,15 @@ int solve(int a, int b, int m) {
 }
 ```
 
-The time complexity remains $O(\sqrt{m})$ as before since the initial reduction to coprime $a$ and $m$ is done in $O(\log^2 m)$.
+Độ phức tạp thời gian vẫn là $O(\sqrt{m})$ như trước vì bước rút gọn ban đầu để $a$ và $m$ nguyên tố cùng nhau được thực hiện trong $O(\log^2 m)$.
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 * [Spoj - Power Modulo Inverted](http://www.spoj.com/problems/MOD/)
 * [Topcoder - SplittingFoxes3](https://community.topcoder.com/stat?c=problem_statement&pm=14386&rd=16801)
 * [CodeChef - Inverse of a Function](https://www.codechef.com/problems/INVXOR/)
-* [Hard Equation](https://codeforces.com/gym/101853/problem/G) (assume that $0^0$ is undefined)
+* [Hard Equation](https://codeforces.com/gym/101853/problem/G) (giả sử $0^0$ không xác định)
 * [CodeChef - Chef and Modular Sequence](https://www.codechef.com/problems/CHEFMOD)
 
-## References
+## Tài liệu tham khảo { #references }
 * [Wikipedia - Baby-step giant-step](https://en.wikipedia.org/wiki/Baby-step_giant-step)
 * [Answer by Zander on Mathematics StackExchange](https://math.stackexchange.com/a/133054)
