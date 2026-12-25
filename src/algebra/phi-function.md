@@ -4,11 +4,11 @@ tags:
 e_maxx_link: euler_function
 ---
 
-# Euler's totient function
+# Hàm phi Euler { #eulers-totient-function }
 
-Euler's totient function, also known as **phi-function** $\phi (n)$, counts the number of integers between 1 and $n$ inclusive, which are coprime to $n$. Two numbers are coprime if their greatest common divisor equals $1$ ($1$ is considered to be coprime to any number).
+Hàm phi Euler (Euler's totient function), còn gọi là **hàm phi** $\phi (n)$, đếm số lượng số nguyên từ 1 đến $n$ (tính cả 1 và $n$) nguyên tố cùng nhau với $n$. Hai số được gọi là nguyên tố cùng nhau nếu ước chung lớn nhất của chúng bằng $1$ ($1$ được coi là nguyên tố cùng nhau với mọi số).
 
-Here are values of $\phi(n)$ for the first few positive integers:
+Dưới đây là giá trị của $\phi(n)$ với một vài số nguyên dương đầu tiên:
 
 $$\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
 \hline
@@ -16,33 +16,33 @@ n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 
 \phi(n) & 1 & 1 & 2 & 2 & 4 & 2 & 6 & 4 & 6 & 4 & 10 & 4 & 12 & 6 & 8 & 8 & 16 & 6 & 18 & 8 & 12 \\\\ \hline
 \end{array}$$
 
-## Properties
+## Tính chất { #properties }
 
-The following properties of Euler totient function are sufficient to calculate it for any number:
+Các tính chất sau đây của hàm phi Euler đủ để tính nó cho mọi số:
 
-  - If $p$ is a prime number, then $\gcd(p, q) = 1$ for all $1 \le q < p$. Therefore we have:
+  - Nếu $p$ là số nguyên tố, thì $\gcd(p, q) = 1$ với mọi $1 \le q < p$. Do đó ta có:
   
 $$\phi (p) = p - 1.$$
 
-  - If $p$ is a prime number and $k \ge 1$, then there are exactly $p^k / p$ numbers between $1$ and $p^k$ that are divisible by $p$.
-    Which gives us:
+  - Nếu $p$ là số nguyên tố và $k \ge 1$, thì có đúng $p^k / p$ số trong đoạn từ $1$ đến $p^k$ chia hết cho $p$.
+    Điều đó cho ta:
     
 $$\phi(p^k) = p^k - p^{k-1}.$$
 
-  - If $a$ and $b$ are relatively prime, then:
+  - Nếu $a$ và $b$ nguyên tố cùng nhau, thì:
     
     \[\phi(a b) = \phi(a) \cdot \phi(b).\]
     
-    This relation is not trivial to see. It follows from the [Chinese remainder theorem](chinese-remainder-theorem.md). The Chinese remainder theorem guarantees, that for each $0 \le x < a$ and each $0 \le y < b$, there exists a unique $0 \le z < a b$ with $z \equiv x \pmod{a}$ and $z \equiv y \pmod{b}$. It's not hard to show that $z$ is coprime to $a b$ if and only if $x$ is coprime to $a$ and $y$ is coprime to $b$. Therefore the amount of integers coprime to $a b$ is equal to product of the amounts of $a$ and $b$.
+    Hệ thức này không dễ thấy ngay. Nó suy ra từ [định lý thặng dư Trung Hoa](chinese-remainder-theorem.md). Định lý thặng dư Trung Hoa bảo đảm rằng với mỗi $0 \le x < a$ và mỗi $0 \le y < b$, tồn tại duy nhất một số $0 \le z < a b$ sao cho $z \equiv x \pmod{a}$ và $z \equiv y \pmod{b}$. Không khó để chứng minh rằng $z$ nguyên tố cùng nhau với $a b$ khi và chỉ khi $x$ nguyên tố cùng nhau với $a$ và $y$ nguyên tố cùng nhau với $b$. Do đó số lượng số nguyên nguyên tố cùng nhau với $a b$ bằng tích số lượng tương ứng của $a$ và $b$.
 
-  - In general, for not coprime $a$ and $b$, the equation
+  - Nói chung, với $a$ và $b$ không nguyên tố cùng nhau, đẳng thức
 
     \[\phi(ab) = \phi(a) \cdot \phi(b) \cdot \dfrac{d}{\phi(d)}\]
 
-    with $d = \gcd(a, b)$ holds.
+    luôn đúng với $d = \gcd(a, b)$.
 
-Thus, using the first three properties, we can compute $\phi(n)$ through the factorization of $n$ (decomposition of $n$ into a product of its prime factors).
-If $n = {p_1}^{a_1} \cdot {p_2}^{a_2} \cdots {p_k}^{a_k}$, where $p_i$ are prime factors of $n$,
+Như vậy, dùng ba tính chất đầu tiên, ta có thể tính $\phi(n)$ thông qua phân tích thừa số nguyên tố của $n$ (tách $n$ thành tích các ước nguyên tố).
+Nếu $n = {p_1}^{a_1} \cdot {p_2}^{a_2} \cdots {p_k}^{a_k}$, trong đó $p_i$ là các ước nguyên tố phân biệt của $n$,
 
 $$\begin{align}
 \phi (n) &= \phi ({p_1}^{a_1}) \cdot \phi ({p_2}^{a_2}) \cdots  \phi ({p_k}^{a_k}) \\\\
@@ -51,9 +51,9 @@ $$\begin{align}
 &= n \cdot \left(1 - \frac{1}{p_1}\right) \cdot \left(1 - \frac{1}{p_2}\right) \cdots \left(1 - \frac{1}{p_k}\right)
 \end{align}$$
 
-## Implementation
+## Cài đặt { #implementation }
 
-Here is an implementation using factorization in $O(\sqrt{n})$:
+Dưới đây là cài đặt dùng phân tích thừa số trong thời gian $O(\sqrt{n})$:
 
 ```cpp
 int phi(int n) {
@@ -71,13 +71,13 @@ int phi(int n) {
 }
 ```
 
-## Euler totient function from $1$ to $n$ in $O(n \log\log{n})$ { #etf_1_to_n }
+## Hàm phi Euler từ $1$ đến $n$ trong $O(n \log\log{n})$ { #etf_1_to_n }
 
-If we need the totient of all numbers between $1$ and $n$, then factorizing all $n$ numbers is not efficient.
-We can use the same idea as the [Sieve of Eratosthenes](sieve-of-eratosthenes.md).
-It is still based on the property shown above, but instead of updating the temporary result for each prime factor for each number, we find all prime numbers and for each one update the temporary results of all numbers that are divisible by that prime number.
+Nếu ta cần giá trị hàm phi của mọi số từ $1$ đến $n$, thì việc phân tích thừa số tất cả $n$ số sẽ không hiệu quả.
+Ta có thể dùng cùng ý tưởng như [sàng Eratosthenes](sieve-of-eratosthenes.md).
+Cách làm vẫn dựa trên tính chất nêu trên, nhưng thay vì cập nhật kết quả tạm theo từng ước nguyên tố cho mỗi số, ta tìm tất cả các số nguyên tố rồi với mỗi số nguyên tố, cập nhật kết quả tạm của mọi số chia hết cho số nguyên tố đó.
 
-Since this approach is basically identical to the Sieve of Eratosthenes, the complexity will also be the same: $O(n \log \log n)$
+Vì hướng tiếp cận này về cơ bản giống hệt sàng Eratosthenes, độ phức tạp cũng tương tự: $O(n \log \log n)$
 
 ```cpp
 void phi_1_to_n(int n) {
@@ -94,11 +94,11 @@ void phi_1_to_n(int n) {
 }
 ```
 
-### Finding the totient from $L$ to $R$ using the [segmented sieve](sieve-of-eratosthenes.md#segmented-sieve) { data-toc-label="Finding the totient from L to R using the segmented sieve" }
+### Tìm hàm phi từ $L$ đến $R$ bằng [sàng phân đoạn](sieve-of-eratosthenes.md#segmented-sieve) { #finding-the-totient-from-l-to-r-using-the-segmented-sieve data-toc-label="Tìm hàm phi từ L đến R bằng sàng phân đoạn" }
 
-If we need the totient of all numbers between $L$ and $R$, we can use the [segmented sieve](sieve-of-eratosthenes.md#segmented-sieve) approach.
+Nếu cần tính giá trị hàm phi của mọi số trong đoạn từ $L$ đến $R$, ta có thể dùng cách tiếp cận [sàng phân đoạn](sieve-of-eratosthenes.md#segmented-sieve).
 
-The algorithm first precomputes all primes up to $\sqrt{R}$ using a [linear sieve](prime-sieve-linear.md) in $O(\sqrt{R})$ time and space. For each number in the range $[L, R]$, it then applies the factorization-based $\phi$ formula by iterating over these primes. We maintain a remainder array to track the unfactored part of each number. If a remainder is still greater than 1 after processing all small primes, it indicates a large prime factor greater than $\sqrt{R}$, which is handled in a final pass. The overall complexity for the range computation is $O((R - L + 1) \log \log R) + \sqrt{R}$.
+Thuật toán trước tiên tiền xử lý tất cả các số nguyên tố đến $\sqrt{R}$ bằng [sàng tuyến tính](prime-sieve-linear.md) với thời gian và bộ nhớ $O(\sqrt{R})$. Sau đó với mỗi số trong đoạn $[L, R]$, nó áp dụng công thức $\phi$ dựa trên phân tích thừa số bằng cách duyệt qua các số nguyên tố này. Ta duy trì một mảng phần dư để theo dõi phần chưa được phân tích của mỗi số. Nếu sau khi xử lý tất cả các số nguyên tố nhỏ mà phần dư vẫn lớn hơn 1, điều đó chứng tỏ có một ước nguyên tố lớn hơn $\sqrt{R}$, và nó được xử lý ở lượt duyệt cuối. Độ phức tạp tổng thể cho việc tính trên đoạn là $O((R - L + 1) \log \log R) + \sqrt{R}$.
 
 
 ```cpp
@@ -110,7 +110,7 @@ vector<int> linear_sieve(int n) {
     vector<bool> composite(n + 1, 0);
     vector<int> prime;
 
-    // 0 and 1 are not composite (nor prime)
+    // 0 và 1 không phải hợp số (cũng không phải số nguyên tố)
     composite[0] = composite[1] = 1;
 
     for(int i = 2; i <= n; i++) {
@@ -123,7 +123,7 @@ vector<int> linear_sieve(int n) {
     return prime;
 }
 
-// To get the value of phi(x) for L <= x <= R, use phi[x - L].
+// Để lấy giá trị phi(x) với L <= x <= R, dùng phi[x - L].
 void segmented_phi(long long L, long long R) { 
     for(long long i = L; i <= R; i++) {
         rem[i - L] = i;
@@ -143,21 +143,21 @@ void segmented_phi(long long L, long long R) {
 }
 ```
 
-## Divisor sum property { #divsum}
+## Tính chất tổng theo ước { #divsum}
 
-This interesting property was established by Gauss:
+Tính chất thú vị sau do Gauss thiết lập:
 
 $$ \sum_{d|n} \phi{(d)} = n$$
 
-Here the sum is over all positive divisors $d$ of $n$.
+Ở đây tổng lấy theo tất cả các ước dương $d$ của $n$.
 
-For instance the divisors of 10 are 1, 2, 5 and 10.
-Hence $\phi{(1)} + \phi{(2)} + \phi{(5)} + \phi{(10)} = 1 + 1 + 4 + 4 = 10$.
+Ví dụ, các ước của 10 là 1, 2, 5 và 10.
+Do đó $\phi{(1)} + \phi{(2)} + \phi{(5)} + \phi{(10)} = 1 + 1 + 4 + 4 = 10$.
 
-### Finding the totient from 1 to $n$ using the divisor sum property { data-toc-label="Finding the totient from 1 to n using the divisor sum property" }
+### Tìm hàm phi từ 1 đến $n$ bằng tính chất tổng theo ước { #finding-the-totient-from-1-to-n-using-the-divisor-sum-property data-toc-label="Tìm hàm phi từ 1 đến n bằng tính chất tổng theo ước" }
 
-The divisor sum property also allows us to compute the totient of all numbers between 1 and $n$.
-This implementation is a little simpler than the previous implementation based on the Sieve of Eratosthenes, however also has a slightly worse complexity: $O(n \log n)$
+Tính chất tổng theo ước cũng cho phép ta tính hàm phi của mọi số từ 1 đến $n$.
+Cài đặt này đơn giản hơn một chút so với cách trước dựa trên sàng Eratosthenes, nhưng có độ phức tạp tệ hơn một chút: $O(n \log n)$
 
 ```cpp
 void phi_1_to_n(int n) {
@@ -173,42 +173,42 @@ void phi_1_to_n(int n) {
 }
 ```
 
-## Application in Euler's theorem { #application }
+## Ứng dụng trong định lý Euler { #application }
 
-The most famous and important property of Euler's totient function is expressed in **Euler's theorem**: 
+Tính chất nổi tiếng và quan trọng nhất của hàm phi Euler được phát biểu trong **định lý Euler**: 
 
-$$a^{\phi(m)} \equiv 1 \pmod m \quad \text{if } a \text{ and } m \text{ are relatively prime.}$$
+$$a^{\phi(m)} \equiv 1 \pmod m \quad \text{nếu } a \text{ và } m \text{ nguyên tố cùng nhau.}$$
 
-In the particular case when $m$ is prime, Euler's theorem turns into **Fermat's little theorem**:
+Trong trường hợp riêng khi $m$ là số nguyên tố, định lý Euler trở thành **định lý nhỏ Fermat**:
 
 $$a^{m - 1} \equiv 1 \pmod m$$
 
-Euler's theorem and Euler's totient function occur quite often in practical applications, for example both are used to compute the [modular multiplicative inverse](module-inverse.md).
+Định lý Euler và hàm phi Euler xuất hiện khá thường xuyên trong ứng dụng thực tế; chẳng hạn cả hai đều được dùng để tính [nghịch đảo modulo](module-inverse.md).
 
-As immediate consequence we also get the equivalence:
+Như một hệ quả trực tiếp, ta cũng thu được đẳng thức:
 
 $$a^n \equiv a^{n \bmod \phi(m)} \pmod m$$
 
-This allows computing $x^n \bmod m$ for very big $n$, especially if $n$ is the result of another computation, as it allows to compute $n$ under a modulo.
+Điều này cho phép tính $x^n \bmod m$ với $n$ rất lớn, đặc biệt khi $n$ là kết quả của một phép tính khác, vì ta có thể tính $n$ dưới một modulo.
 
-### Group Theory
-$\phi(n)$ is the [order of the multiplicative group mod n](https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n) $(\mathbb Z / n\mathbb Z)^\times$, that is the group of units (elements with multiplicative inverses). The elements with multiplicative inverses are precisely those coprime to $n$.
+### Lý thuyết nhóm { #group-theory }
+$\phi(n)$ là [bậc của nhóm nhân modulo n](https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n) $(\mathbb Z / n\mathbb Z)^\times$, tức là nhóm các phần tử khả nghịch (những phần tử có nghịch đảo nhân). Các phần tử có nghịch đảo nhân chính là những số nguyên tố cùng nhau với $n$.
 
-The [multiplicative order](https://en.wikipedia.org/wiki/Multiplicative_order) of an element $a$ mod $n$, denoted $\operatorname{ord}_n(a)$, is the smallest $k>0$ such that $a^k \equiv 1 \pmod n$. $\operatorname{ord}_n(a)$ is the size of the subgroup generated by $a$, so by Lagrange's Theorem, the multiplicative order of any $a$ must divide $\phi(n)$. If the multiplicative order of $a$ is $\phi(n)$, the largest possible, then $a$ is a [primitive root](primitive-root.md) and the group is cyclic by definition. 
+[Bậc nhân](https://en.wikipedia.org/wiki/Multiplicative_order) (multiplicative order) của một phần tử $a$ theo modulo $n$, ký hiệu $\operatorname{ord}_n(a)$, là số nguyên dương $k>0$ nhỏ nhất sao cho $a^k \equiv 1 \pmod n$. $\operatorname{ord}_n(a)$ là kích thước của nhóm con sinh bởi $a$, nên theo định lý Lagrange, bậc nhân của mọi $a$ phải là ước của $\phi(n)$. Nếu bậc nhân của $a$ bằng $\phi(n)$, giá trị lớn nhất có thể, thì $a$ là một [căn nguyên thủy](primitive-root.md) và theo định nghĩa nhóm đó là nhóm cyclic. 
 
-## Generalization
+## Tổng quát hóa { #generalization }
 
-There is a less known version of the last equivalence, that allows computing $x^n \bmod m$ efficiently for not coprime $x$ and $m$.
-For arbitrary $x, m$ and $n \geq \log_2 m$:
+Có một phiên bản ít được biết đến hơn của đẳng thức cuối cùng ở trên, cho phép tính hiệu quả $x^n \bmod m$ khi $x$ và $m$ không nguyên tố cùng nhau.
+Với $x, m$ tùy ý và $n \geq \log_2 m$:
 
 $$x^{n}\equiv x^{\phi(m)+[n \bmod \phi(m)]} \mod m$$
 
-Proof:
+Chứng minh:
 
-Let $p_1, \dots, p_t$ be common prime divisors of $x$ and $m$, and $k_i$ their exponents in $m$.
-With those we define $a = p_1^{k_1} \dots p_t^{k_t}$, which makes $\frac{m}{a}$ coprime to $x$.
-And let $k$ be the smallest number such that $a$ divides $x^k$.
-Assuming $n \ge k$, we can write:
+Gọi $p_1, \dots, p_t$ là các ước nguyên tố chung của $x$ và $m$, và $k_i$ là số mũ của chúng trong $m$.
+Với chúng ta đặt $a = p_1^{k_1} \dots p_t^{k_t}$, nhờ đó $\frac{m}{a}$ nguyên tố cùng nhau với $x$.
+Và gọi $k$ là số nhỏ nhất sao cho $a$ là ước của $x^k$.
+Giả sử $n \ge k$, ta có thể viết:
 
 $$\begin{align}x^n \bmod m &= \frac{x^k}{a}ax^{n-k}\bmod m \\
 &= \frac{x^k}{a}\left(ax^{n-k}\bmod m\right) \bmod m \\
@@ -217,20 +217,24 @@ $$\begin{align}x^n \bmod m &= \frac{x^k}{a}ax^{n-k}\bmod m \\
 &= x^k\left(x^{n-k} \bmod \frac{m}{a}\right)\bmod m
 \end{align}$$
 
-The equivalence between the third and forth line follows from the fact that $ab \bmod ac = a(b \bmod c)$.
-Indeed if $b = cd + r$ with $r < c$, then $ab = acd + ar$ with $ar < ac$.
+Sự tương đương giữa dòng thứ ba và dòng thứ tư suy ra từ tính chất $ab \bmod ac = a(b \bmod c)$.
+Thật vậy, nếu $b = cd + r$ với $r < c$, thì $ab = acd + ar$ với $ar < ac$.
 
-Since $x$ and $\frac{m}{a}$ are coprime, we can apply Euler's theorem and get the efficient (since $k$ is very small; in fact $k \le \log_2 m$) formula:
+Vì $x$ và $\frac{m}{a}$ nguyên tố cùng nhau, ta có thể áp dụng định lý Euler để thu được công thức hiệu quả (vì $k$ rất nhỏ; thực tế $k \le \log_2 m$):
 
 $$x^n \bmod m = x^k\left(x^{n-k \bmod \phi(\frac{m}{a})} \bmod \frac{m}{a}\right)\bmod m.$$
 
-This formula is difficult to apply, but we can use it to analyze the behavior of $x^n \bmod m$. We can see that the sequence of powers $(x^1 \bmod m, x^2 \bmod m, x^3 \bmod m, \dots)$ enters a cycle of length $\phi\left(\frac{m}{a}\right)$ after the first $k$ (or less) elements. 
-$\phi\left(\frac{m}{a}\right)$ divides $\phi(m)$ (because $a$ and $\frac{m}{a}$ are coprime we have $\phi(a) \cdot \phi\left(\frac{m}{a}\right) = \phi(m)$), therefore we can also say that the period has length $\phi(m)$.
-And since $\phi(m) \ge \log_2 m \ge k$, we can conclude the desired, much simpler, formula:
+Công thức này khó áp dụng trực tiếp, nhưng ta có thể dùng nó để phân tích hành vi của $x^n \bmod m$. Ta thấy dãy lũy thừa $(x^1 \bmod m, x^2 \bmod m, x^3 \bmod m, \dots)$ sẽ đi vào một chu trình có độ dài $\phi\left(\frac{m}{a}\right)$ sau $k$ phần tử đầu tiên (hoặc ít hơn).
+$\phi\left(\frac{m}{a}\right)$ là ước của $\phi(m)$ (vì $a$ và $\frac{m}{a}$ nguyên tố cùng nhau nên ta có $\phi(a) \cdot \phi\left(\frac{m}{a}\right) = \phi(m)$), do đó ta cũng có thể nói chu kỳ có độ dài $\phi(m)$.
+Và vì $\phi(m) \ge \log_2 m \ge k$, ta có thể kết luận công thức mong muốn, đơn giản hơn nhiều:
 
 $$ x^n \equiv x^{\phi(m)} x^{(n - \phi(m)) \bmod \phi(m)} \bmod m \equiv x^{\phi(m)+[n \bmod \phi(m)]} \mod m.$$
 
-## Practice Problems  
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Bất đẳng thức $\phi(m) \ge \log_2 m$ ở dòng trên không đúng với mọi $m$ (chẳng hạn với $m = 6$, $\phi(6) = 2 < \log_2 6 \approx 2{,}585$). Tuy nhiên, $\phi(m) \ge k$ vẫn luôn đúng vì với mọi ước nguyên tố $p_i$ có số mũ $k_i \ge 1$ trong $m$, ta có $\phi(m) \ge \phi(p_i^{k_i}) = p_i^{k_i - 1}(p_i - 1) \ge 2^{k_i - 1} \ge k_i \ge k$.
+<!-- /vi:them -->
+
+## Bài tập luyện tập { #practice-problems }  
 
 * [SPOJ #4141 "Euler Totient Function" [Difficulty: CakeWalk]](http://www.spoj.com/problems/ETF/)
 * [UVA #10179 "Irreducible Basic Fractions" [Difficulty: Easy]](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1120)
