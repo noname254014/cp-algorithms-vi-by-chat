@@ -4,57 +4,57 @@ tags:
 e_maxx_link: discrete_root
 ---
 
-# Discrete Root
+# Căn rời rạc { #discrete-root }
 
-The problem of finding a discrete root is defined as follows. Given a prime $n$ and two integers $a$ and $k$, find all $x$ for which:
+Bài toán tìm căn rời rạc (discrete root) được định nghĩa như sau. Cho số nguyên tố $n$ và hai số nguyên $a$ và $k$, tìm tất cả các số $x$ sao cho:
 
 $x^k \equiv a \pmod n$
 
-## The algorithm
+## Thuật toán { #the-algorithm }
 
-We will solve this problem by reducing it to the [discrete logarithm problem](discrete-log.md).
+Ta sẽ giải bài toán này bằng cách đưa nó về [bài toán logarit rời rạc](discrete-log.md).
 
-Let's apply the concept of a [primitive root](primitive-root.md) modulo $n$. Let $g$ be a primitive root modulo $n$. Note that since $n$ is prime, it must exist, and it can be found in $O(Ans \cdot \log \phi (n) \cdot \log n) = O(Ans \cdot \log^2 n)$ plus time of factoring $\phi (n)$.
+Áp dụng khái niệm [căn nguyên thủy](primitive-root.md) modulo $n$. Gọi $g$ là một căn nguyên thủy modulo $n$. Lưu ý rằng vì $n$ là số nguyên tố, căn nguyên thủy chắc chắn tồn tại và có thể tìm được trong thời gian $O(Ans \cdot \log \phi (n) \cdot \log n) = O(Ans \cdot \log^2 n)$ cộng với thời gian phân tích thừa số nguyên tố của $\phi (n)$.
 
-We can easily discard the case where $a = 0$. In this case, obviously there is only one answer: $x = 0$.
+Ta có thể dễ dàng loại bỏ trường hợp $a = 0$. Trong trường hợp này, hiển nhiên chỉ có duy nhất một nghiệm: $x = 0$.
 
-Since we know that $n$ is a prime and any number between 1 and $n-1$ can be represented as a power of the primitive root, we can represent the discrete root problem as follows:
+Vì biết $n$ là số nguyên tố và mọi số từ 1 đến $n-1$ đều biểu diễn được dưới dạng một lũy thừa của căn nguyên thủy, ta có thể viết lại bài toán căn rời rạc như sau:
 
 $(g^y)^k \equiv a \pmod n$
 
-where
+trong đó
 
 $x \equiv g^y \pmod n$
 
-This, in turn, can be rewritten as
+Điều này có thể viết lại thành
 
 $(g^k)^y \equiv a \pmod n$
 
-Now we have one unknown $y$, which is a discrete logarithm problem. The solution can be found using Shanks' baby-step giant-step algorithm in $O(\sqrt {n} \log n)$ (or we can verify that there are no solutions).
+Lúc này ta chỉ còn một ẩn $y$, và đây là bài toán logarit rời rạc. Nghiệm có thể tìm được bằng thuật toán baby-step giant-step của Shanks trong thời gian $O(\sqrt {n} \log n)$ (hoặc ta có thể xác nhận bài toán vô nghiệm).
 
-Having found one solution $y_0$, one of solutions of discrete root problem will be $x_0 = g^{y_0} \pmod n$.
+Sau khi tìm được một nghiệm $y_0$, một nghiệm của bài toán căn rời rạc sẽ là $x_0 = g^{y_0} \pmod n$.
 
-## Finding all solutions from one known solution
+## Tìm tất cả các nghiệm từ một nghiệm đã biết { #finding-all-solutions-from-one-known-solution }
 
-To solve the given problem in full, we need to find all solutions knowing one of them: $x_0 = g^{y_0} \pmod n$.
+Để giải trọn vẹn bài toán, ta cần tìm tất cả các nghiệm khi đã biết một nghiệm $x_0 = g^{y_0} \pmod n$.
 
-Let's recall the fact that a primitive root always has order of $\phi (n)$, i.e. the smallest power of $g$ which gives 1 is $\phi (n)$. Therefore, if we add the term $\phi (n)$ to the exponential, we still get the same value:
+Nhớ lại rằng căn nguyên thủy luôn có bậc bằng $\phi (n)$, tức là số mũ dương nhỏ nhất của $g$ cho kết quả 1 là $\phi (n)$. Do đó, nếu ta cộng thêm bội của $\phi (n)$ vào số mũ, giá trị vẫn không đổi:
 
 $x^k \equiv g^{ y_0 \cdot k + l \cdot \phi (n)} \equiv a \pmod n \forall l \in Z$
 
-Hence, all the solutions are of the form:
+Vì vậy, mọi nghiệm đều có dạng:
 
 $x = g^{y_0 + \frac {l \cdot \phi (n)}{k}} \pmod n \forall l \in Z$.
 
-where $l$ is chosen such that the fraction must be an integer. For this to be true, the numerator has to be divisible by the least common multiple of  $\phi (n)$ and $k$. Remember that least common multiple of two numbers $lcm(a, b) = \frac{a \cdot b}{gcd(a, b)}$; we'll get
+trong đó $l$ được chọn sao cho phân số trên phải là số nguyên. Để điều này đúng, tử số phải chia hết cho bội chung nhỏ nhất của $\phi (n)$ và $k$. Nhớ lại công thức bội chung nhỏ nhất của hai số $lcm(a, b) = \frac{a \cdot b}{gcd(a, b)}$; ta sẽ thu được
 
 $x = g^{y_0 + i \frac {\phi (n)}{gcd(k, \phi (n))}} \pmod n \forall i \in Z$.
 
-This is the final formula for all solutions of the discrete root problem.
+Đây là công thức cuối cùng cho tất cả các nghiệm của bài toán căn rời rạc.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Here is a full implementation, including procedures for finding the primitive root, discrete log and finding and printing all solutions.
+Dưới đây là cài đặt đầy đủ, bao gồm các thủ tục tìm căn nguyên thủy, tính logarit rời rạc, và tìm rồi in ra tất cả các nghiệm.
 
 ```cpp
 int gcd(int a, int b) {
@@ -73,7 +73,7 @@ int powmod(int a, int b, int p) {
 	return res;
 }
  
-// Finds the primitive root modulo p
+// Tìm căn nguyên thủy modulo p
 int generator(int p) {
 	vector<int> fact;
 	int phi = p-1, n = phi;
@@ -100,7 +100,7 @@ int generator(int p) {
 	return -1;
 }
  
-// This program finds all numbers x such that x^k = a (mod n)
+// Chương trình tìm tất cả các số x sao cho x^k = a (mod n)
 int main() {
 	int n, k, a;
 	scanf("%d %d %d", &n, &k, &a);
@@ -111,7 +111,7 @@ int main() {
  
 	int g = generator(n);
  
-	// Baby-step giant-step discrete logarithm algorithm
+	// Thuật toán logarit rời rạc baby-step giant-step
 	int sq = (int) sqrt (n + .0) + 1;
 	vector<pair<int, int>> dec(sq);
 	for (int i = 1; i <= sq; ++i)
@@ -131,7 +131,7 @@ int main() {
 		return 0;
 	}
  
-	// Print all possible answers
+	// In tất cả các nghiệm có thể
 	int delta = (n-1) / gcd(k, n-1);
 	vector<int> ans;
 	for (int cur = any_ans % delta; cur < n-1; cur += delta)
@@ -143,6 +143,6 @@ int main() {
 }
 ```
 
-## Practice problems
+## Bài tập luyện tập { #practice-problems }
 
 * [Codeforces - Lunar New Year and a Recursive Sequence](https://codeforces.com/contest/1106/problem/F)
