@@ -44,6 +44,7 @@ Dùng đúng cột "Tiếng Việt" để các bài nhất quán. Thêm dòng m�
 | built-in | có sẵn |
 | standard library | thư viện chuẩn |
 | probabilistic / deterministic | xác suất / tất định |
+| meet-in-the-middle | gặp nhau ở giữa (meet-in-the-middle) |
 
 ## Số học và đại số
 
@@ -79,6 +80,18 @@ Dùng đúng cột "Tiếng Việt" để các bài nhất quán. Thêm dòng m�
 | strong liar | kẻ nói dối mạnh |
 | Carmichael number | số Carmichael |
 | birthday paradox | nghịch lý ngày sinh |
+| Euler's totient function | hàm phi Euler |
+| pairwise coprime | nguyên tố cùng nhau từng đôi một |
+| multiplicative function | hàm nhân tính |
+| multiplicative order | bậc nhân |
+| Dirichlet convolution | tích chập Dirichlet |
+| multiplicity | bội số (số lần xuất hiện) |
+| linear congruence equation | phương trình đồng dư tuyến tính |
+| Chinese Remainder Theorem (CRT) | định lý thặng dư Trung Hoa (CRT) |
+| mixed radix | hệ cơ số hỗn hợp (mixed radix) |
+| discrete logarithm | logarit rời rạc |
+| primitive root | căn nguyên thủy |
+| generator | phần tử sinh |
 
 ## Dãy và xâu
 
