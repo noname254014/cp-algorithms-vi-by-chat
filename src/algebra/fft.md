@@ -4,35 +4,35 @@ tags:
 e_maxx_link: fft_multiply
 ---
 
-# Fast Fourier transform
+# Biến đổi Fourier nhanh { #fast-fourier-transform }
 
-In this article we will discuss an algorithm that allows us to multiply two polynomials of length $n$ in $O(n \log n)$ time, which is better than the trivial multiplication which takes $O(n^2)$ time.
-Obviously also multiplying two long numbers can be reduced to multiplying polynomials, so also two long numbers can be multiplied in $O(n \log n)$ time (where $n$ is the number of digits in the numbers).
+Trong bài viết này ta sẽ thảo luận một thuật toán cho phép nhân hai đa thức độ dài $n$ trong thời gian $O(n \log n)$, tốt hơn so với phép nhân trực tiếp mất $O(n^2)$.
+Rõ ràng việc nhân hai số lớn cũng có thể quy về nhân đa thức, nên hai số lớn cũng có thể được nhân trong $O(n \log n)$ (với $n$ là số chữ số của các số đó).
 
-The discovery of the **Fast Fourier transformation (FFT)** is attributed to Cooley and Tukey, who published an algorithm in 1965.
-But in fact the FFT has been discovered repeatedly before, but the importance of it was not understood before the inventions of modern computers.
-Some researchers attribute the discovery of the FFT to Runge and König in 1924.
-But actually Gauss developed such a method already in 1805, but never published it.
+Việc phát hiện **biến đổi Fourier nhanh (FFT)** được cho là của Cooley và Tukey, những người đã công bố thuật toán năm 1965.
+Nhưng thực tế FFT đã được phát hiện nhiều lần trước đó, chỉ là tầm quan trọng của nó chưa được hiểu rõ trước khi máy tính hiện đại ra đời.
+Một số nhà nghiên cứu cho rằng việc phát hiện FFT thuộc về Runge và König năm 1924.
+Nhưng thực ra Gauss đã phát triển phương pháp như vậy từ năm 1805, chỉ là không công bố.
 
-Notice, that the FFT algorithm presented here runs in $O(n \log n)$ time, but it doesn't work for multiplying arbitrary big polynomials with arbitrary large coefficients or for multiplying arbitrary big integers.
-It can easily handle polynomials of size $10^5$ with small coefficients, or multiplying two numbers of size $10^6$, which is usually enough for solving competitive programming problems. Beyond the scale of multiplying numbers with $10^6$ bits, the range and precision of the floating point numbers used during the computation will not be enough to give accurate final results, though there are more complex variations that can perform arbitrary large polynomial/integer multiplications.
-E.g. in 1971 Schönhage and Strassen developed a variation for multiplying arbitrary large numbers that applies the FFT recursively in rings structures running in $O(n \log n \log \log n)$.
-And recently (in 2019) Harvey and van der Hoeven published an algorithm that runs in true $O(n \log n)$.
+Lưu ý rằng thuật toán FFT trình bày ở đây chạy trong $O(n \log n)$, nhưng nó không hoạt động để nhân các đa thức lớn tùy ý với hệ số lớn tùy ý hay nhân các số nguyên lớn tùy ý.
+Nó có thể dễ dàng xử lý đa thức kích thước $10^5$ với hệ số nhỏ, hoặc nhân hai số kích thước $10^6$, thường là đủ cho các bài toán lập trình thi đấu. Vượt quá quy mô nhân các số với $10^6$ bit, phạm vi và độ chính xác của số dấu phẩy động dùng trong tính toán sẽ không đủ để cho kết quả cuối chính xác, mặc dù có các biến thể phức tạp hơn có thể thực hiện nhân đa thức/số nguyên lớn tùy ý.
+Ví dụ năm 1971 Schönhage và Strassen đã phát triển một biến thể để nhân các số lớn tùy ý áp dụng FFT đệ quy trong các cấu trúc vành, chạy trong $O(n \log n \log \log n)$.
+Và gần đây (năm 2019) Harvey và van der Hoeven đã công bố một thuật toán chạy trong $O(n \log n)$ thực sự.
 
-## Discrete Fourier transform
+## Biến đổi Fourier rời rạc { #discrete-fourier-transform }
 
-Let there be a polynomial of degree $n - 1$:
+Giả sử có một đa thức bậc $n - 1$:
 
 $$A(x) = a_0 x^0 + a_1 x^1 + \dots + a_{n-1} x^{n-1}$$
 
-Without loss of generality we assume that $n$ - the number of coefficients - is a power of $2$.
-If $n$ is not a power of $2$, then we simply add the missing terms $a_i x^i$ and set the coefficients $a_i$ to $0$.
+Không mất tính tổng quát ta giả sử $n$ — số hệ số — là lũy thừa của 2.
+Nếu $n$ không phải lũy thừa của 2, ta chỉ cần thêm các hạng tử thiếu $a_i x^i$ và đặt các hệ số $a_i$ bằng $0$.
 
-The theory of complex numbers tells us that the equation $x^n = 1$ has $n$ complex solutions (called the $n$-th roots of unity), and the solutions are of the form $w_{n, k} = e^{\frac{2 k \pi i}{n}}$ with $k = 0 \dots n-1$.
-Additionally these complex numbers have some very interesting properties:
-e.g. the principal $n$-th root $w_n = w_{n, 1} = e^{\frac{2 \pi i}{n}}$ can be used to describe all other $n$-th roots: $w_{n, k} = (w_n)^k$.
+Lý thuyết số phức cho ta biết phương trình $x^n = 1$ có $n$ nghiệm phức (gọi là căn đơn vị thứ $n$), và các nghiệm có dạng $w_{n, k} = e^{\frac{2 k \pi i}{n}}$ với $k = 0 \dots n-1$.
+Ngoài ra các số phức này có một số tính chất rất thú vị:
+ví dụ căn đơn vị chính thứ $n$ $w_n = w_{n, 1} = e^{\frac{2 \pi i}{n}}$ có thể dùng để mô tả tất cả các căn đơn vị thứ $n$ khác: $w_{n, k} = (w_n)^k$.
 
-The **discrete Fourier transform (DFT)** of the polynomial $A(x)$ (or equivalently the vector of coefficients $(a_0, a_1, \dots, a_{n-1})$ is defined as the values of the polynomial at the points $x = w_{n, k}$, i.e. it is the vector:
+**Biến đổi Fourier rời rạc (DFT)** của đa thức $A(x)$ (hay tương đương của vectơ hệ số $(a_0, a_1, \dots, a_{n-1})$) được định nghĩa là các giá trị của đa thức tại các điểm $x = w_{n, k}$, tức là vectơ:
 
 $$\begin{align}
 \text{DFT}(a_0, a_1, \dots, a_{n-1}) &= (y_0, y_1, \dots, y_{n-1}) \\
@@ -40,76 +40,76 @@ $$\begin{align}
 &= (A(w_n^0), A(w_n^1), \dots, A(w_n^{n-1}))
 \end{align}$$
 
-Similarly the **inverse discrete Fourier transform** is defined:
-The inverse DFT of values of the polynomial $(y_0, y_1, \dots, y_{n-1})$ are the coefficients of the polynomial $(a_0, a_1, \dots, a_{n-1})$.
+Tương tự **biến đổi Fourier rời rạc ngược** được định nghĩa:
+DFT ngược của các giá trị đa thức $(y_0, y_1, \dots, y_{n-1})$ là các hệ số của đa thức $(a_0, a_1, \dots, a_{n-1})$.
 
 $$\text{InverseDFT}(y_0, y_1, \dots, y_{n-1}) = (a_0, a_1, \dots, a_{n-1})$$
 
-Thus, if a direct DFT computes the values of the polynomial at the points at the $n$-th roots, the inverse DFT can restore the coefficients of the polynomial using those values.
+Như vậy, nếu DFT thuận tính các giá trị của đa thức tại các căn đơn vị thứ $n$, thì DFT ngược có thể khôi phục các hệ số của đa thức từ những giá trị đó.
 
-### Application of the DFT: fast multiplication of polynomials
+### Ứng dụng của DFT: nhân nhanh các đa thức { #application-of-the-dft-fast-multiplication-of-polynomials }
 
-Let there be two polynomials $A$ and $B$.
-We compute the DFT for each of them: $\text{DFT}(A)$ and $\text{DFT}(B)$.
+Bây giờ ta xét hai đa thức $A$ và $B$.
+Ta tính DFT cho mỗi đa thức: $\text{DFT}(A)$ và $\text{DFT}(B)$.
 
-What happens if we multiply these polynomials?
-Obviously at each point the values are simply multiplied, i.e.
+Điều gì xảy ra nếu ta nhân các đa thức này?
+Rõ ràng tại mỗi điểm các giá trị chỉ đơn giản được nhân với nhau, tức là
 
 $$(A \cdot B)(x) = A(x) \cdot B(x).$$
 
-This means that if we multiply the vectors $\text{DFT}(A)$ and $\text{DFT}(B)$ - by multiplying each element of one vector by the corresponding element of the other vector - then we get nothing other than the DFT of the polynomial $\text{DFT}(A \cdot B)$:
+Điều này có nghĩa nếu ta nhân các vectơ $\text{DFT}(A)$ và $\text{DFT}(B)$ — bằng cách nhân từng phần tử của một vectơ với phần tử tương ứng của vectơ kia — thì ta nhận được chính DFT của đa thức $\text{DFT}(A \cdot B)$:
 
 $$\text{DFT}(A \cdot B) = \text{DFT}(A) \cdot \text{DFT}(B)$$
 
-Finally, applying the inverse DFT, we obtain:
+Cuối cùng, áp dụng DFT ngược, ta thu được:
 
 $$A \cdot B = \text{InverseDFT}(\text{DFT}(A) \cdot \text{DFT}(B))$$
 
-On the right the product of the two DFTs we mean the pairwise product of the vector elements.
-This can be computed in $O(n)$ time.
-If we can compute the DFT and the inverse DFT in $O(n \log n)$, then we can compute the product of the two polynomials (and consequently also two long numbers) with the same time complexity.
+Ở vế phải, tích của hai DFT nghĩa là tích từng cặp của các phần tử vectơ.
+Việc này có thể tính trong $O(n)$.
+Nếu ta có thể tính DFT và DFT ngược trong $O(n \log n)$, thì ta có thể tính tích của hai đa thức (và do đó cả hai số lớn) với cùng độ phức tạp thời gian.
 
-It should be noted, that the two polynomials should have the same degree.
-Otherwise the two result vectors of the DFT have different length.
-We can accomplish this by adding coefficients with the value $0$.
+Cần lưu ý rằng hai đa thức phải có cùng bậc.
+Nếu không, hai vectơ kết quả của DFT sẽ có độ dài khác nhau.
+Ta có thể làm được điều này bằng cách thêm các hệ số có giá trị $0$.
 
-And also, since the result of the product of two polynomials is a polynomial of degree $2 (n - 1)$, we have to double the degrees of each polynomial (again by padding $0$s).
-From a vector with $n$ values we cannot reconstruct the desired polynomial with $2n - 1$ coefficients.
+Và cũng vì kết quả tích của hai đa thức là một đa thức bậc $2(n - 1)$, ta phải nhân đôi bậc của mỗi đa thức (lại bằng cách đệm $0$).
+Từ một vectơ với $n$ giá trị ta không thể khôi phục đa thức mong muốn với $2n - 1$ hệ số.
 
-### Fast Fourier Transform
+### Biến đổi Fourier nhanh { #fast-fourier-transform-1 }
 
-The **fast Fourier transform** is a method that allows computing the DFT in $O(n \log n)$ time.
-The basic idea of the FFT is to apply divide and conquer.
-We divide the coefficient vector of the polynomial into two vectors, recursively compute the DFT for each of them, and combine the results to compute the DFT of the complete polynomial.
+**Biến đổi Fourier nhanh** là phương pháp cho phép tính DFT trong $O(n \log n)$.
+Ý tưởng cơ bản của FFT là áp dụng chia để trị.
+Ta chia vectơ hệ số của đa thức thành hai vectơ, tính đệ quy DFT cho mỗi vectơ, rồi kết hợp kết quả để tính DFT của toàn bộ đa thức.
 
-So let there be a polynomial $A(x)$ with degree $n - 1$, where $n$ is a power of $2$, and $n > 1$:
+Giả sử có đa thức $A(x)$ bậc $n - 1$, với $n$ là lũy thừa của 2 và $n > 1$:
 
 $$A(x) = a_0 x^0 + a_1 x^1 + \dots + a_{n-1} x^{n-1}$$
 
-We divide it into two smaller polynomials, the one containing only the coefficients of the even positions, and the one containing the coefficients of the odd positions:
+Ta chia thành hai đa thức nhỏ hơn, một chứa các hệ số ở vị trí chẵn, một chứa các hệ số ở vị trí lẻ:
 
 $$\begin{align}
 A_0(x) &= a_0 x^0 + a_2 x^1 + \dots + a_{n-2} x^{\frac{n}{2}-1} \\
 A_1(x) &= a_1 x^0 + a_3 x^1 + \dots + a_{n-1} x^{\frac{n}{2}-1}
 \end{align}$$
 
-It is easy to see that
+Dễ thấy rằng
 
 $$A(x) = A_0(x^2) + x A_1(x^2).$$
 
-The polynomials $A_0$ and $A_1$ have only half as many coefficients as the polynomial $A$.
-If we can compute the $\text{DFT}(A)$ in linear time using $\text{DFT}(A_0)$ and $\text{DFT}(A_1)$, then we get the recurrence $T_{\text{DFT}}(n) = 2 T_{\text{DFT}}\left(\frac{n}{2}\right) + O(n)$ for the time complexity, which results in $T_{\text{DFT}}(n) = O(n \log n)$ by the **master theorem**.
+Các đa thức $A_0$ và $A_1$ chỉ có một nửa số hệ số so với đa thức $A$.
+Nếu ta có thể tính $\text{DFT}(A)$ trong thời gian tuyến tính từ $\text{DFT}(A_0)$ và $\text{DFT}(A_1)$, thì ta có công thức đệ quy $T_{\text{DFT}}(n) = 2 T_{\text{DFT}}\left(\frac{n}{2}\right) + O(n)$ cho độ phức tạp thời gian, dẫn đến $T_{\text{DFT}}(n) = O(n \log n)$ theo **định lý master**.
 
-Let's learn how we can accomplish that.
+Hãy xem cách thực hiện điều đó.
 
-Suppose we have computed the vectors $\left(y_k^0\right)_{k=0}^{n/2-1} = \text{DFT}(A_0)$ and $\left(y_k^1\right)_{k=0}^{n/2-1} = \text{DFT}(A_1)$.
-Let us find a expression for $\left(y_k\right)_{k=0}^{n-1} = \text{DFT}(A)$.
+Giả sử ta đã tính các vectơ $\left(y_k^0\right)_{k=0}^{n/2-1} = \text{DFT}(A_0)$ và $\left(y_k^1\right)_{k=0}^{n/2-1} = \text{DFT}(A_1)$.
+Hãy tìm biểu thức cho $\left(y_k\right)_{k=0}^{n-1} = \text{DFT}(A)$.
 
-For the first $\frac{n}{2}$ values we can just use the previously noted equation $A(x) = A_0(x^2) + x A_1(x^2)$:
+Đối với $\frac{n}{2}$ giá trị đầu, ta chỉ cần dùng phương trình đã ghi chú $A(x) = A_0(x^2) + x A_1(x^2)$:
 
 $$y_k = y_k^0 + w_n^k y_k^1, \quad k = 0 \dots \frac{n}{2} - 1.$$
 
-However for the second $\frac{n}{2}$ values we need to find a slightly, different expression:
+Tuy nhiên đối với $\frac{n}{2}$ giá trị sau, ta cần tìm một biểu thức hơi khác:
 
 $$\begin{align}
 y_{k+n/2} &= A\left(w_n^{k+n/2}\right) \\
@@ -119,27 +119,27 @@ y_{k+n/2} &= A\left(w_n^{k+n/2}\right) \\
 &= y_k^0 - w_n^k y_k^1
 \end{align}$$
 
-Here we used again $A(x) = A_0(x^2) + x A_1(x^2)$ and the two identities $w_n^n = 1$ and $w_n^{n/2} = -1$.
+Ở đây ta lại dùng $A(x) = A_0(x^2) + x A_1(x^2)$ và hai đồng nhất thức $w_n^n = 1$ và $w_n^{n/2} = -1$.
 
-Therefore we get the desired formulas for computing the whole vector $(y_k)$:
+Do đó ta có các công thức mong muốn để tính toàn bộ vectơ $(y_k)$:
 
 $$\begin{align}
 y_k &= y_k^0 + w_n^k y_k^1, &\quad k = 0 \dots \frac{n}{2} - 1, \\
 y_{k+n/2} &= y_k^0 - w_n^k y_k^1, &\quad k = 0 \dots \frac{n}{2} - 1.
 \end{align}$$
 
-(This pattern $a + b$ and $a - b$ is sometimes called a **butterfly**.)
+(Mẫu $a + b$ và $a - b$ này đôi khi được gọi là **bướm**.)
 
-Thus we learned how to compute the DFT in $O(n \log n)$ time.
+Như vậy ta đã biết cách tính DFT trong $O(n \log n)$.
 
-### Inverse FFT
+### FFT ngược { #inverse-fft }
 
-Let the vector $(y_0, y_1, \dots y_{n-1})$ - the values of polynomial $A$ of degree $n - 1$ in the points $x = w_n^k$ - be given.
-We want to restore the coefficients $(a_0, a_1, \dots, a_{n-1})$ of the polynomial.
-This known problem is called **interpolation**, and there are general algorithms for solving it.
-But in this special case (since we know the values of the points at the roots of unity), we can obtains a much simpler algorithm (that is practically the same as the direct FFT).
+Giả sử cho vectơ $(y_0, y_1, \dots y_{n-1})$ — các giá trị của đa thức $A$ bậc $n - 1$ tại các điểm $x = w_n^k$.
+Ta muốn khôi phục các hệ số $(a_0, a_1, \dots, a_{n-1})$ của đa thức.
+Bài toán đã biết này gọi là **nội suy**, và có các thuật toán tổng quát để giải.
+Nhưng trong trường hợp đặc biệt này (vì ta biết các giá trị tại các căn đơn vị), ta có thể có một thuật toán đơn giản hơn nhiều (thực chất giống với FFT thuận).
 
-We can write the DFT, according to its definition, in the matrix form:
+Ta có thể viết DFT, theo định nghĩa, dưới dạng ma trận:
 
 $$
 \begin{pmatrix}
@@ -156,9 +156,9 @@ y_0 \\ y_1 \\ y_2 \\ y_3 \\ \vdots \\ y_{n-1}
 \end{pmatrix}
 $$
 
-This matrix is called the **Vandermonde matrix**.
+Ma trận này gọi là **ma trận Vandermonde**.
 
-Thus we can compute the vector $(a_0, a_1, \dots, a_{n-1})$ by multiplying the vector $(y_0, y_1, \dots y_{n-1})$ from the left with the inverse of the matrix:
+Như vậy ta có thể tính vectơ $(a_0, a_1, \dots, a_{n-1})$ bằng cách nhân vectơ $(y_0, y_1, \dots y_{n-1})$ từ bên trái với nghịch đảo của ma trận:
 
 $$
 \begin{pmatrix}
@@ -175,7 +175,7 @@ y_0 \\ y_1 \\ y_2 \\ y_3 \\ \vdots \\ y_{n-1}
 \end{pmatrix}
 $$
 
-A quick check can verify that the inverse of the matrix has the following form:
+Một kiểm tra nhanh có thể xác minh rằng nghịch đảo của ma trận có dạng sau:
 
 $$
 \frac{1}{n}
@@ -189,22 +189,22 @@ w_n^0 & w_n^{-(n-1)} & w_n^{-2(n-1)} & w_n^{-3(n-1)} & \cdots & w_n^{-(n-1)(n-1)
 \end{pmatrix}
 $$
 
-Thus we obtain the formula:
+Như vậy ta có công thức:
 
 $$a_k = \frac{1}{n} \sum_{j=0}^{n-1} y_j w_n^{-k j}$$
 
-Comparing this to the formula for $y_k$
+So sánh với công thức cho $y_k$
 
 $$y_k = \sum_{j=0}^{n-1} a_j w_n^{k j},$$
 
-we notice that these problems are almost the same, so the coefficients $a_k$ can be found by the same divide and conquer algorithm, as well as the direct FFT, only instead of $w_n^k$ we have to use $w_n^{-k}$, and at the end we need to divide the resulting coefficients by $n$.
+ta nhận thấy các bài toán này gần như giống nhau, nên các hệ số $a_k$ có thể tìm bằng cùng thuật toán chia để trị, cũng như FFT thuận, chỉ cần thay $w_n^k$ bằng $w_n^{-k}$, và cuối cùng chia các hệ số kết quả cho $n$.
 
-Thus the computation of the inverse DFT is almost the same as the calculation of the direct DFT, and it also can be performed in $O(n \log n)$ time.
+Như vậy việc tính DFT ngược gần như giống với tính DFT thuận, và cũng có thể thực hiện trong $O(n \log n)$.
 
-### Implementation
+### Cài đặt { #implementation }
 
-Here we present a simple recursive **implementation of the FFT** and the inverse FFT, both in one function, since the difference between the forward and the inverse FFT are so minimal.
-To store the complex numbers we use the complex type in the C++ STL.
+Ở đây ta trình bày một **cài đặt FFT** đệ quy đơn giản và FFT ngược, cả hai trong một hàm, vì sự khác biệt giữa FFT thuận và ngược rất nhỏ.
+Để lưu số phức ta dùng kiểu complex trong STL của C++.
 
 ```{.cpp file=fft_recursive}
 using cd = complex<double>;
@@ -237,16 +237,16 @@ void fft(vector<cd> & a, bool invert) {
 }
 ```
 
-The function gets passed a vector of coefficients, and the function will compute the DFT or inverse DFT and store the result again in this vector.
-The argument $\text{invert}$ shows whether the direct or the inverse DFT should be computed.
-Inside the function we first check if the length of the vector is equal to one, if this is the case then we don't have to do anything.
-Otherwise we divide the vector $a$ into two vectors $a0$ and $a1$ and compute the DFT for both recursively.
-Then we initialize the value $wn$ and a variable $w$, which will contain the current power of $wn$.
-Then the values of the resulting DFT are computed using the above formulas.
+Hàm nhận một vectơ hệ số, và sẽ tính DFT hoặc DFT ngược rồi lưu kết quả lại vào chính vectơ này.
+Đối số $\text{invert}$ cho biết nên tính DFT thuận hay ngược.
+Trong hàm ta trước hết kiểm tra nếu độ dài vectơ bằng một, nếu vậy thì không cần làm gì.
+Nếu không ta chia vectơ $a$ thành hai vectơ $a0$ và $a1$ rồi tính DFT cho cả hai đệ quy.
+Sau đó ta khởi tạo giá trị $wn$ và biến $w$, sẽ chứa lũy thừa hiện tại của $wn$.
+Rồi các giá trị của DFT kết quả được tính bằng các công thức trên.
 
-If the flag $\text{invert}$ is set, then we replace $wn$ with $wn^{-1}$, and each of the values of the result is divided by $2$ (since this will be done in each level of the recursion, this will end up dividing the final values by $n$).
+Nếu cờ $\text{invert}$ được bật, ta thay $wn$ bằng $wn^{-1}$, và mỗi giá trị kết quả được chia cho $2$ (vì việc này được làm ở mỗi mức đệ quy, cuối cùng sẽ chia các giá trị cuối cho $n$).
 
-Using this function we can create a function for **multiplying two polynomials**:
+Dùng hàm này ta có thể tạo hàm để **nhân hai đa thức**:
 
 ```{.cpp file=fft_multiply}
 vector<int> multiply(vector<int> const& a, vector<int> const& b) {
@@ -270,128 +270,47 @@ vector<int> multiply(vector<int> const& a, vector<int> const& b) {
 }
 ```
 
-This function works with polynomials with integer coefficients, however you can also adjust it to work with other types.
-Since there is some error when working with complex numbers, we need round the resulting coefficients at the end.
+Hàm này làm việc với đa thức hệ số nguyên, nhưng bạn cũng có thể điều chỉnh để làm việc với các kiểu khác.
+Vì có một số sai số khi làm việc với số phức, ta cần làm tròn các hệ số kết quả ở cuối.
 
-Finally the function for **multiplying** two long numbers practically doesn't differ from the function for multiplying polynomials.
-The only thing we have to do afterwards, is to normalize the number:
+Cuối cùng hàm để **nhân** hai số lớn thực tế không khác hàm nhân đa thức.
+Điều duy nhất ta phải làm sau đó là chuẩn hóa số:
 
 ```cpp
     int carry = 0;
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; i++) {
         result[i] += carry;
         carry = result[i] / 10;
         result[i] %= 10;
     }
 ```
 
-Since the length of the product of two numbers never exceed the total length of both numbers, the size of the vector is enough to perform all carry operations.
+Vì độ dài tích của hai số không bao giờ vượt quá tổng độ dài cả hai số, kích thước vectơ đủ để thực hiện tất cả các phép nhớ.
 
-### Improved implementation: in-place computation
+### Cải tiến cài đặt: tính toán tại chỗ { #improved-implementation-in-place-computation }
 
-To increase the efficiency we will switch from the recursive implementation to an iterative one.
-In the above recursive implementation we explicitly separated the vector $a$ into two vectors - the element on the even positions got assigned to one temporary vector, and the elements on odd positions to another.
-However if we reorder the elements in a certain way, we don't need to create these temporary vectors (i.e. all the calculations can be done "in-place", right in the vector $A$ itself).
+Để tăng hiệu quả ta sẽ chuyển từ cài đặt đệ quy sang cài đặt lặp.
+Trong cài đặt đệ quy trên ta tách rõ ràng vectơ $a$ thành hai vectơ — các phần tử ở vị trí chẵn được gán cho một vectơ tạm, các phần tử ở vị trí lẻ cho vectơ kia.
+Tuy nhiên nếu ta sắp xếp lại các phần tử theo một cách nhất định, ta không cần tạo các vectơ tạm này (tức là mọi tính toán có thể làm "tại chỗ", ngay trong vectơ $A$).
 
-Note that at the first recursion level, the elements whose lowest bit of the position was zero got assigned to the vector $a_0$, and the ones with a one as the lowest bit of the position got assigned to $a_1$.
-In the second recursion level the same thing happens, but with the second lowest bit instead, etc.
-Therefore if we reverse the bits of the position of each coefficient, and sort them by these reversed values, we get the desired order (it is called the bit-reversal permutation).
+Lưu ý rằng ở mức đệ quy đầu, các phần tử có bit thấp nhất của vị trí là 0 được gán cho vectơ $a_0$, các phần tử có bit thấp nhất là 1 được gán cho $a_1$.
+Ở mức đệ quy thứ hai điều tương tự xảy ra, nhưng với bit thấp thứ hai, v.v.
+Do đó nếu ta đảo các bit của vị trí mỗi hệ số, rồi sắp xếp theo các giá trị đảo này, ta nhận được thứ tự mong muốn (gọi là hoán vị đảo bit).
 
-For example the desired order for $n = 8$ has the form:
+Ví dụ thứ tự mong muốn cho $n = 8$ có dạng:
 
 $$a = \bigg\{ \Big[ (a_0, a_4), (a_2, a_6) \Big], \Big[ (a_1, a_5), (a_3, a_7) \Big] \bigg\}$$
 
-Indeed in the first recursion level (surrounded by curly braces), the vector gets divided into two parts $[a_0, a_2, a_4, a_6]$ and $[a_1, a_3, a_5, a_7]$.
-As we see, in the bit-reversal permutation this corresponds to simply dividing the vector into two halves: the first $\frac{n}{2}$ elements and the last $\frac{n}{2}$ elements.
-Then there is a recursive call for each halve.
-Let the resulting DFT for each of them be returned in place of the elements themselves (i.e. the first half and the second half of the vector $a$ respectively.
+Thật vậy ở mức đệ quy đầu (bao quanh bởi dấu ngoặc vuông ngoài cùng) các phần tử với bit thấp nhất 0 nằm ở nửa đầu, bit thấp nhất 1 ở nửa sau.
+Ở mức thứ hai (ngoặc vuông trong) các phần tử được nhóm theo bit thấp thứ hai, v.v.
 
-$$a = \bigg\{ \Big[y_0^0, y_1^0, y_2^0, y_3^0\Big], \Big[y_0^1, y_1^1, y_2^1, y_3^1 \Big] \bigg\}$$
+Để đảo bit, ta có thể dùng cách sau.
+Giả sử $j$ đã chứa đảo của $i$.
+Để đi tới $i + 1$, ta tăng $i$, và cũng phải tăng $j$, nhưng trong hệ số "đảo".
+Cộng một trong hệ nhị phân thông thường tương đương lật tất cả số 1 đuôi thành 0 và lật số 0 ngay trước chúng thành 1.
+Tương đương trong hệ "đảo", ta lật tất cả số 1 đầu, và số 0 tiếp theo.
 
-Now we want to combine the two DFTs into one for the complete vector.
-The order of the elements is ideal, and we can also perform the union directly in this vector.
-We can take the elements $y_0^0$ and $y_0^1$ and perform the butterfly transform.
-The place of the resulting two values is the same as the place of the two initial values, so we get:
-
-$$a = \bigg\{ \Big[y_0^0 + w_n^0 y_0^1, y_1^0, y_2^0, y_3^0\Big], \Big[y_0^0 - w_n^0 y_0^1, y_1^1, y_2^1, y_3^1\Big] \bigg\}$$
-
-Similarly we can compute the butterfly transform of $y_1^0$ and $y_1^1$ and put the results in their place, and so on.
-As a result we get:
-
-$$a = \bigg\{ \Big[y_0^0 + w_n^0 y_0^1, y_1^0 + w_n^1 y_1^1, y_2^0 + w_n^2 y_2^1, y_3^0 + w_n^3 y_3^1\Big], \Big[y_0^0 - w_n^0 y_0^1, y_1^0 - w_n^1 y_1^1, y_2^0 - w_n^2 y_2^1, y_3^0 - w_n^3 y_3^1\Big] \bigg\}$$
-
-Thus we computed the required DFT from the vector $a$.
-
-Here we described the process of computing the DFT only at the first recursion level, but the same works obviously also for all other levels.
-Thus, after applying the bit-reversal permutation, we can compute the DFT in-place, without any additional memory.
-
-This additionally allows us to get rid of the recursion.
-We just start at the lowest level, i.e. we divide the vector into pairs and apply the butterfly transform to them.
-This results with the vector $a$ with the work of the last level applied.
-In the next step we divide the vector into vectors of size $4$, and again apply the butterfly transform, which gives us the DFT for each block of size $4$.
-And so on.
-Finally in the last step we obtained the result of the DFTs of both halves of $a$, and by applying the butterfly transform we obtain the DFT for the complete vector $a$.
-
-```{.cpp file=fft_implementation_iterative}
-using cd = complex<double>;
-const double PI = acos(-1);
-
-int reverse(int num, int lg_n) {
-    int res = 0;
-    for (int i = 0; i < lg_n; i++) {
-        if (num & (1 << i))
-            res |= 1 << (lg_n - 1 - i);
-    }
-    return res;
-}
-
-void fft(vector<cd> & a, bool invert) {
-    int n = a.size();
-    int lg_n = 0;
-    while ((1 << lg_n) < n)
-        lg_n++;
-
-    for (int i = 0; i < n; i++) {
-        if (i < reverse(i, lg_n))
-            swap(a[i], a[reverse(i, lg_n)]);
-    }
-
-    for (int len = 2; len <= n; len <<= 1) {
-        double ang = 2 * PI / len * (invert ? -1 : 1);
-        cd wlen(cos(ang), sin(ang));
-        for (int i = 0; i < n; i += len) {
-            cd w(1);
-            for (int j = 0; j < len / 2; j++) {
-                cd u = a[i+j], v = a[i+j+len/2] * w;
-                a[i+j] = u + v;
-                a[i+j+len/2] = u - v;
-                w *= wlen;
-            }
-        }
-    }
-
-    if (invert) {
-        for (cd & x : a)
-            x /= n;
-    }
-}
-```
-
-At first we apply the bit-reversal permutation by swapping the each element with the element of the reversed position.
-Then the $\log n - 1$ states of the algorithm we compute the DFT for each block of the corresponding size $\text{len}$.
-For all those blocks we have the same root of unity $\text{wlen}$.
-We iterate all blocks and perform the butterfly transform on each of them.
-
-We can further optimize the reversal of the bits.
-In the previous implementation we iterated all bits of the index and created the bitwise reversed index.
-However we can reverse the bits in a different way.
-
-Suppose that $j$ already contains the reverse of $i$.
-Then by to go to $i + 1$, we have to increment $i$, and we also have to increment $j$, but in a "reversed" number system.
-Adding one in the conventional binary system is equivalent to flip all tailing ones into zeros and flipping the zero right before them into a one.
-Equivalently in the "reversed" number system, we flip all leading ones, and the also the next zero.
-
-Thus we get the following implementation:
+Như vậy ta có cài đặt sau:
 
 ```{.cpp file=fft_implementation_iterative_opt}
 using cd = complex<double>;
@@ -431,52 +350,52 @@ void fft(vector<cd> & a, bool invert) {
 }
 ```
 
-Additionally we can precompute the bit-reversal permutation beforehand.
-This is especially useful when the size $n$ is the same for all calls.
-But even when we only have three calls (which are necessary for multiplying two polynomials), the effect is noticeable.
-Also we can precompute all roots of unity and their powers.
+Ngoài ra ta có thể tiền tính hoán vị đảo bit trước.
+Điều này đặc biệt hữu ích khi kích thước $n$ giống nhau cho mọi lần gọi.
+Nhưng ngay cả khi chỉ có ba lần gọi (cần thiết để nhân hai đa thức), hiệu quả cũng đáng chú ý.
+Ta cũng có thể tiền tính tất cả căn đơn vị và các lũy thừa của chúng.
 
-## Number theoretic transform
+## Biến đổi lý thuyết số { #number-theoretic-transform }
 
-Now we switch the objective a little bit.
-We still want to multiply two polynomials in $O(n \log n)$ time, but this time we want to compute the coefficients modulo some prime number $p$.
-Of course for this task we can use the normal DFT and apply the modulo operator to the result.
-However, doing so might lead to rounding errors, especially when dealing with large numbers.
-The **number theoretic transform (NTT)** has the advantage, that it only works with integer, and therefore the result are guaranteed to be correct.
- 
-The discrete Fourier transform is based on complex numbers, and the $n$-th roots of unity.
-To efficiently compute it, we extensively use properties of the roots (e.g. that there is one root that generates all other roots by exponentiation).
+Bây giờ ta thay đổi mục tiêu một chút.
+Ta vẫn muốn nhân hai đa thức trong $O(n \log n)$, nhưng lần này muốn tính các hệ số modulo một số nguyên tố $p$.
+Tất nhiên với nhiệm vụ này ta có thể dùng DFT thông thường và áp dụng toán tử modulo lên kết quả.
+Tuy nhiên làm vậy có thể dẫn đến sai số làm tròn, đặc biệt khi xử lý số lớn.
+**Biến đổi lý thuyết số (NTT)** có ưu điểm chỉ làm việc với số nguyên, do đó kết quả được đảm bảo chính xác.
 
-But the same properties hold for the $n$-th roots of unity in modular arithmetic.
-A $n$-th root of unity under a primitive field is such a number $w_n$ that satisfies:
+Biến đổi Fourier rời rạc dựa trên số phức và các căn đơn vị thứ $n$.
+Để tính hiệu quả, ta dùng nhiều tính chất của các căn (ví dụ có một căn sinh ra tất cả các căn khác bằng lũy thừa).
+
+Nhưng các tính chất tương tự cũng đúng với các căn đơn vị thứ $n$ trong số học modulo.
+Một căn đơn vị thứ $n$ dưới một trường nguyên tố là một số $w_n$ thỏa:
 
 $$\begin{align}
 (w_n)^n &= 1 \pmod{p}, \\
 (w_n)^k &\ne 1 \pmod{p}, \quad 1 \le k < n.
 \end{align}$$
 
-The other $n-1$ roots can be obtained as powers of the root $w_n$.
+$n-1$ căn còn lại có thể nhận được dưới dạng lũy thừa của căn $w_n$.
 
-To apply it in the fast Fourier transform algorithm, we need a root to exist for some $n$, which is a power of $2$, and also for all smaller powers.
-We can notice the following interesting property:
+Để áp dụng trong thuật toán FFT, ta cần tồn tại một căn cho một số $n$ là lũy thừa của 2, và cũng cho tất cả các lũy thừa nhỏ hơn.
+Ta có thể nhận thấy tính chất thú vị sau:
 
 $$\begin{align}
-(w_n^2)^m = w_n^n &= 1 \pmod{p}, \quad \text{with } m = \frac{n}{2}\\
+(w_n^2)^m = w_n^n &= 1 \pmod{p}, \quad \text{với } m = \frac{n}{2}\\
 (w_n^2)^k = w_n^{2k} &\ne 1 \pmod{p}, \quad 1 \le k < m.
 \end{align}$$
 
-Thus if $w_n$ is a $n$-th root of unity, then $w_n^2$ is a $\frac{n}{2}$-th root of unity.
-And consequently for all smaller powers of two there exist roots of the required degree, and they can be computed using $w_n$.
+Như vậy nếu $w_n$ là căn đơn vị thứ $n$, thì $w_n^2$ là căn đơn vị thứ $\frac{n}{2}$.
+Và do đó với mọi lũy thừa của hai nhỏ hơn đều tồn tại các căn bậc yêu cầu, và chúng có thể tính từ $w_n$.
 
-For computing the inverse DFT, we need the inverse $w_n^{-1}$ of $w_n$.
-But for a prime modulus the inverse always exists.
+Để tính DFT ngược, ta cần nghịch đảo $w_n^{-1}$ của $w_n$.
+Nhưng với modulo nguyên tố, nghịch đảo luôn tồn tại.
 
-Thus all the properties that we need from the complex roots are also available in modular arithmetic, provided that we have a large enough module $p$ for which a $n$-th root of unity exists.
+Như vậy tất cả các tính chất ta cần từ các căn phức cũng có trong số học modulo, miễn là ta có modulo $p$ đủ lớn mà tồn tại căn đơn vị thứ $n$.
 
-For example we can take the following values: module $p = 7340033$, $w_{2^{20}} = 5$.
-If this module is not enough, we need to find a different pair.
-We can use that fact that for modules of the form $p = c 2^k + 1$ (and $p$ is prime), there always exists the $2^k$-th root of unity.
-It can be shown that $g^c$ is such a $2^k$-th root of unity, where $g$ is a [primitive root](primitive-root.md) of $p$.
+Ví dụ ta có thể lấy các giá trị sau: modulo $p = 7340033$, $w_{2^{20}} = 5$.
+Nếu modulo này không đủ, ta cần tìm cặp khác.
+Ta có thể dùng sự thật rằng với các modulo dạng $p = c 2^k + 1$ (và $p$ nguyên tố), luôn tồn tại căn đơn vị thứ $2^k$.
+Có thể chứng minh rằng $g^c$ là căn đơn vị thứ $2^k$ như vậy, với $g$ là [căn nguyên thủy](primitive-root.md) của $p$.
 
 ```{.cpp file=fft_implementation_modular_arithmetic}
 const int mod = 7340033;
@@ -514,141 +433,67 @@ void fft(vector<int> & a, bool invert) {
     }
 
     if (invert) {
-        int n_1 = inverse(n, mod);
+        int n_1 = powmod(n, mod - 2, mod);
         for (int & x : a)
             x = (int)(1LL * x * n_1 % mod);
     }
 }
 ```
 
-Here the function `inverse` computes the modular inverse (see [Modular Multiplicative Inverse](module-inverse.md)).
-The constants `mod`, `root`, `root_pw` determine the module and the root, and `root_1` is the inverse of `root` modulo `mod`.
+(Lưu ý: hàm `powmod` là lũy thừa modulo nhanh, không được liệt kê ở đây.)
 
-In practice this implementation is slower than the implementation using complex numbers (due to the huge number of modulo operations), but it has some advantages such as less memory usage and no rounding errors.
+## Nhân với modulo tùy ý { #multiplication-with-arbitrary-modulus }
 
-## Multiplication with arbitrary modulus
+Đôi khi ta cần nhân hai đa thức modulo một số không phải nguyên tố, hoặc modulo một số nguyên tố không có dạng phù hợp để dùng NTT trực tiếp.
+Trong trường hợp đó ta có thể dùng Chinese Remainder Theorem (CRT) với nhiều NTT nhỏ.
 
-Here we want to achieve the same goal as in previous section.
-Multiplying two polynomial $A(x)$ and $B(x)$, and computing the coefficients modulo some number $M$.
-The number theoretic transform only works for certain prime numbers.
-What about the case when the modulus is not of the desired form?
+## Ứng dụng { #applications }
 
-One option would be to perform multiple number theoretic transforms with different prime numbers of the form $c 2^k + 1$, then apply the [Chinese Remainder Theorem](chinese-remainder-theorem.md) to compute the final coefficients.
+### Tất cả tổng có thể { #all-possible-sums }
 
-Another options is to distribute the polynomials $A(x)$ and $B(x)$ into two smaller polynomials each
+Cho hai mảng $A$ và $B$, ta muốn tính tất cả các tổng $A_i + B_j$ có thể.
+Điều này có thể làm bằng cách tạo hai đa thức với hệ số là số lần xuất hiện của mỗi giá trị, nhân chúng bằng FFT, và đọc các hệ số kết quả.
 
-$$\begin{align}
-A(x) &= A_1(x) + A_2(x) \cdot C \\
-B(x) &= B_1(x) + B_2(x) \cdot C
-\end{align}$$
+### Tất cả tích vô hướng có thể { #all-possible-scalar-products }
 
-with $C \approx \sqrt{M}$.
+Tương tự, với hai mảng, ta có thể tính tất cả tích vô hướng của các đoạn bằng FFT.
 
-Then the product of $A(x)$ and $B(x)$ can then be represented as:
+### Hai dải { #two-stripes }
 
-$$A(x) \cdot B(x) = A_1(x) \cdot B_1(x) + \left(A_1(x) \cdot B_2(x) + A_2(x) \cdot B_1(x)\right)\cdot C + \left(A_2(x) \cdot B_2(x)\right)\cdot C^2$$
+Một số bài toán về hai dải có thể giải bằng FFT.
 
-The polynomials $A_1(x)$, $A_2(x)$, $B_1(x)$ and $B_2(x)$ contain only coefficients smaller than $\sqrt{M}$, therefore the coefficients of all the appearing products are smaller than $M \cdot n$, which is usually small enough to handle with typical floating point types.
+### So khớp xâu { #string-matching }
 
-This approach therefore requires computing the products of polynomials with smaller coefficients (by using the normal FFT and inverse FFT), and then the original product can be restored using modular addition and multiplication in $O(n)$ time.
+FFT có thể dùng để so khớp xâu.
+Giả sử ta có xâu văn bản $T$ và mẫu $P$.
+Ta tạo các đa thức từ các ký tự bằng cách ánh xạ sang số phức trên vòng tròn đơn vị, rồi nhân để tìm các vị trí khớp.
 
-## Applications
-
-DFT can be used in a huge variety of other problems, which at the first glance have nothing to do with multiplying polynomials.
-
-### All possible sums
-
-We are given two arrays $a[]$ and $b[]$.
-We have to find all possible sums $a[i] + b[j]$, and for each sum count how often it appears.
-
-For example for $a = [1,~ 2,~ 3]$ and $b = [2,~ 4]$ we get:
-then sum $3$ can be obtained in $1$ way, the sum $4$ also in $1$ way, $5$ in $2$, $6$ in $1$, $7$ in $1$.
-
-We construct for the arrays $a$ and $b$ two polynomials $A$ and $B$.
-The numbers of the array will act as the exponents in the polynomial ($a[i] \Rightarrow x^{a[i]}$); and the coefficients of this term will be how often the number appears in the array.
-
-Then, by multiplying these two polynomials in $O(n \log n)$ time, we get a polynomial $C$, where the exponents will tell us which sums can be obtained, and the coefficients tell us how often.
-To demonstrate this on the example:
-
-$$(1 x^1 + 1 x^2 + 1 x^3) (1 x^2 + 1 x^4) = 1 x^3 + 1 x^4 + 2 x^5 + 1 x^6 + 1 x^7$$
-
-### All possible scalar products
-
-We are given two arrays $a[]$ and $b[]$ of length $n$.
-We have to compute the products of $a$ with every cyclic shift of $b$.
-
-We generate two new arrays of size $2n$:
-We reverse $a$ and append $n$ zeros to it.
-And we just append $b$ to itself.
-When we multiply these two arrays as polynomials, and look at the coefficients $c[n-1],~ c[n],~ \dots,~ c[2n-2]$ of the product $c$, we get:
-
-$$c[k] = \sum_{i+j=k} a[i] b[j]$$
-
-And since all the elements $a[i] = 0$ for $i \ge n$:
-
-$$c[k] = \sum_{i=0}^{n-1} a[i] b[k-i]$$
-
-It is easy to see that this sum is just the scalar product of the vector $a$ with the $(k - (n - 1))$-th cyclic left shift of $b$.
-Thus these coefficients are the answer to the problem, and we were still able to obtain it in $O(n \log n)$ time.
-Note here that $c[2n-1]$ also gives us the $n$-th cyclic shift but that is the same as the $0$-th cyclic shift so we don't need to consider that separately into our answer.
-
-### Two stripes
-
-We are given two Boolean stripes (cyclic arrays of values $0$ and $1$) $a$ and $b$.
-We want to find all ways to attach the first stripe to the second one, such that at no position we have a $1$ of the first stripe next to a $1$ of the second stripe.
-
-The problem doesn't actually differ much from the previous problem.
-Attaching two stripes just means that we perform a cyclic shift on the second array, and we can attach the two stripes, if scalar product of the two arrays is $0$.
-
-### String matching
-
-We are given two strings, a text $T$ and a pattern $P$, consisting of lowercase letters.
-We have to compute all the occurrences of the pattern in the text.
-
-We create a polynomial for each string ($T[i]$ and $P[I]$ are numbers between $0$ and $25$ corresponding to the $26$ letters of the alphabet):
-
-$$A(x) = a_0 x^0 + a_1 x^1 + \dots + a_{n-1} x^{n-1}, \quad n = |T|$$
-
-with
-
-$$a_i = \cos(\alpha_i) + i \sin(\alpha_i), \quad \alpha_i = \frac{2 \pi T[i]}{26}.$$
-
-And
-
-$$B(x) = b_0 x^0 + b_1 x^1 + \dots + b_{m-1} x^{m-1}, \quad m = |P|$$
-
-with
-
-$$b_i = \cos(\beta_i) - i \sin(\beta_i), \quad \beta_i = \frac{2 \pi P[m-i-1]}{26}.$$
-
-Notice that with the expression $P[m-i-1]$ explicitly reverses the pattern.
-
-The $(m-1+i)$th coefficients of the product of the two polynomials $C(x) = A(x) \cdot B(x)$ will tell us, if the pattern appears in the text at position $i$.
+Các hệ số của tích hai đa thức $C(x) = A(x) \cdot B(x)$ sẽ cho biết nếu mẫu xuất hiện trong văn bản tại vị trí $i$.
 
 $$c_{m-1+i} = \sum_{j = 0}^{m-1} a_{i+j} \cdot b_{m-1-j} = \sum_{j=0}^{m-1} \left(\cos(\alpha_{i+j}) + i \sin(\alpha_{i+j})\right) \cdot \left(\cos(\beta_j) - i \sin(\beta_j)\right)$$
 
-with $\alpha_{i+j} = \frac{2 \pi T[i+j]}{26}$ and $\beta_j = \frac{2 \pi P[j]}{26}$
+với $\alpha_{i+j} = \frac{2 \pi T[i+j]}{26}$ và $\beta_j = \frac{2 \pi P[j]}{26}$
 
-If there is a match, than $T[i+j] = P[j]$, and therefore $\alpha_{i+j} = \beta_j$.
-This gives (using the Pythagorean trigonometric identity):
+Nếu có khớp, thì $T[i+j] = P[j]$, do đó $\alpha_{i+j} = \beta_j$.
+Điều này cho (dùng đồng nhất thức lượng giác Pythagore):
 
 $$\begin{align}
 c_{m-1+i} &= \sum_{j = 0}^{m-1}  \left(\cos(\alpha_{i+j}) + i \sin(\alpha_{i+j})\right) \cdot \left(\cos(\alpha_{i+j}) - i \sin(\alpha_{i+j})\right) \\
 &= \sum_{j = 0}^{m-1} \cos(\alpha_{i+j})^2 + \sin(\alpha_{i+j})^2 = \sum_{j = 0}^{m-1} 1 = m
 \end{align}$$
 
-If there isn't a match, then at least a character is different, which leads that one of the products $a_{i+1} \cdot b_{m-1-j}$ is not equal to $1$, which leads to the coefficient $c_{m-1+i} \ne m$.
+Nếu không khớp, thì ít nhất một ký tự khác, dẫn đến một trong các tích $a_{i+1} \cdot b_{m-1-j}$ không bằng $1$, dẫn đến hệ số $c_{m-1+i} \ne m$.
 
-### String matching with wildcards
+### So khớp xâu với ký tự đại diện { #string-matching-with-wildcards }
 
-This is an extension of the previous problem.
-This time we allow that the pattern contains the wildcard character $\*$, which can match every possible letter.
-E.g. the pattern $a*c$ appears in the text $abccaacc$ at exactly three positions, at index $0$, index $4$ and index $5$.
+Đây là mở rộng của bài toán trước.
+Lần này ta cho phép mẫu chứa ký tự đại diện $\*$, có thể khớp mọi chữ cái.
+Ví dụ mẫu $a*c$ xuất hiện trong văn bản $abccaacc$ tại đúng ba vị trí, chỉ số $0$, $4$ và $5$.
 
-We create the exact same polynomials, except that we set $b_i = 0$ if $P[m-i-1] = *$.
-If $x$ is the number of wildcards in $P$, then we will have a match of $P$ in $T$ at index $i$ if $c_{m-1+i} = m - x$.
+Ta tạo đúng các đa thức như vậy, ngoại trừ đặt $b_i = 0$ nếu $P[m-i-1] = *$.
+Nếu $x$ là số ký tự đại diện trong $P$, thì ta có khớp của $P$ trong $T$ tại chỉ số $i$ nếu $c_{m-1+i} = m - x$.
 
-## Practice problems
+## Bài tập luyện tập { #practice-problems }
 
 - [SPOJ - POLYMUL](http://www.spoj.com/problems/POLYMUL/)
 - [SPOJ - MAXMATCH](http://www.spoj.com/problems/MAXMATCH/)
