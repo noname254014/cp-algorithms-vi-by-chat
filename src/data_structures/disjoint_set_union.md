@@ -428,7 +428,7 @@ bool is_bipartite(int v) {
 }
 ```
 
-### RMQ ngoại tuyến (truy vấn cực tiểu trên đoạn) trong $O(\alpha(n))$ trung bình / Mẹo của Arpa { #arpa data-toc-label="Offline RMQ / Arpa's trick"}
+### RMQ ngoại tuyến (truy vấn cực tiểu trên đoạn) trong $O(\alpha(n))$ trung bình / Mẹo của Arpa { #arpa data-toc-label="RMQ ngoại tuyến / Mẹo của Arpa"}
 
 Ta được cho một mảng `a[]` và phải tính một số cực tiểu trong các đoạn cho trước của mảng.
 
@@ -471,7 +471,7 @@ Ngày nay thuật toán này được biết đến như mẹo của Arpa.
 Nó được đặt tên theo AmirReza Poorakhavan, người độc lập khám phá và phổ biến kỹ thuật này.
 Mặc dù thuật toán này đã tồn tại trước khám phá của ông.
 
-### LCA ngoại tuyến (tổ tiên chung gần nhất trong một cây) trong $O(\alpha(n))$ trung bình { #offline-lca-lowest-common-ancestor-in-a-tree-in-oalphan-on-average data-toc-label="Offline LCA" }
+### LCA ngoại tuyến (tổ tiên chung gần nhất trong một cây) trong $O(\alpha(n))$ trung bình { #offline-lca-lowest-common-ancestor-in-a-tree-in-oalphan-on-average data-toc-label="LCA ngoại tuyến" }
 
 Thuật toán tìm LCA được thảo luận trong bài [Tổ tiên chung gần nhất - thuật toán ngoại tuyến của Tarjan](../graph/lca_tarjan.md).
 Thuật toán này so sánh thuận lợi với các thuật toán khác để tìm LCA nhờ tính đơn giản của nó (đặc biệt so với một thuật toán tối ưu như cái từ [Farach-Colton và Bender](../graph/lca_farachcoltonbender.md)).
@@ -549,7 +549,7 @@ Một tập của cây con có nhiều nhất số phần tử bằng số đỉ
 Với quy tắc đó lập luận nhân đôi vẫn đúng, áp dụng cho các đỉnh chứ không phải các giá trị: một đỉnh nằm trong cây con nhỏ hơn nhiều nhất $O(\log n)$ lần, vì cây con kết hợp ít nhất gấp đôi cây con nhỏ hơn.
 Điều đó cho $O(n \log n)$ lần chèn, mỗi lần tốn $O(\log n)$ trong một `set`.
 
-### Lưu DSU bằng cách duy trì cấu trúc cây rõ ràng / Tìm cầu trực tuyến trong $O(\alpha(n))$ trung bình { #storing-the-dsu-by-maintaining-a-clear-tree-structure-online-bridge-finding-in-oalphan-on-average data-toc-label="Storing the DSU by maintaining a clear tree structure / Online bridge finding" }
+### Lưu DSU bằng cách duy trì cấu trúc cây rõ ràng / Tìm cầu trực tuyến trong $O(\alpha(n))$ trung bình { #storing-the-dsu-by-maintaining-a-clear-tree-structure-online-bridge-finding-in-oalphan-on-average data-toc-label="Lưu DSU bằng cấu trúc cây rõ ràng / Tìm cầu trực tuyến" }
 
 Một trong những ứng dụng mạnh nhất của DSU là nó cho phép bạn lưu cả dưới dạng **cây nén và không nén**.
 Dạng nén có thể dùng để gộp các cây và để kiểm tra hai đỉnh có ở cùng một cây không, và dạng không nén có thể dùng - ví dụ - để tìm đường giữa hai đỉnh cho trước, hoặc các duyệt khác của cấu trúc cây.

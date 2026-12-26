@@ -135,7 +135,7 @@ Cách này, chúng ta chỉ cần thêm hoặc xóa một phần tử đơn mỗ
 
 Vì chúng ta thay đổi thứ tự trả lời các truy vấn, điều này chỉ có thể khi chúng ta được phép trả lời các truy vấn ở chế độ ngoại tuyến.
 
-### Cài đặt { #implementation-1 }
+### Cài đặt { #implementation_1 }
 
 Trong thuật toán Mo chúng ta dùng hai hàm để thêm một chỉ số và để xóa một chỉ số khỏi khoảng mà chúng ta đang duy trì.
 

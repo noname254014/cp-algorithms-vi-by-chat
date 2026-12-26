@@ -85,7 +85,7 @@ if (!q.empty() && q.front() == remove_element)
     q.pop_front();
 ```
 
-Rõ ràng trung bình mọi thao tác này chỉ mất thời gian $O(1)$ (vì mỗi phần tử chỉ được đẩy vào và lấy ra một lần).
+Rõ ràng mọi thao tác này chỉ mất thời gian $O(1)$ khấu hao (vì mỗi phần tử chỉ được đẩy vào và lấy ra một lần).
 
 ## Sửa đổi hàng đợi (phương pháp 2) { #queue-modification-method-2 }
 
@@ -135,7 +135,7 @@ Ta sẽ thêm phần tử mới vào ngăn xếp `s1`, và xóa phần tử kh�
 Nếu bất kỳ lúc nào ngăn xếp `s2` trống, ta chuyển toàn bộ phần tử từ `s1` sang `s2` (điều này về cơ bản đảo ngược thứ tự của các phần tử đó).
 Cuối cùng việc tìm cực tiểu trong hàng đợi chỉ cần tìm cực tiểu của cả hai ngăn xếp.
 
-Như vậy ta thực hiện mọi thao tác trong $O(1)$ trung bình (mỗi phần tử sẽ được thêm một lần vào ngăn xếp `s1`, chuyển một lần sang `s2`, và lấy ra một lần khỏi `s2`).
+Như vậy ta thực hiện mọi thao tác trong $O(1)$ khấu hao (mỗi phần tử sẽ được thêm một lần vào ngăn xếp `s1`, chuyển một lần sang `s2`, và lấy ra một lần khỏi `s2`).
 
 Cài đặt:
 
@@ -183,7 +183,7 @@ Ta phải giải bài toán này trong thời gian tuyến tính, tức là $O(n
 Ta có thể dùng bất kỳ hàng đợi đã sửa đổi nào trong ba cách trên để giải bài toán.
 Lời giải khá rõ ràng:
 ta thêm $M$ phần tử đầu của mảng, tìm và xuất cực tiểu của nó, rồi thêm phần tử tiếp theo vào hàng đợi và xóa phần tử đầu của mảng, tìm và xuất cực tiểu, v.v.
-Vì mọi thao tác với hàng đợi được thực hiện trong thời gian hằng số trung bình, độ phức tạp của toàn bộ thuật toán sẽ là $O(n)$.
+Vì mọi thao tác với hàng đợi được thực hiện trong thời gian hằng số khấu hao, độ phức tạp của toàn bộ thuật toán sẽ là $O(n)$.
 
 ## Bài tập luyện tập { #practice-problems }
 * [Queries with Fixed Length](https://www.hackerrank.com/challenges/queries-with-fixed-length/problem)

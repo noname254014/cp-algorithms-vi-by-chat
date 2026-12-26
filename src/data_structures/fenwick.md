@@ -83,10 +83,10 @@ Phần thông minh của thuật toán cây Fenwick là cách nó dùng một đ
 ### Định nghĩa của $g(i)$ { #definition-of-gi }
 
 Việc tính $g(i)$ được định nghĩa bằng phép toán đơn giản sau:
-chúng ta thay tất cả các bit 1 cuối trong biểu diễn nhị phân của $i$ bằng các bit 0.
+chúng ta thay tất cả các bit $1$ cuối trong biểu diễn nhị phân của $i$ bằng các bit $0$.
 
 Nói cách khác, nếu chữ số ít quan trọng nhất của $i$ trong nhị phân là $0$, thì $g(i) = i$.
-Và nếu không thì chữ số ít quan trọng nhất là $1$, và chúng ta lấy bit 1 này và tất cả các bit 1 cuối khác và lật chúng.
+Và nếu không thì chữ số ít quan trọng nhất là $1$, và chúng ta lấy bit $1$ này và tất cả các bit $1$ cuối khác và lật chúng.
 
 Ví dụ chúng ta có
 
@@ -284,7 +284,7 @@ def increase(int i, int delta):
 ```
 
 Việc tính $g(i)$ được định nghĩa là:
-lật bit 1 được đặt cuối cùng trong biểu diễn nhị phân của $i$.
+lật bit $1$ được đặt cuối cùng trong biểu diễn nhị phân của $i$.
 
 $$\begin{align}
 g(7) = g(111_2) = 110_2 &= 6 \\\\
