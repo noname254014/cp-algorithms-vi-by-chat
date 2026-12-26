@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 23,0%** (43.720 / 190.068 từ, 40 / 171 file)
+**Đã dịch: 24,5%** (46.568 / 190.068 từ, 41 / 171 file)
 
 **Đã soát: 11,8%** (22.421 từ)
 
@@ -14,7 +14,7 @@
 |---|---:|---:|
 | Khung trang | 100,0% | 6/6 |
 | Đại số | 100,0% | 29/29 |
-| Cấu trúc dữ liệu | 38,8% | 5/10 |
+| Cấu trúc dữ liệu | 50,3% | 6/10 |
 | Quy hoạch động | 0,0% | 0/7 |
 | Xử lý xâu | 0,0% | 0/12 |
 | Đại số tuyến tính | 0,0% | 0/4 |
@@ -40,7 +40,7 @@
 | [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Đã dịch | 3/3 | 5.944 | grok-4.7 |  |
 | [P09](packages/P09.md) | Cấu trúc dữ liệu | Cây | Đã dịch | 2/2 | 3.642 | grok-4.7 |  |
 | [P10](packages/P10.md) | Cấu trúc dữ liệu | Cây | Đang làm | 0/1 | 8.565 |  |  |
-| [P11](packages/P11.md) | Cấu trúc dữ liệu | Cây, Nâng cao | Chưa làm | 0/4 | 6.573 |  |  |
+| [P11](packages/P11.md) | Cấu trúc dữ liệu | Cây, Nâng cao | Đang làm | 1/4 | 6.573 |  |  |
 | [P12](packages/P12.md) | Quy hoạch động | Cơ bản, Tối ưu quy hoạch động, Bài toán | Chưa làm | 0/7 | 6.848 |  |  |
 | [P13](packages/P13.md) | Xử lý xâu | Nền tảng | Chưa làm | 0/3 | 4.708 |  |  |
 | [P14](packages/P14.md) | Xử lý xâu | Nền tảng, Nâng cao | Chưa làm | 0/4 | 5.816 |  |  |
@@ -85,3 +85,4 @@
 | 2026-12-25 22:00 | grok-4.7 | P07 | ~18,0% | 6,0% | [2026-12-25-2200-grok-4-7.md](log/2026-12-25-2200-grok-4-7.md) |
 | 2026-12-25 23:10 | grok-4.7 | P08 | 21,1% | 6,0% | [2026-12-25-2310-grok-4-7.md](log/2026-12-25-2310-grok-4-7.md) |
 | 2026-12-26 01:13 | grok-4.7 | P03, P04 | 23,0% | 11,8% | [2026-12-26-0113-grok-4-7.md](log/2026-12-26-0113-grok-4-7.md) |
+| 2026-12-26 02:12 | grok-4.7 | P10 | 23,0% | 11,8% | [2026-12-26-0212-grok-4-7.md](log/2026-12-26-0212-grok-4-7.md) |
