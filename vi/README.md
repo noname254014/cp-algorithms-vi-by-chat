@@ -2,7 +2,24 @@
 
 Mục tiêu là dịch toàn bộ [cp-algorithms](https://github.com/cp-algorithms/cp-algorithms) sang tiếng Việt và giữ nguyên nghĩa. Việc được chia thành các gói trong [packages/](packages/), mỗi phiên làm một gói. Tiến độ nằm ở [PROGRESS.md](PROGRESS.md).
 
-## Khi người dùng nói "tiếp"
+## Phân vai (từ 2026-12-27)
+
+- **Devin dịch:** đọc [DEVIN.md](DEVIN.md) và làm theo file đó.
+- **Claude soát:** khi người dùng nói "tiếp", làm mục [Soát commit của Devin](#soat-commit-devin) dưới đây, không nhận gói dịch.
+
+<a id="soat-commit-devin"></a>
+
+## Soát commit của Devin
+
+1. `git pull --rebase`, rồi `git log --stat $(cat vi/reviews/LAST_REVIEWED)..HEAD -- src` để thấy phần mới.
+2. `python3 vi/tool.py check` trên các file đổi. Đọc mọi cảnh báo "dấu hiệu dịch máy".
+3. Đối chiếu nghĩa với bản gốc. Ưu tiên câu có phủ định, điều kiện, cận, bất biến, và bài dài nhiều công thức.
+4. Lỗi nhỏ: sửa trực tiếp. Lỗi lớn: ghi `vi/reviews/devin-YYYY-MM-DD.md` (mức độ, file, dòng, cách sửa) để Devin sửa.
+5. Gói đã soát trọn: `python3 vi/tool.py review PXX --who TEN`. Ghi commit đã soát tới vào `vi/reviews/LAST_REVIEWED`, commit, push.
+
+## Quy trình dịch (AI khác ngoài Devin)
+
+### Khi người dùng nói "tiếp"
 
 Không hỏi lại, làm đúng các bước dưới đây. `TEN` là tên của bạn (ví dụ `claude-sonnet-5-6`, `gemini-1`). Giữ một tên trong cả phiên.
 

@@ -56,6 +56,15 @@ BARE_URL = re.compile(r"https?://[^\s<>()\[\]\"'`]+(?:\([^\s()]*\)[^\s<>()\[\]\"
 HEADING = re.compile(r"^[ \t]*#{1,6}(?!#)[ \t]*\S")
 ATTR_LIST = re.compile(r"[ \t]+\{:?[ \t]*((?:[^{}\"']|\"[^\"]*\"|'[^']*')*?)[ \t]*\}[ \t]*$")
 VN_CHAR = re.compile(r"[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]", re.I)
+# Lỗi điển hình của dịch máy thô; thấy là phải đọc lại cả đoạn.
+MT_SIGNS = [
+    (re.compile(r"[Cc]húng tôi"), '"chúng tôi" (quy tắc: xưng "ta")'),
+    (re.compile(r"bàn tính"), '"bàn tính" (chuỗi ví dụ "abacaba" bị dịch)'),
+    (re.compile(r"thân lồi"), '"thân lồi" (convex hull là "bao lồi")'),
+    (re.compile(r"dòng điện"), '"dòng điện" (current là "hiện tại")'),
+    (re.compile(r"đường dẫn ngắn nhất"), '"đường dẫn" (shortest path là "đường đi ngắn nhất")'),
+    (re.compile(r"[Tt]huật toán tầm thường"), '"tầm thường" (trivial là "đơn giản/trực tiếp")'),
+]
 EN_WORDS = set(
     "the of and to in is that for we it this are with be as can on an by if not or "
     "which from have has will our you there each all so then".split()
@@ -306,6 +315,10 @@ def check_file(path):
     if inline_s != inline_t:
         warnings.append(f"code trong dòng khác bản gốc: {list((inline_s - inline_t) + (inline_t - inline_s))[:5]}")
 
+    for pattern, hint in MT_SIGNS:
+        hits = len(pattern.findall(prose_target))
+        if hits:
+            warnings.append(f"dấu hiệu dịch máy ({hits} chỗ): {hint}")
     english_words = len(re.findall(r"[A-Za-z]+", MATH.sub(" ", prose_source)))
     if english_words >= 20 and not VN_CHAR.search(prose_target):
         errors.append("không thấy chữ tiếng Việt nào")
@@ -531,7 +544,7 @@ def cmd_next(args, pkgs):
     if mine or abandoned:
         p = (mine or abandoned)[0]
         print(f"LÀM TIẾP {p.id} ({p.section}: {p.title}), đang dở của {p.owner}.")
-    elif len(backlog) >= REVIEW_AT or (backlog and not todo):
+    elif not args.who.startswith("devin") and (len(backlog) >= REVIEW_AT or (backlog and not todo)):
         names = ", ".join(f"{p.id} (dịch bởi {p.translator})" for p in backlog[:REVIEW_BATCH])
         print(f"SOÁT: {names}. Xem mục 'Soát bài' trong vi/README.md.")
         return
