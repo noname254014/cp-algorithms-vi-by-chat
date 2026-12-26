@@ -534,39 +534,115 @@ void fft(vector<int> & a, bool invert) {
 }
 ```
 
+Ở đây hàm `inverse` tính nghịch đảo modulo (xem [Nghịch đảo nhân modulo](module-inverse.md)).
+Các hằng số `mod`, `root`, `root_pw` xác định module và căn, còn `root_1` là nghịch đảo của `root` modulo `mod`.
+
+Trong thực tế cài đặt này chậm hơn cài đặt dùng số phức (do số lượng phép toán modulo rất lớn), nhưng nó có một số ưu điểm như dùng ít bộ nhớ hơn và không có sai số làm tròn.
+
 ## Nhân với modulo tùy ý { #multiplication-with-arbitrary-modulus }
 
-Đôi khi ta cần nhân hai đa thức modulo một số không phải nguyên tố, hoặc modulo một số nguyên tố không có dạng phù hợp để dùng NTT trực tiếp.
-Trong trường hợp đó ta có thể dùng Chinese Remainder Theorem (CRT) với nhiều NTT nhỏ.
+Ở đây ta muốn đạt cùng mục tiêu như phần trước.
+Nhân hai đa thức $A(x)$ và $B(x)$, và tính các hệ số modulo một số $M$ nào đó.
+Biến đổi lý thuyết số chỉ hoạt động với một số nguyên tố nhất định.
+Còn trường hợp khi modulo không có dạng mong muốn thì sao?
+
+Một lựa chọn là thực hiện nhiều biến đổi lý thuyết số với các số nguyên tố khác nhau có dạng $c 2^k + 1$, sau đó áp dụng [Định lý phần dư Trung Hoa](chinese-remainder-theorem.md) để tính các hệ số cuối cùng.
+
+Một lựa chọn khác là tách mỗi đa thức $A(x)$ và $B(x)$ thành hai đa thức nhỏ hơn
+
+$$\begin{align}
+A(x) &= A_1(x) + A_2(x) \cdot C \\
+B(x) &= B_1(x) + B_2(x) \cdot C
+\end{align}$$
+
+với $C \approx \sqrt{M}$.
+
+Sau đó tích của $A(x)$ và $B(x)$ có thể được biểu diễn là:
+
+$$A(x) \cdot B(x) = A_1(x) \cdot B_1(x) + \left(A_1(x) \cdot B_2(x) + A_2(x) \cdot B_1(x)\right)\cdot C + \left(A_2(x) \cdot B_2(x)\right)\cdot C^2$$
+
+Các đa thức $A_1(x)$, $A_2(x)$, $B_1(x)$ và $B_2(x)$ chỉ chứa các hệ số nhỏ hơn $\sqrt{M}$, do đó các hệ số của tất cả các tích xuất hiện đều nhỏ hơn $M \cdot n$, điều này thường đủ nhỏ để xử lý bằng các kiểu dấu phẩy động thông thường.
+
+Cách tiếp cận này vì vậy yêu cầu tính các tích của các đa thức có hệ số nhỏ hơn (bằng cách dùng FFT và FFT ngược thông thường), và sau đó tích ban đầu có thể được khôi phục bằng phép cộng và nhân modulo trong $O(n)$ thời gian.
 
 ## Ứng dụng { #applications }
 
-### Tất cả tổng có thể { #all-possible-sums }
+DFT có thể được dùng trong vô số bài toán khác, mà thoạt nhìn không liên quan gì đến việc nhân đa thức.
 
-Cho hai mảng $A$ và $B$, ta muốn tính tất cả các tổng $A_i + B_j$ có thể.
-Điều này có thể làm bằng cách tạo hai đa thức với hệ số là số lần xuất hiện của mỗi giá trị, nhân chúng bằng FFT, và đọc các hệ số kết quả.
+### Tất cả các tổng có thể { #all-possible-sums }
 
-### Tất cả tích vô hướng có thể { #all-possible-scalar-products }
+Ta được cho hai mảng $a[]$ và $b[]$.
+Ta phải tìm tất cả các tổng có thể $a[i] + b[j]$, và với mỗi tổng đếm nó xuất hiện bao nhiêu lần.
 
-Tương tự, với hai mảng, ta có thể tính tất cả tích vô hướng của các đoạn bằng FFT.
+Ví dụ với $a = [1,~ 2,~ 3]$ và $b = [2,~ 4]$ ta được:
+tổng $3$ có thể đạt được theo $1$ cách, tổng $4$ cũng theo $1$ cách, $5$ theo $2$ cách, $6$ theo $1$ cách, $7$ theo $1$ cách.
+
+Ta dựng cho các mảng $a$ và $b$ hai đa thức $A$ và $B$.
+Các số của mảng sẽ đóng vai trò là số mũ trong đa thức ($a[i] \Rightarrow x^{a[i]}$); và hệ số của hạng này sẽ là số lần số đó xuất hiện trong mảng.
+
+Sau đó, bằng cách nhân hai đa thức này trong $O(n \log n)$ thời gian, ta được một đa thức $C$, trong đó các số mũ sẽ cho ta biết tổng nào có thể đạt được, và các hệ số cho ta biết bao nhiêu lần.
+Để minh họa trên ví dụ:
+
+$$(1 x^1 + 1 x^2 + 1 x^3) (1 x^2 + 1 x^4) = 1 x^3 + 1 x^4 + 2 x^5 + 1 x^6 + 1 x^7$$
+
+### Tất cả các tích vô hướng có thể { #all-possible-scalar-products }
+
+Ta được cho hai mảng $a[]$ và $b[]$ có độ dài $n$.
+Ta phải tính các tích của $a$ với mọi dịch chuyển vòng của $b$.
+
+Ta tạo hai mảng mới có kích thước $2n$:
+Ta đảo ngược $a$ và nối thêm $n$ số 0 vào nó.
+Và ta chỉ nối $b$ với chính nó.
+Khi ta nhân hai mảng này như các đa thức, và xem xét các hệ số $c[n-1],~ c[n],~ \dots,~ c[2n-2]$ của tích $c$, ta được:
+
+$$c[k] = \sum_{i+j=k} a[i] b[j]$$
+
+Và vì tất cả các phần tử $a[i] = 0$ với $i \ge n$:
+
+$$c[k] = \sum_{i=0}^{n-1} a[i] b[k-i]$$
+
+Dễ thấy rằng tổng này chỉ là tích vô hướng của vectơ $a$ với dịch chuyển vòng trái thứ $(k - (n - 1))$ của $b$.
+Vậy các hệ số này là đáp án của bài toán, và ta vẫn có thể thu được nó trong $O(n \log n)$ thời gian.
+Lưu ý ở đây rằng $c[2n-1]$ cũng cho ta dịch chuyển vòng thứ $n$ nhưng đó giống dịch chuyển vòng thứ $0$ nên ta không cần xét riêng nó trong đáp án.
 
 ### Hai dải { #two-stripes }
 
-Một số bài toán về hai dải có thể giải bằng FFT.
+Ta được cho hai dải Boolean (các mảng vòng gồm các giá trị $0$ và $1$) $a$ và $b$.
+Ta muốn tìm tất cả các cách gắn dải thứ nhất vào dải thứ hai, sao cho không ở vị trí nào ta có số $1$ của dải thứ nhất đứng cạnh số $1$ của dải thứ hai.
+
+Bài toán thực tế không khác nhiều so với bài toán trước.
+Gắn hai dải chỉ nghĩa là ta thực hiện một dịch chuyển vòng trên mảng thứ hai, và ta có thể gắn hai dải nếu tích vô hướng của hai mảng bằng $0$.
 
 ### So khớp xâu { #string-matching }
 
-FFT có thể dùng để so khớp xâu.
-Giả sử ta có xâu văn bản $T$ và mẫu $P$.
-Ta tạo các đa thức từ các ký tự bằng cách ánh xạ sang số phức trên vòng tròn đơn vị, rồi nhân để tìm các vị trí khớp.
+Ta được cho hai xâu, một văn bản $T$ và một mẫu $P$, gồm các chữ cái thường.
+Ta phải tính tất cả các lần xuất hiện của mẫu trong văn bản.
 
-Các hệ số của tích hai đa thức $C(x) = A(x) \cdot B(x)$ sẽ cho biết nếu mẫu xuất hiện trong văn bản tại vị trí $i$.
+Ta tạo một đa thức cho mỗi xâu ($T[i]$ và $P[I]$ là các số từ $0$ đến $25$ tương ứng với $26$ chữ cái của bảng chữ cái):
+
+$$A(x) = a_0 x^0 + a_1 x^1 + \dots + a_{n-1} x^{n-1}, \quad n = |T|$$
+
+với
+
+$$a_i = \cos(\alpha_i) + i \sin(\alpha_i), \quad \alpha_i = \frac{2 \pi T[i]}{26}.$$
+
+Và
+
+$$B(x) = b_0 x^0 + b_1 x^1 + \dots + b_{m-1} x^{m-1}, \quad m = |P|$$
+
+với
+
+$$b_i = \cos(\beta_i) - i \sin(\beta_i), \quad \beta_i = \frac{2 \pi P[m-i-1]}{26}.$$
+
+Lưu ý rằng biểu thức $P[m-i-1]$ đảo ngược mẫu một cách tường minh.
+
+Hệ số thứ $(m-1+i)$ của tích hai đa thức $C(x) = A(x) \cdot B(x)$ sẽ cho ta biết, liệu mẫu có xuất hiện trong văn bản tại vị trí $i$ hay không.
 
 $$c_{m-1+i} = \sum_{j = 0}^{m-1} a_{i+j} \cdot b_{m-1-j} = \sum_{j=0}^{m-1} \left(\cos(\alpha_{i+j}) + i \sin(\alpha_{i+j})\right) \cdot \left(\cos(\beta_j) - i \sin(\beta_j)\right)$$
 
 với $\alpha_{i+j} = \frac{2 \pi T[i+j]}{26}$ và $\beta_j = \frac{2 \pi P[j]}{26}$
 
-Nếu có khớp, thì $T[i+j] = P[j]$, do đó $\alpha_{i+j} = \beta_j$.
+Nếu có khớp, thì $T[i+j] = P[j]$, và do đó $\alpha_{i+j} = \beta_j$.
 Điều này cho (dùng đồng nhất thức lượng giác Pythagore):
 
 $$\begin{align}
@@ -574,16 +650,20 @@ c_{m-1+i} &= \sum_{j = 0}^{m-1}  \left(\cos(\alpha_{i+j}) + i \sin(\alpha_{i+j})
 &= \sum_{j = 0}^{m-1} \cos(\alpha_{i+j})^2 + \sin(\alpha_{i+j})^2 = \sum_{j = 0}^{m-1} 1 = m
 \end{align}$$
 
-Nếu không khớp, thì ít nhất một ký tự khác, dẫn đến một trong các tích $a_{i+1} \cdot b_{m-1-j}$ không bằng $1$, dẫn đến hệ số $c_{m-1+i} \ne m$.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Bản gốc viết $a_{i+1} \cdot b_{m-1-j}$ ở câu sau; theo công thức phía trên thì chỉ số đúng phải là $a_{i+j}$.
+<!-- /vi:them -->
+
+Nếu không có khớp, thì ít nhất một ký tự khác, dẫn đến ít nhất một trong các tích $a_{i+1} \cdot b_{m-1-j}$ không bằng $1$, dẫn đến hệ số $c_{m-1+i} \ne m$.
 
 ### So khớp xâu với ký tự đại diện { #string-matching-with-wildcards }
 
 Đây là mở rộng của bài toán trước.
-Lần này ta cho phép mẫu chứa ký tự đại diện $\*$, có thể khớp mọi chữ cái.
-Ví dụ mẫu $a*c$ xuất hiện trong văn bản $abccaacc$ tại đúng ba vị trí, chỉ số $0$, $4$ và $5$.
+Lần này ta cho phép mẫu chứa ký tự đại diện $\*$, có thể khớp mọi chữ cái có thể.
+Ví dụ mẫu $a*c$ xuất hiện trong văn bản $abccaacc$ tại đúng ba vị trí, tại chỉ số $0$, chỉ số $4$ và chỉ số $5$.
 
-Ta tạo đúng các đa thức như vậy, ngoại trừ đặt $b_i = 0$ nếu $P[m-i-1] = *$.
-Nếu $x$ là số ký tự đại diện trong $P$, thì ta có khớp của $P$ trong $T$ tại chỉ số $i$ nếu $c_{m-1+i} = m - x$.
+Ta tạo đúng các đa thức như vậy, ngoại trừ ta đặt $b_i = 0$ nếu $P[m-i-1] = *$.
+Nếu $x$ là số ký tự đại diện trong $P$, thì ta sẽ có khớp của $P$ trong $T$ tại chỉ số $i$ nếu $c_{m-1+i} = m - x$.
 
 ## Bài tập luyện tập { #practice-problems }
 
