@@ -92,6 +92,13 @@ Dùng đúng cột "Tiếng Việt" để các bài nhất quán. Thêm dòng m�
 | discrete logarithm | logarit rời rạc |
 | primitive root | căn nguyên thủy |
 | generator | phần tử sinh |
+| continued fraction | liên phân số |
+| convergent (của liên phân số) | giản phân |
+| semiconvergent | giản phân trung gian |
+| complete quotient | thương đầy đủ |
+| linear fractional transformation | phép biến đổi phân tuyến tính |
+| lattice hull | bao lồi điểm nguyên |
+| pseudoscalar product | tích giả vô hướng |
 
 ## Dãy và xâu
 

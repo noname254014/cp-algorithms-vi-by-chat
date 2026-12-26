@@ -119,6 +119,10 @@ $$
 
 Áp dụng kết quả này cho $a=2^n+1$ và $b=d-k$ ta suy ra rằng bậc nhân của $2^n+1$ là ước của $2^{d-n}$.
 
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Đúng ra là $a=n$ và $b=d-n$.
+<!-- /vi:them -->
+
 Điều này lại có nghĩa là $L(2^n+1)$ phải chia hết cho $2^{n}$, vì bậc của $b$ là $2^{d-2}$ và bậc của $b^y$ là $2^{d-2-v}$, trong đó $2^v$ là lũy thừa cao nhất của $2$ chia hết $y$, nên ta cần
 
 $$
@@ -126,6 +130,10 @@ $$
 $$
 
 do đó $v$ phải lớn hơn hoặc bằng $k-2$. Điều này hơi khó chịu và để giảm nhẹ, ta đã nói ở đầu rằng ta nhân $L(x)$ với $4$. Bây giờ nếu biết $4L(x)$, ta có thể phân tích duy nhất nó thành tổng các $4L(2^n+1)$ bằng cách lần lượt kiểm tra các bit trong $4L(x)$. Nếu bit thứ $n$ được bật thành $1$, ta sẽ nhân kết quả với $2^n+1$ và giảm $4L(x)$ hiện tại đi $4L(2^n+1)$.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Trong đoạn này, $d-k$ và $k-2$ đúng ra là $d-n$ và $n-2$. Điều thực sự đúng là $4L(2^n+1)$ chia hết cho $2^n$, còn $L(2^n+1)$ chỉ chia hết cho $2^{n-2}$ (ví dụ $L(5)$ là số lẻ).
+<!-- /vi:them -->
 
 Vậy `mbin_exp_32` được cài đặt như sau:
 
@@ -152,7 +160,11 @@ $$
 (2^n+1)^2 \equiv 2^{2n} + 2^{n+1}+1 \equiv 2^{n+1}+1 \pmod{2^d},
 $$
 
-điều này cho phép suy ra $4L(2^n+1)=2^n$ khi $2n \geq d$. Vậy ta có thể đơn giản hóa thuật toán bằng cách chỉ đi đến $\frac{d}{2}$ rồi dùng sự kiện trên để tính phần còn lại bằng các phép toán bit:
+điều này cho phép suy ra $4L(2^n+1)=2^n$ khi $2n \geq d$. Vậy ta có thể đơn giản hóa thuật toán bằng cách chỉ đi đến $\frac{d}{2}$ rồi dùng tính chất trên để tính phần còn lại bằng các phép toán bit:
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Điều kiện ở đầu đoạn phải là $2n \geq d$ chứ không phải $2k \geq d$. Với bảng hằng số ở trên thì $4L(2^n+1) \equiv -2^n \pmod{2^d}$, trái dấu với câu trên. Mã bên dưới dùng đúng dấu.
+<!-- /vi:them -->
 
 ```cpp
 uint32_t mbin_log_32(uint32_t r, uint32_t x) {
@@ -199,6 +211,10 @@ g^{2^k x} \equiv y^{2^k} \pmod{2^d}.
 $$
 
 Lưu ý rằng bậc của $g$ không lớn hơn $2^{d}$ (thực ra là $2^{d-2}$, nhưng ta giữ $2^d$ cho tiện), do đó với $k=d-1$ ta sẽ có hoặc $g^1$ hoặc $g^0$ ở vế trái, cho phép ta xác định bit nhỏ nhất của $x$ bằng cách so sánh $y^{2^k}$ với $g$. Bây giờ giả sử $x=x_0 + 2^k x_1$, trong đó $x_0$ là phần đã biết và $x_1$ chưa biết. Khi đó
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Bậc của $g=5$ đúng bằng $2^{d-2}$, nên với $k=d-1$ vế trái luôn bằng $1$ và không cho biết gì. Muốn lấy bit thấp nhất phải chọn $k=d-3$ rồi so $y^{2^k}$ với $g^{2^k}$. Ngoài ra bảng hằng số ở trên ứng với một cơ số khác (`0x1998df85`), không phải $5$.
+<!-- /vi:them -->
 
 $$
 g^{x_0+2^k x_1} \equiv y \pmod{2^d}.
