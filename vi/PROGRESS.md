@@ -34,7 +34,7 @@
 | [P02](packages/P02.md) | Đại số | Số nguyên tố | Đã soát | 4/4 | 5.208 | gemini-1 | grok-4.7 |
 | [P03](packages/P03.md) | Đại số | Hàm số học, Số học modulo | Đã soát | 9/9 | 5.977 | gemini-1 | grok-4.7 |
 | [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Đã soát | 7/7 | 5.007 | grok-4.5 | grok-4.7 |
-| [P05](packages/P05.md) | Đại số | Chủ đề khác | Chưa làm | 0/1 | 3.480 | grok-4.7 |  |
+| [P05](packages/P05.md) | Đại số | Chủ đề khác | Đang làm | 0/1 | 3.480 | grok-4.7 |  |
 | [P06](packages/P06.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 2.956 | grok-4.7 grok-4.7 |  |
 | [P07](packages/P07.md) | Đại số | Chủ đề khác | Đã dịch | 2/2 | 5.277 | grok-4.7 |  |
 | [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Đã dịch | 3/3 | 5.944 | grok-4.7 |  |
