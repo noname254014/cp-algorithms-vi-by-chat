@@ -3,44 +3,44 @@ tags:
   - Original
 ---
 
-# Sqrt Tree
+# Cây Sqrt { #sqrt-tree }
 
-Given an array $a$ that contains $n$ elements and the operation $\circ$ that satisfies associative property: $(x \circ y) \circ z = x \circ (y \circ z)$ is true for any $x$, $y$, $z$.
+Cho một mảng $a$ chứa $n$ phần tử và phép toán $\circ$ thỏa mãn tính chất kết hợp: $(x \circ y) \circ z = x \circ (y \circ z)$ đúng với mọi $x$, $y$, $z$.
 
-So, such operations as $\gcd$, $\min$, $\max$, $+$, $\text{and}$, $\text{or}$, $\text{xor}$, etc. satisfy these conditions.
+Vì vậy, các phép toán như $\gcd$, $\min$, $\max$, $+$, $\text{and}$, $\text{or}$, $\text{xor}$, v.v. thỏa mãn các điều kiện này.
 
-Also we have some queries $q(l, r)$. For each query, we need to compute $a_l \circ a_{l+1} \circ \dots \circ a_r$.
+Chúng ta cũng có một số truy vấn $q(l, r)$. Với mỗi truy vấn, chúng ta cần tính $a_l \circ a_{l+1} \circ \dots \circ a_r$.
 
-Sqrt Tree can process such queries in $O(1)$ time with $O(n \cdot \log \log n)$ preprocessing time and $O(n \cdot \log \log n)$ memory.
+Cây Sqrt có thể xử lý các truy vấn như vậy trong thời gian $O(1)$ với thời gian tiền xử lý $O(n \cdot \log \log n)$ và bộ nhớ $O(n \cdot \log \log n)$.
 
-## Description
+## Mô tả { #description }
 
-### Building sqrt decomposition
+### Xây dựng phân rã căn bậc hai { #building-sqrt-decomposition }
 
-Let's make a [sqrt decomposition](sqrt_decomposition.md). We divide our array in $\sqrt{n}$ blocks, each block has size $\sqrt{n}$. For each block, we compute:
+Hãy tạo một [phân rã căn bậc hai](sqrt_decomposition.md). Chúng ta chia mảng của mình thành $\sqrt{n}$ khối, mỗi khối có kích thước $\sqrt{n}$. Với mỗi khối, chúng ta tính:
 
-1. Answers to the queries that lie in the block and begin at the beginning of the block ($\text{prefixOp}$)
-2. Answers to the queries that lie in the block and end at the end of the block ($\text{suffixOp}$)
+1. Các câu trả lời cho các truy vấn nằm trong khối và bắt đầu từ đầu khối ($\text{prefixOp}$)
+2. Các câu trả lời cho các truy vấn nằm trong khối và kết thúc ở cuối khối ($\text{suffixOp}$)
 
-And we'll compute an additional array:
+Và chúng ta sẽ tính một mảng bổ sung:
 
-3. $\text{between}_{i, j}$ (for $i \le j$) - answer to the query that begins at the start of block $i$ and ends at the end of block $j$. Note that we have $\sqrt{n}$ blocks, so the size of this array will be $O(\sqrt{n}^2) = O(n)$.
+3. $\text{between}_{i, j}$ (với $i \le j$) - câu trả lời cho truy vấn bắt đầu từ đầu khối $i$ và kết thúc ở cuối khối $j$. Lưu ý chúng ta có $\sqrt{n}$ khối, nên kích thước của mảng này sẽ là $O(\sqrt{n}^2) = O(n)$.
 
-Let's see the example.
+Hãy xem ví dụ.
 
-Let $\circ$ be $+$ (we calculate sum on a segment) and we have the following array $a$:
+Để $\circ$ là $+$ (chúng ta tính tổng trên một đoạn) và chúng ta có mảng $a$ sau:
 
 `{1, 2, 3, 4, 5, 6, 7, 8, 9}`
 
-It will be divided onto three blocks: `{1, 2, 3}`, `{4, 5, 6}` and `{7, 8, 9}`.
+Nó sẽ được chia thành ba khối: `{1, 2, 3}`, `{4, 5, 6}` và `{7, 8, 9}`.
 
-For first block $\text{prefixOp}$ is `{1, 3, 6}` and $\text{suffixOp}$ is `{6, 5, 3}`.
+Với khối đầu tiên $\text{prefixOp}$ là `{1, 3, 6}` và $\text{suffixOp}$ là `{6, 5, 3}`.
 
-For second block $\text{prefixOp}$ is `{4, 9, 15}` and $\text{suffixOp}$ is `{15, 11, 6}`.
+Với khối thứ hai $\text{prefixOp}$ là `{4, 9, 15}` và $\text{suffixOp}$ là `{15, 11, 6}`.
 
-For third block $\text{prefixOp}$ is `{7, 15, 24}` and $\text{suffixOp}$ is `{24, 17, 9}`.
+Với khối thứ ba $\text{prefixOp}$ là `{7, 15, 24}` và $\text{suffixOp}$ là `{24, 17, 9}`.
 
-$\text{between}$ array is:
+Mảng $\text{between}$ là:
 
 ~~~~~
 {
@@ -50,144 +50,144 @@ $\text{between}$ array is:
 }
 ~~~~~
 
-(we assume that invalid elements where $i > j$ are filled with zeroes)
+(chúng ta giả sử rằng các phần tử không hợp lệ nơi $i > j$ được điền bằng số không)
 
-It's obvious to see that these arrays can be easily calculated in $O(n)$ time and memory.
+Rõ ràng thấy rằng các mảng này có thể dễ dàng được tính trong thời gian và bộ nhớ $O(n)$.
 
-We already can answer some queries using these arrays. If the query doesn't fit into one block, we can divide it onto three parts: suffix of a block, then some segment of contiguous blocks and then prefix of some block. We can answer a query by dividing it into three parts and taking our operation of some value from $\text{suffixOp}$, then some value from $\text{between}$, then some value from $\text{prefixOp}$.
+Chúng ta đã có thể trả lời một số truy vấn bằng các mảng này. Nếu truy vấn không nằm trọn trong một khối, chúng ta có thể chia nó thành ba phần: hậu tố của một khối, rồi một đoạn các khối liên tiếp và rồi tiền tố của một khối nào đó. Chúng ta có thể trả lời một truy vấn bằng cách chia nó thành ba phần và lấy phép toán của một giá trị từ $\text{suffixOp}$, rồi một giá trị từ $\text{between}$, rồi một giá trị từ $\text{prefixOp}$.
 
-But if we have queries that entirely fit into one block, we cannot process them using these three arrays. So, we need to do something.
+Nhưng nếu chúng ta có các truy vấn nằm hoàn toàn trong một khối, chúng ta không thể xử lý chúng bằng ba mảng này. Vì vậy, chúng ta cần làm gì đó.
 
-### Making a tree
+### Tạo một cây { #making-a-tree }
 
-We cannot answer only the queries that entirely fit in one block. But what **if we build the same structure as described above for each block?** Yes, we can do it. And we do it recursively, until we reach the block size of $1$ or $2$. Answers for such blocks can be calculated easily in $O(1)$.
+Chúng ta chỉ không thể trả lời các truy vấn nằm hoàn toàn trong một khối. Nhưng điều gì **nếu chúng ta xây dựng cấu trúc giống như đã mô tả ở trên cho mỗi khối?** Có, chúng ta có thể làm điều đó. Và chúng ta làm nó đệ quy, cho đến khi đạt kích thước khối $1$ hoặc $2$. Các câu trả lời cho các khối như vậy có thể được tính dễ dàng trong $O(1)$.
 
-So, we get a tree. Each node of the tree represents some segment of the array. Node that represents array segment with size $k$ has $\sqrt{k}$ children -- for each block. Also each node contains the three arrays described above for the segment it contains. The root of the tree represents the entire array. Nodes with segment lengths $1$ or $2$ are leaves.
+Vì vậy, chúng ta có một cây. Mỗi nút của cây đại diện cho một đoạn nào đó của mảng. Nút đại diện cho đoạn mảng có kích thước $k$ có $\sqrt{k}$ con -- cho mỗi khối. Ngoài ra mỗi nút chứa ba mảng đã mô tả ở trên cho đoạn nó chứa. Gốc của cây đại diện cho toàn bộ mảng. Các nút có độ dài đoạn $1$ hoặc $2$ là lá.
 
-Also it's obvious that the height of this tree is $O(\log \log n)$, because if some vertex of the tree represents an array with length $k$, then its children have length $\sqrt{k}$. $\log(\sqrt{k}) = \frac{\log{k}}{2}$, so $\log k$ decreases two times every layer of the tree and so its height is $O(\log \log n)$. The time for building and memory usage will be $O(n \cdot \log \log n)$, because every element of the array appears exactly once on each layer of the tree.
+Cũng rõ ràng rằng chiều cao của cây này là $O(\log \log n)$, vì nếu một đỉnh nào đó của cây đại diện cho một mảng có độ dài $k$, thì các con của nó có độ dài $\sqrt{k}$. $\log(\sqrt{k}) = \frac{\log{k}}{2}$, nên $\log k$ giảm hai lần mỗi lớp của cây và do đó chiều cao của nó là $O(\log \log n)$. Thời gian xây dựng và lượng bộ nhớ sử dụng sẽ là $O(n \cdot \log \log n)$, vì mỗi phần tử của mảng xuất hiện đúng một lần trên mỗi lớp của cây.
 
-Now we can answer the queries in $O(\log \log n)$. We can go down on the tree until we meet a segment with length $1$ or $2$ (answer for it can be calculated in $O(1)$ time) or meet the first segment in which our query doesn't fit entirely into one block. See the first section on how to answer the query in this case.
+Bây giờ chúng ta có thể trả lời các truy vấn trong $O(\log \log n)$. Chúng ta có thể đi xuống cây cho đến khi gặp một đoạn có độ dài $1$ hoặc $2$ (câu trả lời cho nó có thể được tính trong thời gian $O(1)$) hoặc gặp đoạn đầu tiên mà truy vấn của chúng ta không nằm hoàn toàn trong một khối. Xem phần đầu về cách trả lời truy vấn trong trường hợp này.
 
-OK, now we can do $O(\log \log n)$ per query. Can it be done faster?
+OK, bây giờ chúng ta có thể làm $O(\log \log n)$ mỗi truy vấn. Có thể làm nhanh hơn không?
 
-### Optimizing the query complexity
+### Tối ưu độ phức tạp truy vấn { #optimizing-the-query-complexity }
 
-One of the most obvious optimization is to binary search the tree node we need. Using binary search, we can reach the $O(\log \log \log n)$ complexity per query. Can we do it even faster?
+Một trong những tối ưu rõ ràng nhất là tìm kiếm nhị phân nút cây chúng ta cần. Sử dụng tìm kiếm nhị phân, chúng ta có thể đạt độ phức tạp $O(\log \log \log n)$ mỗi truy vấn. Chúng ta có thể làm thậm chí nhanh hơn không?
 
-The answer is yes. Let's assume the following two things:
+Câu trả lời là có. Hãy giả sử hai điều sau:
 
-1. Each block size is a power of two.
-2. All the blocks are equal on each layer.
+1. Mỗi kích thước khối là lũy thừa của hai.
+2. Tất cả các khối đều bằng nhau trên mỗi lớp.
 
-To reach this, we can add some zero elements to our array so that its size becomes a power of two.
+Để đạt được điều này, chúng ta có thể thêm một số phần tử không vào mảng của mình sao cho kích thước của nó trở thành lũy thừa của hai.
 
-When we use this, some block sizes may become twice larger to be a power of two, but it still be $O(\sqrt{k})$ in size and we keep linear complexity for building the arrays in a segment.
+Khi chúng ta sử dụng điều này, một số kích thước khối có thể trở nên lớn gấp đôi để là lũy thừa của hai, nhưng nó vẫn là $O(\sqrt{k})$ về kích thước và chúng ta giữ độ phức tạp tuyến tính để xây dựng các mảng trong một đoạn.
 
-Now, we can easily check if the query fits entirely into a block with size $2^k$. Let's write the ranges of the query, $l$ and $r$ (we use 0-indexation) in binary form. For instance, let's assume $k=4, l=39, r=46$. The binary representation of $l$ and $r$ is:
+Bây giờ, chúng ta có thể dễ dàng kiểm tra xem truy vấn có nằm hoàn toàn trong một khối có kích thước $2^k$ hay không. Hãy viết các phạm vi của truy vấn, $l$ và $r$ (chúng ta dùng chỉ số bắt đầu từ 0) dưới dạng nhị phân. Ví dụ, giả sử $k=4, l=39, r=46$. Biểu diễn nhị phân của $l$ và $r$ là:
 
 $l = 39_{10} = 100111_2$
 
 $r = 46_{10} = 101110_2$
 
-Remember that one layer contains segments of the equal size, and the block on one layer have also equal size (in our case, their size is $2^k = 2^4 = 16$. The blocks cover the array entirely, so the first block covers elements $(0 - 15)$ ($(000000_2 - 001111_2)$ in binary), the second one covers elements $(16 - 31)$ ($(010000_2 - 011111_2)$ in binary) and so on. We see that the indices of the positions covered by one block may differ only in $k$ (in our case, $4$) last bits. In our case $l$ and $r$ have equal bits except four lowest, so they lie in one block.
+Nhớ rằng một lớp chứa các đoạn có kích thước bằng nhau, và các khối trên một lớp cũng có kích thước bằng nhau (trong trường hợp của chúng ta, kích thước của chúng là $2^k = 2^4 = 16$. Các khối bao phủ toàn bộ mảng, nên khối đầu tiên bao phủ các phần tử $(0 - 15)$ ($(000000_2 - 001111_2)$ trong nhị phân), khối thứ hai bao phủ các phần tử $(16 - 31)$ ($(010000_2 - 011111_2)$ trong nhị phân) và cứ thế. Chúng ta thấy rằng các chỉ số của các vị trí được bao phủ bởi một khối chỉ có thể khác nhau ở $k$ (trong trường hợp của chúng ta, $4$) bit cuối cùng. Trong trường hợp của chúng ta $l$ và $r$ có các bit bằng nhau ngoại trừ bốn bit thấp nhất, nên chúng nằm trong một khối.
 
-So, we need to check if nothing more that $k$ smallest bits differ (or $l\ \text{xor}\ r$ doesn't exceed $2^k-1$).
+Vì vậy, chúng ta cần kiểm tra xem không có nhiều hơn $k$ bit nhỏ nhất khác nhau (hoặc $l\ \text{xor}\ r$ không vượt quá $2^k-1$).
 
-Using this observation, we can find a layer that is suitable to answer the query quickly. How to do this:
+Sử dụng quan sát này, chúng ta có thể tìm một lớp phù hợp để trả lời truy vấn nhanh chóng. Cách làm:
 
-1. For each $i$ that doesn't exceed the array size, we find the highest bit that is equal to $1$. To do this quickly, we use DP and a precalculated array.
+1. Với mỗi $i$ không vượt quá kích thước mảng, chúng ta tìm bit cao nhất bằng $1$. Để làm nhanh, chúng ta dùng DP và một mảng tiền tính.
 
-2. Now, for each $q(l, r)$ we find the highest bit of $l\ \text{xor}\ r$ and, using this information, it's easy to choose the layer on which we can process the query easily. We can also use a precalculated array here.
+2. Bây giờ, với mỗi $q(l, r)$ chúng ta tìm bit cao nhất của $l\ \text{xor}\ r$ và, sử dụng thông tin này, dễ dàng chọn lớp mà chúng ta có thể xử lý truy vấn dễ dàng. Chúng ta cũng có thể dùng một mảng tiền tính ở đây.
 
-For more details, see the code below.
+Để biết thêm chi tiết, xem mã dưới đây.
 
-So, using this, we can answer the queries in $O(1)$ each. Hooray! :)
+Vì vậy, sử dụng điều này, chúng ta có thể trả lời các truy vấn trong $O(1)$ mỗi cái. Hoan hô! :)
 
-## Updating elements
+## Cập nhật các phần tử { #updating-elements }
 
-We can also update elements in Sqrt Tree. Both single element updates and updates on a segment are supported.
+Chúng ta cũng có thể cập nhật các phần tử trong Cây Sqrt. Cả cập nhật một phần tử đơn và cập nhật trên một đoạn đều được hỗ trợ.
 
-### Updating a single element
+### Cập nhật một phần tử đơn { #updating-a-single-element }
 
-Consider a query $\text{update}(x, val)$ that does the assignment $a_x = val$. We need to perform this query fast enough.
+Xem xét một truy vấn $\text{update}(x, val)$ thực hiện phép gán $a_x = val$. Chúng ta cần thực hiện truy vấn này đủ nhanh.
 
-#### Naive approach
+#### Cách tiếp cận ngây thơ { #naive-approach }
 
-First, let's take a look of what is changed in the tree when a single element changes. Consider a tree node with length $l$ and its arrays: $\text{prefixOp}$, $\text{suffixOp}$ and $\text{between}$. It is easy to see that only $O(\sqrt{l})$ elements from $\text{prefixOp}$ and $\text{suffixOp}$ change (only inside the block with the changed element). $O(l)$ elements are changed in $\text{between}$. Therefore, $O(l)$ elements in the tree node are updated.
+Đầu tiên, hãy xem những gì thay đổi trong cây khi một phần tử đơn thay đổi. Xem xét một nút cây có độ dài $l$ và các mảng của nó: $\text{prefixOp}$, $\text{suffixOp}$ và $\text{between}$. Dễ thấy rằng chỉ $O(\sqrt{l})$ phần tử từ $\text{prefixOp}$ và $\text{suffixOp}$ thay đổi (chỉ bên trong khối có phần tử thay đổi). $O(l)$ phần tử bị thay đổi trong $\text{between}$. Do đó, $O(l)$ phần tử trong nút cây được cập nhật.
 
-We remember that any element $x$ is present in exactly one tree node at each layer. Root node (layer $0$) has length $O(n)$, nodes on layer $1$ have length $O(\sqrt{n})$, nodes on layer $2$ have length $O(\sqrt{\sqrt{n}})$, etc. So the time complexity per update is $O(n + \sqrt{n} + \sqrt{\sqrt{n}} + \dots) = O(n)$.
+Chúng ta nhớ rằng bất kỳ phần tử $x$ nào đều có mặt đúng trong một nút cây ở mỗi lớp. Nút gốc (lớp $0$) có độ dài $O(n)$, các nút trên lớp $1$ có độ dài $O(\sqrt{n})$, các nút trên lớp $2$ có độ dài $O(\sqrt{\sqrt{n}})$, v.v. Vì vậy độ phức tạp thời gian mỗi cập nhật là $O(n + \sqrt{n} + \sqrt{\sqrt{n}} + \dots) = O(n)$.
 
-But it's too slow. Can it be done faster?
+Nhưng nó quá chậm. Có thể làm nhanh hơn không?
 
-#### An sqrt-tree inside the sqrt-tree
+#### Một cây sqrt bên trong cây sqrt { #an-sqrt-tree-inside-the-sqrt-tree }
 
-Note that the bottleneck of updating is rebuilding $\text{between}$ of the root node. To optimize the tree, let's get rid of this array! Instead of $\text{between}$ array, we store another sqrt-tree for the root node. Let's call it $\text{index}$. It plays the same role as $\text{between}$&mdash; answers the queries on segments of blocks. Note that the rest of the tree nodes don't have $\text{index}$, they keep their $\text{between}$ arrays.
+Lưu ý rằng nút thắt cổ chai của cập nhật là việc xây dựng lại $\text{between}$ của nút gốc. Để tối ưu cây, hãy loại bỏ mảng này! Thay vì mảng $\text{between}$, chúng ta lưu một cây sqrt khác cho nút gốc. Hãy gọi nó là $\text{index}$. Nó đóng vai trò giống như $\text{between}$&mdash; trả lời các truy vấn trên các đoạn khối. Lưu ý rằng phần còn lại của các nút cây không có $\text{index}$, chúng giữ các mảng $\text{between}$ của chúng.
 
-A sqrt-tree is _indexed_, if its root node has $\text{index}$. A sqrt-tree with $\text{between}$ array in its root node is _unindexed_. Note that $\text{index}$ **is _unindexed_ itself**.
+Một cây sqrt là _có chỉ mục_, nếu nút gốc của nó có $\text{index}$. Một cây sqrt có mảng $\text{between}$ ở nút gốc là _không có chỉ mục_. Lưu ý rằng $\text{index}$ **chính nó là _không có chỉ mục_**.
 
-So, we have the following algorithm for updating an _indexed_ tree:
+Vì vậy, chúng ta có thuật toán sau để cập nhật một cây _có chỉ mục_:
 
-* Update $\text{prefixOp}$ and $\text{suffixOp}$ in $O(\sqrt{n})$.
+* Cập nhật $\text{prefixOp}$ và $\text{suffixOp}$ trong $O(\sqrt{n})$.
 
-* Update $\text{index}$. It has length $O(\sqrt{n})$ and we need to update only one item in it (that represents the changed block). So, the time complexity for this step is $O(\sqrt{n})$. We can use the algorithm described in the beginning of this section (the "slow" one) to do it.
+* Cập nhật $\text{index}$. Nó có độ dài $O(\sqrt{n})$ và chúng ta chỉ cần cập nhật một mục trong nó (đại diện cho khối thay đổi). Vì vậy, độ phức tạp thời gian cho bước này là $O(\sqrt{n})$. Chúng ta có thể dùng thuật toán được mô tả ở đầu phần này (cái "chậm") để làm điều đó.
 
-* Go into the child node that represents the changed block and update it in $O(\sqrt{n})$ with the "slow" algorithm.
+* Đi vào nút con đại diện cho khối thay đổi và cập nhật nó trong $O(\sqrt{n})$ với thuật toán "chậm".
 
-Note that the query complexity is still $O(1)$: we need to use $\text{index}$ in query no more than once, and this will take $O(1)$ time.
+Lưu ý rằng độ phức tạp truy vấn vẫn là $O(1)$: chúng ta cần dùng $\text{index}$ trong truy vấn không quá một lần, và điều này sẽ mất thời gian $O(1)$.
 
-So, total time complexity for updating a single element is $O(\sqrt{n})$. Hooray! :)
+Vì vậy, tổng độ phức tạp thời gian để cập nhật một phần tử đơn là $O(\sqrt{n})$. Hoan hô! :)
 
-### Updating a segment
+### Cập nhật một đoạn { #updating-a-segment }
 
-Sqrt-tree also can do things like assigning an element on a segment. $\text{massUpdate}(x, l, r)$ means $a_i = x$ for all $l \le i \le r$.
+Cây sqrt cũng có thể làm những việc như gán một phần tử trên một đoạn. $\text{massUpdate}(x, l, r)$ nghĩa là $a_i = x$ với mọi $l \le i \le r$.
 
-There are two approaches to do this: one of them does $\text{massUpdate}$ in $O(\sqrt{n}\cdot \log \log n)$, keeping $O(1)$ per query. The second one does $\text{massUpdate}$ in $O(\sqrt{n})$, but the query complexity becomes $O(\log \log n)$.
+Có hai cách tiếp cận để làm điều này: một trong số chúng làm $\text{massUpdate}$ trong $O(\sqrt{n}\cdot \log \log n)$, giữ $O(1)$ mỗi truy vấn. Cách thứ hai làm $\text{massUpdate}$ trong $O(\sqrt{n})$, nhưng độ phức tạp truy vấn trở thành $O(\log \log n)$.
 
-We will do lazy propagation in the same way as it is done in segment trees: we mark some nodes as _lazy_, meaning that we'll push them when it's necessary. But one thing is different from segment trees: pushing a node is expensive, so it cannot be done in queries. On the layer $0$, pushing a node takes $O(\sqrt{n})$ time. So, we don't push nodes inside queries, we only look if the current node or its parent are _lazy_, and just take it into account while performing queries.
+Chúng ta sẽ thực hiện lazy propagation theo cách giống như được làm trong các cây đoạn: chúng ta đánh dấu một số nút là _lazy_, nghĩa là chúng ta sẽ đẩy chúng khi cần thiết. Nhưng một điều khác với các cây đoạn: việc đẩy một nút tốn kém, nên không thể làm trong các truy vấn. Trên lớp $0$, việc đẩy một nút mất thời gian $O(\sqrt{n})$. Vì vậy, chúng ta không đẩy các nút bên trong các truy vấn, chúng ta chỉ nhìn xem nút hiện tại hoặc cha của nó có _lazy_ hay không, và chỉ tính đến nó khi thực hiện các truy vấn.
 
-#### First approach
+#### Cách tiếp cận đầu tiên { #first-approach }
 
-In the first approach, we say that only nodes on layer $1$ (with length $O(\sqrt{n}$) can be _lazy_. When pushing such node, it updates all its subtree including itself in $O(\sqrt{n}\cdot \log \log n)$. The $\text{massUpdate}$ process is done as follows:
+Trong cách tiếp cận đầu tiên, chúng ta nói rằng chỉ các nút trên lớp $1$ (có độ dài $O(\sqrt{n}$) có thể là _lazy_. Khi đẩy nút như vậy, nó cập nhật toàn bộ cây con của nó bao gồm cả chính nó trong $O(\sqrt{n}\cdot \log \log n)$. Quá trình $\text{massUpdate}$ được thực hiện như sau:
 
-* Consider the nodes on layer $1$ and blocks corresponding to them.
+* Xem xét các nút trên lớp $1$ và các khối tương ứng với chúng.
 
-* Some blocks are entirely covered by $\text{massUpdate}$. Mark them as _lazy_ in $O(\sqrt{n})$.
+* Một số khối được bao phủ hoàn toàn bởi $\text{massUpdate}$. Đánh dấu chúng là _lazy_ trong $O(\sqrt{n})$.
 
-* Some blocks are partially covered. Note there are no more than two blocks of this kind. Rebuild them in $O(\sqrt{n}\cdot \log \log n)$. If they were _lazy_, take it into account.
+* Một số khối được bao phủ một phần. Lưu ý không có nhiều hơn hai khối loại này. Xây dựng lại chúng trong $O(\sqrt{n}\cdot \log \log n)$. Nếu chúng đã là _lazy_, hãy tính đến điều đó.
 
-* Update $\text{prefixOp}$ and $\text{suffixOp}$ for partially covered blocks in $O(\sqrt{n})$ (because there are only two such blocks).
+* Cập nhật $\text{prefixOp}$ và $\text{suffixOp}$ cho các khối được bao phủ một phần trong $O(\sqrt{n})$ (vì chỉ có hai khối như vậy).
 
-* Rebuild the $\text{index}$ in $O(\sqrt{n}\cdot \log \log n)$.
+* Xây dựng lại $\text{index}$ trong $O(\sqrt{n}\cdot \log \log n)$.
 
-So we can do $\text{massUpdate}$ fast. But how lazy propagation affects queries? They will have the following modifications:
+Vì vậy chúng ta có thể làm $\text{massUpdate}$ nhanh. Nhưng lazy propagation ảnh hưởng đến các truy vấn như thế nào? Chúng sẽ có các sửa đổi sau:
 
-* If our query entirely lies in a _lazy_ block, calculate it and take _lazy_ into account. $O(1)$.
+* Nếu truy vấn của chúng ta nằm hoàn toàn trong một khối _lazy_, tính nó và tính đến _lazy_. $O(1)$.
 
-* If our query consists of many blocks, some of which are _lazy_, we need to take care of _lazy_ only on the leftmost and the rightmost block. The rest of the blocks are calculated using $\text{index}$, which already knows the answer on _lazy_ block (because it's rebuilt after each modification). $O(1)$.
+* Nếu truy vấn của chúng ta bao gồm nhiều khối, một số trong đó là _lazy_, chúng ta cần quan tâm đến _lazy_ chỉ trên khối ngoài cùng bên trái và ngoài cùng bên phải. Phần còn lại của các khối được tính bằng $\text{index}$, cái đã biết câu trả lời trên khối _lazy_ (vì nó được xây dựng lại sau mỗi sửa đổi). $O(1)$.
 
-The query complexity still remains $O(1)$.
+Độ phức tạp truy vấn vẫn giữ là $O(1)$.
 
-#### Second approach
+#### Cách tiếp cận thứ hai { #second-approach }
 
-In this approach, each node can be _lazy_ (except root). Even nodes in $\text{index}$ can be _lazy_. So, while processing a query, we have to look for _lazy_ tags in all the parent nodes, i. e. query complexity will be $O(\log \log n)$.
+Trong cách tiếp cận này, mỗi nút có thể là _lazy_ (ngoại trừ gốc). Ngay cả các nút trong $\text{index}$ cũng có thể là _lazy_. Vì vậy, khi xử lý một truy vấn, chúng ta phải tìm các thẻ _lazy_ trong tất cả các nút cha, tức là độ phức tạp truy vấn sẽ là $O(\log \log n)$.
 
-But $\text{massUpdate}$ becomes faster. It looks in the following way:
+Nhưng $\text{massUpdate}$ trở nên nhanh hơn. Nó trông như sau:
 
-* Some blocks are fully covered with $\text{massUpdate}$. So, _lazy_ tags are added to them. It is $O(\sqrt{n})$.
+* Một số khối được bao phủ hoàn toàn với $\text{massUpdate}$. Vì vậy, các thẻ _lazy_ được thêm vào chúng. Đó là $O(\sqrt{n})$.
 
-* Update $\text{prefixOp}$ and $\text{suffixOp}$ for partially covered blocks in $O(\sqrt{n})$ (because there are only two such blocks).
+* Cập nhật $\text{prefixOp}$ và $\text{suffixOp}$ cho các khối được bao phủ một phần trong $O(\sqrt{n})$ (vì chỉ có hai khối như vậy).
 
-* Do not forget to update the index. It is $O(\sqrt{n})$ (we use the same $\text{massUpdate}$ algorithm).
+* Đừng quên cập nhật chỉ mục. Đó là $O(\sqrt{n})$ (chúng ta dùng cùng thuật toán $\text{massUpdate}$).
 
-* Update $\text{between}$ array for _unindexed_ subtrees. 
+* Cập nhật mảng $\text{between}$ cho các cây con _không có chỉ mục_. 
 
-* Go into the nodes representing partially covered blocks and call $\text{massUpdate}$ recursively.
+* Đi vào các nút đại diện cho các khối được bao phủ một phần và gọi $\text{massUpdate}$ đệ quy.
 
-Note that when we do the recursive call, we do prefix or suffix $\text{massUpdate}$. But for prefix and suffix updates we can have no more than one partially covered child. So, we visit one node on layer $1$, two nodes on layer $2$ and two nodes on any deeper level. So, the time complexity is $O(\sqrt{n} + \sqrt{\sqrt{n}} + \dots) = O(\sqrt{n})$. The approach here is similar to the segment tree mass update.
+Lưu ý rằng khi chúng ta thực hiện lời gọi đệ quy, chúng ta làm $\text{massUpdate}$ tiền tố hoặc hậu tố. Nhưng với các cập nhật tiền tố và hậu tố chúng ta có thể có không nhiều hơn một con được bao phủ một phần. Vì vậy, chúng ta thăm một nút trên lớp $1$, hai nút trên lớp $2$ và hai nút trên bất kỳ cấp sâu hơn nào. Vì vậy, độ phức tạp thời gian là $O(\sqrt{n} + \sqrt{\sqrt{n}} + \dots) = O(\sqrt{n})$. Cách tiếp cận ở đây tương tự với cập nhật hàng loạt trên cây đoạn.
 
-## Implementation
+## Cài đặt { #implementation }
 
-The following implementation of Sqrt Tree can perform the following operations: build in $O(n \cdot \log \log n)$, answer queries in $O(1)$ and update an element in $O(\sqrt{n})$.
+Cài đặt sau của Cây Sqrt có thể thực hiện các phép toán sau: xây dựng trong $O(n \cdot \log \log n)$, trả lời các truy vấn trong $O(1)$ và cập nhật một phần tử trong $O(\sqrt{n})$.
 
 ~~~~~cpp
 SqrtTreeItem op(const SqrtTreeItem &a, const SqrtTreeItem &b);
@@ -346,6 +346,6 @@ public:
 
 ~~~~~
 
-## Problems
+## Bài tập { #problems }
 
 [CodeChef - SEGPROD](https://www.codechef.com/NOV17/problems/SEGPROD)
