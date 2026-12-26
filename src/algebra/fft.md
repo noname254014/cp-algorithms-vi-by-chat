@@ -76,7 +76,7 @@ Ta có thể làm được điều này bằng cách thêm các hệ số có gi
 Và cũng vì kết quả tích của hai đa thức là một đa thức bậc $2(n - 1)$, ta phải nhân đôi bậc của mỗi đa thức (lại bằng cách đệm $0$).
 Từ một vectơ với $n$ giá trị ta không thể khôi phục đa thức mong muốn với $2n - 1$ hệ số.
 
-### Biến đổi Fourier nhanh { #fast-fourier-transform-1 }
+### Biến đổi Fourier nhanh { #fast-fourier-transform_1 }
 
 **Biến đổi Fourier nhanh** là phương pháp cho phép tính DFT trong $O(n \log n)$.
 Ý tưởng cơ bản của FFT là áp dụng chia để trị.
@@ -128,7 +128,7 @@ y_k &= y_k^0 + w_n^k y_k^1, &\quad k = 0 \dots \frac{n}{2} - 1, \\
 y_{k+n/2} &= y_k^0 - w_n^k y_k^1, &\quad k = 0 \dots \frac{n}{2} - 1.
 \end{align}$$
 
-(Mẫu $a + b$ và $a - b$ này đôi khi được gọi là **bướm**.)
+(Mẫu $a + b$ và $a - b$ này đôi khi được gọi là **bướm** (butterfly).)
 
 Như vậy ta đã biết cách tính DFT trong $O(n \log n)$.
 
@@ -278,37 +278,126 @@ Cuối cùng hàm để **nhân** hai số lớn thực tế không khác hàm n
 
 ```cpp
     int carry = 0;
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
         result[i] += carry;
         carry = result[i] / 10;
         result[i] %= 10;
     }
 ```
 
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Đoạn code trên thiếu dấu `{` sau vòng `for` (lỗi của bản gốc). Đúng ra là `for (int i = 0; i < n; i++) {`.
+<!-- /vi:them -->
+
 Vì độ dài tích của hai số không bao giờ vượt quá tổng độ dài cả hai số, kích thước vectơ đủ để thực hiện tất cả các phép nhớ.
 
 ### Cải tiến cài đặt: tính toán tại chỗ { #improved-implementation-in-place-computation }
 
-Để tăng hiệu quả ta sẽ chuyển từ cài đặt đệ quy sang cài đặt lặp.
-Trong cài đặt đệ quy trên ta tách rõ ràng vectơ $a$ thành hai vectơ — các phần tử ở vị trí chẵn được gán cho một vectơ tạm, các phần tử ở vị trí lẻ cho vectơ kia.
-Tuy nhiên nếu ta sắp xếp lại các phần tử theo một cách nhất định, ta không cần tạo các vectơ tạm này (tức là mọi tính toán có thể làm "tại chỗ", ngay trong vectơ $A$).
+Để tăng hiệu quả, ta sẽ chuyển từ cài đặt đệ quy sang cài đặt lặp.
+Trong cài đặt đệ quy ở trên, ta tách rõ ràng vectơ $a$ thành hai vectơ: các phần tử ở vị trí chẵn được gán cho một vectơ tạm, còn các phần tử ở vị trí lẻ được gán cho vectơ kia.
+Tuy nhiên, nếu ta sắp xếp lại các phần tử theo một cách nhất định thì không cần tạo các vectơ tạm này (tức là mọi phép tính có thể làm "tại chỗ", ngay trong vectơ $A$).
 
-Lưu ý rằng ở mức đệ quy đầu, các phần tử có bit thấp nhất của vị trí là 0 được gán cho vectơ $a_0$, các phần tử có bit thấp nhất là 1 được gán cho $a_1$.
-Ở mức đệ quy thứ hai điều tương tự xảy ra, nhưng với bit thấp thứ hai, v.v.
-Do đó nếu ta đảo các bit của vị trí mỗi hệ số, rồi sắp xếp theo các giá trị đảo này, ta nhận được thứ tự mong muốn (gọi là hoán vị đảo bit).
+Lưu ý rằng ở mức đệ quy đầu tiên, các phần tử mà bit thấp nhất của vị trí bằng 0 được gán cho vectơ $a_0$, còn các phần tử có bit thấp nhất bằng 1 được gán cho $a_1$.
+Ở mức đệ quy thứ hai cũng xảy ra điều tương tự, nhưng với bit thấp thứ hai, v.v.
+Do đó, nếu ta đảo ngược các bit của vị trí mỗi hệ số rồi sắp xếp theo các giá trị đảo ngược này, ta sẽ được thứ tự mong muốn (gọi là hoán vị đảo bit).
 
-Ví dụ thứ tự mong muốn cho $n = 8$ có dạng:
+Ví dụ, thứ tự mong muốn với $n = 8$ có dạng:
 
 $$a = \bigg\{ \Big[ (a_0, a_4), (a_2, a_6) \Big], \Big[ (a_1, a_5), (a_3, a_7) \Big] \bigg\}$$
 
-Thật vậy ở mức đệ quy đầu (bao quanh bởi dấu ngoặc vuông ngoài cùng) các phần tử với bit thấp nhất 0 nằm ở nửa đầu, bit thấp nhất 1 ở nửa sau.
-Ở mức thứ hai (ngoặc vuông trong) các phần tử được nhóm theo bit thấp thứ hai, v.v.
+Thật vậy, ở mức đệ quy đầu tiên (phần được bao bởi dấu ngoặc nhọn), vectơ được chia thành hai phần $[a_0, a_2, a_4, a_6]$ và $[a_1, a_3, a_5, a_7]$.
+Như ta thấy, trong hoán vị đảo bit, điều này ứng với việc đơn giản là chia đôi vectơ: $\frac{n}{2}$ phần tử đầu và $\frac{n}{2}$ phần tử cuối.
+Sau đó mỗi nửa được gọi đệ quy.
+Giả sử DFT thu được của mỗi nửa được trả về ngay tại chỗ của chính các phần tử đó (tức là tương ứng ở nửa đầu và nửa sau của vectơ $a$).
 
-Để đảo bit, ta có thể dùng cách sau.
-Giả sử $j$ đã chứa đảo của $i$.
-Để đi tới $i + 1$, ta tăng $i$, và cũng phải tăng $j$, nhưng trong hệ số "đảo".
-Cộng một trong hệ nhị phân thông thường tương đương lật tất cả số 1 đuôi thành 0 và lật số 0 ngay trước chúng thành 1.
-Tương đương trong hệ "đảo", ta lật tất cả số 1 đầu, và số 0 tiếp theo.
+$$a = \bigg\{ \Big[y_0^0, y_1^0, y_2^0, y_3^0\Big], \Big[y_0^1, y_1^1, y_2^1, y_3^1 \Big] \bigg\}$$
+
+Bây giờ ta muốn gộp hai DFT thành một DFT cho cả vectơ.
+Thứ tự các phần tử đã lý tưởng, và ta cũng có thể thực hiện phép gộp trực tiếp ngay trong vectơ này.
+Ta có thể lấy các phần tử $y_0^0$ và $y_0^1$ rồi thực hiện phép biến đổi bướm (butterfly transform).
+Vị trí của hai giá trị thu được trùng với vị trí của hai giá trị ban đầu, nên ta được:
+
+$$a = \bigg\{ \Big[y_0^0 + w_n^0 y_0^1, y_1^0, y_2^0, y_3^0\Big], \Big[y_0^0 - w_n^0 y_0^1, y_1^1, y_2^1, y_3^1\Big] \bigg\}$$
+
+Tương tự, ta có thể tính phép biến đổi bướm của $y_1^0$ và $y_1^1$ rồi đặt kết quả vào đúng chỗ của chúng, và cứ tiếp tục như vậy.
+Kết quả là:
+
+$$a = \bigg\{ \Big[y_0^0 + w_n^0 y_0^1, y_1^0 + w_n^1 y_1^1, y_2^0 + w_n^2 y_2^1, y_3^0 + w_n^3 y_3^1\Big], \Big[y_0^0 - w_n^0 y_0^1, y_1^0 - w_n^1 y_1^1, y_2^0 - w_n^2 y_2^1, y_3^0 - w_n^3 y_3^1\Big] \bigg\}$$
+
+Như vậy ta đã tính được DFT cần tìm từ vectơ $a$.
+
+Ở đây ta mới mô tả quá trình tính DFT ở mức đệ quy đầu tiên, nhưng hiển nhiên cách làm này cũng đúng cho mọi mức khác.
+Vì vậy, sau khi áp dụng hoán vị đảo bit, ta có thể tính DFT tại chỗ mà không cần thêm bộ nhớ.
+
+Điều này còn cho phép ta bỏ luôn đệ quy.
+Ta chỉ cần bắt đầu từ mức thấp nhất, tức là chia vectơ thành các cặp và áp dụng phép biến đổi bướm cho chúng.
+Kết quả là vectơ $a$ đã được thực hiện xong công việc của mức cuối cùng.
+Ở bước tiếp theo, ta chia vectơ thành các vectơ con kích thước $4$ và lại áp dụng phép biến đổi bướm, thu được DFT của mỗi khối kích thước $4$.
+Và cứ tiếp tục như vậy.
+Cuối cùng, ở bước cuối ta đã có kết quả DFT của cả hai nửa của $a$, và áp dụng phép biến đổi bướm ta được DFT của cả vectơ $a$.
+
+```{.cpp file=fft_implementation_iterative}
+using cd = complex<double>;
+const double PI = acos(-1);
+
+int reverse(int num, int lg_n) {
+    int res = 0;
+    for (int i = 0; i < lg_n; i++) {
+        if (num & (1 << i))
+            res |= 1 << (lg_n - 1 - i);
+    }
+    return res;
+}
+
+void fft(vector<cd> & a, bool invert) {
+    int n = a.size();
+    int lg_n = 0;
+    while ((1 << lg_n) < n)
+        lg_n++;
+
+    for (int i = 0; i < n; i++) {
+        if (i < reverse(i, lg_n))
+            swap(a[i], a[reverse(i, lg_n)]);
+    }
+
+    for (int len = 2; len <= n; len <<= 1) {
+        double ang = 2 * PI / len * (invert ? -1 : 1);
+        cd wlen(cos(ang), sin(ang));
+        for (int i = 0; i < n; i += len) {
+            cd w(1);
+            for (int j = 0; j < len / 2; j++) {
+                cd u = a[i+j], v = a[i+j+len/2] * w;
+                a[i+j] = u + v;
+                a[i+j+len/2] = u - v;
+                w *= wlen;
+            }
+        }
+    }
+
+    if (invert) {
+        for (cd & x : a)
+            x /= n;
+    }
+}
+```
+
+Đầu tiên, ta áp dụng hoán vị đảo bit bằng cách hoán đổi mỗi phần tử với phần tử ở vị trí đảo ngược.
+Sau đó, qua $\log n - 1$ giai đoạn của thuật toán, ta tính DFT cho mỗi khối có kích thước $\text{len}$ tương ứng.
+Tất cả các khối đó dùng chung một căn đơn vị $\text{wlen}$.
+Ta duyệt qua mọi khối và thực hiện phép biến đổi bướm trên từng khối.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Số giai đoạn đúng là $\log_2 n$ (không phải $\log n - 1$): vòng lặp chạy với $\text{len} = 2, 4, \dots, n$, ví dụ $n = 8$ có 3 giai đoạn. Đây là lỗi của bản gốc.
+<!-- /vi:them -->
+
+Ta có thể tối ưu thêm việc đảo bit.
+Trong cài đặt trước, ta duyệt qua mọi bit của chỉ số để tạo chỉ số đã đảo bit.
+Tuy nhiên, ta có thể đảo bit theo một cách khác.
+
+Giả sử $j$ đang chứa giá trị đảo bit của $i$.
+Khi đó, để chuyển sang $i + 1$, ta phải tăng $i$ và cũng phải tăng $j$, nhưng trong một hệ đếm "đảo ngược".
+Cộng thêm một trong hệ nhị phân thông thường tương đương với việc lật mọi số 1 ở cuối thành 0, rồi lật số 0 đứng ngay trước chúng thành 1.
+Tương tự, trong hệ đếm "đảo ngược", ta lật tất cả các số 1 ở đầu, và lật cả số 0 tiếp theo.
 
 Như vậy ta có cài đặt sau:
 
@@ -350,10 +439,11 @@ void fft(vector<cd> & a, bool invert) {
 }
 ```
 
-Ngoài ra ta có thể tiền tính hoán vị đảo bit trước.
-Điều này đặc biệt hữu ích khi kích thước $n$ giống nhau cho mọi lần gọi.
-Nhưng ngay cả khi chỉ có ba lần gọi (cần thiết để nhân hai đa thức), hiệu quả cũng đáng chú ý.
-Ta cũng có thể tiền tính tất cả căn đơn vị và các lũy thừa của chúng.
+Ngoài ra, ta có thể tính trước hoán vị đảo bit.
+Điều này đặc biệt hữu ích khi kích thước $n$ giống nhau ở mọi lần gọi.
+Thậm chí khi chỉ có ba lần gọi (là số lần cần để nhân hai đa thức), hiệu quả đã thấy rõ.
+Ta cũng có thể tính trước mọi căn đơn vị và các lũy thừa của chúng.
+
 
 ## Biến đổi lý thuyết số { #number-theoretic-transform }
 
@@ -367,6 +457,10 @@ Biến đổi Fourier rời rạc dựa trên số phức và các căn đơn v�
 Để tính hiệu quả, ta dùng nhiều tính chất của các căn (ví dụ có một căn sinh ra tất cả các căn khác bằng lũy thừa).
 
 Nhưng các tính chất tương tự cũng đúng với các căn đơn vị thứ $n$ trong số học modulo.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Bản gốc viết "primitive field", đúng ra là trường nguyên tố (prime field). Hai điều kiện dưới đây định nghĩa căn đơn vị **nguyên thủy** bậc $n$.
+<!-- /vi:them -->
+
 Một căn đơn vị thứ $n$ dưới một trường nguyên tố là một số $w_n$ thỏa:
 
 $$\begin{align}
@@ -433,14 +527,12 @@ void fft(vector<int> & a, bool invert) {
     }
 
     if (invert) {
-        int n_1 = powmod(n, mod - 2, mod);
+        int n_1 = inverse(n, mod);
         for (int & x : a)
             x = (int)(1LL * x * n_1 % mod);
     }
 }
 ```
-
-(Lưu ý: hàm `powmod` là lũy thừa modulo nhanh, không được liệt kê ở đây.)
 
 ## Nhân với modulo tùy ý { #multiplication-with-arbitrary-modulus }
 
