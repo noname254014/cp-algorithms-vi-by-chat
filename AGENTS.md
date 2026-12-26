@@ -1,9 +1,3 @@
-# Bản dịch tiếng Việt: đọc trước
-
-Fork này dịch cp-algorithms sang tiếng Việt. Đọc [vi/README.md](vi/README.md) trước khi làm gì. Khi người dùng nói "tiếp", làm theo quy trình trong file đó.
-
-Phần bên dưới là hướng dẫn của dự án gốc. Nếu mâu thuẫn với [vi/RULES.md](vi/RULES.md), làm theo `vi/RULES.md`.
-
 # Working on cp-algorithms
 
 cp-algorithms teaches algorithms for competitive programming. Prefer a clear
@@ -109,9 +103,8 @@ which gives the sources behind each principle.
   same transition run in the wrong loop direction solves a different problem,
   and says why.
 - Use the site's notation: `\binom{n}{k}`, `\leq`, `\max`. Put key formulas in
-  display math. Math in headings also renders in the sidebar. Use
-  `data-toc-label` only to shorten a heading or drop a link from it, and write
-  the label as plain text.
+  display math. Keep `$...$` out of headings, because it breaks the sidebar
+  (#1306, #1371).
 - Keep the main implementation the simplest correct one. Put generalizations
   and overflow-proof variants in a note (#1097). Write a function rather than
   `main()` with input parsing, and name the problem-specific step (#1584).

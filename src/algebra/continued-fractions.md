@@ -4,23 +4,23 @@ tags:
 ---
 
 <!--?title Continued fractions -->
-# Liên phân số { #continued-fractions }
+# Continued fractions
 
-**Liên phân số** là cách biểu diễn một số thực dưới dạng một dãy số hữu tỷ hội tụ đặc biệt. Chúng hữu ích trong lập trình thi đấu vì dễ tính và có thể dùng hiệu quả để tìm xấp xỉ hữu tỷ tốt nhất của số thực đang xét (trong tất cả các số có mẫu không vượt quá một giá trị cho trước).
+**Continued fraction** is a representation of a real number as a specific convergent sequence of rational numbers. They are useful in competitive programming because they are easy to compute and can be efficiently used to find the best possible rational approximation of the underlying real number (among all numbers whose denominator doesn't exceed a given value).
 
-Ngoài ra, liên phân số liên hệ chặt chẽ với thuật toán Euclid, nhờ đó hữu ích trong nhiều bài toán số học.
+Besides that, continued fractions are closely related to Euclidean algorithm which makes them useful in a bunch of number-theoretical problems.
 
-## Biểu diễn liên phân số { #continued-fraction-representation }
+## Continued fraction representation
 
-!!! info "Định nghĩa"
-    Cho $a_0, a_1, \dots, a_k \in \mathbb Z$ và $a_1, a_2, \dots, a_k \geq 1$. Khi đó biểu thức
+!!! info "Definition"
+    Let $a_0, a_1, \dots, a_k \in \mathbb Z$ and $a_1, a_2, \dots, a_k \geq 1$. Then the expression
 
     $$r=a_0 + \frac{1}{a_1 + \frac{1}{\dots + \frac{1}{a_k}}},$$
 
-    được gọi là **biểu diễn liên phân số** của số hữu tỷ $r$, ký hiệu gọn là $r=[a_0;a_1,a_2,\dots,a_k]$.
+    is called the **continued fraction representation** of the rational number $r$ and is denoted shortly as $r=[a_0;a_1,a_2,\dots,a_k]$.
 
-??? example "Ví dụ"
-    Cho $r = \frac{5}{3}$. Có hai cách biểu diễn số này thành liên phân số:
+??? example
+    Let $r = \frac{5}{3}$. There are two ways to represent it as a continued fraction:
 
     $$
     \begin{align}
@@ -29,91 +29,91 @@ Ngoài ra, liên phân số liên hệ chặt chẽ với thuật toán Euclid, 
     \end{align}
     $$
 
-Có thể chứng minh rằng mọi số hữu tỷ đều có đúng $2$ cách biểu diễn thành liên phân số:
+It can be proven that any rational number can be represented as a continued fraction in exactly $2$ ways:
 
 $$r = [a_0;a_1,\dots,a_k,1] = [a_0;a_1,\dots,a_k+1].$$
 
-Hơn nữa, độ dài $k$ của liên phân số như vậy được đánh giá là $k = O(\log \min(p, q))$ với $r=\frac{p}{q}$.
+Moreover, the length $k$ of such continued fraction is estimated as $k = O(\log \min(p, q))$ for $r=\frac{p}{q}$.
 
-Lý do sẽ rõ khi ta đi vào chi tiết cách xây dựng liên phân số.
+The reasoning behind this will be clear once we delve into the details of the continued fraction construction.
 
-!!! info "Định nghĩa"
-    Cho $a_0,a_1,a_2, \dots$ là dãy số nguyên sao cho $a_1, a_2, \dots \geq 1$. Đặt $r_k = [a_0; a_1, \dots, a_k]$. Khi đó biểu thức
+!!! info "Definition"
+    Let $a_0,a_1,a_2, \dots$ be an integer sequence such that $a_1, a_2, \dots \geq 1$. Let $r_k = [a_0; a_1, \dots, a_k]$. Then the expression
 
     $$r = a_0 + \frac{1}{a_1 + \frac{1}{a_2+\dots}} = \lim\limits_{k \to \infty} r_k.$$
 
-    được gọi là **biểu diễn liên phân số** của số vô tỷ $r$, ký hiệu gọn là $r = [a_0;a_1,a_2,\dots]$.
+    is called the **continued fraction representation** of the irrational number $r$ and is denoted shortly as $r = [a_0;a_1,a_2,\dots]$.
 
-Lưu ý rằng với $r=[a_0;a_1,\dots]$ và số nguyên $k$, ta có $r+k = [a_0+k; a_1, \dots]$.
+Note that for $r=[a_0;a_1,\dots]$ and integer $k$, it holds that $r+k = [a_0+k; a_1, \dots]$.
 
-Một nhận xét quan trọng khác: $\frac{1}{r}=[0;a_0, a_1, \dots]$ khi $a_0 > 0$ và $\frac{1}{r} = [a_1; a_2, \dots]$ khi $a_0 = 0$.
+Another important observation is that $\frac{1}{r}=[0;a_0, a_1, \dots]$ when $a_0 > 0$ and $\frac{1}{r} = [a_1; a_2, \dots]$ when $a_0 = 0$.
 
-!!! info "Định nghĩa"
-    Trong định nghĩa trên, các số hữu tỷ $r_0, r_1, r_2, \dots$ được gọi là các **giản phân** (convergent) của $r$.
+!!! info "Definition"
+    In the definition above, rational numbers $r_0, r_1, r_2, \dots$ are called the **convergents** of $r$.
 
-    Tương ứng, mỗi $r_k = [a_0; a_1, \dots, a_k] = \frac{p_k}{q_k}$ được gọi là **giản phân** thứ $k$ của $r$.
+    Correspondingly, individual $r_k = [a_0; a_1, \dots, a_k] = \frac{p_k}{q_k}$ is called the $k$-th **convergent** of $r$.
 
-??? example "Ví dụ"
-    Xét $r = [1; 1, 1, 1, \dots]$. Có thể chứng minh bằng quy nạp rằng $r_k = \frac{F_{k+2}}{F_{k+1}}$, trong đó $F_k$ là dãy Fibonacci định nghĩa bởi $F_0 = 0$, $F_1 = 1$ và $F_{k} = F_{k-1} + F_{k-2}$. Theo công thức Binet,
+??? example
+    Consider $r = [1; 1, 1, 1, \dots]$. It can be proven by induction that $r_k = \frac{F_{k+2}}{F_{k+1}}$, where $F_k$ is the Fibonacci sequence defined as $F_0 = 0$, $F_1 = 1$ and $F_{k} = F_{k-1} + F_{k-2}$. From the Binet's formula, it is known that
 
     $$r_k = \frac{\phi^{k+2} - \psi^{k+2}}{\phi^{k+1} - \psi^{k+1}},$$
 
-    trong đó $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$ là tỷ lệ vàng và $\psi = \frac{1-\sqrt{5}}{2} = -\frac{1}{\phi} \approx -0.618$. Do đó,
+    where $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$ is the golden ratio and $\psi = \frac{1-\sqrt{5}}{2} = -\frac{1}{\phi} \approx -0.618$. Thus,
 
     $$r = 1+\frac{1}{1+\frac{1}{1+\dots}}=\lim\limits_{k \to \infty} r_k = \phi = \frac{1+\sqrt{5}}{2}.$$
 
-    Lưu ý rằng trong trường hợp cụ thể này, một cách khác để tìm $r$ là giải phương trình
+    Note that in this specific case, an alternative way to find $r$ would be to solve the equation
 
     $$r = 1+\frac{1}{r} \implies r^2 = r + 1. $$
 
 
-!!! info "Định nghĩa"
-    Cho $r_k = [a_0; a_1, \dots, a_{k-1}, a_k]$. Các số $[a_0; a_1, \dots, a_{k-1}, t]$ với $1 \leq t \leq a_k$ được gọi là các **giản phân trung gian** (semiconvergent).
+!!! info "Definition"
+    Let $r_k = [a_0; a_1, \dots, a_{k-1}, a_k]$. The numbers $[a_0; a_1, \dots, a_{k-1}, t]$ for $1 \leq t \leq a_k$ are called **semiconvergents**.
 
-    Ta thường gọi các giản phân (trung gian) lớn hơn $r$ là giản phân (trung gian) **trên**, còn các giản phân (trung gian) nhỏ hơn $r$ là giản phân (trung gian) **dưới**.
+    We will typically refer to (semi)convergents that are greater than $r$ as **upper** (semi)convergents and to those that are less than $r$ as **lower** (semi)convergents.
 
-!!! info "Định nghĩa"
-    Bổ sung cho các giản phân, ta định nghĩa các **[thương đầy đủ](https://en.wikipedia.org/wiki/Complete_quotient)** (complete quotient) là $s_k = [a_k; a_{k+1}, a_{k+2}, \dots]$.
+!!! info "Definition"
+    Complementary to convergents, we define the **[complete quotients](https://en.wikipedia.org/wiki/Complete_quotient)** as $s_k = [a_k; a_{k+1}, a_{k+2}, \dots]$.
 
-    Tương ứng, ta gọi riêng $s_k$ là thương đầy đủ thứ $k$ của $r$.
+    Correspondingly, we will call an individual $s_k$ the $k$-th complete quotient of $r$.
 
-Từ các định nghĩa trên có thể suy ra $s_k \geq 1$ với $k \geq 1$.
+From the definitions above, one can conclude that $s_k \geq 1$ for $k \geq 1$.
 
-Coi $[a_0; a_1, \dots, a_k]$ là một biểu thức đại số hình thức và cho phép thay $a_i$ bằng số thực tùy ý, ta được
+Treating $[a_0; a_1, \dots, a_k]$ as a formal algebraic expression and allowing arbitrary real numbers instead of $a_i$, we obtain
 
 $$r = [a_0; a_1, \dots, a_{k-1}, s_k].$$
 
-Đặc biệt, $r = [s_0] = s_0$. Mặt khác, ta có thể viết $s_k$ dưới dạng
+In particular, $r = [s_0] = s_0$. On the other hand, we can express $s_k$ as
 
 $$s_k = [a_k; s_{k+1}] = a_k + \frac{1}{s_{k+1}},$$
 
-nghĩa là từ $s_k$ ta tính được $a_k = \lfloor s_k \rfloor$ và $s_{k+1} = (s_k - a_k)^{-1}$.
+meaning that we can compute $a_k = \lfloor s_k \rfloor$ and $s_{k+1} = (s_k - a_k)^{-1}$ from $s_k$.
 
-Dãy $a_0, a_1, \dots$ được xác định đầy đủ trừ khi $s_k=a_k$, điều chỉ xảy ra khi $r$ là số hữu tỷ.
+The sequence $a_0, a_1, \dots$ is well-defined unless $s_k=a_k$ which only happens when $r$ is a rational number.
 
-Vậy biểu diễn liên phân số của mọi số vô tỷ $r$ là duy nhất.
+Thus the continued fraction representation is uniquely defined for any irrational number $r$.
 
-### Cài đặt { #implementation }
+### Implementation
 
-Trong các đoạn mã, ta chủ yếu giả sử liên phân số hữu hạn.
+In the code snippets we will mostly assume finite continued fractions.
 
-Từ $s_k$, bước chuyển sang $s_{k+1}$ có dạng
+From $s_k$, the transition to $s_{k+1}$ looks like
 
 $$s_k =\left\lfloor s_k \right\rfloor + \frac{1}{s_{k+1}}.$$
 
-Từ biểu thức này, thương đầy đủ tiếp theo $s_{k+1}$ là
+From this expression, the next complete quotient $s_{k+1}$ is obtained as
 
 $$s_{k+1} = \left(s_k-\left\lfloor s_k\right\rfloor\right)^{-1}.$$
 
-Với $s_k=\frac{p}{q}$ điều đó nghĩa là
+For $s_k=\frac{p}{q}$ it means that
 
 $$
 s_{k+1} = \left(\frac{p}{q}-\left\lfloor \frac{p}{q} \right\rfloor\right)^{-1} = \frac{q}{p-q\cdot \lfloor \frac{p}{q} \rfloor} = \frac{q}{p \bmod q}.
 $$
 
-Như vậy, việc tính biểu diễn liên phân số của $r=\frac{p}{q}$ đi theo đúng các bước của thuật toán Euclid trên $p$ và $q$.
+Thus, the computation of a continued fraction representation for $r=\frac{p}{q}$ follows the steps of the Euclidean algorithm for $p$ and $q$.
 
-Từ đó cũng suy ra $\gcd(p_k, q_k) = 1$ với $\frac{p_k}{q_k} = [a_0; a_1, \dots, a_k]$. Vậy các giản phân luôn tối giản.
+From this also follows that $\gcd(p_k, q_k) = 1$ for $\frac{p_k}{q_k} = [a_0; a_1, \dots, a_k]$. Hence, convergents are always irreducible.
 
 === "C++"
     ```cpp
@@ -136,77 +136,73 @@ Từ đó cũng suy ra $\gcd(p_k, q_k) = 1$ với $\frac{p_k}{q_k} = [a_0; a_1, 
         return a
     ```
 
-## Các kết quả chính { #key-results }
+## Key results
 
-Để tạo động lực tìm hiểu sâu hơn về liên phân số, dưới đây là một số tính chất then chốt.
+To provide some motivation for further study of continued fraction, we give some key facts now.
 
-??? note "Công thức truy hồi"
-    Với các giản phân $r_k = \frac{p_k}{q_k}$, ta có công thức truy hồi sau, cho phép tính chúng nhanh:
+??? note "Recurrence"
+    For the convergents $r_k = \frac{p_k}{q_k}$, the following recurrence stands, allowing their fast computation:
     
     $$\frac{p_k}{q_k}=\frac{a_k p_{k-1} + p_{k-2}}{a_k q_{k-1} + q_{k-2}},$$
     
-    trong đó $\frac{p_{-1}}{q_{-1}}=\frac{1}{0}$ và $\frac{p_{-2}}{q_{-2}}=\frac{0}{1}$.
+    where $\frac{p_{-1}}{q_{-1}}=\frac{1}{0}$ and $\frac{p_{-2}}{q_{-2}}=\frac{0}{1}$.
 
-??? note "Độ lệch"
-    Độ lệch của $r_k = \frac{p_k}{q_k}$ so với $r$ nói chung được đánh giá bởi
+??? note "Deviations"
+    The deviation of $r_k = \frac{p_k}{q_k}$ from $r$ can be generally estimated as
     
     $$\left|\frac{p_k}{q_k}-r\right| \leq \frac{1}{q_k q_{k+1}} \leq \frac{1}{q_k^2}.$$
     
-    Nhân cả hai vế với $q_k$, ta được đánh giá khác:
+    Multiplying both sides with $q_k$, we obtain alternate estimation:
     
     $$|p_k - q_k r| \leq \frac{1}{q_{k+1}}.$$
 
-    Từ công thức truy hồi trên suy ra $q_k$ tăng ít nhất nhanh như dãy Fibonacci.
+    From the recurrence above it follows that $q_k$ grows at least as fast as Fibonacci numbers.
 
-    Hình dưới minh họa cách các giản phân $r_k$ tiến đến $r=\frac{1+\sqrt 5}{2}$:
+    On the picture below you may see the visualization of how convergents $r_k$ approach $r=\frac{1+\sqrt 5}{2}$:
 
     ![](https://upload.wikimedia.org/wikipedia/commons/b/b4/Golden_ration_convergents.svg)
 
-    $r=\frac{1+\sqrt 5}{2}$ được vẽ bằng đường chấm xanh. Các giản phân chỉ số lẻ tiến đến nó từ phía trên, còn các giản phân chỉ số chẵn tiến đến từ phía dưới.
+    $r=\frac{1+\sqrt 5}{2}$ is depicted by blue dotted line. Odd convergents approach it from above and even convergents approach it from below.
 
-??? note "Bao lồi điểm nguyên"
-    Xét bao lồi của các điểm nằm phía trên và phía dưới đường thẳng $y=rx$.
+??? note "Lattice hulls"
+    Consider convex hulls of points above and below the line $y=rx$.
     
-    Các giản phân chỉ số lẻ $(q_k;p_k)$ là đỉnh của bao trên, còn các giản phân chỉ số chẵn $(q_k;p_k)$ là đỉnh của bao dưới.
+    Odd convergents $(q_k;p_k)$ are the vertices of the upper hull, while the even convergents $(q_k;p_k)$ are the vertices of the bottom hull.
     
-    Mọi điểm nguyên trên hai bao đều có dạng $(q;p)$ sao cho
+    All integers vertices on the hulls are obtained as $(q;p)$ such that
     
     $$\frac{p}{q} = \frac{tp_{k-1} + p_{k-2}}{tq_{k-1} + q_{k-2}}$$
     
-    với $0 \leq t \leq a_k$ nguyên. Nói cách khác, tập các điểm nguyên trên hai bao ứng với tập các giản phân trung gian.
+    for integer $0 \leq t \leq a_k$. In other words, the set of lattice points on the hulls corresponds to the set of semiconvergents.
 
-    Hình dưới cho thấy các giản phân và giản phân trung gian (các điểm xám ở giữa) của $r=\frac{9}{7}$.
-
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Bài gốc không nhất quán: cùng hình này được ghi là của $r=\frac{7}{9}$ ở mục diễn giải hình học phía dưới.
-    <!-- /vi:them -->
+    On the picture below, you may see the convergents and semiconvergents (intermediate gray points) of $r=\frac{9}{7}$.
 
     ![](https://upload.wikimedia.org/wikipedia/commons/9/92/Continued_convergents_geometry.svg)
 
-??? note "Xấp xỉ tốt nhất"
-    Gọi $\frac{p}{q}$ là phân số làm cực tiểu $\left|r-\frac{p}{q}\right|$ với điều kiện $q \leq x$, với $x$ nào đó.
+??? note "Best approximations"
+    Let $\frac{p}{q}$ be the fraction to minimize $\left|r-\frac{p}{q}\right|$ subject to $q \leq x$ for some $x$.
     
-    Khi đó $\frac{p}{q}$ là một giản phân trung gian của $r$.
+    Then $\frac{p}{q}$ is a semiconvergent of $r$.
 
-Tính chất cuối này cho phép tìm xấp xỉ hữu tỷ tốt nhất của $r$ bằng cách kiểm tra các giản phân trung gian của nó.
+The last fact allows to find the best rational approximations of $r$ by checking its semiconvergents.
 
-Phần dưới giải thích thêm, kèm một chút trực giác và cách hiểu cho các tính chất này.
+Below you will find the further explanation and a bit of intuition and interpretation for these facts.
 
-## Giản phân { #convergents }
+## Convergents
 
-Ta xem xét kỹ hơn các giản phân đã định nghĩa ở trên. Với $r=[a_0, a_1, a_2, \dots]$, các giản phân của nó là
+Let's take a closer look at the convergents that were defined earlier. For $r=[a_0, a_1, a_2, \dots]$, its convergents are
 
 \begin{gather}
 r_0=[a_0],\\r_1=[a_0, a_1],\\ \dots,\\ r_k=[a_0, a_1, \dots, a_k].
 \end{gather}
 
-Giản phân là khái niệm cốt lõi của liên phân số, nên việc nghiên cứu tính chất của chúng rất quan trọng.
+Convergents are the core concept of continued fractions, so it is important to study their properties.
 
-Với số $r$, giản phân thứ $k$ của nó $r_k = \frac{p_k}{q_k}$ có thể tính bởi
+For the number $r$, its $k$-th convergent $r_k = \frac{p_k}{q_k}$ can be computed as
 
 $$r_k = \frac{P_k(a_0,a_1,\dots,a_k)}{P_{k-1}(a_1,\dots,a_k)} = \frac{a_k p_{k-1} + p_{k-2}}{a_k q_{k-1} + q_{k-2}},$$
 
-trong đó $P_k(a_0,\dots,a_k)$ là [continuant](https://en.wikipedia.org/wiki/Continuant_(mathematics)), một đa thức nhiều biến định nghĩa bởi
+where $P_k(a_0,\dots,a_k)$ is [the continuant](https://en.wikipedia.org/wiki/Continuant_(mathematics)), a multivariate polynomial defined as
 
 $$P_k(x_0,x_1,\dots,x_k) = \det \begin{bmatrix}
 x_k & 1 & 0 & \dots & 0 \\
@@ -216,35 +212,31 @@ x_k & 1 & 0 & \dots & 0 \\
 0 & 0 & \dots & -1 & x_0
 \end{bmatrix}_{\textstyle .}$$
 
-Như vậy, $r_k$ là một [mediant](https://en.wikipedia.org/wiki/Mediant_(mathematics)) có trọng số của $r_{k-1}$ và $r_{k-2}$.
+Thus, $r_k$ is a weighted [mediant](https://en.wikipedia.org/wiki/Mediant_(mathematics)) of $r_{k-1}$ and $r_{k-2}$.
 
-<!-- vi:them -->
-> **Ghi chú của người dịch:** Trong ma trận trên, phần tử $x_2$ ở hàng ba đúng ra là $x_{k-2}$ (lỗi có sẵn trong bản gốc).
-<!-- /vi:them -->
+For consistency, two additional convergents $r_{-1} = \frac{1}{0}$ and $r_{-2} = \frac{0}{1}$ are defined.
 
-Để thống nhất, ta định nghĩa thêm hai giản phân $r_{-1} = \frac{1}{0}$ và $r_{-2} = \frac{0}{1}$.
+??? hint "Detailed explanation"
 
-??? hint "Giải thích chi tiết"
-
-    Tử số và mẫu số của $r_k$ có thể xem là các đa thức nhiều biến theo $a_0, a_1, \dots, a_k$:
+    The numerator and the denominator of $r_k$ can be seen as multivariate polynomials of $a_0, a_1, \dots, a_k$:
 
     $$r_k = \frac{P_k(a_0, a_1, \dots, a_k)}{Q_k(a_0,a_1, \dots, a_k)}.$$
 
-    Từ định nghĩa giản phân,
+    From the definition of convergents,
 
     $$r_k = a_0 + \frac{1}{[a_1;a_2,\dots, a_k]}= a_0 + \frac{Q_{k-1}(a_1, \dots, a_k)}{P_{k-1}(a_1, \dots, a_k)} = \frac{a_0 P_{k-1}(a_1, \dots, a_k) + Q_{k-1}(a_1, \dots, a_k)}{P_{k-1}(a_1, \dots, a_k)}.$$
 
-    Từ đó suy ra $Q_k(a_0, \dots, a_k) = P_{k-1}(a_1, \dots, a_k)$. Điều này cho hệ thức
+    From this follows $Q_k(a_0, \dots, a_k) = P_{k-1}(a_1, \dots, a_k)$. This yields the relation
 
     $$P_k(a_0, \dots, a_k) = a_0 P_{k-1}(a_1, \dots, a_k) + P_{k-2}(a_2, \dots, a_k).$$
 
-    Ban đầu, $r_0 = \frac{a_0}{1}$ và $r_1 = \frac{a_0 a_1 + 1}{a_1}$, do đó
+    Initially, $r_0 = \frac{a_0}{1}$ and $r_1 = \frac{a_0 a_1 + 1}{a_1}$, thus
 
     $$\begin{align}P_0(a_0)&=a_0,\\ P_1(a_0, a_1) &= a_0 a_1 + 1.\end{align}$$
 
-    Để thống nhất, ta quy ước $P_{-1} = 1$ và $P_{-2}=0$, đồng thời coi một cách hình thức $r_{-1} = \frac{1}{0}$ và $r_{-2}=\frac{0}{1}$.
+    For consistency, it is convenient to define $P_{-1} = 1$ and $P_{-2}=0$ and formally say that $r_{-1} = \frac{1}{0}$ and $r_{-2}=\frac{0}{1}$.
 
-    Từ giải tích số, ta biết rằng định thức của một ma trận ba đường chéo bất kỳ
+    From numerical analysis, it is known that the determinant of an arbitrary tridiagonal matrix
 
     $$T_k = \det \begin{bmatrix}
     a_0 & b_0 & 0 & \dots & 0 \\
@@ -254,7 +246,7 @@ Như vậy, $r_k$ là một [mediant](https://en.wikipedia.org/wiki/Mediant_(mat
     0 & 0 & \dots & b_{k-1} & a_k
     \end{bmatrix}$$
 
-    tính được bằng công thức đệ quy $T_k = a_k T_{k-1} - b_{k-1} c_{k-1} T_{k-2}$. So sánh với $P_k$, ta được biểu thức trực tiếp
+    can be computed recursively as $T_k = a_k T_{k-1} - b_{k-1} c_{k-1} T_{k-2}$. Comparing it to $P_k$, we get a direct expression
 
     $$P_k = \det \begin{bmatrix}
     x_k & 1 & 0 & \dots & 0 \\
@@ -264,13 +256,13 @@ Như vậy, $r_k$ là một [mediant](https://en.wikipedia.org/wiki/Mediant_(mat
     0 & 0 & \dots & -1 & x_0
     \end{bmatrix}_{\textstyle .}$$
 
-    Đa thức này còn được gọi là [continuant](https://en.wikipedia.org/wiki/Continuant_(mathematics)) vì liên hệ chặt chẽ với liên phân số. Continuant không đổi nếu đảo ngược dãy trên đường chéo chính. Điều này cho một công thức khác để tính nó:
+    This polynomial is also known as [the continuant](https://en.wikipedia.org/wiki/Continuant_(mathematics)) due to its close relation with continued fraction. The continuant won't change if the sequence on the main diagonal is reversed. This yields an alternative formula to compute it:
 
     $$P_k(a_0, \dots, a_k) = a_k P_{k-1}(a_0, \dots, a_{k-1}) + P_{k-2}(a_0, \dots, a_{k-2}).$$
 
-### Cài đặt { #implementation_1 }
+### Implementation
 
-Ta tính các giản phân dưới dạng hai dãy $p_{-2}, p_{-1}, p_0, p_1, \dots, p_k$ và $q_{-2}, q_{-1}, q_0, q_1, \dots, q_k$:
+We will compute the convergents as a pair of sequences $p_{-2}, p_{-1}, p_0, p_1, \dots, p_k$ and $q_{-2}, q_{-1}, q_0, q_1, \dots, q_k$:
 
 === "C++"
     ```cpp
@@ -295,63 +287,59 @@ Ta tính các giản phân dưới dạng hai dãy $p_{-2}, p_{-1}, p_0, p_1, \d
         return p, q
     ```
 
-## Cây của các liên phân số { #trees-of-continued-fractions }
+## Trees of continued fractions
 
-Có hai cách chính để gộp mọi liên phân số vào các cấu trúc cây hữu ích.
+There are two major ways to unite all possible continued fractions into useful tree structures.
 
-### Cây Stern-Brocot { #stern-brocot-tree }
+### Stern-Brocot tree
 
-[Cây Stern-Brocot](../others/stern_brocot_tree_farey_sequences.md) là một cây tìm kiếm nhị phân chứa mọi số hữu tỷ dương phân biệt.
+[The Stern-Brocot tree](../others/stern_brocot_tree_farey_sequences.md) is a binary search tree that contains all distinct positive rational numbers.
 
-Cây có dạng như sau:
+The tree generally looks as follows:
 
 <figure>
 <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/SternBrocotTree.svg">
 <figcaption>
-<a href="https://commons.wikimedia.org/wiki/File:SternBrocotTree.svg">Hình ảnh</a> của <a href="https://commons.wikimedia.org/wiki/User:Aaron_Rotenberg">Aaron Rotenberg</a> được cấp phép theo <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a>
+<a href="https://commons.wikimedia.org/wiki/File:SternBrocotTree.svg">The image</a> by <a href="https://commons.wikimedia.org/wiki/User:Aaron_Rotenberg">Aaron Rotenberg</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a>
 </figcaption>
 </figure>
 
-Các phân số $\frac{0}{1}$ và $\frac{1}{0}$ được giữ một cách "ảo" tương ứng ở bên trái và bên phải của cây.
+Fractions $\frac{0}{1}$ and $\frac{1}{0}$ are "virtually" kept on the left and right sides of the tree correspondingly.
 
-Khi đó phân số tại một nút là mediant $\frac{a+c}{b+d}$ của hai phân số $\frac{a}{b}$ và $\frac{c}{d}$ phía trên nó.
+Then the fraction in a node is a mediant $\frac{a+c}{b+d}$ of two fractions $\frac{a}{b}$ and $\frac{c}{d}$ above it.
 
-Công thức truy hồi $\frac{p_k}{q_k}=\frac{a_k p_{k-1} + p_{k-2}}{a_k q_{k-1} + q_{k-2}}$ cho thấy biểu diễn liên phân số mã hóa đường đi đến $\frac{p_k}{q_k}$ trong cây. Để tìm $[a_0; a_1, \dots, a_{k}, 1]$, ta đi $a_0$ bước sang phải, $a_1$ bước sang trái, $a_2$ bước sang phải, cứ thế đến $a_k$.
+The recurrence $\frac{p_k}{q_k}=\frac{a_k p_{k-1} + p_{k-2}}{a_k q_{k-1} + q_{k-2}}$ means that the continued fraction representation encodes the path to $\frac{p_k}{q_k}$ in the tree. To find $[a_0; a_1, \dots, a_{k}, 1]$, one has to make $a_0$ moves to the right, $a_1$ moves to the left, $a_2$ moves to the right and so on up to $a_k$.
 
-Cha của $[a_0; a_1, \dots, a_k,1]$ khi đó là phân số thu được bằng cách lùi một bước theo hướng đi cuối cùng.
+The parent of $[a_0; a_1, \dots, a_k,1]$ then is the fraction obtained by taking one step back in the last used direction.
 
-Nói cách khác, đó là $[a_0; a_1, \dots, a_k-1,1]$ khi $a_k > 1$ và $[a_0; a_1, \dots, a_{k-1}, 1]$ khi $a_k = 1$.
+In other words, it is $[a_0; a_1, \dots, a_k-1,1]$ when $a_k > 1$ and $[a_0; a_1, \dots, a_{k-1}, 1]$ when $a_k = 1$.
 
-Vậy hai con của $[a_0; a_1, \dots, a_k, 1]$ là $[a_0; a_1, \dots, a_k+1, 1]$ và $[a_0; a_1, \dots, a_k, 1, 1]$.
+Thus the children of $[a_0; a_1, \dots, a_k, 1]$ are $[a_0; a_1, \dots, a_k+1, 1]$ and $[a_0; a_1, \dots, a_k, 1, 1]$.
 
-Ta đánh chỉ số cây Stern-Brocot. Đỉnh gốc mang chỉ số $1$. Với đỉnh $v$, chỉ số con trái được lập bằng cách đổi bit dẫn đầu của $v$ từ $1$ thành $10$, còn con phải thì đổi bit dẫn đầu từ $1$ thành $11$:
+Let's index the Stern-Brocot tree. The root vertex is assigned an index $1$. Then for a vertex $v$, the index of its left child is assigned by changing the leading bit of $v$ from $1$ to $10$ and for the right child, it's assigned by changing the leading bit from $1$ to $11$:
 
 <figure><img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Stern-brocot-index.svg" width="500px"/></figure>
 
-Với cách đánh chỉ số này, biểu diễn liên phân số của một số hữu tỷ chính là [mã hóa độ dài loạt](https://en.wikipedia.org/wiki/Run-length_encoding) (run-length encoding) của chỉ số nhị phân của nó.
+In this indexing, the continued fraction representation of a rational number specifies the [run-length encoding](https://en.wikipedia.org/wiki/Run-length_encoding) of its binary index.
 
-Với $\frac{5}{2} = [2;2] = [2;1,1]$, chỉ số của nó là $1011_2$ và mã hóa độ dài loạt, xét các bit theo thứ tự tăng dần, là $[2;1,1]$.
+For $\frac{5}{2} = [2;2] = [2;1,1]$, its index is $1011_2$ and its run-length encoding, considering bits in the ascending order, is $[2;1,1]$.
 
-Một ví dụ khác là $\frac{2}{5} = [0;2,2]=[0;2,1,1]$, có chỉ số $1100_2$ và mã hóa độ dài loạt đúng là $[0;2,2]$.
+Another example is $\frac{2}{5} = [0;2,2]=[0;2,1,1]$, which has index $1100_2$ and its run-length encoding is, indeed, $[0;2,2]$.
 
-Đáng chú ý, cây Stern-Brocot thực chất là một [treap](../data_structures/treap.md). Nghĩa là nó là cây tìm kiếm nhị phân theo $\frac{p}{q}$, đồng thời là heap theo cả $p$ lẫn $q$.
+It is worth noting that the Stern-Brocot tree is, in fact, a [treap](../data_structures/treap.md). That is, it is a binary search tree by $\frac{p}{q}$, but it is a heap by both $p$ and $q$.
 
-!!! example "So sánh các liên phân số"
-    Cho $A=[a_0; a_1, \dots, a_n]$ và $B=[b_0; b_1, \dots, b_m]$. Phân số nào nhỏ hơn?
-??? hint "Lời giải"
-    Tạm giả sử $A$ và $B$ vô tỷ và biểu diễn liên phân số của chúng mô tả một đường đi xuống vô hạn trong cây Stern-Brocot.
+!!! example "Comparing continued fractions"
+    You're given $A=[a_0; a_1, \dots, a_n]$ and $B=[b_0; b_1, \dots, b_m]$. Which fraction is smaller?
+??? hint "Solution"
+    Assume for now that $A$ and $B$ are irrational and their continued fraction representations denote an infinite descent in the Stern-Brocot tree.
 
-    Như đã nói, trong biểu diễn này $a_0$ là số lần rẽ phải khi đi xuống, $a_1$ là số lần rẽ trái tiếp theo, và cứ thế. Vì vậy, khi so sánh $a_k$ và $b_k$, nếu $a_k = b_k$ ta chỉ việc chuyển sang so sánh $a_{k+1}$ và $b_{k+1}$. Ngược lại, nếu đang ở đoạn rẽ phải, ta kiểm tra $a_k < b_k$, còn nếu đang ở đoạn rẽ trái, ta kiểm tra $a_k > b_k$ để biết có phải $A < B$ hay không.
+    As we already mentioned, in this representation $a_0$ denotes the number of right turns in the descent, $a_1$ denotes the number of consequent left turns and so on. Therefore, when we compare $a_k$ and $b_k$, if $a_k = b_k$ we should just move on to comparing $a_{k+1}$ and $b_{k+1}$. Otherwise, if we're at right descents, we should check if $a_k < b_k$ and if we're at left descents, we should check if $a_k > b_k$ to tell whether $A < B$.
 
-    Nói cách khác, với $A$ và $B$ vô tỷ, $A < B$ khi và chỉ khi $(a_0, -a_1, a_2, -a_3, \dots) < (b_0, -b_1, b_2, -b_3, \dots)$ theo so sánh từ điển.
+    In other words, for irrational $A$ and $B$ it would be $A < B$ if and only if $(a_0, -a_1, a_2, -a_3, \dots) < (b_0, -b_1, b_2, -b_3, \dots)$ with lexicographical comparison.
 
-    Bây giờ, nếu dùng $\infty$ một cách hình thức như một phần tử của biểu diễn liên phân số, ta có thể mô phỏng các số vô tỷ $A-\varepsilon$ và $A+\varepsilon$, tức là các phần tử nhỏ hơn (lớn hơn) $A$ nhưng lớn hơn (nhỏ hơn) mọi số thực khác. Cụ thể, với $A=[a_0; a_1, \dots, a_n]$, một trong hai phần tử này có thể được mô phỏng bởi $[a_0; a_1, \dots, a_n, \infty]$, phần tử còn lại bởi $[a_0; a_1, \dots, a_n - 1, 1, \infty]$.
+    Now, formally using $\infty$ as an element of continued fraction representation it is possible to emulate irrational numbers $A-\varepsilon$ and $A+\varepsilon$, that is, elements that are smaller (greater) than $A$, but greater (smaller) than any other real number. Specifically, for $A=[a_0; a_1, \dots, a_n]$, one of these two elements can be emulated as $[a_0; a_1, \dots, a_n, \infty]$ and the other can be emulated as $[a_0; a_1, \dots, a_n - 1, 1, \infty]$.
 
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** "Lớn hơn (nhỏ hơn) mọi số thực khác" phải hiểu là trong số các số thực nhỏ hơn (lớn hơn) $A$.
-    <!-- /vi:them -->
-
-    Phần tử nào ứng với $A-\varepsilon$, phần tử nào ứng với $A+\varepsilon$ có thể xác định theo tính chẵn lẻ của $n$ hoặc bằng cách so sánh chúng như các số vô tỷ.
+    Which one corresponds to $A-\varepsilon$ and which one to $A+\varepsilon$ can be determined by the parity of $n$ or by comparing them as irrational numbers.
 
     === "Python"
         ```py
@@ -376,15 +364,15 @@ Một ví dụ khác là $\frac{2}{5} = [0;2,2]=[0;2,1,1]$, có chỉ số $1100
             return (a, b) if less(a, b) else (b, a)
         ```
 
-!!! example "Điểm trong tốt nhất"
-    Cho $\frac{0}{1} \leq \frac{p_0}{q_0} < \frac{p_1}{q_1} \leq \frac{1}{0}$. Tìm số hữu tỷ $\frac{p}{q}$ sao cho $(q; p)$ nhỏ nhất theo thứ tự từ điển và $\frac{p_0}{q_0} < \frac{p}{q} < \frac{p_1}{q_1}$.
+!!! example "Best inner point"
+    You're given $\frac{0}{1} \leq \frac{p_0}{q_0} < \frac{p_1}{q_1} \leq \frac{1}{0}$. Find the rational number $\frac{p}{q}$ such that $(q; p)$ is lexicographically smallest and $\frac{p_0}{q_0} < \frac{p}{q} < \frac{p_1}{q_1}$.
 
-??? hint "Lời giải"
-    Theo ngôn ngữ cây Stern-Brocot, ta cần tìm tổ tiên chung gần nhất (LCA) của $\frac{p_0}{q_0}$ và $\frac{p_1}{q_1}$. Nhờ liên hệ giữa cây Stern-Brocot và liên phân số, LCA này đại khái ứng với tiền tố chung dài nhất trong biểu diễn liên phân số của $\frac{p_0}{q_0}$ và $\frac{p_1}{q_1}$.
+??? hint "Solution"
+    In terms of the Stern-Brocot tree it means that we need to find the LCA of $\frac{p_0}{q_0}$ and $\frac{p_1}{q_1}$. Due to the connection between Stern-Brocot tree and continued fraction, this LCA would roughly correspond to the largest common prefix of continued fraction representations for $\frac{p_0}{q_0}$ and $\frac{p_1}{q_1}$.
 
-    Vậy nếu $\frac{p_0}{q_0} = [a_0; a_1, \dots, a_{k-1}, a_k, \dots]$ và $\frac{p_1}{q_1} = [a_0; a_1, \dots, a_{k-1}, b_k, \dots]$ là các số vô tỷ thì LCA là $[a_0; a_1, \dots, \min(a_k, b_k)+1]$.
+    So, if $\frac{p_0}{q_0} = [a_0; a_1, \dots, a_{k-1}, a_k, \dots]$ and $\frac{p_1}{q_1} = [a_0; a_1, \dots, a_{k-1}, b_k, \dots]$ are irrational numbers, the LCA is $[a_0; a_1, \dots, \min(a_k, b_k)+1]$.
 
-    Với $r_0$ và $r_1$ hữu tỷ, một trong hai có thể chính là LCA, khi đó ta phải xét riêng. Để lời giải cho $r_0$ và $r_1$ hữu tỷ đơn giản hơn, có thể dùng biểu diễn liên phân số của $r_0 + \varepsilon$ và $r_1 - \varepsilon$ đã suy ra ở bài trước.
+    For rational $r_0$ and $r_1$, one of them could be the LCA itself which would require us to casework it. To simplify the solution for rational $r_0$ and $r_1$, it is possible to use continued fraction representation of $r_0 + \varepsilon$ and $r_1 - \varepsilon$ which was derived in the previous problem.
 
     === "Python"
         ```py
@@ -404,26 +392,22 @@ Một ví dụ khác là $\frac{2}{5} = [0;2,2]=[0;2,1,1]$, có chỉ số $1100
         ```
 
 !!! example "[GCJ 2019, Round 2 - New Elements: Part 2](https://codingcompetitions.withgoogle.com/codejam/round/0000000000051679/0000000000146184)"
-    Cho $N$ cặp số nguyên dương $(C_i, J_i)$. Cần tìm cặp số nguyên dương $(x, y)$ sao cho $C_i x + J_i y$ là dãy tăng nghiêm ngặt.
+    You're given $N$ positive integer pairs $(C_i, J_i)$. You need to find a positive integer pair $(x, y)$ such that $C_i x + J_i y$ is a strictly increasing sequence.
 
-    Trong các cặp như vậy, tìm cặp nhỏ nhất theo thứ tự từ điển.
-??? hint "Lời giải"
-    Phát biểu lại: $A_i x + B_i y$ phải dương với mọi $i$, trong đó $A_i = C_i - C_{i-1}$ và $B_i = J_i - J_{i-1}$.
+    Among such pairs, find the lexicographically minimum one.
+??? hint "Solution"
+    Rephrasing the statement, $A_i x + B_i y$ must be positive for all $i$, where $A_i = C_i - C_{i-1}$ and $B_i = J_i - J_{i-1}$.
 
-    Trong các bất phương trình $A_i x + B_i y > 0$ như vậy, ta có bốn nhóm đáng chú ý:
+    Among such equations we have four significant groups for $A_i x + B_i y > 0$:
 
-    1. $A_i, B_i > 0$: có thể bỏ qua vì ta tìm $x, y > 0$.
-    2. $A_i, B_i \leq 0$: đáp án là "IMPOSSIBLE".
-    3. $A_i > 0$, $B_i \leq 0$. Các ràng buộc này tương đương với $\frac{y}{x} < \frac{A_i}{-B_i}$.
-    4. $A_i \leq 0$, $B_i > 0$. Các ràng buộc này tương đương với $\frac{y}{x} > \frac{-A_i}{B_i}$.
+    1. $A_i, B_i > 0$ can be ignored since we're looking for $x, y > 0$.
+    2. $A_i, B_i \leq 0$ would provide "IMPOSSIBLE" as an answer.
+    3. $A_i > 0$, $B_i \leq 0$. Such constraints are equivalent to $\frac{y}{x} < \frac{A_i}{-B_i}$.
+    4. $A_i \leq 0$, $B_i > 0$. Such constraints are equivalent to $\frac{y}{x} > \frac{-A_i}{B_i}$.
 
-    Gọi $\frac{p_0}{q_0}$ là giá trị $\frac{-A_i}{B_i}$ lớn nhất trong nhóm thứ tư và $\frac{p_1}{q_1}$ là giá trị $\frac{A_i}{-B_i}$ nhỏ nhất trong nhóm thứ ba.
+    Let $\frac{p_0}{q_0}$ be the largest $\frac{-A_i}{B_i}$ from the fourth group and $\frac{p_1}{q_1}$ be the smallest $\frac{A_i}{-B_i}$ from the third group.
 
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Trong mã Python bên dưới, hàm `solve()` thụt lề sai nên chạy sẽ báo IndentationError (lỗi có sẵn trong bản gốc).
-    <!-- /vi:them -->
-
-    Bài toán trở thành: cho $\frac{p_0}{q_0} < \frac{p_1}{q_1}$, tìm phân số $\frac{p}{q}$ sao cho $(q;p)$ nhỏ nhất theo thứ tự từ điển và $\frac{p_0}{q_0} < \frac{p}{q} < \frac{p_1}{q_1}$.
+    The problem is now, given $\frac{p_0}{q_0} < \frac{p_1}{q_1}$, find a fraction $\frac{p}{q}$ such that $(q;p)$ is lexicographically smallest and $\frac{p_0}{q_0} < \frac{p}{q} < \frac{p_1}{q_1}$.
     === "Python"
         ```py
             def solve():
@@ -454,120 +438,116 @@ Một ví dụ khác là $\frac{2}{5} = [0;2,2]=[0;2,1,1]$, có chỉ số $1100
             return str(q) + ' ' + str(p)
         ```
 
-### Cây Calkin-Wilf { #calkin-wilf-tree }
+### Calkin-Wilf tree
 
-Một cách đơn giản hơn để tổ chức các liên phân số thành cây nhị phân là [cây Calkin-Wilf](https://en.wikipedia.org/wiki/Calkin–Wilf_tree).
+A somewhat simpler way to organize continued fractions in a binary tree is the [Calkin-Wilf tree](https://en.wikipedia.org/wiki/Calkin–Wilf_tree).
 
-Cây có dạng như sau:
+The tree generally looks like this:
 
 <figure>
 <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Calkin–Wilf_tree.svg" width="500px"/>
-<figcaption><a href="https://commons.wikimedia.org/wiki/File:Calkin–Wilf_tree.svg">Hình ảnh</a> của <a href="https://commons.wikimedia.org/wiki/User:Olli_Niemitalo">Olli Niemitalo</a>, <a href="https://commons.wikimedia.org/wiki/User:Proz">Proz</a> được cấp phép theo <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0 1.0</a></figcaption>
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:Calkin–Wilf_tree.svg">The image</a> by <a href="https://commons.wikimedia.org/wiki/User:Olli_Niemitalo">Olli Niemitalo</a>, <a href="https://commons.wikimedia.org/wiki/User:Proz">Proz</a> is licensed under <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0 1.0</a></figcaption>
 </figure>
 
-Gốc cây chứa số $\frac{1}{1}$. Đỉnh mang số $\frac{p}{q}$ có hai con là $\frac{p}{p+q}$ và $\frac{p+q}{q}$.
+In the root of the tree, the number $\frac{1}{1}$ is located. Then, for the vertex with a number $\frac{p}{q}$, its children are $\frac{p}{p+q}$ and $\frac{p+q}{q}$.
 
-Khác với cây Stern-Brocot, cây Calkin-Wilf không phải là cây _tìm kiếm_ nhị phân, nên không thể dùng nó để tìm kiếm nhị phân trên số hữu tỷ.
+Unlike the Stern-Brocot tree, the Calkin-Wilf tree is not a binary _search_ tree, so it can't be used to perform rational binary search.
 
-Trong cây Calkin-Wilf, cha trực tiếp của phân số $\frac{p}{q}$ là $\frac{p-q}{q}$ khi $p>q$ và $\frac{p}{q-p}$ trong trường hợp còn lại.
+In the Calkin-Wilf tree, the direct parent of a fraction $\frac{p}{q}$ is $\frac{p-q}{q}$ when $p>q$ and $\frac{p}{q-p}$ otherwise.
 
-Với cây Stern-Brocot, ta đã dùng công thức truy hồi của các giản phân. Để liên hệ liên phân số với cây Calkin-Wilf, ta cần nhớ lại công thức truy hồi của các thương đầy đủ. Nếu $s_k = \frac{p}{q}$ thì $s_{k+1} = \frac{q}{p \mod q} = \frac{q}{p-\lfloor p/q \rfloor \cdot q}$.
+For the Stern-Brocot tree, we used the recurrence for convergents. To draw the connection between the continued fraction and the Calkin-Wilf tree, we should recall the recurrence for complete quotients. If $s_k = \frac{p}{q}$, then $s_{k+1} = \frac{q}{p \mod q} = \frac{q}{p-\lfloor p/q \rfloor \cdot q}$.
 
-Mặt khác, nếu từ $s_k = \frac{p}{q}$ ta liên tục đi lên cha trong cây Calkin-Wilf chừng nào $p > q$, ta sẽ đến $\frac{p \mod q}{q} = \frac{1}{s_{k+1}}$. Tiếp tục như vậy, ta sẽ đến $s_{k+2}$, rồi $\frac{1}{s_{k+3}}$, và cứ thế. Từ đó suy ra:
+On the other hand, if we repeatedly go from $s_k = \frac{p}{q}$ to its parent in the Calkin-Wilf tree when $p > q$, we will end up in $\frac{p \mod q}{q} = \frac{1}{s_{k+1}}$. If we continue doing so, we will end up in $s_{k+2}$, then $\frac{1}{s_{k+3}}$ and so on. From this we can deduce that:
 
-1. Khi $a_0> 0$, cha trực tiếp của $[a_0; a_1, \dots, a_k]$ trong cây Calkin-Wilf là $\frac{p-q}{q}=[a_0 - 1; a_1, \dots, a_k]$.
-2. Khi $a_0 = 0$ và $a_1 > 1$, cha trực tiếp là $\frac{p}{q-p} = [0; a_1 - 1, a_2, \dots, a_k]$.
-3. Còn khi $a_0 = 0$ và $a_1 = 1$, cha trực tiếp là $\frac{p}{q-p} = [a_2; a_3, \dots, a_k]$.
+1. When $a_0> 0$, the direct parent of $[a_0; a_1, \dots, a_k]$ in the Calkin-Wilf tree is $\frac{p-q}{q}=[a_0 - 1; a_1, \dots, a_k]$.
+2. When $a_0 = 0$ and $a_1 > 1$, its direct parent is $\frac{p}{q-p} = [0; a_1 - 1, a_2, \dots, a_k]$.
+3. And when $a_0 = 0$ and $a_1 = 1$, its direct parent is $\frac{p}{q-p} = [a_2; a_3, \dots, a_k]$.
 
-Tương ứng, các con của $\frac{p}{q} = [a_0; a_1, \dots, a_k]$ là
+Correspondingly, children of $\frac{p}{q} = [a_0; a_1, \dots, a_k]$ are
 
-1. $\frac{p+q}{q}=1+\frac{p}{q}$, tức là $[a_0+1; a_1, \dots, a_k]$,
-2. $\frac{p}{p+q} = \frac{1}{1+\frac{q}{p}}$, tức là $[0, 1, a_0, a_1, \dots, a_k]$ khi $a_0 > 0$ và $[0, a_1+1, a_2, \dots, a_k]$ khi $a_0=0$.
+1. $\frac{p+q}{q}=1+\frac{p}{q}$, which is $[a_0+1; a_1, \dots, a_k]$,
+2. $\frac{p}{p+q} = \frac{1}{1+\frac{q}{p}}$, which is $[0, 1, a_0, a_1, \dots, a_k]$ for $a_0 > 0$ and $[0, a_1+1, a_2, \dots, a_k]$ for $a_0=0$.
 
-Đáng chú ý, nếu đánh số các đỉnh của cây Calkin-Wilf theo thứ tự tìm kiếm theo chiều rộng (tức là gốc mang số $1$, hai con của đỉnh $v$ lần lượt mang số $2v$ và $2v+1$), thì chỉ số của một số hữu tỷ trong cây Calkin-Wilf giống với chỉ số của nó trong cây Stern-Brocot.
+Noteworthy, if we enumerate vertices of the Calkin-Wilf tree in the breadth-first search order (that is, the root has a number $1$, and the children of the vertex $v$ have indices $2v$ and $2v+1$ correspondingly), the index of the rational number in the Calkin-Wilf tree would be the same as in the Stern-Brocot tree.
 
-Do đó, các số trên cùng một mức của cây Stern-Brocot và cây Calkin-Wilf là như nhau, nhưng thứ tự của chúng khác nhau theo [hoán vị đảo bit](https://en.wikipedia.org/wiki/Bit-reversal_permutation).
-## Sự hội tụ { #convergence }
+Thus, numbers on the same levels of the Stern-Brocot tree and the Calkin-Wilf tree are the same, but their ordering differs through the [bit-reversal permutation](https://en.wikipedia.org/wiki/Bit-reversal_permutation).
+## Convergence
 
-Với số $r$ và giản phân thứ $k$ của nó $r_k=\frac{p_k}{q_k}$, ta có công thức sau:
+For the number $r$ and its $k$-th convergent $r_k=\frac{p_k}{q_k}$ the following formula stands:
 
 $$r_k = a_0 + \sum\limits_{i=1}^k \frac{(-1)^{i-1}}{q_i q_{i-1}}.$$
 
-Đặc biệt, điều đó nghĩa là
+In particular, it means that 
 
 $$r_k - r_{k-1} = \frac{(-1)^{k-1}}{q_k q_{k-1}}$$
 
-và
+and 
 
 $$p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}.$$
 
-Từ đó suy ra
+From this we can conclude that
 
 $$\left| r-\frac{p_k}{q_k} \right| \leq \frac{1}{q_{k+1}q_k} \leq \frac{1}{q_k^2}.$$
 
-Bất đẳng thức sau đúng vì $r_k$ và $r_{k+1}$ nói chung nằm ở hai phía khác nhau của $r$, do đó
+The latter inequality is due to the fact that $r_k$ and $r_{k+1}$ are generally located on different sides of $r$, thus
 
 $$|r-r_k| = |r_k-r_{k+1}|-|r-r_{k+1}| \leq |r_k - r_{k+1}|.$$
 
-??? tip "Giải thích chi tiết"
+??? tip "Detailed explanation"
 
-    Để đánh giá $|r-r_k|$, trước hết ta đánh giá hiệu của hai giản phân liên tiếp. Theo định nghĩa,
+    To estimate $|r-r_k|$, we start by estimating the difference between adjacent convergents. By definition,
 
     $$\frac{p_k}{q_k} - \frac{p_{k-1}}{q_{k-1}} = \frac{p_k q_{k-1} - p_{k-1} q_k}{q_k q_{k-1}}.$$
 
-    Thay $p_k$ và $q_k$ ở tử số bằng công thức truy hồi, ta được
+    Replacing $p_k$ and $q_k$ in the numerator with their recurrences, we get
 
     $$\begin{align} p_k q_{k-1} - p_{k-1} q_k &= (a_k p_{k-1} + p_{k-2}) q_{k-1} - p_{k-1} (a_k q_{k-1} + q_{k-2})
     \\&= p_{k-2} q_{k-1} - p_{k-1} q_{k-2},\end{align}$$
 
-    vậy tử số của $r_k - r_{k-1}$ luôn bằng số đối của tử số của $r_{k-1} - r_{k-2}$. Tử số này lại bằng $1$ đối với
+    thus the numerator of $r_k - r_{k-1}$ is always the negated numerator of $r_{k-1} - r_{k-2}$. It, in turn, equals to $1$ for
 
     $$r_1 - r_0=\left(a_0+\frac{1}{a_1}\right)-a_0=\frac{1}{a_1},$$
 
-    do đó
+    thus
 
     $$r_k - r_{k-1} = \frac{(-1)^{k-1}}{q_k q_{k-1}}.$$
 
-    Điều này cho một cách biểu diễn khác của $r_k$ dưới dạng tổng riêng của một chuỗi vô hạn:
+    This yields an alternative representation of $r_k$ as a partial sum of infinite series:
 
     $$r_k = (r_k - r_{k-1}) + \dots + (r_1 - r_0) + r_0
     = a_0 + \sum\limits_{i=1}^k \frac{(-1)^{i-1}}{q_i q_{i-1}}.$$
 
-    Từ hệ thức truy hồi suy ra $q_k$ tăng đơn điệu ít nhất nhanh như dãy Fibonacci, do đó
+    From the recurrent relation it follows that $q_k$ monotonously increases at least as fast as Fibonacci numbers, thus
 
     $$r = \lim\limits_{k \to \infty} r_k = a_0 + \sum\limits_{i=1}^\infty \frac{(-1)^{i-1}}{q_i q_{i-1}}$$
 
-    luôn xác định, vì chuỗi này luôn hội tụ. Đáng chú ý, chuỗi phần dư
+    is always well-defined, as the underlying series always converge. Noteworthy, the residual series
 
     $$r-r_k = \sum\limits_{i=k+1}^\infty \frac{(-1)^{i-1}}{q_i q_{i-1}}$$
 
-    có cùng dấu với $(-1)^k$ do tốc độ giảm của $q_i q_{i-1}$. Vì vậy, các $r_k$ chỉ số chẵn tiến đến $r$ từ phía dưới, còn các $r_k$ chỉ số lẻ tiến đến từ phía trên:
-
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Chính xác hơn, $q_i q_{i-1}$ tăng; đại lượng giảm là $\frac{1}{q_i q_{i-1}}$.
-    <!-- /vi:them -->
+    has the same sign as $(-1)^k$ due to how fast $q_i q_{i-1}$ decreases. Hence even-indexed $r_k$ approach $r$ from below while odd-indexed $r_k$ approach it from above:
 
     <figure><img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Golden_ration_convergents.svg" width="600px"/>
-    <figcaption>_Các giản phân của $r=\phi = \frac{1+\sqrt{5}}{2}=[1;1,1,\dots]$ và khoảng cách của chúng đến $r$._</figcaption></figure>
+    <figcaption>_Convergents of $r=\phi = \frac{1+\sqrt{5}}{2}=[1;1,1,\dots]$ and their distance from $r$._</figcaption></figure>
 
-    Từ hình này ta thấy
+    From this picture we can see that
 
     $$|r-r_k| = |r_k - r_{k+1}| - |r-r_{k+1}| \leq |r_k - r_{k+1}|,$$
 
-    vậy khoảng cách giữa $r$ và $r_k$ không bao giờ lớn hơn khoảng cách giữa $r_k$ và $r_{k+1}$:
+    thus the distance between $r$ and $r_k$ is never larger than the distance between $r_k$ and $r_{k+1}$:
 
     $$\left|r-\frac{p_k}{q_k}\right| \leq \frac{1}{q_k q_{k+1}} \leq \frac{1}{q_k^2}.$$
 
-!!! example "Euclid mở rộng?"
-    Cho $A, B, C \in \mathbb Z$. Tìm $x, y \in \mathbb Z$ sao cho $Ax + By = C$.
-??? hint "Lời giải"
-    Bài này thường được giải bằng [thuật toán Euclid mở rộng](../algebra/extended-euclid-algorithm.md), nhưng cũng có một lời giải đơn giản, trực tiếp bằng liên phân số.
+!!! example "Extended Euclidean?"
+    You're given $A, B, C \in \mathbb Z$. Find $x, y \in \mathbb Z$ such that $Ax + By = C$.
+??? hint "Solution"
+    Although this problem is typically solved with the [extended Euclidean algorithm](../algebra/extended-euclid-algorithm.md), there is a simple and straightforward solution with continued fractions.
 
-    Gọi $\frac{A}{B}=[a_0; a_1, \dots, a_k]$. Ở trên đã chứng minh $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$. Thay $p_k$ và $q_k$ bằng $A$ và $B$, ta được
+    Let $\frac{A}{B}=[a_0; a_1, \dots, a_k]$. It was proved above that $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$. Substituting $p_k$ and $q_k$ with $A$ and $B$, we get
 
     $$Aq_{k-1} - Bp_{k-1} = (-1)^{k-1} g,$$
 
-    trong đó $g = \gcd(A, B)$. Nếu $C$ chia hết cho $g$ thì nghiệm là $x = (-1)^{k-1}\frac{C}{g} q_{k-1}$ và $y = (-1)^{k}\frac{C}{g} p_{k-1}$.
+    where $g = \gcd(A, B)$. If $C$ is divisible by $g$, then the solution is $x = (-1)^{k-1}\frac{C}{g} q_{k-1}$ and $y = (-1)^{k}\frac{C}{g} p_{k-1}$.
     
     === "Python"
         ```py
@@ -580,143 +560,119 @@ $$|r-r_k| = |r_k-r_{k+1}|-|r-r_{k+1}| \leq |r_k - r_{k+1}|.$$
             return t*C*q[-2], -t*C*p[-2]
         ```
 
-## Phép biến đổi phân tuyến tính { #linear-fractional-transformations }
+## Linear fractional transformations
 
-Một khái niệm quan trọng khác đối với liên phân số là [phép biến đổi phân tuyến tính](https://en.wikipedia.org/wiki/Linear_fractional_transformation).
+Another important concept for continued fractions are the so-called [linear fractional transformations](https://en.wikipedia.org/wiki/Linear_fractional_transformation).
 
-!!! info "Định nghĩa"
-    **Phép biến đổi phân tuyến tính** là một hàm $f : \mathbb R \to \mathbb R$ sao cho $f(x) = \frac{ax+b}{cx+d}$ với $a,b,c,d \in \mathbb R$ nào đó.
+!!! info "Definition"
+    A **linear fractional transformation** is a function $f : \mathbb R \to \mathbb R$ such that $f(x) = \frac{ax+b}{cx+d}$ for some $a,b,c,d \in \mathbb R$.
 
-Hợp $(L_0 \circ L_1)(x) = L_0(L_1(x))$ của hai phép biến đổi phân tuyến tính $L_0(x)=\frac{a_0 x + b_0}{c_0 x + d_0}$ và $L_1(x)=\frac{a_1 x + b_1}{c_1 x + d_1}$ cũng là một phép biến đổi phân tuyến tính:
+A composition $(L_0 \circ L_1)(x) = L_0(L_1(x))$ of linear fractional transforms $L_0(x)=\frac{a_0 x + b_0}{c_0 x + d_0}$ and $L_1(x)=\frac{a_1 x + b_1}{c_1 x + d_1}$ is itself a linear fractional transform:
 
 $$\frac{a_0\frac{a_1 x + b_1}{c_1 x + d_1} + b_0}{c_0 \frac{a_1 x + b_1}{c_1 x + d_1} + d_0} = \frac{a_0(a_1 x + b_1) + b_0 (c_1 x + d_1)}{c_0 (a_1 x + b_1) + d_0 (c_1 x + d_1)} = \frac{(a_0 a_1 + b_0 c_1) x + (a_0 b_1 + b_0 d_1)}{(c_0 a_1 + d_0 c_1) x + (c_0 b_1 + d_0 d_1)}.$$
 
-Nghịch đảo của một phép biến đổi phân tuyến tính cũng là một phép biến đổi phân tuyến tính:
+Inverse of a linear fractional transform, is also a linear fractional transform:
 
 $$y = \frac{ax+b}{cx+d} \iff y(cx+d) = ax + b \iff x = -\frac{dy-b}{cy-a}.$$
 !!! example "[DMOPC '19 Contest 7 P4 - Bob and Continued Fractions](https://dmoj.ca/problem/dmopc19c7p4)"
-    Cho mảng số nguyên dương $a_1, \dots, a_n$. Cần trả lời $m$ truy vấn. Mỗi truy vấn yêu cầu tính $[a_l; a_{l+1}, \dots, a_r]$.
-??? hint "Lời giải"
-    Ta có thể giải bài này bằng cây phân đoạn nếu biết cách ghép nối các liên phân số.
+    You're given an array of positive integers $a_1, \dots, a_n$. You need to answer $m$ queries. Each query is to compute $[a_l; a_{l+1}, \dots, a_r]$.
+??? hint "Solution"
+    We can solve this problem with the segment tree if we're able to concatenate continued fractions.
 
-    Nói chung, $[a_0; a_1, \dots, a_k, b_0, b_1, \dots, b_k] = [a_0; a_1, \dots, a_k, [b_1; b_2, \dots, b_k]]$.
+    It's generally true that $[a_0; a_1, \dots, a_k, b_0, b_1, \dots, b_k] = [a_0; a_1, \dots, a_k, [b_1; b_2, \dots, b_k]]$.
 
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Vế phải đúng ra là $[a_0; a_1, \dots, a_k, [b_0; b_1, \dots, b_k]]$.
-    <!-- /vi:them -->
-
-    Đặt $L_{k}(x) = [a_k; x] = a_k + \frac{1}{x} = \frac{a_k\cdot x+1}{1\cdot x + 0}$. Chú ý rằng $L_k(\infty) = a_k$. Với ký hiệu này, ta có
+    Let's denote $L_{k}(x) = [a_k; x] = a_k + \frac{1}{x} = \frac{a_k\cdot x+1}{1\cdot x + 0}$. Note that $L_k(\infty) = a_k$. In this notion, it holds that
 
     $$[a_0; a_1, \dots, a_k, x] = [a_0; [a_1; [\dots; [a_k; x]]]] = (L_0 \circ L_1 \circ \dots \circ L_k)(x) = \frac{p_k x + p_{k-1}}{q_k x + q_{k-1}}.$$
 
-    Như vậy, bài toán quy về việc tính
+    Thus, the problem boils down to the computation of
 
     $$(L_l \circ L_{l+1} \circ \dots \circ L_r)(\infty).$$
 
-    Phép hợp các biến đổi có tính kết hợp, nên ta có thể tính ở mỗi nút của cây phân đoạn hợp của các biến đổi trong cây con của nó.
+    Composition of transforms is associative, so it's possible to compute in each node of a segment tree the composition of transforms in its subtree.
 
-!!! example "Phép biến đổi phân tuyến tính của một liên phân số"
-    Cho $L(x) = \frac{ax+b}{cx+d}$. Tính biểu diễn liên phân số $[b_0; b_1, \dots, b_m]$ của $L(A)$ với $A=[a_0; a_1, \dots, a_n]$.
+!!! example "Linear fractional transformation of a continued fraction"
+    Let $L(x) = \frac{ax+b}{cx+d}$. Compute the continued fraction representation $[b_0; b_1, \dots, b_m]$ of $L(A)$ for $A=[a_0; a_1, \dots, a_n]$.
 
-    _Nhờ đó ta tính được $A + \frac{p}{q} = \frac{qA + p}{q}$ và $A \cdot \frac{p}{q} = \frac{p A}{q}$ với mọi $\frac{p}{q}$._
+    _This allows to compute $A + \frac{p}{q} = \frac{qA + p}{q}$ and $A \cdot \frac{p}{q} = \frac{p A}{q}$ for any $\frac{p}{q}$._
 
-??? hint "Lời giải"
-    Như đã nhận xét ở trên, $[a_0; a_1, \dots, a_k] = (L_{a_0} \circ L_{a_1} \circ \dots \circ L_{a_k})(\infty)$, do đó $L([a_0; a_1, \dots, a_k]) = (L \circ L_{a_0} \circ L_{a_1} \circ \dots L_{a_k})(\infty)$.
+??? hint "Solution"
+    As we noted above, $[a_0; a_1, \dots, a_k] = (L_{a_0} \circ L_{a_1} \circ \dots \circ L_{a_k})(\infty)$, hence $L([a_0; a_1, \dots, a_k]) = (L \circ L_{a_0} \circ L_{a_1} \circ \dots L_{a_k})(\infty)$.
 
-    Vì vậy, bằng cách lần lượt thêm $L_{a_0}$, $L_{a_1}$, và cứ thế, ta tính được
+    Hence, by consequentially adding $L_{a_0}$, $L_{a_1}$ and so on we would be able to compute
 
     $$(L \circ L_{a_0} \circ \dots \circ L_{a_k})(x) = L\left(\frac{p_k x + p_{k-1}}{q_k x + q_{k-1}}\right)=\frac{a_k x + b_k}{c_k x + d_k}.$$
 
-    Vì $L(x)$ khả nghịch nên nó cũng đơn điệu theo $x$. Do đó, với mọi $x \geq 0$, giá trị $L(\frac{p_k x + p_{k-1}}{q_k x + q_{k-1}})$ nằm giữa $L(\frac{p_k}{q_k}) = \frac{a_k}{c_k}$ và $L(\frac{p_{k-1}}{q_{k-1}}) = \frac{b_k}{d_k}$.
+    Since $L(x)$ is invertible, it is also monotonous in $x$. Therefore, for any $x \geq 0$ it holds that $L(\frac{p_k x + p_{k-1}}{q_k x + q_{k-1}})$ is between $L(\frac{p_k}{q_k}) = \frac{a_k}{c_k}$ and $L(\frac{p_{k-1}}{q_{k-1}}) = \frac{b_k}{d_k}$.
 
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Phép biến đổi phân tuyến tính chỉ đơn điệu trên từng khoảng không chứa cực của nó. Kết luận "nằm giữa" cần $c_k$ và $d_k$ cùng dấu.
-    <!-- /vi:them -->
+    Moreover, for $x=[a_{k+1}; \dots, a_n]$ it is equal to $L(A)$. Hence, $b_0 = \lfloor L(A) \rfloor$ is between $\lfloor L(\frac{p_k}{q_k}) \rfloor$ and $\lfloor L(\frac{p_{k-1}}{q_{k-1}}) \rfloor$. When they're equal, they're also equal to $b_0$.
 
-    Hơn nữa, với $x=[a_{k+1}; \dots, a_n]$ giá trị này đúng bằng $L(A)$. Do đó $b_0 = \lfloor L(A) \rfloor$ nằm giữa $\lfloor L(\frac{p_k}{q_k}) \rfloor$ và $\lfloor L(\frac{p_{k-1}}{q_{k-1}}) \rfloor$. Khi hai giá trị này bằng nhau, chúng cũng bằng $b_0$.
+    Note that $L(A) = (L_{b_0} \circ L_{b_1} \circ \dots \circ L_{b_m})(\infty)$. Knowing $b_0$, we can compose $L_{b_0}^{-1}$ with the current transform and continue adding $L_{a_{k+1}}$, $L_{a_{k+2}}$ and so on, looking for new floors to agree, from which we would be able to deduce $b_1$ and so on until we recover all values of $[b_0; b_1, \dots, b_m]$.
 
-    Chú ý rằng $L(A) = (L_{b_0} \circ L_{b_1} \circ \dots \circ L_{b_m})(\infty)$. Khi đã biết $b_0$, ta hợp $L_{b_0}^{-1}$ vào biến đổi hiện tại rồi tiếp tục thêm $L_{a_{k+1}}$, $L_{a_{k+2}}$, và cứ thế, chờ đến khi các phần nguyên mới trùng nhau để suy ra $b_1$, rồi tiếp tục cho đến khi khôi phục được toàn bộ $[b_0; b_1, \dots, b_m]$.
+!!! example "Continued fraction arithmetics"
+    Let $A=[a_0; a_1, \dots, a_n]$ and $B=[b_0; b_1, \dots, b_m]$. Compute the continued fraction representations of $A+B$ and $A \cdot B$.
+??? hint "Solution"
+    Idea here is similar to the previous problem, but instead of $L(x) = \frac{ax+b}{cx+d}$ you should consider bilinear fractional transform $L(x, y) = \frac{axy+bx+cy+d}{exy+fx+gy+h}$.
 
-!!! example "Số học trên liên phân số"
-    Cho $A=[a_0; a_1, \dots, a_n]$ và $B=[b_0; b_1, \dots, b_m]$. Tính biểu diễn liên phân số của $A+B$ và $A \cdot B$.
-??? hint "Lời giải"
-    Ý tưởng tương tự bài trước, nhưng thay vì $L(x) = \frac{ax+b}{cx+d}$, ta xét phép biến đổi phân tuyến tính hai biến $L(x, y) = \frac{axy+bx+cy+d}{exy+fx+gy+h}$.
+    Rather than $L(x) \mapsto L(L_{a_k}(x))$ you would change your current transform as $L(x, y) \mapsto L(L_{a_k}(x), y)$ or $L(x, y) \mapsto L(x, L_{b_k}(y))$.
 
-    Thay vì $L(x) \mapsto L(L_{a_k}(x))$, ta cập nhật biến đổi hiện tại theo $L(x, y) \mapsto L(L_{a_k}(x), y)$ hoặc $L(x, y) \mapsto L(x, L_{b_k}(y))$.
-
-    Sau đó kiểm tra xem $\lfloor \frac{a}{e} \rfloor = \lfloor \frac{b}{f} \rfloor = \lfloor \frac{c}{g} \rfloor = \lfloor \frac{d}{h} \rfloor$ hay không; nếu tất cả bằng nhau thì lấy giá trị này làm $c_k$ của liên phân số kết quả và cập nhật biến đổi theo
+    Then, you check if $\lfloor \frac{a}{e} \rfloor = \lfloor \frac{b}{f} \rfloor = \lfloor \frac{c}{g} \rfloor = \lfloor \frac{d}{h} \rfloor$ and if they all agree, you use this value as $c_k$ in the resulting fraction and change the transform as
 
     $$L(x, y) \mapsto \frac{1}{L(x, y) - c_k}.$$
 
-!!! info "Định nghĩa"
-    Liên phân số $x = [a_0; a_1, \dots]$ được gọi là **tuần hoàn** nếu $x = [a_0; a_1, \dots, a_k, x]$ với $k$ nào đó.
+!!! info "Definition"
+    A continued fraction $x = [a_0; a_1, \dots]$ is said to be **periodic** if $x = [a_0; a_1, \dots, a_k, x]$ for some $k$.
 
-    Liên phân số $x = [a_0; a_1, \dots]$ được gọi là **tuần hoàn từ một vị trí nào đó** (eventually periodic) nếu $x = [a_0; a_1, \dots, a_k, y]$, trong đó $y$ tuần hoàn.
+    A continued fraction $x = [a_0; a_1, \dots]$ is said to be **eventually periodic** if $x = [a_0; a_1, \dots, a_k, y]$, where $y$ is periodic.
 
-Với $x = [1; 1, 1, \dots]$ ta có $x = 1 + \frac{1}{x}$, do đó $x^2 = x + 1$. Giữa liên phân số tuần hoàn và phương trình bậc hai có một mối liên hệ tổng quát. Xét phương trình sau:
+For $x = [1; 1, 1, \dots]$ it holds that $x = 1 + \frac{1}{x}$, thus $x^2 = x + 1$. There is a generic connection between periodic continued fractions and quadratic equations. Consider the following equation:
 
 $$ x = [a_0; a_1, \dots, a_k, x].$$
 
-Một mặt, phương trình này nghĩa là biểu diễn liên phân số của $x$ tuần hoàn với chu kỳ $k+1$.
+On one hand, this equation means that the continued fraction representation of $x$ is periodic with the period $k+1$.
 
-Mặt khác, theo công thức giản phân, phương trình này nghĩa là
+On the other hand, using the formula for convergents, this equation means that
 
 $$x = \frac{p_k x + p_{k-1}}{q_k x + q_{k-1}}.$$
 
-Tức là $x$ là ảnh của chính nó qua một phép biến đổi phân tuyến tính. Từ phương trình này suy ra $x$ là nghiệm của phương trình bậc hai:
+That is, $x$ is a linear fractional transformation of itself. It follows from the equation that $x$ is a root of the second degree equation:
 
 $$q_k x^2 + (q_{k-1}-p_k)x - p_{k-1} = 0.$$
 
-Lập luận tương tự áp dụng cho liên phân số tuần hoàn từ một vị trí, tức là $x = [a_0; a_1, \dots, a_k, y]$ với $y=[b_0; b_1, \dots, b_k, y]$. Thật vậy, từ đẳng thức thứ nhất ta có $x = L_0(y)$, từ đẳng thức thứ hai ta có $y = L_1(y)$, trong đó $L_0$ và $L_1$ là các phép biến đổi phân tuyến tính. Do đó,
+Similar reasoning stands for continued fractions that are eventually periodic, that is $x = [a_0; a_1, \dots, a_k, y]$ for $y=[b_0; b_1, \dots, b_k, y]$. Indeed, from first equation we derive that $x = L_0(y)$ and from second equation that $y = L_1(y)$, where $L_0$ and $L_1$ are linear fractional transformations. Therefore,
 
 $$x = (L_0 \circ L_1)(y) = (L_0 \circ L_1 \circ L_0^{-1})(x).$$
 
-Có thể chứng minh thêm (Lagrange là người đầu tiên làm điều này) rằng với mọi phương trình bậc hai $ax^2+bx+c=0$ hệ số nguyên, nghiệm $x$ của nó là một liên phân số tuần hoàn từ một vị trí nào đó.
+One can further prove (and it was first done by Lagrange) that for arbitrary quadratic equation $ax^2+bx+c=0$ with integer coefficients, its solution $x$ is an eventually periodic continued fraction.
 
-<!-- vi:them -->
-> **Ghi chú của người dịch:** Cần thêm điều kiện nghiệm là số vô tỷ; nghiệm hữu tỷ cho liên phân số hữu hạn.
-<!-- /vi:them -->
-
-!!! example "Số vô tỷ bậc hai"
-    Tìm liên phân số của $\alpha = \frac{x+y\sqrt{n}}{z}$, trong đó $x, y, z, n \in \mathbb Z$ và $n > 0$ không là số chính phương.
-??? hint "Lời giải"
-    Với thương đầy đủ thứ $k$ của số này, $s_k$, nói chung ta có
+!!! example "Quadratic irrationality"
+    Find the continued fraction of $\alpha = \frac{x+y\sqrt{n}}{z}$ where $x, y, z, n \in \mathbb Z$ and $n > 0$ is not a perfect square.
+??? hint "Solution"
+    For the $k$-th complete quotient $s_k$ of the number it generally holds that
 
     $$\alpha = [a_0; a_1, \dots, a_{k-1}, s_k] = \frac{s_k p_{k-1} + p_{k-2}}{s_k q_{k-1} + q_{k-2}}.$$
 
-    Do đó,
+    Therefore, 
 
     $$s_k = -\frac{\alpha q_{k-1} - p_{k-1}}{\alpha q_k - p_k} = -\frac{q_{k-1} y \sqrt n + (x q_{k-1} - z p_{k-1})}{q_k y \sqrt n + (xq_k-zp_k)}.$$
 
-    Nhân cả tử và mẫu với $(xq_k - zp_k) - q_k y \sqrt n$, ta khử được $\sqrt n$ ở mẫu, vậy các thương đầy đủ có dạng
-
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Công thức của $s_k$ ngay trên thực ra cho $s_{k+1}$; để được $s_k$ phải thay các chỉ số $k, k-1$ bằng $k-1, k-2$.
-    <!-- /vi:them -->
+    Multiplying the numerator and denominator by $(xq_k - zp_k) - q_k y \sqrt n$, we'll get rid of $\sqrt n$ in the denominator, thus the complete quotients are of form
 
     $$s_k = \frac{x_k + y_k \sqrt n}{z_k}.$$
 
-    Ta tìm $s_{k+1}$ khi đã biết $s_k$.
+    Let's find $s_{k+1}$, assuming that $s_k$ is known.
 
-    Trước hết, $a_k = \lfloor s_k \rfloor = \left\lfloor \frac{x_k + y_k \lfloor \sqrt n \rfloor}{z_k} \right\rfloor$. Khi đó,
-
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Công thức phần nguyên này đúng khi $y_k = \pm 1$ và cùng dấu với $z_k$ (như trường hợp $\sqrt n$). Với $|y_k|>1$ thì không đúng nữa, ví dụ $\lfloor 3\sqrt 2 \rfloor = 4$ nhưng $3\lfloor\sqrt 2\rfloor = 3$.
-    <!-- /vi:them -->
+    First of all, $a_k = \lfloor s_k \rfloor = \left\lfloor \frac{x_k + y_k \lfloor \sqrt n \rfloor}{z_k} \right\rfloor$. Then,
 
     $$s_{k+1} = \frac{1}{s_k-a_k} = \frac{z_k}{(x_k - z_k a_k) + y_k \sqrt n} = \frac{z_k (x_k - y_k a_k) - y_k z_k \sqrt n}{(x_k - y_k a_k)^2 - y_k^2 n}.$$
 
-    Như vậy, nếu đặt $t_k = x_k - y_k a_k$ thì
-
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Đúng ra $t_k = x_k - z_k a_k$ (kể cả ở hai phân thức phía trên), khớp với mẫu số $(x_k - z_k a_k) + y_k \sqrt n$ và với mã bên dưới.
-    <!-- /vi:them -->
+    Thus, if we denote $t_k = x_k - y_k a_k$, it will hold that
 
     \begin{align}x_{k+1} &=& z_k t_k, \\ y_{k+1} &=& -y_k z_k, \\ z_{k+1} &=& t_k^2 - y_k^2 n.\end{align}
 
-    Điểm hay của cách biểu diễn này là nếu rút gọn $x_{k+1}, y_{k+1}, z_{k+1}$ cho ước chung lớn nhất của chúng thì kết quả là duy nhất. Nhờ đó ta kiểm tra được trạng thái hiện tại đã xuất hiện hay chưa, và xuất hiện lần trước ở chỉ số nào.
+    Nice thing about such representation is that if we reduce $x_{k+1}, y_{k+1}, z_{k+1}$ by their greatest common divisor, the result would be unique. Therefore, we may use it to check whether the current state has already been repeated and also to check where was the previous index that had this state.
 
-    Dưới đây là mã tính biểu diễn liên phân số của $\alpha = \sqrt n$:
+    Below is the code to compute the continued fraction representation for $\alpha = \sqrt n$:
 
     === "Python"
         ```py
@@ -740,20 +696,12 @@ Có thể chứng minh thêm (Lagrange là người đầu tiên làm điều n�
                     return a
         ```
 
-    Dùng cùng hàm `step` nhưng với $x$, $y$, $z$ ban đầu khác, ta tính được cho $\frac{x+y \sqrt{n}}{z}$ bất kỳ.
-
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Vì `step` thay $\sqrt n$ bằng $\lfloor\sqrt n\rfloor$ khi lấy phần nguyên, cần đưa số ban đầu về dạng có hệ số của căn bằng $1$, ví dụ viết $3\sqrt 2$ thành $\sqrt{18}$.
-    <!-- /vi:them -->
+    Using the same `step` function but different initial $x$, $y$ and $z$ it is possible to compute it for arbitrary $\frac{x+y \sqrt{n}}{z}$.
 
 !!! example "[Tavrida NU Akai Contest - Continued Fraction](https://timus.online/problem.aspx?space=1&num=1814)"
-    Cho $x$ và $k$, $x$ không là số chính phương. Đặt $\sqrt x = [a_0; a_1, \dots]$, tìm $\frac{p_k}{q_k}=[a_0; a_1, \dots, a_k]$ với $0 \leq k \leq 10^9$.
-??? hint "Lời giải"
-    Sau khi tính chu kỳ của $\sqrt x$, ta có thể tính $a_k$ bằng lũy thừa nhị phân trên phép biến đổi phân tuyến tính sinh bởi biểu diễn liên phân số. Để tìm biến đổi kết quả, ta gộp chu kỳ độ dài $T$ thành một biến đổi duy nhất, lặp nó $\lfloor \frac{k-1}{T}\rfloor$ lần, rồi ghép thủ công với các biến đổi còn lại.
-
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Đại lượng cần tính bằng cách này là $\frac{p_k}{q_k}$, không phải $a_k$.
-    <!-- /vi:them -->
+    You're given $x$ and $k$, $x$ is not a perfect square. Let $\sqrt x = [a_0; a_1, \dots]$, find $\frac{p_k}{q_k}=[a_0; a_1, \dots, a_k]$ for $0 \leq k \leq 10^9$.
+??? hint "Solution"
+    After computing the period of $\sqrt x$, it is possible to compute $a_k$ using binary exponentiation on the linear fractional transformation induced by the continued fraction representation. To find the resulting transformation, you compress the period of size $T$ into a single transformation and repeat it $\lfloor \frac{k-1}{T}\rfloor$ times, after which you manually combine it with the remaining transformations.
 
     === "Python"
         ```py
@@ -790,116 +738,108 @@ Có thể chứng minh thêm (Lagrange là người đầu tiên làm điều n�
         print(str(C[1]) + '/' + str(C[3]))
         ```
 
-## Diễn giải hình học { #geometric-interpretation }
+## Geometric interpretation
 
-Đặt $\vec r_k = (q_k;p_k)$ ứng với giản phân $r_k = \frac{p_k}{q_k}$. Khi đó ta có công thức truy hồi:
+Let $\vec r_k = (q_k;p_k)$ for the convergent $r_k = \frac{p_k}{q_k}$. Then, the following recurrence holds:
 
 $$\vec r_k = a_k \vec r_{k-1} + \vec r_{k-2}.$$
 
-Đặt $\vec r = (1;r)$. Khi đó mỗi vectơ $(x;y)$ ứng với số bằng hệ số góc $\frac{y}{x}$ của nó.
+Let $\vec r = (1;r)$. Then, each vector $(x;y)$ corresponds to the number that is equal to its slope coefficient $\frac{y}{x}$.
 
-Với khái niệm [tích giả vô hướng](../geometry/basic-geometry.md) $(x_1;y_1) \times (x_2;y_2) = x_1 y_2 - x_2 y_1$, có thể chứng minh (xem giải thích bên dưới) rằng
+With the notion of [pseudoscalar product](../geometry/basic-geometry.md) $(x_1;y_1) \times (x_2;y_2) = x_1 y_2 - x_2 y_1$, it can be shown (see the explanation below) that
 
 $$s_k = -\frac{\vec r_{k-2} \times \vec r}{\vec r_{k-1} \times \vec r} = \left|\frac{\vec r_{k-2} \times \vec r}{\vec r_{k-1} \times \vec r}\right|.$$
 
-Đẳng thức cuối đúng vì $r_{k-1}$ và $r_{k-2}$ nằm ở hai phía khác nhau của $r$, nên tích giả vô hướng của $\vec r_{k-1}$ và của $\vec r_{k-2}$ với $\vec r$ trái dấu nhau. Vì $a_k = \lfloor s_k \rfloor$, công thức của $\vec r_k$ trở thành
+The last equation is due to the fact that $r_{k-1}$ and $r_{k-2}$ lie on the different sides of $r$, thus pseudoscalar products of $\vec r_{k-1}$ and $\vec r_{k-2}$ with $\vec r$ have distinct signs. With $a_k = \lfloor s_k \rfloor$ in mind, formula for $\vec r_k$ now looks like
 
 $$\vec r_k = \vec r_{k-2} + \left\lfloor \left| \frac{\vec r \times \vec r_{k-2}}{\vec r \times \vec r_{k-1}}\right|\right\rfloor \vec r_{k-1}.$$
 
-Lưu ý rằng $\vec r_k \times r = (q;p) \times (1;r) = qr - p$, do đó
+Note that $\vec r_k \times r = (q;p) \times (1;r) = qr - p$, thus
 
 $$a_k = \left\lfloor \left| \frac{q_{k-1}r-p_{k-1}}{q_{k-2}r-p_{k-2}} \right| \right\rfloor.$$
 
-??? hint "Giải thích"
-    Như đã nói, $a_k = \lfloor s_k \rfloor$, trong đó $s_k = [a_k; a_{k+1}, a_{k+2}, \dots]$. Mặt khác, từ công thức truy hồi của giản phân ta có
+??? hint "Explanation"
+    As we have already noted, $a_k = \lfloor s_k \rfloor$, where $s_k = [a_k; a_{k+1}, a_{k+2}, \dots]$. On the other hand, from the convergent recurrence we derive that
 
     $$r = [a_0; a_1, \dots, a_{k-1}, s_k] = \frac{s_k p_{k-1} + p_{k-2}}{s_k q_{k-1} + q_{k-2}}.$$
 
-    Viết dưới dạng vectơ:
+    In vector form, it rewrites as
 
     $$\vec r \parallel s_k \vec r_{k-1} + \vec r_{k-2},$$
 
-    nghĩa là $\vec r$ và $s_k \vec r_{k-1} + \vec r_{k-2}$ cùng phương (tức là có cùng hệ số góc). Lấy [tích giả vô hướng](../geometry/basic-geometry.md) của hai vế với $\vec r$, ta được
+    meaning that $\vec r$ and $s_k \vec r_{k-1} + \vec r_{k-2}$ are collinear (that is, have the same slope coefficient). Taking the [pseudoscalar product](../geometry/basic-geometry.md) of both parts with $\vec r$, we get
 
     $$0 = s_k (\vec r_{k-1} \times \vec r) + (\vec r_{k-2} \times \vec r),$$
 
-    từ đó có công thức cuối cùng
+    which yields the final formula
 
     $$s_k = -\frac{\vec r_{k-2} \times \vec r}{\vec r_{k-1} \times \vec r}.$$
 
-!!! example "Thuật toán kéo mũi"
-    Mỗi lần cộng $\vec r_{k-1}$ vào vectơ $\vec p$, giá trị $\vec p \times \vec r$ tăng thêm $\vec r_{k-1} \times \vec r$.
+!!! example "Nose stretching algorithm"
+    Each time you add $\vec r_{k-1}$ to the vector $\vec p$, the value of $\vec p \times \vec r$ is increased by $\vec r_{k-1} \times \vec r$.
 
-    Như vậy, $a_k=\lfloor s_k \rfloor$ là số nguyên lớn nhất các vectơ $\vec r_{k-1}$ có thể cộng vào $\vec r_{k-2}$ mà không làm đổi dấu tích có hướng với $\vec r$.
+    Thus, $a_k=\lfloor s_k \rfloor$ is the maximum integer number of $\vec r_{k-1}$ vectors that can be added to $\vec r_{k-2}$ without changing the sign of the cross product with $\vec r$.
 
-    Nói cách khác, $a_k$ là số lần tối đa có thể cộng $\vec r_{k-1}$ vào $\vec r_{k-2}$ mà không vượt qua đường thẳng xác định bởi $\vec r$:
+    In other words, $a_k$ is the maximum integer number of times you can add $\vec r_{k-1}$ to $\vec r_{k-2}$ without crossing the line defined by $\vec r$:
 
     <figure><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Continued_convergents_geometry.svg" width="700px"/>
-    <figcaption>_Các giản phân của $r=\frac{7}{9}=[0;1,3,2]$. Các giản phân trung gian ứng với những điểm nằm giữa các mũi tên xám._</figcaption></figure>
+    <figcaption>_Convergents of $r=\frac{7}{9}=[0;1,3,2]$. Semiconvergents correspond to intermediate points between gray arrows._</figcaption></figure>
 
-    Trong hình trên, $\vec r_2 = (4;3)$ thu được bằng cách cộng lặp lại $\vec r_1 = (1;1)$ vào $\vec r_0 = (1;0)$.
+    On the picture above, $\vec r_2 = (4;3)$ is obtained by repeatedly adding $\vec r_1 = (1;1)$ to $\vec r_0 = (1;0)$.
 
-    Khi không thể cộng thêm $\vec r_1$ vào $\vec r_0$ mà không vượt qua đường thẳng $y=rx$, ta chuyển sang phía bên kia và cộng lặp lại $\vec r_2$ vào $\vec r_1$ để được $\vec r_3 = (9;7)$.
+    When it is not possible to further add $\vec r_1$ to $\vec r_0$ without crossing the $y=rx$ line, we go to the other side and repeatedly add $\vec r_2$ to $\vec r_1$ to obtain $\vec r_3 = (9;7)$.
 
-    Quá trình này sinh ra các vectơ dài dần theo cấp số mũ và tiến sát đường thẳng.
+    This procedure generates exponentially longer vectors, that approach the line.
 
-    Vì tính chất này, Boris Delaunay gọi quá trình sinh các vectơ giản phân liên tiếp là **thuật toán kéo mũi** (nose stretching algorithm).
+    For this property, the procedure of generating consequent convergent vectors was dubbed the **nose stretching algorithm** by Boris Delaunay.
 
-Xét tam giác với ba đỉnh $\vec r_{k-2}$, $\vec r_{k}$ và $\vec 0$, ta thấy hai lần diện tích của nó là
+If we look on the triangle drawn on points $\vec r_{k-2}$, $\vec r_{k}$ and $\vec 0$ we will notice that its doubled area is
 
 $$|\vec r_{k-2} \times \vec r_k| = |\vec r_{k-2} \times (\vec r_{k-2} + a_k \vec r_{k-1})| = a_k |\vec r_{k-2} \times \vec r_{k-1}| = a_k.$$
 
-Kết hợp với [định lý Pick](../geometry/picks-theorem.md), điều này nghĩa là không có điểm nguyên nào nằm hẳn bên trong tam giác, và các điểm nguyên duy nhất trên biên là $\vec 0$ và $\vec r_{k-2} + t \cdot \vec r_{k-1}$ với mọi số nguyên $t$ sao cho $0 \leq t \leq a_k$. Gộp lại trên mọi $k$, suy ra không có điểm nguyên nào nằm trong miền giữa đa giác tạo bởi các vectơ giản phân chỉ số chẵn và đa giác tạo bởi các vectơ chỉ số lẻ.
+Combined with the [Pick's theorem](../geometry/picks-theorem.md), it means that there are no lattice points strictly inside the triangle and the only lattice points on its border are $\vec 0$ and $\vec r_{k-2} + t \cdot \vec r_{k-1}$ for all integer $t$ such that $0 \leq t \leq a_k$. When joined for all possible $k$ it means that there are no integer points in the space between polygons formed by even-indexed and odd-indexed convergent vectors.
 
-Từ đó lại suy ra các $\vec r_k$ chỉ số lẻ tạo thành bao lồi của các điểm nguyên có $x \geq 0$ nằm phía trên đường thẳng $y=rx$, còn các $\vec r_k$ chỉ số chẵn tạo thành bao lồi của các điểm nguyên có $x > 0$ nằm phía dưới đường thẳng $y=rx$.
+This, in turn, means that $\vec r_k$ with odd coefficients form a convex hull of lattice points with $x \geq 0$ above the line $y=rx$, while $\vec r_k$ with even coefficients form a convex hull of lattice points with $x > 0$ below the line $y=rx$.
 
 
-!!! info "Định nghĩa"
+!!! info "Definition"
 
-    Các đa giác này còn được gọi là **đa giác Klein**, đặt theo tên Felix Klein, người đầu tiên đề xuất cách diễn giải hình học này cho liên phân số.
+    These polygons are also known as **Klein polygons**, named after Felix Klein who first suggested this geometric interpretation to the continued fractions.
 
-## Các ví dụ bài toán { #problem-examples }
+## Problem examples
 
-Sau khi đã giới thiệu các tính chất và khái niệm quan trọng nhất, giờ là lúc đi vào các ví dụ bài toán cụ thể.
+Now that the most important facts and concepts were introduced, it is time to delve into specific problem examples.
 
-!!! example "Bao lồi dưới đường thẳng"
-    Tìm bao lồi của các điểm nguyên $(x;y)$ sao cho $0 \leq x \leq N$ và $0 \leq y \leq rx$ với $r=[a_0;a_1,\dots,a_k]=\frac{p_k}{q_k}$.
+!!! example "Convex hull under the line"
+    Find the convex hull of lattice points $(x;y)$ such that $0 \leq x \leq N$ and $0 \leq y \leq rx$ for $r=[a_0;a_1,\dots,a_k]=\frac{p_k}{q_k}$.
 
-??? hint "Lời giải"
-    Nếu xét tập không bị chặn $0 \leq x$ thì bao lồi trên chính là đường thẳng $y=rx$.
+??? hint "Solution"
+    If we were considering the unbounded set $0 \leq x$, the upper convex hull would be given by the line $y=rx$ itself.
 
-    Tuy nhiên, với thêm ràng buộc $x \leq N$, đến một lúc nào đó ta phải rời khỏi đường thẳng để vẫn có bao lồi đúng.
+    However, with additional constraint $x \leq N$ we'd need to eventually deviate from the line to maintain proper convex hull.
 
-    Đặt $t = \lfloor \frac{N}{q_k}\rfloor$, khi đó $t$ điểm nguyên đầu tiên trên bao sau $(0;0)$ là $\alpha \cdot (q_k; p_k)$ với $1 \leq \alpha \leq t$ nguyên.
+    Let $t = \lfloor \frac{N}{q_k}\rfloor$, then first $t$ lattice points on the hull after $(0;0)$ are $\alpha \cdot (q_k; p_k)$ for integer $1 \leq \alpha \leq t$.
 
-    Tuy nhiên $(t+1)(q_k; p_k)$ không thể là điểm nguyên tiếp theo vì $(t+1)q_k$ lớn hơn $N$.
+    However $(t+1)(q_k; p_k)$ can't be next lattice point since $(t+1)q_k$ is greater than $N$.
 
-    Để đến các điểm nguyên tiếp theo trên bao, ta cần đến điểm $(x;y)$ lệch khỏi $y=rx$ ít nhất, đồng thời vẫn đảm bảo $x \leq N$.
+    To get to the next lattice points in the hull, we should get to the point $(x;y)$ which diverges from $y=rx$ by the smallest margin, while maintaining $x \leq N$.
 
     <figure><img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Lattice-hull.svg" width="500px"/>
-    <figcaption>Bao lồi của các điểm nguyên dưới $y=\frac{4}{7}x$ với $0 \leq x \leq 19$ gồm các điểm $(0;0), (7;4), (14;8), (16;9), (18;10), (19;10)$.</figcaption></figure>
+    <figcaption>Convex hull of lattice points under $y=\frac{4}{7}x$ for $0 \leq x \leq 19$ consists of points $(0;0), (7;4), (14;8), (16;9), (18;10), (19;10)$.</figcaption></figure>
 
-    Gọi $(x; y)$ là điểm cuối hiện tại của bao lồi. Khi đó điểm tiếp theo $(x'; y')$ thỏa $x' \leq N$ và $(x'; y') - (x; y) = (\Delta x; \Delta y)$ nằm gần đường thẳng $y=rx$ nhất có thể. Nói cách khác, $(\Delta x; \Delta y)$ làm cực đại $r \Delta x - \Delta y$ với điều kiện $\Delta x \leq N - x$ và $\Delta y \leq r \Delta x$.
+    Let $(x; y)$ be the last current point in the convex hull. Then the next point $(x'; y')$ is such that $x' \leq N$ and $(x'; y') - (x; y) = (\Delta x; \Delta y)$ is as close to the line $y=rx$ as possible. In other words, $(\Delta x; \Delta y)$ maximizes $r \Delta x - \Delta y$ subject to $\Delta x \leq N - x$ and $\Delta y \leq r \Delta x$.
 
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Theo yêu cầu "gần đường thẳng nhất", đại lượng $r \Delta x - \Delta y$ phải được làm cực tiểu, không phải cực đại.
-    <!-- /vi:them -->
+    Points like that lie on the convex hull of lattice points below $y=rx$. In other words, $(\Delta x; \Delta y)$ must be a lower semiconvergent of $r$.
 
-    Các điểm như vậy nằm trên bao lồi của các điểm nguyên dưới $y=rx$. Nói cách khác, $(\Delta x; \Delta y)$ phải là một giản phân trung gian dưới của $r$.
+    That being said, $(\Delta x; \Delta y)$ is of form $(q_{i-1}; p_{i-1}) + t \cdot (q_i; p_i)$ for some odd number $i$ and $0 \leq t < a_i$.
 
-    Như vậy, $(\Delta x; \Delta y)$ có dạng $(q_{i-1}; p_{i-1}) + t \cdot (q_i; p_i)$ với số lẻ $i$ nào đó và $0 \leq t < a_i$.
+    To find such $i$, we can traverse all possible $i$ starting from the largest one and use $t = \lfloor \frac{N-x-q_{i-1}}{q_i} \rfloor$ for $i$ such that $N-x-q_{i-1} \geq 0$.
 
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Theo quy ước chỉ số của bài, $a_i$ ở đây (và trong đẳng thức $q_{i-1} + a_i q_i = q_{i+1}$ bên dưới) đúng ra là $a_{i+1}$.
-    <!-- /vi:them -->
+    With $(\Delta x; \Delta y) = (q_{i-1}; p_{i-1}) + t \cdot (q_i; p_i)$, the condition $\Delta y \leq r \Delta x$ would be preserved by semiconvergent properties.
 
-    Để tìm $i$ như vậy, ta duyệt mọi $i$ có thể, bắt đầu từ $i$ lớn nhất, và dùng $t = \lfloor \frac{N-x-q_{i-1}}{q_i} \rfloor$ cho các $i$ thỏa $N-x-q_{i-1} \geq 0$.
+    And $t < a_i$ would hold because we already exhausted semiconvergents obtained from $i+2$, hence $x + q_{i-1} + a_i q_i = x+q_{i+1}$ is greater than $N$.
 
-    Với $(\Delta x; \Delta y) = (q_{i-1}; p_{i-1}) + t \cdot (q_i; p_i)$, điều kiện $\Delta y \leq r \Delta x$ được bảo toàn nhờ tính chất của giản phân trung gian.
-
-    Còn $t < a_i$ đúng vì ta đã dùng hết các giản phân trung gian sinh từ $i+2$, do đó $x + q_{i-1} + a_i q_i = x+q_{i+1}$ lớn hơn $N$.
-
-    Khi đó ta có thể cộng $(\Delta x; \Delta y)$ vào $(x;y)$ đúng $k = \lfloor \frac{N-x}{\Delta x} \rfloor$ lần trước khi vượt quá $N$, sau đó thử giản phân trung gian tiếp theo.
+    Now that we may add $(\Delta x; \Delta y)$, to $(x;y)$ for $k = \lfloor \frac{N-x}{\Delta x} \rfloor$ times before we exceed $N$, after which we would try the next semiconvergent.
 
     === "C++"
         ```cpp
@@ -954,16 +894,16 @@ Sau khi đã giới thiệu các tính chất và khái niệm quan trọng nh�
         ```
 
 !!! example "[Timus - Crime and Punishment](https://timus.online/problem.aspx?space=1&num=1430)"
-    Cho các số nguyên $A$, $B$ và $N$. Tìm $x \geq 0$ và $y \geq 0$ sao cho $Ax + By \leq N$ và $Ax + By$ lớn nhất có thể.
+    You're given integer numbers $A$, $B$ and $N$. Find $x \geq 0$ and $y \geq 0$ such that $Ax + By \leq N$ and $Ax + By$ is the maximum possible.
 
-??? hint "Lời giải"
-    Trong bài này $1 \leq A, B, N \leq 2 \cdot 10^9$, nên có thể giải trong $O(\sqrt N)$. Tuy nhiên, có lời giải $O(\log N)$ bằng liên phân số.
+??? hint "Solution"
+    In this problem it holds that $1 \leq A, B, N \leq 2 \cdot 10^9$, so it can be solved in $O(\sqrt N)$. However, there is $O(\log N)$ solution with continued fractions.
 
-    Cho tiện, ta đảo chiều của $x$ bằng phép thế $x \mapsto \lfloor \frac{N}{A}\rfloor - x$, khi đó cần tìm điểm $(x; y)$ sao cho $0 \leq x \leq \lfloor \frac{N}{A} \rfloor$, $By - Ax \leq N \;\bmod\; A$ và $By - Ax$ lớn nhất có thể. Giá trị $y$ tối ưu ứng với mỗi $x$ là $\lfloor \frac{Ax + (N \bmod A)}{B} \rfloor$.
+    For our convenience, we will invert the direction of $x$ by doing a substitution $x \mapsto \lfloor \frac{N}{A}\rfloor - x$, so that now we need to find the point $(x; y)$ such that $0 \leq x \leq \lfloor \frac{N}{A} \rfloor$, $By - Ax \leq N \;\bmod\; A$ and $By - Ax$ is the maximum possible. Optimal $y$ for each $x$ has a value of $\lfloor \frac{Ax + (N \bmod A)}{B} \rfloor$.
 
-    Để xử lý tổng quát hơn, ta viết hàm tìm điểm tốt nhất trên $0 \leq x \leq N$ và $y = \lfloor \frac{Ax+B}{C} \rfloor$.
+    To treat it more generically, we will write a function that finds the best point on $0 \leq x \leq N$ and $y = \lfloor \frac{Ax+B}{C} \rfloor$.
 
-    Ý tưởng cốt lõi về cơ bản lặp lại bài trước, nhưng thay vì dùng các giản phân trung gian dưới để rời xa đường thẳng, ta dùng các giản phân trung gian trên để tiến gần đường thẳng mà không cắt qua nó và không vi phạm $x \leq N$. Đáng tiếc là khác với bài trước, ta phải đảm bảo không vượt qua đường thẳng $y=\frac{Ax+B}{C}$ khi tiến gần nó, nên cần lưu ý điều này khi tính hệ số $t$ của giản phân trung gian.
+    Core solution idea in this problem essentially repeats the previous problem, but instead of using lower semiconvergents to diverge from line, you use upper semiconvergents to get closer to the line without crossing it and without violating $x \leq N$. Unfortunately, unlike the previous problem, you need to make sure that you don't cross the $y=\frac{Ax+B}{C}$ line while getting closer to it, so you should keep it in mind when calculating semiconvergent's coefficient $t$.
 
     === "Python"
         ```py
@@ -998,12 +938,12 @@ Sau khi đã giới thiệu các tính chất và khái niệm quan trọng nh�
         ```
 
 !!! example "[June Challenge 2017 - Euler Sum](https://www.codechef.com/problems/ES)"
-    Tính $\sum\limits_{x=1}^N \lfloor ex \rfloor$, trong đó $e = [2; 1, 2, 1, 1, 4, 1, 1, 6, 1, \dots, 1, 2n, 1, \dots]$ là số Euler và $N \leq 10^{4000}$.
+    Compute $\sum\limits_{x=1}^N \lfloor ex \rfloor$, where $e = [2; 1, 2, 1, 1, 4, 1, 1, 6, 1, \dots, 1, 2n, 1, \dots]$ is the Euler's number and $N \leq 10^{4000}$.
 
-??? hint "Lời giải"
-    Tổng này bằng số điểm nguyên $(x;y)$ sao cho $1 \leq x \leq N$ và $1 \leq y \leq ex$.
+??? hint "Solution"
+    This sum is equal to the number of lattice point $(x;y)$ such that $1 \leq x \leq N$ and $1 \leq y \leq ex$.    
 
-    Sau khi dựng bao lồi của các điểm nằm dưới $y=ex$, ta tính được số này bằng [định lý Pick](../geometry/picks-theorem.md):
+    After constructing the convex hull of the points below $y=ex$, this number can be computed using [Pick's theorem](../geometry/picks-theorem.md):
 
     === "C++"
         ```cpp
@@ -1050,14 +990,14 @@ Sau khi đã giới thiệu các tính chất và khái niệm quan trọng nh�
         ``` 
 
 !!! example "[NAIPC 2019 - It's a Mod, Mod, Mod, Mod World](https://open.kattis.com/problems/itsamodmodmodmodworld)"
-    Cho $p$, $q$ và $n$, tính $\sum\limits_{i=1}^n [p \cdot i \bmod q]$.
+    Given $p$, $q$ and $n$, compute $\sum\limits_{i=1}^n [p \cdot i \bmod q]$.
 
-??? hint "Lời giải"
-    Bài này quy về bài trước nếu để ý rằng $a \bmod b = a - \lfloor \frac{a}{b} \rfloor b$. Nhờ đó tổng trở thành
+??? hint "Solution"
+    This problem reduces to the previous one if you note that $a \bmod b = a - \lfloor \frac{a}{b} \rfloor b$. With this fact, the sum reduces to
 
     $$\sum\limits_{i=1}^n \left(p \cdot i - \left\lfloor \frac{p \cdot i}{q} \right\rfloor q\right) = \frac{pn(n+1)}{2}-q\sum\limits_{i=1}^n \left\lfloor \frac{p \cdot i}{q}\right\rfloor.$$
 
-    Mà việc tính tổng $\lfloor rx \rfloor$ với $x$ từ $1$ đến $N$ thì ta đã làm được ở bài trước.
+    However, summing up $\lfloor rx \rfloor$ for $x$ from $1$ to $N$ is something that we're capable of from the previous problem.
 
     === "C++"
         ```cpp
@@ -1072,18 +1012,18 @@ Sau khi đã giới thiệu các tính chất và khái niệm quan trọng nh�
         ``` 
 
 !!! example "[Library Checker - Sum of Floor of Linear](https://judge.yosupo.jp/problem/sum_of_floor_of_linear)"
-    Cho $N$, $M$, $A$ và $B$, tính $\sum\limits_{i=0}^{N-1} \lfloor \frac{A \cdot i + B}{M} \rfloor$.
+    Given $N$, $M$, $A$ and $B$, compute $\sum\limits_{i=0}^{N-1} \lfloor \frac{A \cdot i + B}{M} \rfloor$.
 
-??? hint "Lời giải"
-    Đây là bài rắc rối nhất về mặt kỹ thuật cho đến giờ.
+??? hint "Solution"
+    This is the most technically troublesome problem so far.
 
-    Có thể dùng cùng cách tiếp cận và dựng toàn bộ bao lồi của các điểm nằm dưới đường thẳng $y = \frac{Ax+B}{M}$.
+    It is possible to use the same approach and construct the full convex hull of points below the line $y = \frac{Ax+B}{M}$.
 
-    Ta đã biết cách giải khi $B = 0$. Hơn nữa, ta đã biết cách dựng bao lồi này đến điểm nguyên gần đường thẳng nhất trên đoạn $[0, N-1]$ (điều này đã làm ở bài "Crime and Punishment" bên trên).
+    We already know how to solve it for $B = 0$. Moreover, we already know how to construct this convex hull up to the closest lattice point to this line on $[0, N-1]$ segment (this is done in the "Crime and Punishment" problem above.
 
-    Bây giờ chú ý rằng một khi đã đến điểm gần đường thẳng nhất, ta có thể coi đường thẳng thực ra đi qua điểm đó, vì trên $[0, N-1]$ không còn điểm nguyên nào nằm giữa đường thẳng thật và đường thẳng được hạ xuống một chút để đi qua điểm gần nhất.
+    Now we should note that once we reached the closest point to the line, we can just assume that the line in fact passes through the closest point, as there are no other lattice points on $[0, N-1]$ in between the actual line and the line moved slightly below to pass through the closest point.
 
-    Như vậy, để dựng toàn bộ bao lồi dưới đường thẳng $y=\frac{Ax+B}{M}$ trên $[0, N-1]$, ta dựng đến điểm gần đường thẳng nhất trên $[0, N-1]$ rồi tiếp tục như thể đường thẳng đi qua điểm đó, dùng lại thuật toán dựng bao lồi với $B=0$:
+    That being said, to construct the full convex hull below the line $y=\frac{Ax+B}{M}$ on $[0, N-1]$, we can construct it up to the closest point to the line on $[0, N-1]$ and then continue as if the line passes through this point, reusing algorithm for constructing convex hull with $B=0$:
 
     === "Python"
         ```py
@@ -1128,30 +1068,26 @@ Sau khi đã giới thiệu các tính chất và khái niệm quan trọng nh�
         ```
 
 !!! example "[OKC 2 - From Modular to Rational](https://codeforces.com/gym/102354/problem/I)"
-    Có một số hữu tỷ $\frac{p}{q}$ với $1 \leq p, q \leq 10^9$. Bạn được hỏi giá trị của $p q^{-1}$ modulo $m \sim 10^9$ với vài số nguyên tố $m$. Hãy khôi phục $\frac{p}{q}$.
+    There is a rational number $\frac{p}{q}$ such that $1 \leq p, q \leq 10^9$. You may ask the value of $p q^{-1}$ modulo $m \sim 10^9$ for several prime numbers $m$. Recover $\frac{p}{q}$.
 
-    _Phát biểu tương đương:_ Tìm $x$ làm cực tiểu $Ax \;\bmod\; M$ với $1 \leq x \leq N$.
+    _Equivalent formulation:_ Find $x$ that delivers the minimum of $Ax \;\bmod\; M$ for $1 \leq x \leq N$.
 
-??? hint "Lời giải"
-    Theo định lý thặng dư Trung Hoa, hỏi kết quả modulo vài số nguyên tố cũng như hỏi modulo tích của chúng. Vì vậy, không mất tính tổng quát, ta giả sử đã biết số dư modulo một số $m$ đủ lớn.
+??? hint "Solution"
+    Due to Chinese remainder theorem, asking the result modulo several prime numbers is the same as asking it modulo their product. Due to this, without loss of generality we'll assume that we know the remainder modulo sufficiently large number $m$.
 
-    Với số dư $r$ cho trước, phương trình $p \equiv qr \pmod m$ có thể có nhiều nghiệm $(p, q)$. Tuy nhiên, nếu $(p_1, q_1)$ và $(p_2, q_2)$ đều là nghiệm thì $p_1 q_2 \equiv p_2 q_1 \pmod m$. Nếu $\frac{p_1}{q_1} \neq \frac{p_2}{q_2}$ thì điều này nghĩa là $|p_1 q_2 - p_2 q_1|$ ít nhất bằng $m$.
+    There could be several possible solutions $(p, q)$ to $p \equiv qr \pmod m$ for a given remainder $r$. However, if $(p_1, q_1)$ and $(p_2, q_2)$ are both the solutions then it also holds that $p_1 q_2 \equiv p_2 q_1 \pmod m$. Assuming that $\frac{p_1}{q_1} \neq \frac{p_2}{q_2}$ it means that $|p_1 q_2 - p_2 q_1|$ is at least $m$.
 
-    Đề bài cho $1 \leq p, q \leq 10^9$, nên nếu cả $p_1, q_1$ lẫn $p_2, q_2$ đều không quá $10^9$ thì hiệu trên không quá $10^{18}$. Do đó khi $m > 10^{18}$, nghiệm $\frac{p}{q}$ với $1 \leq p, q \leq 10^9$ là duy nhất (xét như số hữu tỷ).
+    In the statement we were told that $1 \leq p, q \leq 10^9$, so if both $p_1, q_1$ and $p_2, q_2$ are at most $10^9$, then the difference is at most $10^{18}$. For $m > 10^{18}$ it means that the solution $\frac{p}{q}$ with $1 \leq p, q \leq 10^9$ is unique, as a rational number.
 
-    Vậy bài toán quy về: cho $r$ modulo $m$, tìm $q$ bất kỳ sao cho $1 \leq q \leq 10^9$ và $qr \;\bmod\; m \leq 10^9$.
+    So, the problem boils down, given $r$ modulo $m$, to finding any $q$ such that $1 \leq q \leq 10^9$ and $qr \;\bmod\; m \leq 10^9$.
 
-    Điều này thực chất giống như tìm $q$ làm cho $qr \bmod m$ nhỏ nhất với $1 \leq q \leq 10^9$.
+    This is effectively the same as finding $q$ that delivers the minimum possible $qr \bmod m$ for $1 \leq q \leq 10^9$.
 
-    Với $qr = km + b$, ta cần tìm cặp $(q, m)$ sao cho $1 \leq q \leq 10^9$ và $qr - km \geq 0$ nhỏ nhất có thể.
+    For $qr = km + b$ it means that we need to find a pair $(q, m)$ such that $1 \leq q \leq 10^9$ and $qr - km \geq 0$ is the minimum possible.
 
-    <!-- vi:them -->
-    > **Ghi chú của người dịch:** Cặp cần tìm là $(q, k)$; $m$ đã biết.
-    <!-- /vi:them -->
+    Since $m$ is constant, we can divide by it and further restate it as find $q$ such that $1 \leq q \leq 10^9$ and $\frac{r}{m} q - k \geq 0$ is the minimum possible.
 
-    Vì $m$ là hằng số, ta chia cho $m$ và phát biểu lại thành: tìm $q$ sao cho $1 \leq q \leq 10^9$ và $\frac{r}{m} q - k \geq 0$ nhỏ nhất có thể.
-
-    Theo ngôn ngữ liên phân số, điều này nghĩa là $\frac{k}{q}$ là xấp xỉ Diophantine tốt nhất của $\frac{r}{m}$, và chỉ cần kiểm tra các giản phân trung gian dưới của $\frac{r}{m}$.
+    In terms of continued fractions it means that $\frac{k}{q}$ is the best diophantine approximation to $\frac{r}{m}$ and it is sufficient to only check lower semiconvergents of $\frac{r}{m}$.
 
     === "Python"
         ```py
@@ -1165,7 +1101,7 @@ Sau khi đã giới thiệu các tính chất và khái niệm quan trọng nh�
                     return q[i-1] + t*q[i]
         ```
 
-## Bài tập luyện tập { #practice-problems }
+## Practice problems
 
 * [UVa OJ - Continued Fractions](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=775)
 * [ProjectEuler+ #64: Odd period square roots](https://www.hackerrank.com/contests/projecteuler/challenges/euler064/problem)

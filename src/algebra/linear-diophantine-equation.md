@@ -4,80 +4,53 @@ tags:
 e_maxx_link: diofant_2_equation
 ---
 
-# Phương trình Diophantine tuyến tính { #linear-diophantine-equation }
+# Phương trình Diophantine tuyến tính (Linear Diophantine Equation) {: #linear-diophantine-equation}
 
-Phương trình Diophantine tuyến tính (hai ẩn) là phương trình có dạng tổng quát:
+Phương trình Diophantine tuyến tính hai ẩn có dạng:
 
-$$ax + by = c$$
+$$ax+by=c,$$
 
-trong đó $a$, $b$, $c$ là các số nguyên cho trước, còn $x$, $y$ là các số nguyên cần tìm.
+trong đó $a,b,c$ là các số nguyên đã biết và $x,y$ là các số nguyên cần tìm. Các bài toán thường gặp gồm: tìm một nghiệm, tìm mọi nghiệm, đếm/liệt kê nghiệm trong một khoảng và tìm nghiệm tối ưu theo một tiêu chí cho trước.
 
-Trong bài này, ta xét một số bài toán cổ điển về loại phương trình này:
+## Trường hợp suy biến (Degenerate case) {: #the-degenerate-case}
 
-* tìm một nghiệm
-* tìm tất cả các nghiệm
-* tìm số nghiệm và liệt kê các nghiệm trong một khoảng cho trước
-* tìm nghiệm có giá trị $x + y$ nhỏ nhất
+Nếu $a=b=0$, phương trình trở thành $0=c$. Khi $c=0$, mọi cặp số nguyên $(x,y)$ đều là nghiệm; khi $c\ne0$, phương trình vô nghiệm. Trong phần còn lại, ta giả sử $a,b$ không đồng thời bằng 0.
 
-## Trường hợp suy biến { #the-degenerate-case }
+## Lời giải giải tích (Analytic solution) {: #analytic-solution}
 
-Một trường hợp suy biến cần lưu ý là khi $a = b = 0$. Dễ thấy rằng khi đó phương trình hoặc vô nghiệm, hoặc có vô số nghiệm, tùy vào việc $c = 0$ hay không. Trong phần còn lại của bài, ta bỏ qua trường hợp này.
+Với $a\ne0$ và $b\ne0$, phương trình có thể được xét dưới dạng đồng dư:
 
-## Nghiệm giải tích { #analytic-solution }
+$$ax\equiv c\pmod b,\qquad by\equiv c\pmod a.$$
 
-Khi $a \neq 0$ và $b \neq 0$, phương trình $ax+by=c$ có thể được xét một cách tương đương dưới một trong hai dạng sau:
+Giả sử xét phương trình đầu. Nếu $a$ và $b$ nguyên tố cùng nhau, ta có:
 
-\begin{align}
-ax &\equiv c \pmod b \\
-by &\equiv c \pmod a
-\end{align}
-
-Không mất tính tổng quát, giả sử $b \neq 0$ và xét phương trình thứ nhất. Khi $a$ và $b$ nguyên tố cùng nhau, nghiệm của nó là
-
-$$x \equiv ca^{-1} \pmod b,$$
+$$x\equiv ca^{-1}\pmod b,$$
 
 trong đó $a^{-1}$ là [nghịch đảo modulo](module-inverse.md) của $a$ theo modulo $b$.
 
-Khi $a$ và $b$ không nguyên tố cùng nhau, giá trị của $ax$ modulo $b$ với mọi số nguyên $x$ đều chia hết cho $g=\gcd(a, b)$, nên nghiệm chỉ tồn tại khi $c$ chia hết cho $g$. Trong trường hợp này, có thể tìm một nghiệm bằng cách rút gọn phương trình cho $g$:
+Nếu $a,b$ không nguyên tố cùng nhau, đặt $g=\gcd(a,b)$. Mọi giá trị $ax\bmod b$ đều chia hết cho $g$, nên nghiệm chỉ tồn tại khi $g\mid c$. Khi điều kiện này được thỏa mãn, chia phương trình cho $g$:
 
-$$(a/g) x \equiv (c/g) \pmod{b/g}.$$
+$$(a/g)x\equiv(c/g)\pmod{b/g}.$$
 
-Theo định nghĩa của $g$, hai số $a/g$ và $b/g$ nguyên tố cùng nhau, nên nghiệm được cho tường minh bởi
+Hai số $a/g$ và $b/g$ nguyên tố cùng nhau, vì thế có thể tìm $x$ bằng nghịch đảo modulo. Sau đó tính:
 
-$$\begin{cases}
-x \equiv (c/g)(a/g)^{-1}\pmod{b/g},\\
-y = \frac{c-ax}{b}.
-\end{cases}$$
+$$y=\frac{c-ax}{b}.$$
 
-## Giải bằng thuật toán { #algorithmic-solution }
+## Lời giải bằng thuật toán (Algorithmic solution) {: #algorithmic-solution}
 
-**Bổ đề Bézout** (còn gọi là đẳng thức Bézout) là một kết quả hữu ích giúp ta hiểu lời giải sau đây. 
+**Đẳng thức Bézout** khẳng định rằng, với $g=\gcd(a,b)$, tồn tại các số nguyên $x_g,y_g$ sao cho:
 
-> Đặt $g = \gcd(a,b)$. Khi đó tồn tại các số nguyên $x,y$ sao cho $ax + by = g$.
-> 
-> Hơn nữa, $g$ là số nguyên dương nhỏ nhất có thể viết được dưới dạng $ax + by$; mọi số nguyên có dạng $ax + by$ đều là bội của $g$. 
+$$ax_g+by_g=g.$$
 
-Để tìm một nghiệm của phương trình Diophantine 2 ẩn, bạn có thể dùng [thuật toán Euclid mở rộng](extended-euclid-algorithm.md). Trước hết, giả sử $a$ và $b$ không âm. Khi áp dụng thuật toán Euclid mở rộng cho $a$ và $b$, ta tìm được ước chung lớn nhất $g$ của chúng cùng 2 số $x_g$ và $y_g$ sao cho:
+Hơn nữa, $g$ là số nguyên dương nhỏ nhất có thể biểu diễn dưới dạng $ax+by$; mọi tổ hợp tuyến tính nguyên của $a,b$ đều là bội của $g$.
 
-$$a x_g + b y_g = g$$
+Vì vậy, phương trình $ax+by=c$ có nghiệm nguyên khi và chỉ khi $g\mid c$. Ta dùng [thuật toán Euclid mở rộng](extended-euclid-algorithm.md) để tìm $g,x_g,y_g$. Nếu $c$ chia hết cho $g$, nhân hai hệ số với $c/g$ sẽ thu được một nghiệm:
 
-Nếu $c$ chia hết cho $g = \gcd(a, b)$ thì phương trình Diophantine đã cho có nghiệm, ngược lại nó vô nghiệm. Chứng minh rất đơn giản: tổ hợp tuyến tính của hai số luôn chia hết cho ước chung của chúng.
+$$x_0=x_g\cdot\frac cg,\qquad y_0=y_g\cdot\frac cg.$$
 
-Bây giờ giả sử $c$ chia hết cho $g$, khi đó ta có:
+Cách làm vẫn đúng khi $a$ hoặc $b$ âm; cần điều chỉnh dấu của các hệ số tương ứng.
 
-$$a \cdot x_g \cdot \frac{c}{g} + b \cdot y_g \cdot \frac{c}{g} = c$$
-
-Do đó một trong các nghiệm của phương trình Diophantine là:
-
-$$x_0 = x_g \cdot \frac{c}{g},$$
-
-$$y_0 = y_g \cdot \frac{c}{g}.$$
-
-Ý tưởng trên vẫn đúng khi $a$ hoặc $b$ hoặc cả hai đều âm. Ta chỉ cần đổi dấu $x_0$ và $y_0$ khi cần.
-
-Cuối cùng, ta có thể cài đặt ý tưởng này như sau (lưu ý rằng mã này không xét trường hợp $a = b = 0$):
-
-```{.cpp file=linear_diophantine_any}
+```cpp title="linear_diophantine_any"
 int gcd(int a, int b, int& x, int& y) {
     if (b == 0) {
         x = 1;
@@ -105,54 +78,31 @@ bool find_any_solution(int a, int b, int c, int &x0, int &y0, int &g) {
 }
 ```
 
-## Tìm tất cả các nghiệm { #getting-all-solutions }
+Đoạn mã giả định không rơi vào trường hợp suy biến $a=b=0$.
 
-Từ một nghiệm $(x_0, y_0)$, ta có thể suy ra tất cả các nghiệm của phương trình đã cho.
+## Tìm tất cả nghiệm (Getting all solutions) {: #getting-all-solutions}
 
-Đặt $g = \gcd(a, b)$ và gọi $x_0, y_0$ là các số nguyên thỏa mãn:
+Giả sử $(x_0,y_0)$ là một nghiệm và $g=\gcd(a,b)$. Nếu tăng $x_0$ thêm $b/g$ đồng thời giảm $y_0$ đi $a/g$, vế trái không đổi:
 
-$$a \cdot x_0 + b \cdot y_0 = c$$
+$$a\left(x_0+\frac bg\right)+b\left(y_0-\frac ag\right)=ax_0+by_0=c.$$
 
-Ta thấy rằng nếu cộng thêm $b / g$ vào $x_0$, đồng thời trừ $a / g$ khỏi $y_0$, thì đẳng thức vẫn đúng:
+Do đó, mọi nghiệm có dạng:
 
-$$a \cdot \left(x_0 + \frac{b}{g}\right) + b \cdot \left(y_0 - \frac{a}{g}\right) = a \cdot x_0 + b \cdot y_0 + a \cdot \frac{b}{g} - b \cdot \frac{a}{g} = c$$
+$$x=x_0+k\cdot\frac bg,\qquad y=y_0-k\cdot\frac ag,$$
 
-Hiển nhiên quá trình này có thể được lặp lại, nên tất cả các số có dạng:
+với $k\in\mathbb Z$. Đây là toàn bộ nghiệm nguyên của phương trình; các nghiệm nằm trên cùng một đường thẳng trong mặt phẳng tọa độ.
 
-$$x = x_0 + k \cdot \frac{b}{g}$$
+## Đếm nghiệm trong các khoảng (Solutions in a given interval) {: #finding-the-number-of-solutions-and-the-solutions-in-a-given-interval}
 
-$$y = y_0 - k \cdot \frac{a}{g}$$
+Giả sử cần tìm các nghiệm thỏa mãn:
 
-đều là nghiệm của phương trình Diophantine đã cho.
+$$min_x\le x\le max_x,\qquad min_y\le y\le max_y.$$
 
-Vì phương trình là tuyến tính nên mọi nghiệm đều nằm trên cùng một đường thẳng, và theo định nghĩa của $g$, đây chính là tập tất cả các nghiệm của phương trình Diophantine đã cho.
+Từ công thức nghiệm tổng quát, cả $x$ và $y$ đều là hàm tuyến tính theo tham số nguyên $k$. Vì thế, mỗi điều kiện giới hạn tạo ra một khoảng giá trị hợp lệ cho $k$. Giao của các khoảng này cho biết có bao nhiêu nghiệm; nếu giao rỗng thì không có nghiệm phù hợp.
 
-## Tìm số nghiệm và các nghiệm trong một khoảng cho trước { #finding-the-number-of-solutions-and-the-solutions-in-a-given-interval }
+Có thể thực hiện bằng cách dịch chuyển một nghiệm bất kỳ theo bước $b/g$ và $-a/g$ để đưa tọa độ vào các giới hạn, sau đó tính giao các khoảng. Cần xử lý riêng trường hợp $a=0$ hoặc $b=0$ và chú ý phép chia nguyên âm theo quy ước của C++.
 
-Từ phần trước có thể thấy rõ rằng nếu không đặt ra ràng buộc nào cho nghiệm thì sẽ có vô số nghiệm. Vì vậy trong phần này, ta thêm ràng buộc về khoảng giá trị của $x$ và $y$, rồi tìm cách đếm và liệt kê tất cả các nghiệm.
-
-Cho hai khoảng $[min_x; max_x]$ và $[min_y; max_y]$, và giả sử ta chỉ muốn tìm các nghiệm nằm trong hai khoảng này.
-
-Lưu ý rằng nếu $a$ hoặc $b$ bằng $0$ thì bài toán chỉ có một nghiệm. Ta không xét trường hợp này ở đây.
-
-<!-- vi:them -->
-> **Ghi chú của người dịch:** khẳng định "chỉ có một nghiệm" ở trên không đúng. Chẳng hạn khi $a = 0$, $b \neq 0$ và $c$ chia hết cho $b$ thì $y = \frac{c}{b}$ được xác định duy nhất, còn $x$ nhận giá trị nguyên bất kỳ. Vì vậy, nếu $y$ nằm trong $[min_y; max_y]$ thì có $max_x - min_x + 1$ nghiệm. Trường hợp $b = 0$ tương tự.
-<!-- /vi:them -->
-
-Trước hết, ta có thể tìm nghiệm có $x$ nhỏ nhất thỏa mãn $x \ge min_x$. Để làm vậy, đầu tiên ta tìm một nghiệm bất kỳ của phương trình Diophantine. Sau đó, ta tịnh tiến nghiệm này để được $x \ge min_x$ (dựa trên những gì đã biết về tập tất cả các nghiệm ở phần trước). Việc này làm được trong $O(1)$.
-Ký hiệu giá trị $x$ nhỏ nhất này là $l_{x1}$.
-
-Tương tự, ta có thể tìm giá trị $x$ lớn nhất thỏa mãn $x \le max_x$. Ký hiệu giá trị $x$ lớn nhất này là $r_{x1}$.
-
-Tương tự, ta có thể tìm giá trị nhỏ nhất của $y$ $(y \ge min_y)$ và giá trị lớn nhất của $y$ $(y \le max_y)$. Ký hiệu các giá trị $x$ tương ứng là $l_{x2}$ và $r_{x2}$.
-
-Kết quả cuối cùng là tất cả các nghiệm có x thuộc giao của $[l_{x1}, r_{x1}]$ và $[l_{x2}, r_{x2}]$. Ký hiệu giao này là $[l_x, r_x]$.
-
-Dưới đây là mã cài đặt ý tưởng này.
-Chú ý rằng ngay từ đầu ta chia $a$ và $b$ cho $g$.
-Vì phương trình $a x + b y = c$ tương đương với phương trình $\frac{a}{g} x + \frac{b}{g} y = \frac{c}{g}$, ta có thể dùng phương trình sau để thay thế, khi đó có $\gcd(\frac{a}{g}, \frac{b}{g}) = 1$, giúp các công thức đơn giản hơn.
-
-```{.cpp file=linear_diophantine_all}
+```cpp title="linear_diophantine_all"
 void shift_solution(int & x, int & y, int a, int b, int cnt) {
     x += cnt * b;
     y -= cnt * a;
@@ -203,31 +153,23 @@ int find_all_solutions(int a, int b, int c, int minx, int maxx, int miny, int ma
 }
 ```
 
-Khi đã có $l_x$ và $r_x$, việc liệt kê tất cả các nghiệm cũng rất đơn giản. Chỉ cần duyệt qua $x = l_x + k \cdot \frac{b}{g}$ với mọi $k \ge 0$ cho đến khi $x = r_x$, rồi tìm giá trị $y$ tương ứng bằng phương trình $a x + b y = c$.
+Khi đã tìm được khoảng $[l_x,r_x]$, có thể liệt kê tất cả nghiệm bằng cách tăng $x$ theo bước $|b|/g$ và tính $y$ từ phương trình ban đầu. Cài đặt trên cần các điều kiện đầu vào phù hợp để tránh chia cho 0.
 
-## Tìm nghiệm có giá trị $x + y$ nhỏ nhất { #find-the-solution-with-minimum-value-of-x-y }
+## Nghiệm có tổng $x+y$ nhỏ nhất (Minimum value of x + y) {: #find-the-solution-with-minimum-value-of-x-y}
 
-Ở đây, $x$ và $y$ cũng cần có ràng buộc nào đó, nếu không đáp án có thể là âm vô cùng.
+Bài toán tối ưu cần có thêm giới hạn cho $x,y$; nếu không, tổng có thể không bị chặn dưới. Với nghiệm tổng quát:
 
-Ý tưởng tương tự phần trước: ta tìm một nghiệm bất kỳ của phương trình Diophantine, rồi tịnh tiến nghiệm đó để thỏa mãn một số điều kiện.
+$$x'=x+k\cdot\frac bg,\qquad y'=y-k\cdot\frac ag,$$
 
-Cuối cùng, dùng hiểu biết về tập tất cả các nghiệm để tìm giá trị nhỏ nhất:
+ta có:
 
-$$x' = x + k \cdot \frac{b}{g},$$
+$$x'+y'=x+y+k\cdot\frac{b-a}{g}.$$
 
-$$y' = y - k \cdot \frac{a}{g}.$$
+Do đó, dấu của $b-a$ quyết định hướng cần dịch chuyển tham số $k$: nếu $a<b$, chọn $k$ nhỏ nhất có thể; nếu $a>b$, chọn $k$ lớn nhất có thể. Nếu $a=b$, mọi nghiệm có cùng tổng $x+y$.
 
-Chú ý rằng $x + y$ thay đổi như sau:
+## Bài tập luyện tập (Practice problems) {: #practice-problems}
 
-$$x' + y' = x + y + k \cdot \left(\frac{b}{g} - \frac{a}{g}\right) = x + y + k \cdot \frac{b-a}{g}$$
-
-Nếu $a < b$, ta cần chọn giá trị $k$ nhỏ nhất có thể. Nếu $a > b$, ta cần chọn giá trị $k$ lớn nhất có thể. Nếu $a = b$, mọi nghiệm đều có cùng tổng $x + y$.
-
-## Bài tập luyện tập { #practice-problems }
-
-* [Spoj - Crucial Equation](http://www.spoj.com/problems/CEQU/)
-* [SGU 106](http://codeforces.com/problemsets/acmsguru/problem/99999/106)
-* [Codeforces - Ebony and Ivory](http://codeforces.com/contest/633/problem/A)
-* [Codechef - Get AC in one go](https://www.codechef.com/problems/COPR16G)
-* [LightOj - Solutions to an equation](http://www.lightoj.com/volume_showproblem.php?problem=1306)
-* [Atcoder - F - S = 1](https://atcoder.jp/contests/abc340/tasks/abc340_f)
+- [SPOJ - Crucial Equation](https://www.spoj.com/problems/CEQU/)
+- [Codeforces - Ebony and Ivory](https://codeforces.com/contest/633/problem/A)
+- [CodeChef - Get AC in one go](https://www.codechef.com/problems/COPR16G)
+- [AtCoder - F - S = 1](https://atcoder.jp/contests/abc340/tasks/abc340_f)

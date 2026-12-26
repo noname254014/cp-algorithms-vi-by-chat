@@ -4,121 +4,97 @@ tags:
 e_maxx_link: chinese_theorem
 ---
 
-# Định lý thặng dư Trung Hoa { #chinese-remainder-theorem }
+# Định lý thặng dư Trung Hoa (Chinese Remainder Theorem) {: #chinese-remainder-theorem}
 
-Định lý thặng dư Trung Hoa (gọi tắt là CRT trong phần còn lại của bài viết) được nhà toán học Trung Hoa Tôn Tử (Sun Zi) phát hiện.
+**Định lý thặng dư Trung Hoa** (*Chinese Remainder Theorem*, viết tắt là **CRT**) bắt nguồn từ một bài toán được nhà toán học Trung Quốc Tôn Tử trình bày.
 
-## Phát biểu { #formulation }
+## Phát biểu (Formulation) {: #formulation}
 
-Đặt $m = m_1 \cdot m_2 \cdots m_k$, trong đó các $m_i$ nguyên tố cùng nhau từng đôi một. Ngoài các $m_i$, ta còn được cho một hệ đồng dư
-
-$$\left\{\begin{array}{rcl}
-    a & \equiv & a_1 \pmod{m_1} \\
-    a & \equiv & a_2 \pmod{m_2} \\
-      & \vdots & \\
-    a & \equiv & a_k \pmod{m_k}
-\end{array}\right.$$
-
-trong đó $a_i$ là các hằng số cho trước. Dạng gốc của CRT khẳng định rằng hệ đồng dư trên luôn có *một và chỉ một* nghiệm theo modulo $m$.
-
-Ví dụ, hệ đồng dư
+Cho $m=m_1m_2\cdots m_k$, trong đó các modulo $m_i$ đôi một nguyên tố cùng nhau. Xét hệ đồng dư:
 
 $$\left\{\begin{array}{rcl}
-    a & \equiv & 2 \pmod{3} \\
-    a & \equiv & 3 \pmod{5} \\
-    a & \equiv & 2 \pmod{7}
+    a &\equiv& a_1 \pmod{m_1} \\
+    a &\equiv& a_2 \pmod{m_2} \\
+      &\vdots& \\
+    a &\equiv& a_k \pmod{m_k}
 \end{array}\right.$$
 
-có nghiệm là $23$ theo modulo $105$, vì $23 \bmod{3} = 2$, $23 \bmod{5} = 3$, và $23 \bmod{7} = 2$.
-Ta có thể viết mọi nghiệm dưới dạng $23 + 105\cdot k$ với $k \in \mathbb{Z}$.
+Với các hằng số $a_i$ đã cho, CRT khẳng định hệ luôn có một nghiệm và nghiệm đó là duy nhất theo modulo $m$.
 
-
-### Hệ quả { #corollary }
-
-Một hệ quả của CRT là phương trình
-
-$$x \equiv a \pmod{m}$$
-
-tương đương với hệ phương trình
+Ví dụ:
 
 $$\left\{\begin{array}{rcl}
-    x & \equiv & a_1 \pmod{m_1} \\
-      & \vdots & \\
-    x & \equiv & a_k \pmod{m_k}
+    a &\equiv& 2 \pmod{3} \\
+    a &\equiv& 3 \pmod{5} \\
+    a &\equiv& 2 \pmod{7}
 \end{array}\right.$$
 
-(Như ở trên, giả sử $m = m_1 m_2 \cdots m_k$ và các $m_i$ nguyên tố cùng nhau từng đôi một).
+Có nghiệm $a\equiv23\pmod{105}$, vì $23\bmod3=2$, $23\bmod5=3$ và $23\bmod7=2$. Mọi nghiệm nguyên đều có dạng $23+105k$, với $k\in\mathbb Z$.
 
-## Lời giải cho hai modulo { #solution-for-two-moduli }
+### Hệ quả (Corollary) {: #corollary}
 
-Xét hệ hai phương trình với hai số nguyên tố cùng nhau $m_1, m_2$:
+Phương trình $x\equiv a\pmod m$ tương đương với hệ:
 
-$$
-\left\{\begin{align}
+$$\left\{\begin{array}{rcl}
+    x &\equiv& a_1 \pmod{m_1} \\
+      &\vdots& \\
+    x &\equiv& a_k \pmod{m_k}
+\end{array}\right.$$
+
+với điều kiện $m=m_1m_2\cdots m_k$ và các $m_i$ đôi một nguyên tố cùng nhau.
+
+## Lời giải cho hai modulo (Solution for two moduli) {: #solution-for-two-moduli}
+
+Xét hệ gồm hai modulo nguyên tố cùng nhau $m_1,m_2$:
+
+$$\left\{\begin{align}
     a &\equiv a_1 \pmod{m_1} \\
-    a &\equiv a_2 \pmod{m_2} \\
-\end{align}\right.
-$$
+    a &\equiv a_2 \pmod{m_2}
+\end{align}\right.$$
 
-Ta muốn tìm nghiệm cho $a \pmod{m_1 m_2}$. Dùng [thuật toán Euclid mở rộng](extended-euclid-algorithm.md), ta có thể tìm các hệ số Bézout $n_1, n_2$ sao cho
+Ta cần tìm nghiệm theo modulo $m_1m_2$. Dùng [thuật toán Euclid mở rộng](extended-euclid-algorithm.md), ta tìm được các hệ số Bézout $n_1,n_2$ sao cho:
 
-$$n_1 m_1 + n_2 m_2 = 1.$$
+$$n_1m_1+n_2m_2=1.$$
 
-Thực chất $n_1$ và $n_2$ chính là các [nghịch đảo modulo](module-inverse.md) của $m_1$ và $m_2$ lần lượt theo modulo $m_2$ và $m_1$.
-Ta có $n_1 m_1 \equiv 1 \pmod{m_2}$ nên $n_1 \equiv m_1^{-1} \pmod{m_2}$, và ngược lại $n_2 \equiv m_2^{-1} \pmod{m_1}$.
+Do đó $n_1$ là nghịch đảo modulo của $m_1$ theo modulo $m_2$, còn $n_2$ là nghịch đảo modulo của $m_2$ theo modulo $m_1$:
 
-Với hai hệ số đó, ta có thể định nghĩa một nghiệm:
+$$n_1m_1\equiv1\pmod{m_2},\qquad n_2m_2\equiv1\pmod{m_1}.$$
 
-$$a = a_1 n_2 m_2 + a_2 n_1 m_1 \bmod{m_1 m_2}$$
+Một nghiệm có thể được xây dựng như sau:
 
-Dễ dàng kiểm chứng đây thực sự là nghiệm bằng cách tính $a \bmod{m_1}$ và $a \bmod{m_2}$.
+$$a=(a_1n_2m_2+a_2n_1m_1)\bmod(m_1m_2).$$
 
-$$
-\begin{array}{rcll}
-a & \equiv & a_1 n_2 m_2 + a_2 n_1 m_1 & \pmod{m_1}\\
-  & \equiv & a_1 (1 - n_1 m_1) + a_2 n_1 m_1 & \pmod{m_1}\\
-  & \equiv & a_1 - a_1 n_1 m_1 + a_2 n_1 m_1 & \pmod{m_1}\\
-  & \equiv & a_1 & \pmod{m_1}
-\end{array}
-$$
-
-Lưu ý rằng định lý thặng dư Trung Hoa cũng đảm bảo chỉ tồn tại duy nhất 1 nghiệm theo modulo $m_1 m_2$.
-Điều này cũng dễ chứng minh.
-
-Giả sử có hai nghiệm khác nhau là $x$ và $y$.
-Vì $x \equiv a_i \pmod{m_i}$ và $y \equiv a_i \pmod{m_i}$, suy ra $x − y \equiv 0 \pmod{m_i}$ và do đó $x − y \equiv 0 \pmod{m_1 m_2}$, hay tương đương $x \equiv y \pmod{m_1 m_2}$.
-Vậy $x$ và $y$ thực chất là cùng một nghiệm.
-
-## Lời giải cho trường hợp tổng quát { #solution-for-general-case }
-
-### Lời giải quy nạp { #inductive-solution }
-
-Vì $m_1 m_2$ nguyên tố cùng nhau với $m_3$, ta có thể lặp lại lời giải cho hai modulo theo quy nạp với số lượng modulo tùy ý.
-Đầu tiên ta tính $b_2 := a \pmod{m_1 m_2}$ từ hai đồng dư đầu,
-sau đó tính $b_3 := a \pmod{m_1 m_2 m_3}$ từ hai đồng dư $a \equiv b_2 \pmod{m_1 m_2}$ và $a \equiv a_3 \pmod {m_3}$, cứ tiếp tục như vậy.
-
-### Xây dựng trực tiếp { #direct-construction }
-
-Ta cũng có thể xây dựng trực tiếp theo cách tương tự nội suy Lagrange.
-
-Đặt $M_i := \prod_{j \neq i} m_j$ là tích mọi modulo trừ $m_i$, và $N_i$ là nghịch đảo modulo $N_i := M_i^{-1} \bmod{m_i}$.
-Khi đó một nghiệm của hệ đồng dư là:
-
-$$a \equiv \sum_{i=1}^k a_i M_i N_i \pmod{m_1 m_2 \cdots m_k}$$
-
-Ta có thể kiểm chứng đây đúng là nghiệm bằng cách tính $a \bmod{m_i}$ với mọi $i$.
-Vì $M_j$ là bội của $m_i$ với mọi $i \neq j$, ta có
+Ta có thể kiểm tra bằng cách lấy biểu thức này modulo từng modulo. Chẳng hạn, theo modulo $m_1$:
 
 $$\begin{array}{rcll}
-a & \equiv & \sum_{j=1}^k a_j M_j N_j & \pmod{m_i} \\
-  & \equiv & a_i M_i N_i              & \pmod{m_i} \\
-  & \equiv & a_i M_i M_i^{-1}         & \pmod{m_i} \\
-  & \equiv & a_i                      & \pmod{m_i}
+a &\equiv& a_1n_2m_2+a_2n_1m_1 &\pmod{m_1}\\
+  &\equiv& a_1(1-n_1m_1)+a_2n_1m_1 &\pmod{m_1}\\
+  &\equiv& a_1 &\pmod{m_1}.
 \end{array}$$
 
-### Cài đặt { #implementation }
+Nghiệm là duy nhất theo modulo $m_1m_2$. Thật vậy, nếu $x,y$ đều là nghiệm thì $x-y$ chia hết cho cả $m_1$ và $m_2$. Vì hai modulo nguyên tố cùng nhau, $x-y$ phải chia hết cho tích $m_1m_2$, tức $x\equiv y\pmod{m_1m_2}$.
 
-```{.cpp file=chinese_remainder_theorem}
+## Trường hợp tổng quát (General case) {: #solution-for-general-case}
+
+### Xây dựng quy nạp (Inductive solution) {: #inductive-solution}
+
+Có thể áp dụng lời giải cho hai modulo nhiều lần. Trước tiên, kết hợp hai phương trình đầu để tìm nghiệm $b_2$ theo modulo $m_1m_2$. Sau đó kết hợp phương trình này với phương trình thứ ba để tìm nghiệm $b_3$ theo modulo $m_1m_2m_3$, và tiếp tục cho đến khi xử lý hết hệ.
+
+### Xây dựng trực tiếp (Direct construction) {: #direct-construction}
+
+Đặt:
+
+$$M_i=\prod_{j\ne i}m_j,$$
+
+và chọn $N_i$ là nghịch đảo modulo của $M_i$ theo modulo $m_i$, tức $N_i=M_i^{-1}\bmod m_i$. Khi đó nghiệm được cho bởi:
+
+$$a\equiv\sum_{i=1}^{k}a_iM_iN_i\pmod{m_1m_2\cdots m_k}.$$
+
+Khi lấy modulo $m_i$, mọi số hạng ứng với $j\ne i$ đều bằng 0, còn số hạng thứ $i$ trở thành $a_iM_iM_i^{-1}\equiv a_i$. Do đó biểu thức trên thỏa mãn tất cả các phương trình.
+
+### Cài đặt (Implementation) {: #implementation}
+
+```cpp title="chinese_remainder_theorem"
 struct Congruence {
     long long a, m;
 };
@@ -140,91 +116,44 @@ long long chinese_remainder_theorem(vector<Congruence> const& congruences) {
 }
 ```
 
-## Lời giải khi các modulo không nguyên tố cùng nhau { #solution-for-not-coprime-moduli }
+Cài đặt giả định các modulo đôi một nguyên tố cùng nhau và tích của chúng nằm trong phạm vi kiểu số nguyên được sử dụng. Hàm `mod_inv` cần được cài đặt bằng thuật toán nghịch đảo modulo phù hợp.
 
-Như đã nêu, thuật toán trên chỉ hoạt động với các modulo nguyên tố cùng nhau $m_1, m_2, \dots m_k$.
+## Các modulo không nguyên tố cùng nhau (Not coprime moduli) {: #solution-for-not-coprime-moduli}
 
-Trong trường hợp không nguyên tố cùng nhau, hệ đồng dư có đúng một nghiệm theo modulo $\text{lcm}(m_1, m_2, \dots, m_k)$, hoặc vô nghiệm hoàn toàn.
+Nếu các modulo không đôi một nguyên tố cùng nhau, hệ có thể không có nghiệm. Khi có nghiệm, nghiệm là duy nhất theo modulo $\operatorname{lcm}(m_1,\ldots,m_k)$.
 
-Ví dụ trong hệ dưới đây, đồng dư thứ nhất suy ra nghiệm là số lẻ, còn đồng dư thứ hai suy ra nghiệm là số chẵn.
-Một số không thể vừa lẻ vừa chẵn, nên hệ rõ ràng vô nghiệm.
-
-$$\left\{\begin{align}
-    a & \equiv 1 \pmod{4} \\
-    a & \equiv 2 \pmod{6}
-\end{align}\right.$$
-
-Khá đơn giản để xác định một hệ có nghiệm hay không.
-Và nếu có nghiệm, ta có thể dùng thuật toán gốc để giải một hệ đồng dư đã chỉnh sửa đôi chút.
-
-Một đồng dư đơn lẻ $a \equiv a_i \pmod{m_i}$ tương đương với hệ đồng dư $a \equiv a_i \pmod{p_j^{n_j}}$, trong đó $p_1^{n_1} p_2^{n_2}\cdots p_k^{n_k}$ là phân tích thừa số nguyên tố của $m_i$.
-
-Nhờ tính chất này, ta có thể biến đổi hệ đồng dư thành một hệ chỉ có các lũy thừa nguyên tố làm modulo.
-Chẳng hạn, hệ đồng dư trên tương đương với:
-
-$$\left\{\begin{array}{ll}
-    a \equiv 1          & \pmod{4} \\
-    a \equiv 2 \equiv 0 & \pmod{2} \\
-    a \equiv 2          & \pmod{3}
-\end{array}\right.$$
-
-Do ban đầu một số modulo có ước chung, ta sẽ nhận được vài đồng dư theo cùng một số nguyên tố, nhưng có thể với các lũy thừa khác nhau.
-
-Có thể nhận thấy rằng đồng dư có modulo là lũy thừa nguyên tố lớn nhất sẽ là đồng dư mạnh nhất trong tất cả các đồng dư cùng cơ số nguyên tố đó.
-Hoặc nó sẽ mâu thuẫn với một đồng dư nào đó khác, hoặc nó sẽ kéo theo luôn mọi đồng dư còn lại.
-
-Trong ví dụ của ta, đồng dư đầu tiên $a \equiv 1 \pmod{4}$ suy ra $a \equiv 1 \pmod{2}$, do đó mâu thuẫn với đồng dư thứ hai $a \equiv 0 \pmod{2}$.
-Vì vậy hệ đồng dư này vô nghiệm.
-
-Nếu không có mâu thuẫn nào, thì hệ phương trình có nghiệm.
-Ta có thể bỏ qua tất cả các đồng dư trừ những đồng dư có modulo là lũy thừa nguyên tố cao nhất.
-Các modulo này lúc này đã nguyên tố cùng nhau từng đôi, nên ta có thể giải hệ bằng thuật toán đã bàn ở các mục trước.
-
-Ví dụ, hệ dưới đây có nghiệm theo modulo $\text{lcm}(10, 12) = 60$.
+Ví dụ:
 
 $$\left\{\begin{align}
-    a & \equiv 3 \pmod{10} \\
-    a & \equiv 5 \pmod{12}
+    a &\equiv 1 \pmod{4} \\
+    a &\equiv 2 \pmod{6}
 \end{align}\right.$$
 
-Hệ đồng dư này tương đương với hệ đồng dư:
+Phương trình đầu yêu cầu $a$ lẻ, trong khi phương trình thứ hai yêu cầu $a$ chẵn, nên hệ vô nghiệm.
+
+Có thể phân tích mỗi modulo thành các lũy thừa nguyên tố. Với các phương trình có cùng cơ số nguyên tố, phương trình chứa lũy thừa cao nhất là điều kiện mạnh nhất. Nếu các điều kiện còn lại mâu thuẫn với nó thì hệ vô nghiệm; nếu không, có thể bỏ các điều kiện yếu hơn. Những modulo lũy thừa nguyên tố còn lại sẽ đôi một nguyên tố cùng nhau và có thể giải bằng CRT cơ bản.
+
+Ví dụ, hệ:
 
 $$\left\{\begin{align}
-    a & \equiv 3 \equiv 1 \pmod{2} \\
-    a & \equiv 3 \equiv 3 \pmod{5} \\
-    a & \equiv 5 \equiv 1 \pmod{4} \\
-    a & \equiv 5 \equiv 2 \pmod{3}
+    a &\equiv 3 \pmod{10} \\
+    a &\equiv 5 \pmod{12}
 \end{align}\right.$$
 
-Cặp đồng dư duy nhất có cùng cơ số nguyên tố là $a \equiv 1 \pmod{4}$ và $a \equiv 1 \pmod{2}$.
-Đồng dư thứ nhất đã suy ra đồng dư thứ hai, nên ta có thể bỏ qua đồng dư thứ hai và giải hệ sau với các modulo nguyên tố cùng nhau:
+có nghiệm theo modulo $\operatorname{lcm}(10,12)=60$. Phân tích thành các điều kiện theo lũy thừa nguyên tố cho ta $a\equiv3\pmod5$, $a\equiv1\pmod4$ và $a\equiv2\pmod3$. Nghiệm là $a\equiv53\pmod{60}$; quả thật $53\bmod10=3$ và $53\bmod12=5$.
 
-$$\left\{\begin{align}
-    a & \equiv 3 \equiv 3 \pmod{5} \\
-    a & \equiv 5 \equiv 1 \pmod{4} \\
-    a & \equiv 5 \equiv 2 \pmod{3}
-\end{align}\right.$$
+## Liên hệ với biểu diễn cơ số hỗn hợp (Garner's algorithm) {: #garners-algorithm}
 
-Hệ này có nghiệm $53 \pmod{60}$, và thật vậy $53 \bmod{10} = 3$ và $53 \bmod{12} = 5$.
+CRT còn cho phép biểu diễn một số lớn bằng một dãy số dư theo các modulo nguyên tố cùng nhau. Thay vì thực hiện trực tiếp phép toán trên số có hàng nghìn chữ số, ta thực hiện phép toán riêng theo từng modulo rồi khôi phục kết quả khi cần.
 
-## Thuật toán Garner { #garners-algorithm }
+Một cách biểu diễn tương đương là hệ cơ số hỗn hợp (*mixed radix*):
 
-Một hệ quả khác của CRT là ta có thể biểu diễn các số lớn bằng một mảng các số nguyên nhỏ.
+$$a=x_1+x_2m_1+x_3m_1m_2+\ldots+x_km_1\cdots m_{k-1},\qquad x_i\in[0,m_i).$$
 
-Thay vì thực hiện nhiều phép tính với những con số rất lớn, vốn có thể tốn kém (hãy nghĩ đến việc chia hai số có 1000 chữ số), bạn có thể chọn một vài modulo nguyên tố cùng nhau, biểu diễn số lớn thành một hệ đồng dư, và thực hiện mọi phép toán trên hệ phương trình đó.
-Bất kỳ số $a$ nào nhỏ hơn $m_1 m_2 \cdots m_k$ đều có thể biểu diễn thành mảng $a_1, \ldots, a_k$, trong đó $a \equiv a_i \pmod{m_i}$.
+[Thuật toán Garner](garners-algorithm.md) tính các hệ số $x_i$ để khôi phục số ban đầu từ biểu diễn này.
 
-Bằng cách dùng thuật toán trên, bạn có thể khôi phục lại số lớn bất cứ khi nào cần.
+## Bài tập luyện tập (Practice problems) {: #practice-problems}
 
-Ngoài ra, bạn có thể biểu diễn số trong **hệ cơ số hỗn hợp** (mixed radix):
-
-$$a = x_1 + x_2 m_1 + x_3 m_1 m_2 + \ldots + x_k m_1 \cdots m_{k-1} \text{ với }x_i \in [0, m_i)$$
-
-Thuật toán Garner, được bàn trong bài viết riêng [Thuật toán Garner](garners-algorithm.md), giúp tính các hệ số $x_i$.
-Và với các hệ số đó, bạn có thể khôi phục lại toàn bộ số ban đầu.
-
-## Bài tập luyện tập: { #practice-problems }
-
-* [Google Code Jam - Golf Gophers](https://github.com/google/coding-competitions-archive/blob/main/codejam/2019/round_1a/golf_gophers/statement.pdf)
-* [Hackerrank - Number of sequences](https://www.hackerrank.com/contests/w22/challenges/number-of-sequences)
-* [Codeforces - Remainders Game](http://codeforces.com/problemset/problem/687/B)
+- [Google Code Jam - Golf Gophers](https://github.com/google/coding-competitions-archive/blob/main/codejam/2019/round_1a/golf_gophers/statement.pdf)
+- [HackerRank - Number of sequences](https://www.hackerrank.com/contests/w22/challenges/number-of-sequences)
+- [Codeforces - Remainders Game](https://codeforces.com/problemset/problem/687/B)

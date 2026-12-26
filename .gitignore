@@ -14,6 +14,3 @@ firebase-debug.log
 authors.json
 # Zensical build cache
 .cache/
-
-# Generated browser editor dependencies and examples
-/src/editor/runtime/

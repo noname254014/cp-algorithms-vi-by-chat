@@ -1,0 +1,184 @@
+---
+tags:
+  - Translated
+e_maxx_link: intersecting_segments
+---
+
+> **B?n d?ch:** [B?i g?c](https://github.com/cp-algorithms/cp-algorithms/blob/main/src/geometry/intersecting_segments.md); gi?y ph?p [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+# Tìm kiếm một cặp đoạn thẳng cắt nhau
+
+Cho các đoạn thẳng $n$ trên mặt phẳng. Cần phải kiểm tra xem ít nhất hai trong số chúng có giao nhau hay không.
+Nếu câu trả lời là có thì hãy in cặp đoạn thẳng giao nhau này; chỉ cần chọn bất kỳ câu trả lời nào trong số một số câu trả lời là đủ.
+
+Thuật toán giải pháp cơ bản là lặp lại tất cả các cặp phân đoạn trong $O(n^2)$ và kiểm tra từng cặp xem chúng có giao nhau hay không. Bài viết này mô tả một thuật toán có thời gian chạy $O(n \log n)$, dựa trên **thuật toán dòng quét**.
+
+## Thuật toán
+
+Hãy vẽ một đường thẳng đứng $x = -\infty$ trong đầu và bắt đầu di chuyển đường này sang bên phải.
+Trong quá trình di chuyển, đường này sẽ gặp các đoạn và tại mỗi thời điểm một đoạn cắt với đường của chúng ta thì nó sẽ cắt nhau tại đúng một điểm (chúng ta sẽ giả định rằng không có đoạn thẳng đứng nào).
+
+<div style="text-align: center;">
+  <img src="sweep_line_1.png" alt="Quét đường và giao điểm đoạn đường">
+</div>
+
+Như vậy, đối với mỗi đoạn, tại một thời điểm nào đó, điểm của nó sẽ xuất hiện trên đường quét, sau đó với sự chuyển động của đường thẳng, điểm này sẽ di chuyển và cuối cùng, đến một thời điểm nào đó, đoạn đó sẽ biến mất khỏi đường thẳng.
+
+Chúng tôi quan tâm đến **thứ tự tương đối của các phân đoạn** dọc theo chiều dọc.
+Cụ thể, chúng tôi sẽ lưu trữ danh sách các phân đoạn đi qua đường quét tại một thời điểm nhất định, trong đó các phân đoạn sẽ được sắp xếp theo tọa độ $y$-của chúng trên đường quét.
+
+<div style="text-align: center;">
+  <img src="sweep_line_2.png" alt="thứ tự tương đối của các đoạn trên đường quét">
+</div>
+
+Thứ tự này rất thú vị vì các phân đoạn giao nhau sẽ có cùng tọa độ $y$- ít nhất tại một thời điểm:
+
+<div style="text-align: center;">
+  <img src="sweep_line_3.png" alt="điểm giao nhau có cùng tọa độ y">
+</div>
+
+Chúng tôi xây dựng các tuyên bố chính:
+
+- Để tìm một cặp giao nhau, chỉ cần xét **chỉ các đoạn liền kề** tại mỗi vị trí cố định của đường quét là đủ.
+  - Xét đường quét không phải ở tất cả các vị trí thực có thể có $(-\infty \ldots +\infty)$ là đủ, mà **chỉ ở những vị trí khi các đoạn mới xuất hiện hoặc các đoạn cũ biến mất**. Nói cách khác, chỉ cần giới hạn bản thân ở các vị trí bằng hoành độ của các điểm cuối của đoạn thẳng là đủ.
+  - Khi một đoạn đường mới xuất hiện, chỉ cần **chèn** nó vào vị trí mong muốn trong danh sách thu được cho đường quét trước đó là đủ. Chúng ta chỉ nên kiểm tra giao điểm của **đoạn đã thêm với các đoạn lân cận ngay lập tức trong danh sách bên trên và bên dưới**.
+  - Nếu phân đoạn biến mất, chỉ cần **xóa** nó khỏi danh sách hiện tại là đủ. Sau đó, cần **kiểm tra sự giao nhau của các lân cận trên và dưới trong danh sách**.
+  - Những thay đổi khác về trình tự các phân đoạn trong danh sách, ngoại trừ những thay đổi được mô tả, không tồn tại. Không cần kiểm tra giao lộ khác.
+
+Để hiểu được sự thật của những tuyên bố này, những nhận xét sau đây là đủ:
+
+- Hai đoạn rời nhau không bao giờ thay đổi **thứ tự tương đối**.<br>
+    Trên thực tế, nếu một đoạn đầu tiên cao hơn đoạn kia, sau đó trở nên thấp hơn, thì giữa hai thời điểm này có sự giao nhau của hai đoạn này.
+  - Hai đoạn không giao nhau cũng không được có cùng tọa độ $y$-.
+  - Từ đó, tại thời điểm phân đoạn xuất hiện, chúng ta có thể tìm thấy vị trí của phân đoạn này trong hàng đợi và chúng ta sẽ không phải sắp xếp lại phân đoạn này trong hàng đợi nữa: **thứ tự của nó so với các phân đoạn khác trong hàng đợi sẽ không thay đổi**.
+  - Hai đoạn giao nhau tại thời điểm giao nhau sẽ là lân cận của nhau trong hàng đợi.
+  - Do đó, để tìm các cặp đoạn thẳng giao nhau, chỉ cần kiểm tra giao điểm của tất cả và chỉ những cặp đoạn thẳng mà đôi khi trong quá trình chuyển động của đường quét ít nhất một lần là lân cận của nhau trong quá trình di chuyển. <br>
+    Có thể dễ dàng nhận thấy rằng chỉ cần kiểm tra phân khúc đã thêm với các phân khúc lân cận trên và dưới của nó, cũng như khi xóa phân khúc đó — các phân khúc lân cận trên và dưới của nó (sau khi loại bỏ sẽ trở thành lân cận của nhau) là đủ.<br>
+  - Cần lưu ý rằng tại một vị trí cố định của đường quét, chúng ta phải **trước tiên thêm tất cả các đoạn** bắt đầu tại tọa độ x này và chỉ **sau đó xóa tất cả các đoạn** kết thúc tại đây.<br>
+    Vì vậy, chúng ta không bỏ sót giao điểm của các đoạn trên một đỉnh: tức là những trường hợp khi hai đoạn có một đỉnh chung.
+  - Lưu ý rằng **đoạn dọc** không thực sự ảnh hưởng đến tính chính xác của thuật toán.<br>
+    Những phân đoạn này được phân biệt bởi thực tế là chúng xuất hiện và biến mất cùng một lúc. Tuy nhiên, do nhận xét trước đó, chúng tôi biết rằng tất cả các phân đoạn sẽ được thêm vào hàng đợi trước và chỉ sau đó chúng mới bị xóa. Do đó, nếu đoạn dọc giao với một số đoạn khác được mở tại thời điểm đó (bao gồm cả đoạn dọc), nó sẽ bị phát hiện.<br>
+    **Đặt các phân đoạn dọc ở vị trí nào trong hàng đợi?** Xét cho cùng, một phân đoạn dọc không có một tọa độ $y$- cụ thể, nó mở rộng cho toàn bộ phân đoạn dọc theo tọa độ $y$-. Tuy nhiên, dễ hiểu là bất kỳ tọa độ nào từ đoạn này đều có thể được lấy làm tọa độ $y$-.
+
+Do đó, toàn bộ thuật toán sẽ thực hiện không quá các thử nghiệm $2n$ trên giao điểm của một cặp phân đoạn và sẽ thực hiện các hoạt động $O(n)$ với một hàng các hoạt động ($O(1)$ tại thời điểm xuất hiện và biến mất của từng phân đoạn).
+
+Do đó **hành vi tiệm cận cuối cùng của thuật toán** là $O(n \log n)$.
+
+## Triển khai
+
+Chúng tôi trình bày việc thực hiện đầy đủ thuật toán được mô tả:
+
+```cpp
+const double EPS = 1E-9;
+
+struct pt {
+    double x, y;
+};
+
+struct seg {
+    pt p, q;
+    int id;
+
+    double get_y(double x) const {
+        if (abs(p.x - q.x) < EPS)
+            return p.y;
+        return p.y + (q.y - p.y) * (x - p.x) / (q.x - p.x);
+    }
+};
+
+bool intersect1d(double l1, double r1, double l2, double r2) {
+    if (l1 > r1)
+        swap(l1, r1);
+    if (l2 > r2)
+        swap(l2, r2);
+    return max(l1, l2) <= min(r1, r2) + EPS;
+}
+
+int vec(const pt& a, const pt& b, const pt& c) {
+    double s = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    return abs(s) < EPS ? 0 : s > 0 ? +1 : -1;
+}
+
+bool intersect(const seg& a, const seg& b)
+{
+    return intersect1d(a.p.x, a.q.x, b.p.x, b.q.x) &&
+           intersect1d(a.p.y, a.q.y, b.p.y, b.q.y) &&
+           vec(a.p, a.q, b.p) * vec(a.p, a.q, b.q) <= 0 &&
+           vec(b.p, b.q, a.p) * vec(b.p, b.q, a.q) <= 0;
+}
+
+bool operator<(const seg& a, const seg& b)
+{
+    double x = max(min(a.p.x, a.q.x), min(b.p.x, b.q.x));
+    return a.get_y(x) < b.get_y(x) - EPS;
+}
+
+struct event {
+    double x;
+    int tp, id;
+
+    event() {}
+    event(double x, int tp, int id) : x(x), tp(tp), id(id) {}
+
+    bool operator<(const event& e) const {
+        if (abs(x - e.x) > EPS)
+            return x < e.x;
+        return tp > e.tp;
+    }
+};
+
+set<seg> s;
+vector<set<seg>::iterator> where;
+
+set<seg>::iterator prev(set<seg>::iterator it) {
+    return it == s.begin() ? s.end() : --it;
+}
+
+set<seg>::iterator next(set<seg>::iterator it) {
+    return ++it;
+}
+
+pair<int, int> solve(const vector<seg>& a) {
+    int n = (int)a.size();
+    vector<event> e;
+    for (int i = 0; i < n; ++i) {
+        e.push_back(event(min(a[i].p.x, a[i].q.x), +1, i));
+        e.push_back(event(max(a[i].p.x, a[i].q.x), -1, i));
+    }
+    sort(e.begin(), e.end());
+
+    s.clear();
+    where.resize(a.size());
+    for (size_t i = 0; i < e.size(); ++i) {
+        int id = e[i].id;
+        if (e[i].tp == +1) {
+            set<seg>::iterator nxt = s.lower_bound(a[id]), prv = prev(nxt);
+            if (nxt != s.end() && intersect(*nxt, a[id]))
+                return make_pair(nxt->id, id);
+            if (prv != s.end() && intersect(*prv, a[id]))
+                return make_pair(prv->id, id);
+            where[id] = s.insert(nxt, a[id]);
+        } else {
+            set<seg>::iterator nxt = next(where[id]), prv = prev(where[id]);
+            if (nxt != s.end() && prv != s.end() && intersect(*nxt, *prv))
+                return make_pair(prv->id, nxt->id);
+            s.erase(where[id]);
+        }
+    }
+
+    return make_pair(-1, -1);
+}
+```
+
+Hàm chính ở đây là `solve()`, trả về các đoạn giao nhau nếu tồn tại hoặc $(-1, -1)$, nếu không có giao lộ.
+
+Việc kiểm tra giao điểm của hai đoạn thẳng được thực hiện bằng hàm `intersect ()`, sử dụng **thuật toán dựa trên diện tích định hướng của tam giác**.
+
+Hàng đợi của các phân đoạn là biến toàn cục `s`, a `set<event>`. Các trình vòng lặp xác định vị trí của từng phân đoạn trong hàng đợi (để loại bỏ các phân đoạn khỏi hàng đợi một cách thuận tiện) được lưu trữ trong mảng toàn cục `where`.
+
+Hai hàm phụ trợ `prev()` và `next()` cũng được giới thiệu, trả về các phần tử lặp cho phần tử trước và phần tử tiếp theo (hoặc `end()`, nếu không tồn tại).
+
+Hằng số `EPS` biểu thị lỗi so sánh hai số thực (nó chủ yếu được sử dụng khi kiểm tra giao điểm của hai phân đoạn).
+
+## Vấn đề
+ * [TIMUS 1469 No Smoking!](https://acm.timus.ru/problem.aspx?space=1&num=1469)

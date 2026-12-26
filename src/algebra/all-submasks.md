@@ -4,13 +4,13 @@ tags:
 e_maxx_link: all_submasks
 ---
 
-# Liệt kê submask { #submask-enumeration }
+# Liệt kê submask {#submask-enumeration}
 
-## Liệt kê tất cả submask của một mask cho trước { #enumerating-all-submasks-of-a-given-mask }
+## Liệt kê tất cả submask của một mask {#enumerating-all-submasks-of-a-given-mask}
 
-Cho một bitmask $m$, bạn muốn duyệt hiệu quả qua tất cả các submask của nó, tức các mask $s$ trong đó chỉ các bit đã có trong mask $m$ được bật.
+Cho trước một bitmask $m$, ta cần duyệt hiệu quả mọi **submask** của nó, tức các mask $s$ chỉ bật những bit cũng đang được bật trong mask $m$.
 
-Xét cài đặt của thuật toán này, dựa trên các mẹo với phép toán bit:
+Ta có thể cài đặt thuật toán bằng một số thủ thuật thao tác bit:
 
 ```cpp
 int s = m;
@@ -20,14 +20,14 @@ while (s > 0) {
 }
 ```
 
-hoặc, dùng câu lệnh `for` gọn hơn:
+Hoặc viết gọn hơn bằng vòng lặp `for`:
 
 ```cpp
 for (int s=m; s; s=(s-1)&m)
  ... you can use s ...
 ```
 
-Trong cả hai biến thể của mã, submask bằng không sẽ không được xử lý. Ta có thể xử lý nó bên ngoài vòng lặp, hoặc dùng thiết kế kém thanh lịch hơn, ví dụ:
+Trong cả hai cách trên, submask có giá trị bằng 0 sẽ không được duyệt. Ta có thể xử lý riêng trường hợp này bên ngoài vòng lặp, hoặc dùng cách viết kém gọn hơn:
 
 ```cpp
 for (int s=m; ; s=(s-1)&m) {
@@ -36,17 +36,17 @@ for (int s=m; ; s=(s-1)&m) {
 }
 ```
 
-Hãy xét tại sao đoạn mã trên duyệt tất cả submask của $m$, không lặp lại, và theo thứ tự giảm dần.
+Hãy xem vì sao đoạn mã trên duyệt được mọi submask của $m$, không lặp lại và theo thứ tự giảm dần.
 
-Giả sử ta có bitmask hiện tại $s$, và muốn chuyển sang bitmask tiếp theo. Bằng cách trừ mask $s$ đi một đơn vị, ta sẽ loại bỏ bit được bật ngoài cùng bên phải và tất cả các bit bên phải nó sẽ trở thành 1. Sau đó ta loại bỏ tất cả các bit 1 "thừa" không có trong mask $m$ và do đó không thể là một phần của submask. Ta thực hiện việc loại bỏ này bằng phép toán bitwise `(s-1) & m`. Kết quả là, ta "cắt" mask $s-1$ để xác định giá trị cao nhất mà nó có thể nhận, tức submask tiếp theo sau $s$ theo thứ tự giảm dần.
+Giả sử mask hiện tại là $s$ và ta muốn chuyển sang mask tiếp theo. Khi trừ $1$ khỏi $s$, bit 1 ngoài cùng bên phải sẽ bị xóa, còn tất cả các bit nằm bên phải nó sẽ trở thành 1. Tiếp theo, ta loại bỏ những bit 1 "thừa" không xuất hiện trong mask $m$, vì chúng không thể thuộc về một submask của $m$. Phép loại bỏ này chính là phép AND theo bit `(s-1) & m`. Kết quả thu được là mask lớn nhất không vượt quá $s-1$ mà vẫn là submask của $m$ — tức submask đứng ngay sau $s$ trong thứ tự giảm dần.
 
-Như vậy, thuật toán này sinh tất cả submask của mask này theo thứ tự giảm dần, chỉ thực hiện hai phép toán mỗi lần lặp.
+Như vậy, thuật toán sinh tất cả submask của mask theo thứ tự giảm dần và chỉ thực hiện hai phép toán ở mỗi vòng lặp.
 
-Một trường hợp đặc biệt là khi $s = 0$. Sau khi thực hiện $s-1$ ta được mask trong đó tất cả các bit được bật (biểu diễn bit của -1), và sau `(s-1) & m` ta sẽ có $s$ bằng $m$. Do đó, với mask $s = 0$ hãy cẩn thận — nếu vòng lặp không kết thúc ở không, thuật toán có thể rơi vào vòng lặp vô hạn.
+Cần chú ý trường hợp đặc biệt $s=0$. Sau khi tính $s-1$, ta thu được một mask có toàn bộ bit bằng 1 (biểu diễn bit của $-1$). Khi đó `(s-1) & m` sẽ cho kết quả bằng $m$. Vì vậy, khi $s=0$, phải bảo đảm vòng lặp kết thúc; nếu không, thuật toán có thể lặp vô hạn.
 
-## Duyệt qua tất cả mask cùng với các submask của chúng. Độ phức tạp $O(3^n)$ { #iterating-through-all-masks-with-their-submasks-complexity-o3n }
+## Duyệt mọi mask cùng các submask của nó — độ phức tạp $O(3^n)$ {#iterating-through-all-masks-with-their-submasks-complexity-3n}
 
-Trong nhiều bài toán, đặc biệt những bài dùng quy hoạch động bitmask, bạn muốn duyệt qua tất cả bitmask và với mỗi mask, duyệt qua tất cả submask của nó:
+Trong nhiều bài toán, đặc biệt là các bài sử dụng quy hoạch động trên bitmask (bitmask DP), ta cần duyệt tất cả bitmask và với mỗi mask lại duyệt toàn bộ submask của nó:
 
 ```cpp
 for (int m=0; m<(1<<n); ++m)
@@ -54,23 +54,23 @@ for (int m=0; m<(1<<n); ++m)
  ... s and m ...
 ```
 
-Hãy chứng minh rằng vòng lặp trong sẽ thực hiện tổng cộng $O(3^n)$ lần lặp.
+Ta sẽ chứng minh rằng tổng số lần thực hiện vòng lặp bên trong là $O(3^n)$.
 
-**Chứng minh thứ nhất**: Xét bit thứ $i$. Có đúng ba lựa chọn cho nó:
+**Cách chứng minh thứ nhất:** Xét bit thứ $i$. Có đúng ba khả năng:
 
-1. nó không được đưa vào mask $m$ (và do đó không được đưa vào submask $s$),
-2. nó được đưa vào $m$, nhưng không được đưa vào $s$, hoặc
-3. nó được đưa vào cả $m$ và $s$.
+1. Bit đó không được bật trong mask $m$ (do đó cũng không được bật trong submask $s$).
+2. Bit đó được bật trong $m$ nhưng không được bật trong $s$.
+3. Bit đó được bật trong cả $m$ và $s$.
 
-Vì có tổng cộng $n$ bit, sẽ có $3^n$ tổ hợp khác nhau.
+Vì có tổng cộng $n$ bit nên số tổ hợp có thể có là $3^n$.
 
-**Chứng minh thứ hai**: Chú ý rằng nếu mask $m$ có $k$ bit được bật, thì nó sẽ có $2^k$ submask. Vì ta có tổng cộng $\binom{n}{k}$ mask với $k$ bit được bật (xem [hệ số nhị thức](../combinatorics/binomial-coefficients.md)), thì tổng số tổ hợp cho tất cả mask sẽ là:
+**Cách chứng minh thứ hai:** Nếu mask $m$ có $k$ bit được bật thì nó có $2^k$ submask. Có tất cả $inom{n}{k}$ mask chứa đúng $k$ bit được bật (xem bài [Hệ số nhị thức](../combinatorics/binomial-coefficients.md)). Vì vậy, tổng số cặp mask–submask trên mọi mask là:
 
 $$\sum_{k=0}^n \binom{n}{k} \cdot 2^k$$
 
-Để tính số này, chú ý rằng tổng trên bằng khai triển của $(1+2)^n$ dùng định lý nhị thức. Do đó, ta có $3^n$ tổ hợp, như ta muốn chứng minh.
+Theo khai triển nhị thức Newton, tổng trên chính là khai triển của $(1+2)^n$. Do đó, tổng số cặp bằng $3^n$, đúng như cần chứng minh.
 
-## Bài tập thực hành { #practice-problems }
+## Bài tập luyện tập {#practice-problems}
 
 * [Atcoder - Close Group](https://atcoder.jp/contests/abc187/tasks/abc187_f)
 * [Codeforces - Nuclear Fusion](http://codeforces.com/problemset/problem/71/E)

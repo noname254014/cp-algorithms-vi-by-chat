@@ -4,56 +4,56 @@ tags:
 e_maxx_link: fibonacci_numbers
 ---
 
-# Số Fibonacci { #fibonacci-numbers }
+# Fibonacci Numbers
 
-Dãy Fibonacci được định nghĩa như sau:
+The Fibonacci sequence is defined as follows:
 
 $$F_0 = 0, F_1 = 1, F_n = F_{n-1} + F_{n-2}$$
 
-Các phần tử đầu tiên của dãy ([OEIS A000045](http://oeis.org/A000045)) là:
+The first elements of the sequence ([OEIS A000045](http://oeis.org/A000045)) are:
 
 $$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, ...$$
 
-## Tính chất { #properties }
+## Properties
 
-Các số Fibonacci có rất nhiều tính chất thú vị. Dưới đây là một vài tính chất:
+Fibonacci numbers possess a lot of interesting properties. Here are a few of them:
 
-* Đẳng thức Cassini:
+* Cassini's identity:
   
 $$F_{n-1} F_{n+1} - F_n^2 = (-1)^n$$
 
->Có thể chứng minh điều này bằng quy nạp. Knuth có một chứng minh chỉ gói trong một dòng: lấy định thức của dạng ma trận 2x2 ở bên dưới.
+>This can be proved by induction. A one-line proof by Knuth comes from taking the determinant of the 2x2 matrix form below.
 
-* Quy tắc "cộng":
+* The "addition" rule:
   
 $$F_{n+k} = F_k F_{n+1} + F_{k-1} F_n$$
 
-* Áp dụng đẳng thức trên cho trường hợp $k = n$, ta được:
+* Applying the previous identity to the case $k = n$, we get:
   
 $$F_{2n} = F_n (F_{n+1} + F_{n-1})$$
 
-* Từ đó, ta chứng minh được bằng quy nạp rằng với mọi số nguyên dương $k$,  $F_{nk}$ là bội của $F_n$.
+* From this we can prove by induction that for any positive integer $k$,  $F_{nk}$ is multiple of $F_n$.
 
-* Với $n \ge 3$, chiều ngược lại cũng đúng: nếu $F_m$ là bội của $F_n$ thì $m$ là bội của $n$.
+* For $n \ge 3$, the inverse is also true: if $F_m$ is multiple of $F_n$, then $m$ is multiple of $n$.
 
-* Đẳng thức GCD:
+* GCD identity:
   
 $$GCD(F_m, F_n) = F_{GCD(m, n)}$$
 
-* Các số Fibonacci là đầu vào xấu nhất cho thuật toán Euclid (xem định lý Lamé trong bài [thuật toán Euclid](euclid-algorithm.md))
+* Fibonacci numbers are the worst possible inputs for Euclidean algorithm (see Lame's theorem in [Euclidean algorithm](euclid-algorithm.md))
 
-## Mã hóa Fibonacci { #fibonacci-coding }
+## Fibonacci Coding
 
-Ta có thể dùng dãy này để mã hóa các số nguyên dương thành từ mã nhị phân. Theo định lý Zeckendorf, mọi số tự nhiên $n$ đều biểu diễn được một cách duy nhất dưới dạng tổng các số Fibonacci:
+We can use the sequence to encode positive integers into binary code words. According to Zeckendorf's theorem, any natural number $n$ can be uniquely represented as a sum of Fibonacci numbers:
 
 $$N = F_{k_1} + F_{k_2} + \ldots + F_{k_r}$$
 
-sao cho $k_1 \ge k_2 + 2,\ k_2 \ge k_3 + 2,\  \ldots,\  k_r \ge 2$ (tức là: biểu diễn không được dùng hai số Fibonacci liên tiếp).
+such that $k_1 \ge k_2 + 2,\ k_2 \ge k_3 + 2,\  \ldots,\  k_r \ge 2$ (i.e.: the representation cannot use two consecutive Fibonacci numbers).
 
-Suy ra mọi số đều mã hóa được một cách duy nhất bằng mã Fibonacci.
-Ta có thể mô tả biểu diễn này bằng các mã nhị phân $d_0 d_1 d_2 \dots d_s 1$, trong đó $d_i$ bằng $1$ nếu $F_{i+2}$ được dùng trong biểu diễn.
-Mã được nối thêm một bit $1$ ở cuối để đánh dấu kết thúc từ mã.
-Lưu ý rằng đây là chỗ duy nhất xuất hiện hai bit 1 liên tiếp.
+It follows that any number can be uniquely encoded in the Fibonacci coding.
+And we can describe this representation with binary codes $d_0 d_1 d_2 \dots d_s 1$, where $d_i$ is $1$ if $F_{i+2}$ is used in the representation.
+The code will be appended by a $1$ to indicate the end of the code word.
+Notice that this is the only occurrence where two consecutive 1-bits appear.
 
 $$\begin{eqnarray}
 1 &=& 1 &=& F_2 &=& (11)_F \\
@@ -64,42 +64,42 @@ $$\begin{eqnarray}
 19 &=& 13 + 5 + 1 &=& F_7 + F_5 + F_2 &=& (1001011)_F
 \end{eqnarray}$$
 
-Có thể mã hóa số nguyên $n$ bằng một thuật toán tham lam đơn giản:
+The encoding of an integer $n$ can be done with a simple greedy algorithm:
 
-1. Duyệt các số Fibonacci từ lớn đến nhỏ cho đến khi gặp một số nhỏ hơn hoặc bằng $n$.
+1. Iterate through the Fibonacci numbers from the largest to the smallest until you find one less than or equal to $n$.
 
-2. Giả sử số đó là $F_i$. Lấy $n$ trừ đi $F_i$ và đặt $1$ vào vị trí $i-2$ của từ mã (đánh chỉ số từ 0, từ bit trái nhất đến bit phải nhất).
+2. Suppose this number was $F_i$. Subtract $F_i$ from $n$ and put a $1$ in the $i-2$ position of the code word (indexing from 0 from the leftmost to the rightmost bit).
 
-3. Lặp lại cho đến khi không còn phần dư.
+3. Repeat until there is no remainder.
 
-4. Thêm một bit $1$ vào cuối từ mã để đánh dấu kết thúc.
+4. Add a final $1$ to the codeword to indicate its end.
 
-Để giải mã một từ mã, trước hết bỏ bit $1$ cuối cùng. Sau đó, nếu bit thứ $i$ được bật (đánh chỉ số từ 0, từ bit trái nhất đến bit phải nhất), cộng $F_{i+2}$ vào số cần tìm.
+To decode a code word, first remove the final $1$. Then, if the $i$-th bit is set (indexing from 0 from the leftmost to the rightmost bit), sum $F_{i+2}$ to the number.
 
 
-## Công thức tính số Fibonacci thứ $n$ { #formulas-for-the-ntextth-fibonacci-number }
+## Formulas for the $n^{\text{th}}$ Fibonacci number { data-toc-label="Formulas for the <script type='math/tex'>n</script>-th Fibonacci number" }
 
-### Công thức tường minh { #closed-form-expression }
+### Closed-form expression
 
-Có một công thức được gọi là "công thức Binet", mặc dù trước đó Moivre đã biết đến nó:
+There is a formula known as "Binet's formula", even though it was already known by Moivre:
 
 $$F_n = \frac{\left(\frac{1 + \sqrt{5}}{2}\right)^n - \left(\frac{1 - \sqrt{5}}{2}\right)^n}{\sqrt{5}}$$
 
-Công thức này dễ chứng minh bằng quy nạp, nhưng cũng có thể suy ra nó nhờ khái niệm hàm sinh hoặc bằng cách giải một phương trình hàm.
+This formula is easy to prove by induction, but it can be deduced with the help of the concept of generating functions or by solving a functional equation.
 
-Bạn có thể thấy ngay rằng giá trị tuyệt đối của số hạng thứ hai luôn nhỏ hơn $1$, và nó còn giảm rất nhanh (theo cấp số mũ). Do đó, chỉ riêng giá trị của số hạng đầu đã "gần bằng" $F_n$. Điều này có thể viết một cách chặt chẽ là: 
+You can immediately notice that the second term's absolute value is always less than $1$, and it also decreases very rapidly (exponentially). Hence the value of the first term alone is "almost" $F_n$. This can be written strictly as: 
 
 $$F_n = \left[\frac{\left(\frac{1 + \sqrt{5}}{2}\right)^n}{\sqrt{5}}\right]$$
 
-trong đó dấu ngoặc vuông chỉ phép làm tròn đến số nguyên gần nhất.
+where the square brackets denote rounding to the nearest integer.
 
-Vì hai công thức này đòi hỏi độ chính xác rất cao khi tính toán với số thực, chúng ít được dùng trong tính toán thực tế.
+As these two formulas would require very high accuracy when working with fractional numbers, they are of little use in practical calculations.
 
-### Tính Fibonacci trong thời gian tuyến tính { #fibonacci-in-linear-time }
+### Fibonacci in linear time
 
-Có thể dễ dàng tìm số Fibonacci thứ $n$ trong $O(n)$ bằng cách tính lần lượt từng số cho đến $n$. Tuy nhiên, cũng có những cách nhanh hơn, như ta sẽ thấy.
+The $n$-th Fibonacci number can be easily found in $O(n)$ by computing the numbers one by one up to $n$. However, there are also faster ways, as we will see.
 
-Ta có thể bắt đầu từ cách làm lặp dùng công thức $F_n = F_{n-1} + F_{n-2}$. Cách cài đặt chỉ cần giữ hai giá trị gần nhất, bắt đầu từ hai trường hợp cơ sở $F_0$ và $F_1$.
+We can start from an iterative approach using the formula $F_n = F_{n-1} + F_{n-2}$. The implementation only needs to keep the two most recent values, starting from the base cases $F_0$ and $F_1$.
 
 ```{.cpp file=fibonacci_linear}
 int fib(int n) {
@@ -114,11 +114,11 @@ int fib(int n) {
 }
 ```
 
-Bằng cách này, ta được một lời giải tuyến tính với thời gian $O(n)$ và bộ nhớ phụ $O(1)$.
+In this way, we obtain a linear solution with $O(n)$ time and $O(1)$ additional memory.
 
-### Dạng ma trận { #matrix-form }
+### Matrix form
 
-Để đi từ $(F_n, F_{n-1})$ đến $(F_{n+1}, F_n)$, ta có thể biểu diễn hệ thức truy hồi tuyến tính dưới dạng một phép nhân ma trận 2x2:
+To go from $(F_n, F_{n-1})$ to $(F_{n+1}, F_n)$, we can express the linear recurrence as a 2x2 matrix multiplication:
 
 $$
 \begin{pmatrix}
@@ -141,7 +141,7 @@ F_{n}
 \end{pmatrix}
 $$
 
-Nhờ đó, ta có thể coi việc lặp hệ thức truy hồi là phép nhân ma trận lặp đi lặp lại, vốn có những tính chất đẹp. Cụ thể,
+This lets us treat iterating the recurrence as repeated matrix multiplication, which has nice properties. In particular,
 
 $$
 \begin{pmatrix}
@@ -159,22 +159,22 @@ F_{n}
 \end{pmatrix}
 $$
 
-trong đó $F_1 = 1, F_0 = 0$. 
-Thực ra, vì 
+where $F_1 = 1, F_0 = 0$. 
+In fact, since 
 
 $$
 \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}
 = \begin{pmatrix} F_2 & F_1 \\ F_1 & F_0 \end{pmatrix}
 $$
 
-ta có thể dùng trực tiếp ma trận:
+we can use the matrix directly:
 
 $$
 \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}^n
 = \begin{pmatrix} F_{n+1} & F_n \\ F_n & F_{n-1} \end{pmatrix}
 $$
 
-Như vậy, để tìm $F_n$ trong thời gian $O(\log  n)$, ta phải nâng ma trận lên lũy thừa n. (Xem [Lũy thừa nhị phân](binary-exp.md))
+Thus, in order to find $F_n$ in $O(\log  n)$ time, we must raise the matrix to n. (See [Binary exponentiation](binary-exp.md))
 
 ```{.cpp file=fibonacci_matrix}
 struct matrix {
@@ -216,9 +216,9 @@ long long fib(int n) {
 }
 ```
 
-### Phương pháp nhân đôi nhanh { #fast-doubling-method }
+### Fast Doubling Method
 
-Khai triển biểu thức ma trận ở trên với $n = 2\cdot k$
+By expanding the above matrix expression for $n = 2\cdot k$
 
 $$
 \begin{pmatrix}
@@ -238,14 +238,14 @@ F_{k} & F_{k-1}
 ^2
 $$
 
-ta tìm được các đẳng thức đơn giản hơn sau:
+we can find these simpler equations:
 
 $$ \begin{align}
 F_{2k+1} &= F_{k+1}^2 + F_{k}^2 \\
 F_{2k} &= F_k(F_{k+1}+F_{k-1}) = F_k (2F_{k+1} - F_{k})\\
 \end{align}.$$
 
-Như vậy, dùng hai đẳng thức trên, có thể dễ dàng tính các số Fibonacci bằng đoạn mã sau:
+Thus using above two equations Fibonacci numbers can be calculated easily by the following code:
 
 ```{.cpp file=fibonacci_doubling}
 pair<int, int> fib (int n) {
@@ -261,21 +261,21 @@ pair<int, int> fib (int n) {
         return {c, d};
 }
 ```
-Đoạn mã trên trả về $F_n$ và $F_{n+1}$ dưới dạng một cặp.
+The above code returns $F_n$ and $F_{n+1}$ as a pair.
 
-## Tính tuần hoàn theo modulo p { #periodicity-modulo-p }
+## Periodicity modulo p
 
-Xét dãy Fibonacci theo modulo $p$. Ta sẽ chứng minh dãy này tuần hoàn.
+Consider the Fibonacci sequence modulo $p$. We will prove the sequence is periodic.
 
-Ta chứng minh bằng phản chứng. Xét $p^2 + 1$ cặp số Fibonacci đầu tiên lấy theo modulo $p$:
+Let us prove this by contradiction. Consider the first $p^2 + 1$ pairs of Fibonacci numbers taken modulo $p$:
 
 $$(F_0,\ F_1),\ (F_1,\ F_2),\ \ldots,\ (F_{p^2},\ F_{p^2 + 1})$$
 
-Chỉ có thể có $p$ số dư khác nhau theo modulo $p$, và nhiều nhất $p^2$ cặp số dư khác nhau, nên trong các cặp trên có ít nhất hai cặp giống hệt nhau. Điều này đủ để chứng minh dãy tuần hoàn, vì một số Fibonacci chỉ được xác định bởi hai số đứng ngay trước nó. Do đó, nếu hai cặp số liên tiếp lặp lại thì các số đứng sau cặp đó cũng sẽ lặp lại theo đúng cách ấy.
+There can only be $p$ different remainders modulo $p$, and at most $p^2$ different pairs of remainders, so there are at least two identical pairs among them. This is sufficient to prove the sequence is periodic, as a Fibonacci number is only determined by its two predecessors. Hence if two pairs of consecutive numbers repeat, that would also mean the numbers after the pair will repeat in the same fashion.
 
-Bây giờ ta chọn hai cặp số dư giống nhau có chỉ số nhỏ nhất trong dãy. Gọi hai cặp đó là $(F_a,\ F_{a + 1})$ và $(F_b,\ F_{b + 1})$. Ta sẽ chứng minh $a = 0$. Nếu điều này sai, sẽ có hai cặp đứng trước là $(F_{a-1},\ F_a)$ và $(F_{b-1},\ F_b)$, và theo tính chất của số Fibonacci, hai cặp này cũng bằng nhau. Tuy nhiên, điều đó mâu thuẫn với việc ta đã chọn các cặp có chỉ số nhỏ nhất. Từ đó hoàn tất chứng minh rằng không có phần tiền chu kỳ (tức là dãy tuần hoàn ngay từ $F_0$).
+We now choose two pairs of identical remainders with the smallest indices in the sequence. Let the pairs be $(F_a,\ F_{a + 1})$ and $(F_b,\ F_{b + 1})$. We will prove that $a = 0$. If this was false, there would be two previous pairs $(F_{a-1},\ F_a)$ and $(F_{b-1},\ F_b)$, which, by the property of Fibonacci numbers, would also be equal. However, this contradicts the fact that we had chosen pairs with the smallest indices, completing our proof that there is no pre-period (i.e the numbers are periodic starting from $F_0$).
 
-## Bài tập luyện tập { #practice-problems }
+## Practice Problems
 
 * [SPOJ - Euclid Algorithm Revisited](http://www.spoj.com/problems/MAIN74/)
 * [SPOJ - Fibonacci Sum](http://www.spoj.com/problems/FIBOSUM/)

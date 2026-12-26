@@ -5,6 +5,21 @@
   <link rel="apple-touch-icon" sizes="180x180" href="{{ 'apple-touch-icon.png' | url }}">
 {% endblock %}
 
+{% block announce %}
+<div class="cp-language-bar md-typeset" role="navigation" aria-label="Language">
+  <div class="cp-language-bar__inner md-grid">
+    <span>{% if config.extra.site_language == "vi" %}Ngôn ngữ:{% else %}Language:{% endif %}</span>
+    <a data-cp-language="en" href="/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+    <a data-cp-language="vi" href="/vi/" lang="vi" hreflang="vi" aria-label="Chuyển sang tiếng Việt">VI</a>
+  </div>
+</div>
+{% if config.extra.site_language == "vi" %}
+<div class="cp-translation-notice md-typeset md-grid">
+  Một số trang hiện vẫn dùng nội dung tiếng Anh gốc trong khi chờ dịch.
+</div>
+{% endif %}
+{% endblock %}
+
 {% block footer %}
 {% import "partials/language.html" as lang with context %}
 <footer class="md-footer">

@@ -128,11 +128,41 @@ You can preview changes locally before pushing them to GitHub. To do this:
 
     ```console
     scripts/install-zensical.sh # requires pip
-    python3 scripts/editor/build.py # only if you need the browser editor
     zensical serve
     ```
 
    This will run the site locally so you can preview your changes.
+
+### Vietnamese site
+
+The Vietnamese site mirrors `src/` into `src_vi/` and overlays translated articles
+from `translations/vi/articles/`, which follows the source directory structure.
+Edit translations in that dedicated directory; `src_vi/` is generated output.
+Use a virtual environment to keep Zensical's dependencies isolated, then generate
+the mirror and build both locales:
+
+```console
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS/Linux:
+source .venv/bin/activate
+python -m pip install zensical==0.1.0
+python scripts/build_vi.py
+zensical build --strict
+zensical build --config-file mkdocs-vi.yml --strict
+```
+
+The English site is written to `public/` and the Vietnamese site to `public/vi/`.
+To preview the language switch across both builds, serve the shared output directory:
+
+```console
+python -m http.server 8000 --directory public
+```
+
+Open `http://127.0.0.1:8000/`. Re-run `python scripts/build_vi.py` after changing a translation or syncing the
+English source. The older `translations/vi/translated_vi.md` is retained as a
+historical aggregate; new translations belong in `translations/vi/articles/`.
 
 ### Page dates and contributors
 

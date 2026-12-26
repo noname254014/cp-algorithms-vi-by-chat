@@ -9,16 +9,8 @@
   --md-typeset-a-color: #c973d9;
 }
 
-/* Invert images in dark mode, but keep them visible. */
 [data-md-color-scheme="slate"] img {
-  filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: lighten;
-}
-
-/* Override the above filter for the header logo. */
-.md-logo img {
-  filter: none;
-  mix-blend-mode: normal;
+  background-color: lightgray;
 }
 
 /* Move primary sidebar to the right */
@@ -62,18 +54,6 @@ body[dir=rtl] .metadata.page-metadata .contributors-text{
 
 .arithmatex{
   overflow-y: hidden !important;
-}
-
-/* MathJax keeps a hidden copy of each formula for screen readers. Give it a
-   1px box so it cannot stick out and make the page wider than the screen. */
-mjx-container > mjx-assistive-mml {
-  width: 1px !important;
-}
-
-/* Let an article scroll sideways when something in it is wider than the
-   screen, such as a long inline formula, so the page itself never is. */
-.md-content {
-  overflow-x: auto;
 }
 
 /* Donation banner */
@@ -134,6 +114,40 @@ mjx-container > mjx-assistive-mml {
 }
 .md-typeset a.md-tag {
   text-decoration: none;
+}
+
+/* Language links shared by the English and Vietnamese sites. */
+.cp-language-bar {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+  font-size: 0.75rem;
+}
+.cp-language-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.35rem 0.8rem;
+}
+.cp-language-bar a {
+  min-width: 2rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.2rem;
+  text-align: center;
+}
+.cp-language-bar a[aria-current="page"] {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+}
+.cp-translation-notice {
+  padding: 0.55rem 0.8rem;
+  background: #fff9c4;
+  color: #2b2b2b;
+  font-size: 0.8rem;
+}
+[data-md-color-scheme="slate"] .cp-translation-notice {
+  background: #3b3200;
+  color: #fff7b3;
 }
 
 /* Modern variant: a translucent search field that fits the purple header. */

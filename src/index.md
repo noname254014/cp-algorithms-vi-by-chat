@@ -1,5 +1,5 @@
 ---
-title: Trang chính
+title: Main Page
 search:
   exclude: true
 ---

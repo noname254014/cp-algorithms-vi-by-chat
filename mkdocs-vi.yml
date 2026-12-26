@@ -1,0 +1,82 @@
+site_name: CP-Algorithms tiếng Việt
+site_url: https://cp-algorithms.com/vi/
+site_description: Bản dịch tiếng Việt của CP-Algorithms, tài liệu về thuật toán và cấu trúc dữ liệu cho lập trình thi đấu.
+docs_dir: src_vi
+site_dir: public/vi
+use_directory_urls: false
+theme:
+  name: material
+  custom_dir: src/overrides
+  language: vi
+  palette:
+    - scheme: cpalgo
+      primary: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Bật giao diện tối
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Bật giao diện sáng
+  logo: favicon.ico
+  favicon: favicon.ico
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - toc.integrate
+    - search.suggest
+    - content.code.copy
+repo_url: https://github.com/cp-algorithms/cp-algorithms
+repo_name: cp-algorithms/cp-algorithms
+edit_uri: edit/main/src_vi/
+copyright: Text is available under the <a href="https://github.com/cp-algorithms/cp-algorithms/blob/main/LICENSE">Creative Commons Attribution Share Alike 4.0 International</a> License<br/>Copyright &copy; 2014 - 2025 by <a href="https://github.com/cp-algorithms/cp-algorithms/graphs/contributors">cp-algorithms contributors</a>
+extra_javascript:
+  - javascript/config.js
+  - javascript/sidebar-toggle.js
+  - javascript/donation-banner.js
+  - javascript/language-switch.js
+  - https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+      tex_inline_wrap: ['$', '$']
+      tex_block_wrap: ['$$', '$$']
+  - pymdownx.highlight
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - meta
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - tags
+  - literate-nav:
+      nav_file: navigation.md
+  - macros
+  - rss:
+      length: 1000
+
+extra:
+  site_language: vi
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/cp-algorithms/cp-algorithms
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/HZ5AecN3KX
+    - icon: fontawesome/solid/circle-dollar-to-slot
+      link: https://github.com/sponsors/cp-algorithms
+  analytics:
+    provider: google
+    property: G-7FLS2HCYHH

@@ -15,7 +15,6 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 REGISTRY = Path("preview/index.json")
 ASSETS = Path("preview/assets")
 SEARCH_INDEX = "search.json"
-EDITOR = "preview.html"
 GLOBAL_INPUTS = {
     "mkdocs.yml", "scripts/install-zensical.sh", "scripts/page_meta.py",
     ".github/workflows/build.yml",
@@ -112,16 +111,12 @@ def remove(site, number):
         shutil.rmtree(legacy)
 
 
-def editor_file(name):
-    return name.startswith(("scripts/editor/", "src/editor/")) or name == "src/overrides/editor.html"
-
-
 def shared_changes(changed):
     return sorted(
         name for name in changed if
         name in GLOBAL_INPUTS
         or name.startswith("plugins/")
-        or (name.startswith("src/") and not name.endswith(".md") and not editor_file(name))
+        or (name.startswith("src/") and not name.endswith(".md"))
     )
 
 
@@ -130,8 +125,6 @@ def changed_articles(changed, files):
     for name in changed:
         if name == "README.md":
             articles.add("index.html")
-        elif editor_file(name):
-            articles.add(EDITOR)
         elif name == "CONTRIBUTING.md":
             articles.add("contrib.html")
         elif name.startswith("src/") and name.endswith(".md") and name != "src/navigation.md":
@@ -142,8 +135,7 @@ def changed_articles(changed, files):
 
 def selected_articles(changed, files):
     if shared_changes(changed):
-        return sorted(name for name in files if name.endswith(".html") and name != "404.html"
-                      and not name.startswith(("overrides/", "editor/")))
+        return sorted(name for name in files if name.endswith(".html") and name != "404.html" and not name.startswith("overrides/"))
     articles = changed_articles(changed, files)
     # Selected articles already contain the updated sidebar. Navigation-only
     # changes need just one representative page to review it.
@@ -223,18 +215,12 @@ def preview_search_index(raw, pages):
     return json.dumps(data, ensure_ascii=False).encode()
 
 
-def asset_files(files, pages):
+def asset_files(files):
     # Search indexes are published per version. Feeds and sitemaps are not assets:
     # their timestamps would otherwise invalidate a bundle on every build.
-    def include(name):
-        # The sandbox document lives alongside the editor's runtime.
-        if name.startswith("editor/"):
-            return EDITOR in pages
-        return not name.endswith(".html")
-
     return {
         name: path for name, path in files.items()
-        if include(name)
+        if not name.endswith(".html")
         and name != SEARCH_INDEX
         and not name.startswith(("sitemap.", "feed_rss_", "feed_json_"))
     }
@@ -369,7 +355,7 @@ def publish(build, site, number, changed, revision="", site_url="", production_u
     review, summary = review_index(
         number, pages, changed_articles(changed, files), shared_changes(changed), main_pages, main_prefix, revision, site_url, prefix,
     )
-    assets = asset_files(files, pages) if pages else {}
+    assets = asset_files(files) if pages else {}
     bundle = asset_digest(assets) if assets else None
     search_index = (build / SEARCH_INDEX).read_bytes() if is_main else None
     # A PR whose search index differs from Main's gets its own copy, so

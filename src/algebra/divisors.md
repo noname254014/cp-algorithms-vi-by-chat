@@ -3,44 +3,31 @@ tags:
   - Original
 ---
 
-# Số lượng ước / tổng các ước { #number-of-divisors-sum-of-divisors }
+# Số lượng ước và tổng các ước (Number of divisors / sum of divisors) {: #number-of-divisors-sum-of-divisors}
 
-Trong bài viết này, ta bàn cách tính số lượng ước $d(n)$ và tổng các ước $\sigma(n)$ của một số $n$ cho trước.
+Bài viết trình bày cách tính số lượng ước $d(n)$ và tổng các ước $\sigma(n)$ của một số nguyên dương $n$.
 
-## Số lượng ước { #number-of-divisors }
+## Số lượng ước (Number of divisors) {: #number-of-divisors}
 
-Các thừa số nguyên tố của một ước $d$, tính cả bội số (số lần xuất hiện), bắt buộc phải tạo thành một tập đa phần tử con (submultiset) của tập các thừa số nguyên tố của $n$; ví dụ $6 = 2 \cdot 3$ là ước của $60 = 2^2 \cdot 3 \cdot 5$.
-Vì vậy, ta chỉ cần đếm số tập đa phần tử con khác nhau của phân tích thừa số nguyên tố của $n$.
+Phân tích thừa số nguyên tố của một ước $d$ phải là một đa tập con của phân tích thừa số nguyên tố của $n$. Chẳng hạn, $6=2\cdot3$ là ước của $60=2^2\cdot3\cdot5$. Vì vậy, bài toán trở thành đếm tất cả các đa tập con khác nhau của phân tích thừa số nguyên tố của $n$.
 
-Một tập hợp có $x$ phần tử phân biệt có $2^x$ tập con.
-Tuy nhiên trong trường hợp của chúng ta, một số thừa số nguyên tố có thể xuất hiện nhiều lần trong phân tích của $n$, nên ta đang chọn từ một tập đa phần tử (multiset) chứ không phải một tập hợp thông thường.
+Một tập hợp có $x$ phần tử phân biệt có $2^x$ tập con. Tuy nhiên, trong phân tích thừa số nguyên tố, cùng một thừa số có thể xuất hiện nhiều lần, nên ta phải xét đa tập thay vì tập hợp thông thường.
 
-Nếu một thừa số nguyên tố $p$ xuất hiện $e$ lần trong phân tích thừa số nguyên tố của $n$, ta có thể lấy thừa số $p$ tối đa $e$ lần trong tập đa phần tử con.
-Điều đó nghĩa là ta có $e+1$ lựa chọn.
+Giả sử thừa số nguyên tố $p$ xuất hiện $e$ lần trong phân tích của $n$. Khi tạo một ước, ta có thể chọn $p$ từ 0 đến $e$ lần, tức có $e+1$ lựa chọn.
 
-Do đó nếu phân tích thừa số nguyên tố của $n$ là $p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}$, trong đó các $p_i$ là các số nguyên tố phân biệt, thì số lượng ước là:
+Do đó, nếu:
 
-$$d(n) = (e_1 + 1) \cdot (e_2 + 1) \cdots (e_k + 1)$$
+$$n=p_1^{e_1}\cdot p_2^{e_2}\cdots p_k^{e_k},$$
 
-Một cách hình dung khác như sau:
+trong đó các $p_i$ là những số nguyên tố phân biệt, thì số lượng ước của $n$ là:
 
-* Nếu chỉ có một ước nguyên tố phân biệt $n = p_1^{e_1}$, thì hiển nhiên có $e_1 + 1$ ước ($1, p_1, p_1^2, \dots, p_1^{e_1}$).
+$$d(n)=(e_1+1)\cdot(e_2+1)\cdots(e_k+1)$$
 
-* Nếu có hai ước nguyên tố phân biệt $n = p_1^{e_1} \cdot p_2^{e_2}$, ta có thể sắp xếp tất cả các ước thành dạng bảng.
+Có thể hình dung công thức này qua các trường hợp đơn giản:
 
-$$\begin{array}{c|ccccc}
-& 1 & p_2 & p_2^2 & \dots & p_2^{e_2} \\\\\hline
-1 & 1 & p_2 & p_2^2 & \dots & p_2^{e_2} \\\\
-p_1 & p_1 & p_1 \cdot p_2 & p_1 \cdot p_2^2 & \dots & p_1 \cdot p_2^{e_2} \\\\
-p_1^2 & p_1^2 & p_1^2 \cdot p_2 & p_1^2 \cdot p_2^2 & \dots & p_1^2 \cdot p_2^{e_2} \\\\
-\vdots & \vdots & \vdots & \vdots & \ddots & \vdots \\\\
-p_1^{e_1} & p_1^{e_1} & p_1^{e_1} \cdot p_2 & p_1^{e_1} \cdot p_2^2 & \dots & p_1^{e_1} \cdot p_2^{e_2} \\\\
-\end{array}$$
-
-Nên số lượng ước hiển nhiên là $(e_1 + 1) \cdot (e_2 + 1)$.
-
-* Lập luận tương tự áp dụng khi có nhiều hơn hai thừa số nguyên tố phân biệt.
-
+- Nếu chỉ có một thừa số nguyên tố phân biệt, $n=p_1^{e_1}$, các ước là $1,p_1,p_1^2,\ldots,p_1^{e_1}$, nên có $e_1+1$ ước.
+- Nếu có hai thừa số nguyên tố phân biệt, $n=p_1^{e_1}p_2^{e_2}$, mọi ước có dạng $p_1^i p_2^j$ với $0\le i\le e_1$ và $0\le j\le e_2$. Có $(e_1+1)(e_2+1)$ cách chọn cặp $(i,j)$.
+- Lập luận tương tự áp dụng cho số lượng thừa số nguyên tố phân biệt bất kỳ.
 
 ```cpp
 long long numberOfDivisors(long long num) {
@@ -62,25 +49,23 @@ long long numberOfDivisors(long long num) {
 }
 ```
 
-## Tổng các ước { #sum-of-divisors }
+## Tổng các ước (Sum of divisors) {: #sum-of-divisors}
 
-Ta có thể dùng cùng lập luận của mục trước.
+Ta sử dụng cách phân tích tương tự.
 
-* Nếu chỉ có một ước nguyên tố phân biệt $n = p_1^{e_1}$, thì tổng là:
+- Nếu $n$ chỉ có một thừa số nguyên tố phân biệt, $n=p_1^{e_1}$, tổng các ước là:
 
-$$1 + p_1 + p_1^2 + \dots + p_1^{e_1} = \frac{p_1^{e_1 + 1} - 1}{p_1 - 1}$$
+$$1+p_1+p_1^2+\dots+p_1^{e_1}=\frac{p_1^{e_1+1}-1}{p_1-1}$$
 
-* Nếu có hai ước nguyên tố phân biệt $n = p_1^{e_1} \cdot p_2^{e_2}$, ta lập cùng bảng như trước.
-  Điểm khác duy nhất là giờ ta muốn tính tổng thay vì đếm số phần tử.
-  Dễ thấy tổng của mọi tổ hợp có thể viết dưới dạng:
+- Nếu $n=p_1^{e_1}p_2^{e_2}$, mỗi ước được tạo bằng cách chọn một lũy thừa của $p_1$ và một lũy thừa của $p_2$. Tổng của tất cả các ước do đó bằng:
 
-$$\left(1 + p_1 + p_1^2 + \dots + p_1^{e_1}\right) \cdot \left(1 + p_2 + p_2^2 + \dots + p_2^{e_2}\right)$$
+$$\left(1+p_1+p_1^2+\dots+p_1^{e_1}\right)\left(1+p_2+p_2^2+\dots+p_2^{e_2}\right)$$
 
-$$ = \frac{p_1^{e_1 + 1} - 1}{p_1 - 1} \cdot \frac{p_2^{e_2 + 1} - 1}{p_2 - 1}$$
+$$=\frac{p_1^{e_1+1}-1}{p_1-1}\cdot\frac{p_2^{e_2+1}-1}{p_2-1}$$
 
-* Tổng quát, với $n = p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}$, ta thu được công thức:
+- Tổng quát, nếu $n=p_1^{e_1}p_2^{e_2}\cdots p_k^{e_k}$, ta có:
 
-$$\sigma(n) = \frac{p_1^{e_1 + 1} - 1}{p_1 - 1} \cdot \frac{p_2^{e_2 + 1} - 1}{p_2 - 1} \cdots \frac{p_k^{e_k + 1} - 1}{p_k - 1}$$
+$$\sigma(n)=\frac{p_1^{e_1+1}-1}{p_1-1}\cdot\frac{p_2^{e_2+1}-1}{p_2-1}\cdots\frac{p_k^{e_k+1}-1}{p_k-1}$$
 
 ```cpp
 long long SumOfDivisors(long long num) {
@@ -109,21 +94,18 @@ long long SumOfDivisors(long long num) {
 }
 ```
 
-## Hàm nhân tính { #multiplicative-functions }
+## Hàm nhân tính (Multiplicative functions) {: #multiplicative-functions}
 
-Một hàm nhân tính (multiplicative function) là hàm $f(x)$ thỏa mãn
+Một hàm số học $f(x)$ được gọi là **hàm nhân tính** nếu:
 
-$$f(a \cdot b) = f(a) \cdot f(b)$$
+$$f(a\cdot b)=f(a)\cdot f(b)$$
 
-nếu $a$ và $b$ nguyên tố cùng nhau.
+với mọi cặp số nguyên tố cùng nhau $a$ và $b$.
 
-Cả $d(n)$ và $\sigma(n)$ đều là các hàm nhân tính.
+Cả $d(n)$ và $\sigma(n)$ đều là hàm nhân tính. Các hàm này có nhiều tính chất hữu ích trong lý thuyết số. Ví dụ, tích chập Dirichlet của hai hàm nhân tính cũng là một hàm nhân tính.
 
-Các hàm nhân tính có rất nhiều tính chất thú vị, có thể rất hữu ích trong các bài toán lý thuyết số.
-Chẳng hạn tích chập Dirichlet (Dirichlet convolution) của hai hàm nhân tính cũng là một hàm nhân tính.
+## Bài tập luyện tập {: #practice-problems}
 
-## Bài tập luyện tập { #practice-problems }
-
-  - [SPOJ - COMDIV](https://www.spoj.com/problems/COMDIV/)
-  - [SPOJ - DIVSUM](https://www.spoj.com/problems/DIVSUM/)
-  - [SPOJ - DIVSUM2](https://www.spoj.com/problems/DIVSUM2/)
+- [SPOJ - COMDIV](https://www.spoj.com/problems/COMDIV/)
+- [SPOJ - DIVSUM](https://www.spoj.com/problems/DIVSUM/)
+- [SPOJ - DIVSUM2](https://www.spoj.com/problems/DIVSUM2/)

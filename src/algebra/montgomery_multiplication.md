@@ -3,67 +3,67 @@ tags:
   - Original
 ---
 
-# Phép nhân Montgomery { #montgomery-multiplication }
+# Montgomery Multiplication
 
-Nhiều thuật toán trong lý thuyết số, như [kiểm tra tính nguyên tố](primality_tests.md) hay [phân tích thừa số nguyên tố](factorization.md), và trong mật mã học, như RSA, yêu cầu rất nhiều phép toán modulo một số lớn.
-Một phép nhân như $x y \bmod{n}$ khá chậm khi tính bằng các thuật toán thông thường, vì nó đòi hỏi một phép chia để biết $n$ phải được trừ bao nhiêu lần khỏi tích.
-Và phép chia là một phép toán rất tốn kém, đặc biệt với các số lớn.
+Many algorithms in number theory, like [prime testing](primality_tests.md) or [integer factorization](factorization.md), and in cryptography, like RSA, require lots of operations modulo a large number.
+A multiplications like $x y \bmod{n}$ is quite slow to compute with the typical algorithms, since it requires a division to know how many times $n$ has to be subtracted from the product.
+And division is a really expensive operation, especially with big numbers.
 
-**Phép nhân (modulo) Montgomery** là một phương pháp cho phép tính các phép nhân như vậy nhanh hơn.
-Thay vì chia tích và trừ $n$ nhiều lần, nó cộng các bội của $n$ để triệt tiêu các bit thấp rồi chỉ cần loại bỏ các bit thấp.
+The **Montgomery (modular) multiplication** is a method that allows computing such multiplications faster.
+Instead of dividing the product and subtracting $n$ multiple times, it adds multiples of $n$ to cancel out the lower bits and then just discards the lower bits.
 
-## Biểu diễn Montgomery { #montgomery-representation }
+## Montgomery representation
 
-Tuy nhiên phép nhân Montgomery không phải miễn phí.
-Thuật toán chỉ hoạt động trong **không gian Montgomery**.
-Và ta cần biến đổi các số của mình vào không gian đó trước khi bắt đầu nhân.
+However the Montgomery multiplication doesn't come for free.
+The algorithm works only in the **Montgomery space**.
+And we need to transform our numbers into that space, before we can start multiplying.
 
-Đối với không gian này ta cần một số nguyên dương $r \ge n$ nguyên tố cùng nhau với $n$, tức $\gcd(n, r) = 1$.
-Trong thực tế ta luôn chọn $r$ là $2^m$ với một số nguyên dương $m$, vì khi đó các phép nhân, chia và modulo $r$ có thể được cài đặt hiệu quả bằng phép dịch bit và các phép toán bit khác.
-$n$ sẽ là số lẻ trong hầu hết mọi ứng dụng, vì không khó để phân tích thừa số một số chẵn.
-Vì vậy mọi lũy thừa của $2$ đều nguyên tố cùng nhau với $n$.
+For the space we need a positive integer $r \ge n$ coprime to $n$, i.e. $\gcd(n, r) = 1$.
+In practice we always choose $r$ to be $2^m$ for a positive integer $m$, since multiplications, divisions and modulo $r$ operations can then be efficiently implemented using shifts and other bit operations.
+$n$ will be an odd number in pretty much all applications, since it is not hard to factorize an even number.
+So every power of $2$ will be coprime to $n$.
 
-Đại diện $\bar{x}$ của một số $x$ trong không gian Montgomery được định nghĩa là:
+The representative $\bar{x}$ of a number $x$ in the Montgomery space is defined as: 
 
 $$\bar{x} := x \cdot r \bmod n$$
 
-Lưu ý, phép biến đổi này thực ra chính là một phép nhân mà ta muốn tối ưu hóa.
-Vì vậy đây vẫn là một phép toán tốn kém.
-Tuy nhiên ta chỉ cần biến đổi một số một lần vào không gian.
-Ngay khi đã ở trong không gian Montgomery, ta có thể thực hiện bao nhiêu phép toán tùy ý một cách hiệu quả.
-Và ở cuối ta biến đổi kết quả cuối cùng trở lại.
-Vì vậy miễn là ta đang thực hiện rất nhiều phép toán modulo $n$, điều này sẽ không thành vấn đề.
+Notice, the transformation is actually such a multiplication that we want to optimize.
+So this is still an expensive operation.
+However you only need to transform a number once into the space.
+As soon as you are in the Montgomery space, you can perform as many operations as you want efficiently.
+And at the end you transform the final result back.
+So as long as you are doing lots of operations modulo $n$, this will be no problem.
 
-Bên trong không gian Montgomery ta vẫn có thể thực hiện hầu hết các phép toán như bình thường.
-Ta có thể cộng hai phần tử ($x \cdot r + y \cdot r \equiv (x + y) \cdot r \bmod n$), trừ, kiểm tra bằng nhau, và thậm chí tính ước chung lớn nhất của một số với $n$ (vì $\gcd(n, r) = 1$).
-Tất cả với các thuật toán thông thường.
+Inside the Montgomery space you can still perform most operations as usual.
+You can add two elements ($x \cdot r + y \cdot r \equiv (x + y) \cdot r \bmod n$), subtract, check for equality, and even compute the greatest common divisor of a number with $n$ (since $\gcd(n, r) = 1$).
+All with the usual algorithms.
 
-Tuy nhiên điều này không đúng với phép nhân.
+However this is not the case for multiplication.
 
-Ta kỳ vọng kết quả là:
+We expect the result to be:
 
 $$\bar{x} * \bar{y} = \overline{x \cdot y} = (x \cdot y) \cdot r \bmod n.$$
 
-Nhưng phép nhân thông thường sẽ cho ta:
+But the normal multiplication will give us:
 
 $$\bar{x} \cdot \bar{y} = (x \cdot y) \cdot r \cdot r \bmod n.$$
 
-Do đó phép nhân trong không gian Montgomery được định nghĩa là:
+Therefore the multiplication in the Montgomery space is defined as:
 
 $$\bar{x} * \bar{y} := \bar{x} \cdot \bar{y} \cdot r^{-1} \bmod n.$$
 
-## Phép rút gọn Montgomery { #montgomery-reduction }
+## Montgomery reduction
 
-Phép nhân hai số trong không gian Montgomery đòi hỏi một cách tính hiệu quả $x \cdot r^{-1} \bmod n$.
-Phép toán này được gọi là **phép rút gọn Montgomery**, và còn được biết đến với tên thuật toán **REDC**.
+The multiplication of two numbers in the Montgomery space requires an efficient computation of $x \cdot r^{-1} \bmod n$.
+This operation is called the **Montgomery reduction**, and is also known as the algorithm **REDC**.
 
-Vì $\gcd(n, r) = 1$, ta biết rằng tồn tại hai số $r^{-1}$ và $n^{\prime}$ với $0 < r^{-1}, n^{\prime} < n$ thỏa
+Because $\gcd(n, r) = 1$, we know that there are two numbers $r^{-1}$ and $n^{\prime}$ with $0 < r^{-1}, n^{\prime} < n$ with
 
 $$r \cdot r^{-1} + n \cdot n^{\prime} = 1.$$
 
-Cả $r^{-1}$ và $n^{\prime}$ đều có thể được tính bằng [thuật toán Euclid mở rộng](extended-euclid-algorithm.md).
+Both $r^{-1}$ and $n^{\prime}$ can be computed using the [Extended Euclidean algorithm](extended-euclid-algorithm.md).
 
-Sử dụng đẳng thức này ta có thể viết $x \cdot r^{-1}$ dưới dạng:
+Using this identity we can write $x \cdot r^{-1}$ as:
 
 $$\begin{aligned}
 x \cdot r^{-1} &= x \cdot r \cdot r^{-1} / r = x \cdot (-n \cdot n^{\prime} + 1) / r \\
@@ -71,10 +71,10 @@ x \cdot r^{-1} &= x \cdot r \cdot r^{-1} / r = x \cdot (-n \cdot n^{\prime} + 1)
 &\equiv ((-x \cdot n^{\prime} + l \cdot r) \cdot n + x) / r \bmod n
 \end{aligned}$$
 
-Các đồng dư thức đúng với mọi số nguyên $l$ tùy ý.
-Điều này có nghĩa là ta có thể cộng hoặc trừ một bội tùy ý của $r$ vào $x \cdot n^{\prime}$, hay nói cách khác, ta có thể tính $q := x \cdot n^{\prime}$ modulo $r$.
+The equivalences hold for any arbitrary integer $l$.
+This means, that we can add or subtract an arbitrary multiple of $r$ to $x \cdot n^{\prime}$, or in other words, we can compute $q := x \cdot n^{\prime}$ modulo $r$.
 
-Điều này cho ta thuật toán sau để tính $x \cdot r^{-1} \bmod n$:
+This gives us the following algorithm to compute $x \cdot r^{-1} \bmod n$:
 
 ```text
 function reduce(x):
@@ -85,22 +85,22 @@ function reduce(x):
     return a
 ```
 
-Vì $x < n \cdot n < r \cdot n$ (ngay cả khi $x$ là tích của một phép nhân) và $q \cdot n < r \cdot n$ ta biết rằng $-n < (x - q \cdot n) / r < n$.
-Do đó phép modulo cuối cùng được cài đặt bằng một lần kiểm tra và một phép cộng.
+Since $x < n \cdot n < r \cdot n$ (even if $x$ is the product of a multiplication) and $q \cdot n < r \cdot n$ we know that $-n < (x - q \cdot n) / r < n$.
+Therefore the final modulo operation is implemented using a single check and one addition.
 
-Như ta thấy, ta có thể thực hiện phép rút gọn Montgomery mà không cần bất kỳ phép modulo nặng nề nào.
-Nếu ta chọn $r$ là một lũy thừa của $2$, các phép modulo và chia trong thuật toán có thể được tính bằng phép che bit và dịch bit.
+As we see, we can perform the Montgomery reduction without any heavy modulo operations.
+If we choose $r$ as a power of $2$, the modulo operations and divisions in the algorithm can be computed using bitmasking and shifting.
 
-Một ứng dụng thứ hai của phép rút gọn Montgomery là để chuyển một số từ không gian Montgomery trở lại không gian thông thường.
+A second application of the Montgomery reduction is to transfer a number back from the Montgomery space into the normal space.
 
-## Mẹo nghịch đảo nhanh { #fast-inverse-trick }
+## Fast inverse trick
 
-Để tính nghịch đảo $n^{\prime} := n^{-1} \bmod r$ một cách hiệu quả, ta có thể dùng mẹo sau (được lấy cảm hứng từ phương pháp Newton):
+For computing the inverse $n^{\prime} := n^{-1} \bmod r$ efficiently, we can use the following trick (which is inspired from the Newton's method):
 
 $$a \cdot x \equiv 1 \bmod 2^k \Longrightarrow a \cdot x \cdot (2 - a \cdot x) \equiv 1 \bmod 2^{2k}$$
 
-Điều này có thể dễ dàng chứng minh.
-Nếu ta có $a \cdot x = 1 + m \cdot 2^k$, thì ta có:
+This can easily be proven.
+If we have $a \cdot x = 1 + m \cdot 2^k$, then we have:
 
 $$\begin{aligned}
 a \cdot x \cdot (2 - a \cdot x) &= 2 \cdot a \cdot x - (a \cdot x)^2 \\
@@ -110,18 +110,18 @@ a \cdot x \cdot (2 - a \cdot x) &= 2 \cdot a \cdot x - (a \cdot x)^2 \\
 &\equiv 1 \bmod 2^{2k}.
 \end{aligned}$$
 
-Điều này có nghĩa là ta có thể bắt đầu với $x = 1$ là nghịch đảo của $a$ modulo $2^1$, áp dụng mẹo vài lần và ở mỗi lần lặp ta nhân đôi số bit đúng của $x$.
+This means we can start with $x = 1$ as the inverse of $a$ modulo $2^1$, apply the trick a few times and in each iteration we double the number of correct bits of $x$.
 
-## Cài đặt { #implementation }
+## Implementation
 
-Với trình biên dịch GCC ta vẫn có thể tính $x \cdot y \bmod n$ một cách hiệu quả khi cả ba số đều là số nguyên 64 bit, vì trình biên dịch hỗ trợ số nguyên 128 bit với các kiểu `__int128` và `__uint128`.
+Using the GCC compiler we can compute $x \cdot y \bmod n$ still efficiently, when all three numbers are 64 bit integer, since the compiler supports 128 bit integer with the types `__int128` and `__uint128`.
 
 ```cpp
 long long result = (__int128)x * y % n;
 ```
 
-Tuy nhiên không có kiểu cho số nguyên 256 bit.
-Do đó ở đây ta sẽ trình bày một cài đặt cho phép nhân 128 bit.
+However there is no type for 256 bit integer.
+Therefore we will here show an implementation for a 128 bit multiplication.
 
 ```cpp
 using u64 = uint64_t;
@@ -179,21 +179,21 @@ struct Montgomery {
 };
 ```
 
-## Biến đổi nhanh { #fast-transformation }
+## Fast transformation
 
-Phương pháp hiện tại để biến đổi một số vào không gian Montgomery khá chậm.
-Có những cách nhanh hơn.
+The current method of transforming a number into Montgomery space is pretty slow.
+There are faster ways.
 
-Ta có thể nhận thấy quan hệ sau:
+You can notice the following relation:
 
 $$\bar{x} := x \cdot r \bmod n = x \cdot r^2 / r = x * r^2$$
 
-Biến đổi một số vào không gian chỉ là một phép nhân bên trong không gian của số đó với $r^2$.
-Do đó ta có thể tiền tính $r^2 \bmod n$ và chỉ cần thực hiện một phép nhân thay vì dịch số 128 lần.
+Transforming a number into the space is just a multiplication inside the space of the number with $r^2$.
+Therefore we can precompute $r^2 \bmod n$ and just perform a multiplication instead of shifting the number 128 times.
 
-Trong đoạn mã sau ta khởi tạo `r2` với `-n % n`, tương đương với $r - n \equiv r \bmod n$, dịch nó 4 lần để được $r \cdot 2^4 \bmod n$.
-Số này có thể được diễn giải là $2^4$ trong không gian Montgomery.
-Nếu ta bình phương nó $5$ lần, ta được $(2^4)^{2^5} = (2^4)^{32} = 2^{128} = r$ trong không gian Montgomery, chính xác là $r^2 \bmod n$.
+In the following code we initialize `r2` with `-n % n`, which is equivalent to $r - n \equiv r \bmod n$, shift it 4 times to get $r \cdot 2^4 \bmod n$.
+This number can be interpreted as $2^4$ in Montgomery space.
+If we square it $5$ times, we get $(2^4)^{2^5} = (2^4)^{32} = 2^{128} = r$ in Montgomery space, which is exactly $r^2 \bmod n$.
 
 ```
 struct Montgomery {

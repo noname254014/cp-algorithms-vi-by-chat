@@ -4,37 +4,37 @@ tags:
 e_maxx_link: big_integer
 ---
 
-# Số học độ chính xác tùy ý { #arbitrary-precision-arithmetic }
+# Số học độ chính xác tùy ý {#arbitrary-precision-arithmetic}
 
-Số học độ chính xác tùy ý, còn được biết đến với tên "bignum" hoặc đơn giản là "số học dài" là tập hợp các cấu trúc dữ liệu và thuật toán cho phép xử lý các số lớn hơn nhiều so với những gì có thể chứa trong các kiểu dữ liệu chuẩn. Dưới đây là một số loại số học độ chính xác tùy ý.
+Số học độ chính xác tùy ý (*arbitrary-precision arithmetic*), còn gọi là **bignum** hoặc **số học số lớn**, là tập hợp các cấu trúc dữ liệu và thuật toán cho phép xử lý những số có độ lớn vượt quá giới hạn của các kiểu dữ liệu thông thường. Bài viết này giới thiệu một số cách biểu diễn và xử lý số nguyên, số hữu tỉ có độ chính xác tùy ý.
 
-## Số học dài số nguyên cổ điển { #classical-integer-long-arithmetic }
+## Số học số nguyên lớn kiểu truyền thống {#classical-integer-long-arithmetic}
 
-Ý tưởng chính là số được lưu dưới dạng mảng các "chữ số" của nó trong một cơ số nào đó. Một số cơ số được dùng thường xuyên nhất là thập phân, lũy thừa của thập phân ($10^4$ hoặc $10^9$) và nhị phân.
+Ý tưởng chính là lưu số dưới dạng một mảng các "chữ số" theo một cơ số nhất định. Những cơ số thường dùng là 10, các lũy thừa của 10 (chẳng hạn $10^4$ hoặc $10^9$) và 2.
 
-Các phép toán trên số ở dạng này được thực hiện bằng các thuật toán "nhà trường" của phép cộng cột, trừ, nhân và chia. Cũng có thể dùng các thuật toán nhân nhanh: biến đổi Fourier nhanh và thuật toán Karatsuba.
+Các phép toán trên biểu diễn này được thực hiện bằng những thuật toán giống cách tính viết tay: cộng, trừ, nhân và chia theo từng cột. Ta cũng có thể sử dụng các thuật toán nhân nhanh như Fast Fourier Transform (FFT) và thuật toán Karatsuba.
 
-Ở đây ta mô tả số học dài chỉ cho số nguyên không âm. Để mở rộng các thuật toán xử lý số nguyên âm ta phải đưa vào và duy trì cờ "số âm" bổ sung hoặc dùng biểu diễn số nguyên bù hai.
+Trong phần này, ta chỉ xét số nguyên không âm. Để mở rộng cho số âm, cần bổ sung và duy trì một cờ dấu, hoặc sử dụng biểu diễn số nguyên theo mã bù hai.
 
-### Cấu trúc dữ liệu { #data-structure }
+### Cấu trúc dữ liệu {#data-structure}
 
-Ta sẽ lưu số dưới dạng `vector<int>`, trong đó mỗi phần tử là một "chữ số" đơn của số.
+Ta lưu số dưới dạng `vector<int>`, trong đó mỗi phần tử là một "chữ số" của số lớn.
 
 ```cpp
 typedef vector<int> lnum;
 ```
 
-Để cải thiện hiệu năng ta sẽ dùng $10^9$ làm cơ số, để mỗi "chữ số" của số dài chứa 9 chữ số thập phân cùng lúc.
+Để tăng hiệu năng, ta chọn cơ số $10^9$. Như vậy, mỗi "chữ số" trong số lớn thực chất chứa 9 chữ số thập phân.
 
 ```cpp
 const int base = 1000*1000*1000;
 ```
 
-Các chữ số sẽ được lưu theo thứ tự từ ít quan trọng đến quan trọng nhất. Tất cả các phép toán sẽ được cài đặt sao cho sau mỗi phép toán kết quả không có số 0 đứng đầu, miễn là các toán hạng cũng không có số 0 đứng đầu. Tất cả các phép toán có thể dẫn đến số có số 0 đứng đầu nên được theo sau bởi đoạn mã loại bỏ chúng. Lưu ý rằng trong biểu diễn này có hai ký hiệu hợp lệ cho số không: vector rỗng, và vector với một chữ số không duy nhất.
+Các chữ số được lưu theo thứ tự từ ít quan trọng nhất đến quan trọng nhất. Ta thiết kế mọi phép toán sao cho kết quả không có số 0 ở đầu, với điều kiện các toán hạng ban đầu cũng không có số 0 ở đầu. Sau phép toán nào có thể tạo ra số 0 ở đầu, ta cần loại bỏ chúng. Lưu ý rằng trong cách biểu diễn này, số 0 có hai dạng hợp lệ: vector rỗng hoặc vector chỉ chứa một chữ số 0.
 
-### Xuất { #output }
+### Xuất số {#output}
 
-In số nguyên dài là phép toán dễ nhất. Trước hết ta in phần tử cuối của vector (hoặc 0 nếu vector rỗng), tiếp theo là các phần tử còn lại được đệm số 0 đứng đầu nếu cần để chúng đúng 9 chữ số.
+In số nguyên lớn là thao tác đơn giản nhất. Trước hết, ta in phần tử cuối cùng của vector (hoặc in 0 nếu vector rỗng). Sau đó, ta in các phần tử còn lại theo thứ tự ngược, thêm các chữ số 0 ở đầu mỗi khối nếu cần để mỗi khối có đúng 9 chữ số.
 
 ```cpp
 printf ("%d", a.empty() ? 0 : a.back());
@@ -42,11 +42,11 @@ for (int i=(int)a.size()-2; i>=0; --i)
 	printf ("%09d", a[i]);
 ```
 
-Lưu ý rằng ta ép `a.size()` sang số nguyên để tránh underflow số nguyên không dấu nếu vector chứa ít hơn 2 phần tử.
+Ta ép `a.size()` sang kiểu số nguyên để tránh hiện tượng tràn ngược của số nguyên không dấu khi vector có ít hơn hai phần tử.
 
-### Nhập { #input }
+### Nhập số {#input}
 
-Để đọc một số nguyên dài, đọc ký hiệu của nó vào `string` rồi chuyển thành các "chữ số":
+Để đọc một số nguyên lớn, trước tiên đọc biểu diễn của nó vào `string`, sau đó tách chuỗi thành các "chữ số" theo từng nhóm:
 
 ```cpp
 for (int i=(int)s.length(); i>0; i-=9)
@@ -56,7 +56,7 @@ for (int i=(int)s.length(); i>0; i-=9)
 		a.push_back (atoi (s.substr (i-9, 9).c_str()));
 ```
 
-Nếu ta dùng mảng `char` thay vì `string`, mã sẽ còn ngắn hơn:
+Nếu dùng mảng `char` thay cho `string`, đoạn mã có thể ngắn hơn:
 
 ```cpp
 for (int i=(int)strlen(s); i>0; i-=9) {
@@ -65,16 +65,16 @@ for (int i=(int)strlen(s); i>0; i-=9) {
 }
 ```
 
-Nếu đầu vào có thể chứa số 0 đứng đầu, chúng có thể được loại bỏ như sau:
+Nếu dữ liệu đầu vào có thể chứa các chữ số 0 ở đầu, ta loại bỏ chúng như sau:
 
 ```cpp
 while (a.size() > 1 && a.back() == 0)
 	a.pop_back();
 ```
 
-### Cộng { #addition }
+### Phép cộng {#addition}
 
-Tăng số nguyên dài $a$ thêm $b$ và lưu kết quả vào $a$:
+Cộng số nguyên lớn $b$ vào $a$ và lưu kết quả ngay trong $a$:
 
 ```cpp
 int carry = 0;
@@ -87,9 +87,9 @@ for (size_t i=0; i<max(a.size(),b.size()) || carry; ++i) {
 }
 ```
 
-### Trừ { #subtraction }
+### Phép trừ {#subtraction}
 
-Giảm số nguyên dài $a$ đi $b$ ($a \ge b$) và lưu kết quả vào $a$:
+Trừ số nguyên lớn $b$ khỏi $a$ (điều kiện $a \ge b$) và lưu kết quả trong $a$:
 
 ```cpp
 int carry = 0;
@@ -102,11 +102,11 @@ while (a.size() > 1 && a.back() == 0)
 	a.pop_back();
 ```
 
-Lưu ý rằng sau khi thực hiện phép trừ ta loại bỏ số 0 đứng đầu để giữ đúng tiền đề rằng các số nguyên dài của ta không có số 0 đứng đầu.
+Sau phép trừ, ta loại bỏ các số 0 ở đầu để duy trì quy ước rằng biểu diễn số nguyên lớn không chứa số 0 thừa ở đầu.
 
-### Nhân với số nguyên ngắn { #multiplication-by-short-integer }
+### Nhân với số nguyên nhỏ {#multiplication-by-short-integer}
 
-Nhân số nguyên dài $a$ với số nguyên ngắn $b$ ($b < base$) và lưu kết quả vào $a$:
+Nhân số nguyên lớn $a$ với số nguyên nhỏ $b$ ($b < base$) và lưu kết quả trong $a$:
 
 ```cpp
 int carry = 0;
@@ -121,11 +121,11 @@ while (a.size() > 1 && a.back() == 0)
 	a.pop_back();
 ```
 
-Tối ưu bổ sung: Nếu thời gian chạy cực kỳ quan trọng, bạn có thể thử thay hai phép chia bằng một bằng cách chỉ tìm kết quả nguyên của phép chia (biến `carry`) rồi dùng nó để tìm modulo bằng phép nhân. Điều này thường làm mã nhanh hơn, dù không đáng kể.
+Một tối ưu bổ sung: nếu thời gian chạy đặc biệt quan trọng, ta có thể thử thay hai phép chia bằng một phép chia. Cụ thể, chỉ tính thương nguyên (biến `carry`), rồi dùng thương đó kết hợp với phép nhân để suy ra phần dư. Cách này thường làm chương trình nhanh hơn, dù mức cải thiện không quá lớn.
 
-### Nhân với số nguyên dài { #multiplication-by-long-integer }
+### Nhân hai số nguyên lớn {#multiplication-by-long-integer}
 
-Nhân các số nguyên dài $a$ và $b$ và lưu kết quả vào $c$:
+Nhân hai số nguyên lớn $a$ và $b$, lưu kết quả vào $c$:
 
 ```cpp
 lnum c (a.size()+b.size());
@@ -139,9 +139,9 @@ while (c.size() > 1 && c.back() == 0)
 	c.pop_back();
 ```
 
-### Chia cho số nguyên ngắn { #division-by-short-integer }
+### Chia cho số nguyên nhỏ {#division-by-short-integer}
 
-Chia số nguyên dài $a$ cho số nguyên ngắn $b$ ($b < base$), lưu kết quả nguyên vào $a$ và số dư vào `carry`:
+Chia số nguyên lớn $a$ cho số nguyên nhỏ $b$ ($b < base$), lưu thương nguyên trong $a$ và phần dư trong biến `carry`:
 
 ```cpp
 int carry = 0;
@@ -154,44 +154,43 @@ while (a.size() > 1 && a.back() == 0)
 	a.pop_back();
 ```
 
-## Số học dài số nguyên cho biểu diễn phân tích thừa số { #long-integer-arithmetic-for-factorization-representation }
+## Số học số nguyên lớn bằng biểu diễn phân tích thừa số {#long-integer-arithmetic-for-factorization-representation}
 
-Ý tưởng là lưu số nguyên dưới dạng phân tích thừa số của nó, tức các lũy thừa của các số nguyên tố chia hết nó.
+Ý tưởng là lưu một số dưới dạng phân tích thừa số của nó, tức là lưu số mũ của từng số nguyên tố chia hết số đó.
 
-Cách tiếp cận này rất dễ cài đặt, và cho phép thực hiện phép nhân và chia dễ dàng (nhanh tiệm cận hơn phương pháp cổ điển), nhưng không phải cộng hoặc trừ. Nó cũng rất hiệu quả bộ nhớ so với cách tiếp cận cổ điển.
+Cách biểu diễn này khá dễ cài đặt và cho phép thực hiện phép nhân, phép chia đơn giản (và có độ phức tạp tiệm cận tốt hơn phương pháp truyền thống). Tuy nhiên, nó không hỗ trợ trực tiếp phép cộng hoặc phép trừ. So với cách biểu diễn truyền thống, phương pháp này cũng tiết kiệm bộ nhớ đáng kể.
 
-Phương pháp này thường được dùng cho các tính toán modulo số không nguyên tố M; trong trường hợp này một số được lưu dưới dạng các lũy thừa của các ước của M chia hết số đó, cộng với số dư modulo M.
+Phương pháp thường được sử dụng khi tính toán theo modulo của một số hợp $M$. Khi đó, ta có thể lưu số dưới dạng lũy thừa của các ước của $M$ có liên quan đến số cần biểu diễn, kết hợp với phần dư modulo $M$.
 
-## Số học dài số nguyên trong các modulo nguyên tố (Thuật toán Garner) { #long-integer-arithmetic-in-prime-modulos-garner-algorithm }
+## Số học số nguyên lớn theo các modulo nguyên tố (thuật toán Garner) {#long-integer-arithmetic-in-prime-modulos-garner-algorithm}
 
-Ý tưởng là chọn một tập các số nguyên tố (thường chúng đủ nhỏ để vừa với kiểu dữ liệu số nguyên chuẩn) và lưu một số nguyên dưới dạng vector các số dư từ phép chia số nguyên cho mỗi số nguyên tố đó.
+Ý tưởng là chọn một tập hợp các số nguyên tố (thường đủ nhỏ để nằm trong kiểu số nguyên thông thường), rồi lưu một số nguyên dưới dạng vector các phần dư của nó khi chia cho từng số nguyên tố đó.
 
-Định lý thặng dư Trung Hoa khẳng định rằng biểu diễn này đủ để khôi phục duy nhất bất kỳ số nào từ 0 đến tích của các số nguyên tố này trừ một. [Thuật toán Garner](garners-algorithm.md) cho phép khôi phục số từ biểu diễn như vậy về số nguyên thông thường.
+Định lý số dư Trung Hoa cho biết biểu diễn này đủ để khôi phục duy nhất một số trong đoạn từ 0 đến tích của các số nguyên tố trừ 1. [Thuật toán Garner](garners-algorithm.md) cho phép khôi phục số nguyên ban đầu từ biểu diễn phần dư này về dạng số nguyên thông thường.
 
-Phương pháp này cho phép tiết kiệm bộ nhớ so với cách tiếp cận cổ điển (dù mức tiết kiệm không ấn tượng như trong biểu diễn phân tích thừa số). Ngoài ra, nó cho phép thực hiện cộng, trừ và nhân nhanh trong thời gian tỷ lệ với số lượng số nguyên tố dùng làm modulo (xem bài [định lý thặng dư Trung Hoa](chinese-remainder-theorem.md) để biết cài đặt).
+Phương pháp này tiết kiệm bộ nhớ hơn cách biểu diễn truyền thống (dù mức tiết kiệm không lớn bằng cách biểu diễn theo phân tích thừa số). Ngoài ra, nó cho phép thực hiện nhanh phép cộng, trừ và nhân, với thời gian tỉ lệ thuận với số lượng modulo nguyên tố được sử dụng (xem bài [Định lý số dư Trung Hoa](chinese-remainder-theorem.md) để biết cách cài đặt).
 
-Đánh đổi là việc chuyển số nguyên trở lại dạng thông thường khá công phu và đòi hỏi cài đặt số học độ chính xác tùy ý cổ điển với phép nhân. Ngoài ra, phương pháp này không hỗ trợ phép chia.
+Đổi lại, việc chuyển số trở lại dạng thông thường khá phức tạp và cần cài đặt phép toán số học độ chính xác tùy ý truyền thống, trong đó có phép nhân. Ngoài ra, phương pháp này không hỗ trợ phép chia.
 
-## Số học độ chính xác tùy ý phân số { #fractional-arbitrary-precision-arithmetic }
+## Số học độ chính xác tùy ý với số thập phân {#fractional-arbitrary-precision-arithmetic}
 
-Phân số xuất hiện trong các kỳ thi lập trình ít thường xuyên hơn số nguyên, và số học dài khó cài đặt hơn nhiều với phân số, nên các kỳ thi lập trình chỉ có một tập con nhỏ của số học dài phân số.
+Trong lập trình thi đấu, số hữu tỉ xuất hiện ít thường xuyên hơn số nguyên. Việc cài đặt số học độ chính xác tùy ý cho phân số cũng phức tạp hơn, vì vậy các bài thi thường chỉ sử dụng một số dạng xử lý phân số nhất định.
 
-### Số học trong phân số tối giản { #arithmetic-in-irreducible-fractions }
+### Tính toán với phân số tối giản {#arithmetic-in-irreducible-fractions}
 
-Một số được biểu diễn dưới dạng phân số tối giản $\frac{a}{b}$, trong đó $a$ và $b$ là số nguyên. Tất cả các phép toán trên phân số có thể được biểu diễn dưới dạng các phép toán trên tử số và mẫu số nguyên của các phân số này. Thường điều này đòi hỏi dùng số học độ chính xác tùy ý cổ điển để lưu tử số và mẫu số, nhưng một số kiểu dữ liệu số nguyên lớn hơn có thể đủ.
+Một số được biểu diễn dưới dạng phân số tối giản $\frac{a}{b}$, trong đó $a$ và $b$ là các số nguyên. Mọi phép toán trên phân số đều có thể quy về phép toán trên tử số và mẫu số nguyên. Thông thường, ta cần dùng số học độ chính xác tùy ý truyền thống để lưu tử và mẫu, nhưng trong một số bài toán, kiểu số nguyên 64 bit có sẵn cũng đủ dùng.
 
-### Lưu vị trí dấu chấm động dưới dạng kiểu riêng { #storing-floating-point-position-as-separate-type }
+### Lưu riêng phần số mũ của số dấu phẩy động {#storing-floating-point-position-as-separate-type}
 
-Đôi khi một bài toán đòi hỏi xử lý các số rất nhỏ hoặc rất lớn mà không cho phép tràn hoặc dưới tràn. Kiểu dữ liệu double tích hợp dùng 8-10 byte và cho phép giá trị số mũ trong khoảng $[-308; 308]$, đôi khi có thể không đủ.
+Đôi khi bài toán yêu cầu xử lý các số rất nhỏ hoặc rất lớn mà không để xảy ra tràn số (*overflow*) hay hụt số (*underflow*). Kiểu `double` dựng sẵn thường dùng 8 byte và biểu diễn được số mũ trong khoảng xấp xỉ $[-308, 308]$, nhưng giới hạn này đôi khi vẫn chưa đủ.
 
-Cách tiếp cận rất đơn giản: một biến số nguyên riêng được dùng để lưu giá trị của số mũ, và sau mỗi phép toán số dấu chấm động được chuẩn hóa, tức được đưa trở lại khoảng $[0.1; 1)$ bằng cách điều chỉnh số mũ tương ứng. 
+Ý tưởng rất đơn giản: dùng một biến số nguyên riêng để lưu phần số mũ. Sau mỗi phép toán, ta chuẩn hóa phần định trị, đưa nó về khoảng $[0.1; 1)$ bằng cách điều chỉnh phần số mũ tương ứng.
 
-Khi hai số như vậy được nhân hoặc chia, số mũ của chúng phải được cộng hoặc trừ, tương ứng. Khi các số được cộng hoặc trừ, chúng phải được đưa về số mũ chung trước bằng cách nhân một trong chúng với 10 lũy thừa bằng hiệu các giá trị số mũ.
+Khi nhân hoặc chia hai số theo cách biểu diễn này, ta lần lượt cộng hoặc trừ các phần số mũ. Khi cộng hoặc trừ hai số, trước tiên phải đưa chúng về cùng số mũ bằng cách nhân một trong hai phần định trị với 10 lũy thừa hiệu giữa hai số mũ.
 
-Ghi chú cuối, cơ số của số mũ không nhất thiết phải bằng 10. Dựa trên biểu diễn nội bộ của số dấu chấm động, hợp lý nhất là dùng 2 làm cơ số số mũ.
+Cuối cùng, cơ số của phần số mũ không nhất thiết phải là 10. Dựa trên cách biểu diễn số dấu phẩy động bên trong máy tính, sử dụng cơ số 2 thường hợp lý hơn.
 
-## Bài tập thực hành { #practice-problems }
-
+## Bài tập luyện tập {#practice-problems}
 
 * [UVA - How Many Fibs?](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1124)
 * [UVA - Product](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1047)
@@ -203,7 +202,7 @@ Ghi chú cuối, cơ số của số mũ không nhất thiết phải bằng 10.
 * [UVA - Krakovia](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1866)
 * [UVA - Simplifying Fractions](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1755)
 * [UVA - 500!](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=564)
-* [Hackerrank - Factorial digit sum](https://www.hackerrank.com/contests/projecteuler/challenges/euler020/problem)
+* [HackerRank - Factorial Digit Sum](https://www.hackerrank.com/contests/projecteuler/challenges/euler020/problem)
 * [UVA - Immortal Rabbits](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=4803)
 * [SPOJ - 0110SS](http://www.spoj.com/problems/IWGBS/)
 * [Codeforces - Notepad](http://codeforces.com/contest/17/problem/D)
