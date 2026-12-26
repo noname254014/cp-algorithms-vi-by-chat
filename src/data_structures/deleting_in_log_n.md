@@ -1,35 +1,35 @@
 ---
-title: Deleting from a data structure in O(T(n) log n)
+title: Xóa khỏi một cấu trúc dữ liệu trong $O(T(n)\log n)$
 tags:
   - Original
 ---
-# Deleting from a data structure in $O(T(n)\log n)$
+# Xóa khỏi một cấu trúc dữ liệu trong $O(T(n)\log n)$ { #deleting-from-a-data-structure-in-otnlog-n }
 
-Suppose you have a data structure which allows adding elements in **true** $O(T(n))$.
-This article will describe a technique that allows deletion in $O(T(n)\log n)$ offline.
+Giả sử bạn có một cấu trúc dữ liệu cho phép thêm các phần tử trong **đúng** $O(T(n))$.
+Bài viết này sẽ mô tả một kỹ thuật cho phép xóa trong $O(T(n)\log n)$ offline.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-Each element lives in the data structure for some segments of time between additions and deletions.
-Let's build a segment tree over the queries.
-Each segment when some element is alive splits into $O(\log n)$ nodes of the tree.
-Let's put each query when we want to know something about the structure into the corresponding leaf.
-Now to process all queries we will run a DFS on the segment tree.
-When entering the node we will add all the elements that are inside this node.
-Then we will go further to the children of this node or answer the queries (if the node is a leaf).
-When leaving the node, we must undo the additions.
-Note that if we change the structure in $O(T(n))$ we can roll back the changes in $O(T(n))$ by keeping a stack of changes.
-Note that rollbacks break amortized complexity.
+Mỗi phần tử tồn tại trong cấu trúc dữ liệu trong một số đoạn thời gian giữa các lần thêm và xóa.
+Hãy xây dựng một cây đoạn trên các truy vấn.
+Mỗi đoạn khi một phần tử nào đó còn sống được tách thành $O(\log n)$ nút của cây.
+Hãy đặt mỗi truy vấn khi chúng ta muốn biết điều gì đó về cấu trúc vào lá tương ứng.
+Bây giờ để xử lý tất cả các truy vấn chúng ta sẽ chạy một DFS trên cây đoạn.
+Khi vào nút chúng ta sẽ thêm tất cả các phần tử nằm bên trong nút này.
+Sau đó chúng ta sẽ đi tiếp đến các con của nút này hoặc trả lời các truy vấn (nếu nút là lá).
+Khi rời nút, chúng ta phải hoàn tác các lần thêm.
+Lưu ý rằng nếu chúng ta thay đổi cấu trúc trong $O(T(n))$ chúng ta có thể hoàn tác các thay đổi trong $O(T(n))$ bằng cách giữ một stack các thay đổi.
+Lưu ý rằng các lần hoàn tác phá vỡ độ phức tạp khấu hao.
 
-## Notes
+## Ghi chú { #notes }
 
-The idea of creating a segment tree over segments when something is alive may be used not only for data structure problems.
-See some problems below.
+Ý tưởng tạo một cây đoạn trên các đoạn khi một thứ gì đó còn sống có thể được dùng không chỉ cho các bài toán cấu trúc dữ liệu.
+Xem một số bài tập dưới đây.
 
-## Implementation
+## Cài đặt { #implementation }
 
-This implementation is for the [dynamic connectivity](https://en.wikipedia.org/wiki/Dynamic_connectivity) problem.
-It can add edges, remove edges and count the number of connected components.
+Cài đặt này dành cho bài toán [kết nối động](https://en.wikipedia.org/wiki/Dynamic_connectivity).
+Nó có thể thêm cạnh, xóa cạnh và đếm số thành phần liên thông.
 
 ```{.cpp file=dynamic-conn}
 struct dsu_save {
@@ -150,7 +150,7 @@ struct QueryTree {
 };
 ```
 
-## Problems
+## Bài tập { #problems }
 
 - [Codeforces - Connect and Disconnect](https://codeforces.com/gym/100551/problem/A)
 - [Codeforces - Addition on Segments](https://codeforces.com/contest/981/problem/E)
