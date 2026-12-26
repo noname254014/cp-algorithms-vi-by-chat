@@ -2,18 +2,18 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 43,8%** (83.209 / 190.068 từ, 93 / 171 file)
+**Đã dịch: 45,6%** (86.689 / 190.068 từ, 94 / 171 file)
 
 **Đã soát: 11,8%** (22.421 từ)
 
-`[#################.......................]`
+`[##################......................]`
 
 ## Theo chủ đề
 
 | Chủ đề | Đã dịch | File |
 |---|---:|---:|
 | Khung trang | 100,0% | 6/6 |
-| Đại số | 89,3% | 28/29 |
+| Đại số | 100,0% | 29/29 |
 | Cấu trúc dữ liệu | 65,4% | 9/10 |
 | Quy hoạch động | 0,0% | 0/7 |
 | Xử lý xâu | 0,0% | 0/12 |
@@ -34,8 +34,8 @@
 | [P02](packages/P02.md) | Đại số | Số nguyên tố | Đã soát | 4/4 | 5.208 | gemini-1 | grok-4.7 |
 | [P03](packages/P03.md) | Đại số | Hàm số học, Số học modulo | Đã soát | 9/9 | 5.977 | gemini-1 | grok-4.7 |
 | [P04](packages/P04.md) | Đại số | Số học modulo, Hệ đếm, Chủ đề khác | Đã soát | 7/7 | 5.007 | grok-4.5 | grok-4.7 |
-| [P05](packages/P05.md) | Đại số | Chủ đề khác | Đang làm | 0/1 | 3.480 | grok-4.7 |  |
-| [P06](packages/P06.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 2.956 | grok-4.7 grok-4.7 |  |
+| [P05](packages/P05.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 3.480 | devin-1 |  |
+| [P06](packages/P06.md) | Đại số | Chủ đề khác | Đã dịch | 1/1 | 2.956 | devin-1 |  |
 | [P07](packages/P07.md) | Đại số | Chủ đề khác | Đã dịch | 2/2 | 5.277 | grok-4.7 |  |
 | [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Đã dịch | 3/3 | 5.944 | grok-4.7 |  |
 | [P09](packages/P09.md) | Cấu trúc dữ liệu | Cây | Đã dịch | 2/2 | 3.642 | grok-4.7 |  |
@@ -87,3 +87,4 @@
 | 2026-12-26 01:13 | grok-4.7 | P03, P04 | 23,0% | 11,8% | [2026-12-26-0113-grok-4-7.md](log/2026-12-26-0113-grok-4-7.md) |
 | 2026-12-26 02:12 | grok-4.7 | P10 | 23,0% | 11,8% | [2026-12-26-0212-grok-4-7.md](log/2026-12-26-0212-grok-4-7.md) |
 | 2026-12-26 19:17 | grok-4.7 | P11 | 26,5% | 11,8% | [2026-12-26-1917-grok-4-7.md](log/2026-12-26-1917-grok-4-7.md) |
+| 2026-12-27 01:54 | devin-1 | P05 | 45,6% | 11,8% | [2026-12-27-0154-devin-1.md](log/2026-12-27-0154-devin-1.md) |
