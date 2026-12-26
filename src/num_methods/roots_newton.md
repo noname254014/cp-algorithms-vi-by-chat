@@ -4,53 +4,53 @@ tags:
 e_maxx_link: roots_newton
 ---
 
-# Newton's method for finding roots 
+# Phương pháp Newton để tìm nghiệm { #newtons-method-for-finding-roots }
 
-This is an iterative method invented by Isaac Newton around 1664. However, this method is also sometimes called the Raphson method, since Raphson invented the same algorithm a few years after Newton, but his article was published much earlier.
+Đây là một phương pháp lặp được Isaac Newton phát minh vào khoảng năm 1664. Tuy nhiên, phương pháp này đôi khi cũng được gọi là phương pháp Raphson, vì Raphson đã phát minh ra cùng thuật toán vài năm sau Newton, nhưng bài viết của ông được công bố sớm hơn nhiều.
 
-The task is as follows. Given the following equation:
+Bài toán như sau. Cho phương trình:
 
 $$f(x) = 0$$
 
-We want to solve the equation. More precisely, we want to find one of its roots (it is assumed that the root exists). It is assumed that $f(x)$ is continuous and differentiable on an interval $[a, b]$.
+Ta muốn giải phương trình. Chính xác hơn, ta muốn tìm một trong các nghiệm của nó (giả sử nghiệm tồn tại). Giả sử $f(x)$ liên tục và khả vi trên một khoảng $[a, b]$.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-The input parameters of the algorithm consist of not only the function $f(x)$ but also the initial approximation - some $x_0$, with which the algorithm starts.
+Các tham số đầu vào của thuật toán không chỉ gồm hàm $f(x)$ mà còn gồm xấp xỉ ban đầu — một giá trị $x_0$ nào đó mà thuật toán bắt đầu.
 
 <p align="center">
 	<img src="./roots_newton.png" alt="plot_f(x)">
 </p>
 
-Suppose we have already calculated $x_i$, calculate $x_{i+1}$ as follows. Draw the tangent to the graph of the function $f(x)$ at the point $x = x_i$, and find the point of intersection of this tangent with the $x$-axis. $x_{i+1}$ is set equal to the $x$-coordinate of the point found, and we repeat the whole process from the beginning.
+Giả sử ta đã tính được $x_i$, hãy tính $x_{i+1}$ như sau. Kẻ tiếp tuyến với đồ thị của hàm $f(x)$ tại điểm $x = x_i$, và tìm điểm giao của tiếp tuyến này với trục $x$. $x_{i+1}$ được đặt bằng tọa độ $x$ của điểm tìm được, và ta lặp lại toàn bộ quá trình từ đầu.
 
-It is not difficult to obtain the following formula,
+Không khó để thu được công thức sau,
 
 $$ x_{i+1} = x_i - \frac{f(x_i)}{f^\prime(x_i)} $$
 
-First, we calculate the slope $f'(x)$, derivative of $f(x)$, and then determine the equation of the tangent which is,
+Trước tiên, ta tính độ dốc $f'(x)$, đạo hàm của $f(x)$, rồi xác định phương trình của tiếp tuyến là,
 
 $$ y - f(x_i) = f'(x_i)(x - x_i) $$ 
 
-The tangent intersects with the x-axis at coordinate, $y = 0$ and $x = x_{i+1}$,
+Tiếp tuyến cắt trục x tại tọa độ, $y = 0$ và $x = x_{i+1}$,
 
 $$ - f(x_i) = f'(x_i)(x_{i+1} - x_i) $$ 
 
-Now, solving the equation we get the value of $x_{i+1}$.
+Bây giờ, giải phương trình ta được giá trị của $x_{i+1}$.
 
-It is intuitively clear that if the function $f(x)$ is "good" (smooth), and $x_i$ is close enough to the root, then $x_{i+1}$ will be even closer to the desired root.
+Trực giác mà nói, nếu hàm $f(x)$ là “tốt” (trơn), và $x_i$ đủ gần với nghiệm, thì $x_{i+1}$ sẽ còn gần với nghiệm mong muốn hơn.
 
-The rate of convergence is quadratic, which, conditionally speaking, means that the number of exact digits in the approximate value $x_i$ doubles with each iteration.
+Tốc độ hội tụ là bậc hai, nghĩa là — nói một cách tương đối — số chữ số chính xác trong giá trị xấp xỉ $x_i$ tăng gấp đôi sau mỗi vòng lặp.
 
-## Application for calculating the square root
+## Ứng dụng để tính căn bậc hai { #application-for-calculating-the-square-root }
 
-Let's use the calculation of square root as an example of Newton's method.
+Hãy dùng việc tính căn bậc hai làm ví dụ cho phương pháp Newton.
 
-If we substitute $f(x) = x^2 - n$, then after simplifying the expression, we get:
+Nếu ta thay $f(x) = x^2 - n$, thì sau khi đơn giản hóa biểu thức, ta được:
 
 $$ x_{i+1} = \frac{x_i + \frac{n}{x_i}}{2} $$
 
-The first typical variant of the problem is when a rational number $n$ is given, and its root must be calculated with some accuracy `eps`:
+Biến thể đầu tiên điển hình của bài toán là khi cho một số hữu tỉ $n$, và phải tính căn của nó với một độ chính xác `eps` nào đó:
 
 ```cpp
 double sqrt_newton(double n) {
@@ -66,7 +66,7 @@ double sqrt_newton(double n) {
 }
 ```
 
-Another common variant of the problem is when we need to calculate the integer root (for the given non-negative $n$ find the largest $x$ such that $x^2 \le n$). Here it is necessary to slightly change the termination condition of the algorithm, since it may happen that $x$ will start to "jump" near the answer. Therefore, we add a condition that if the value $x$ has decreased in the previous step, and it tries to increase at the current step, then the algorithm must be stopped.
+Một biến thể phổ biến khác của bài toán là khi ta cần tính căn nguyên (với $n$ không âm cho trước, tìm $x$ lớn nhất sao cho $x^2 \le n$). Ở đây cần thay đổi nhẹ điều kiện dừng của thuật toán, vì có thể xảy ra $x$ bắt đầu “nhảy” quanh đáp án. Vì vậy, ta thêm điều kiện rằng nếu giá trị $x$ đã giảm ở bước trước, và nó cố tăng ở bước hiện tại, thì thuật toán phải dừng.
 
 ```cpp
 int isqrt_newton(int n) {
@@ -85,7 +85,7 @@ int isqrt_newton(int n) {
 }
 ```
 
-Finally, we are given the third variant - for the case of bignum arithmetic. Since the number $n$ can be large enough, it makes sense to pay attention to the initial approximation. Obviously, the closer it is to the root, the faster the result will be achieved. It is simple enough and effective to take the initial approximation as the number $2^{\textrm{bits}/2}$, where $\textrm{bits}$ is the number of bits in the number $n$. Here is the Java code that demonstrates this variant:
+Cuối cùng, ta được cho biến thể thứ ba — cho trường hợp số học bignum. Vì số $n$ có thể đủ lớn, cần chú ý đến xấp xỉ ban đầu. Rõ ràng, xấp xỉ càng gần nghiệm thì kết quả đạt được càng nhanh. Một cách đơn giản và hiệu quả là lấy xấp xỉ ban đầu là số $2^{\textrm{bits}/2}$, trong đó $\textrm{bits}$ là số bit của số $n$. Dưới đây là mã Java minh họa biến thể này:
 
 ```java
 public static BigInteger isqrtNewton(BigInteger n) {
@@ -104,7 +104,7 @@ public static BigInteger isqrtNewton(BigInteger n) {
 }
 ```
 
-For example, this code is executed in $60$ milliseconds for $n = 10^{1000}$, and if we remove the improved selection of the initial approximation (just starting with $1$), then it will be executed in about $120$ milliseconds.
+Ví dụ, mã này chạy trong $60$ mili giây cho $n = 10^{1000}$, và nếu ta bỏ việc chọn xấp xỉ ban đầu cải tiến (chỉ bắt đầu với $1$), thì nó sẽ chạy trong khoảng $120$ mili giây.
 
-## Practice Problems
+## Bài tập { #practice-problems }
 - [UVa 10428 - The Roots](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=16&page=show_problem&problem=1369)

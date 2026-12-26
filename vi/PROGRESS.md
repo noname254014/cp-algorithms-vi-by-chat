@@ -2,11 +2,11 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 26,5%** (50.293 / 190.068 từ, 44 / 171 file)
+**Đã dịch: 45,6%** (86.689 / 190.068 từ, 94 / 171 file)
 
 **Đã soát: 11,8%** (22.421 từ)
 
-`[##########..............................]`
+`[##################......................]`
 
 ## Theo chủ đề
 
@@ -18,11 +18,11 @@
 | Quy hoạch động | 0,0% | 0/7 |
 | Xử lý xâu | 0,0% | 0/12 |
 | Đại số tuyến tính | 0,0% | 0/4 |
-| Tổ hợp | 0,0% | 0/10 |
-| Phương pháp số | 0,0% | 0/5 |
-| Hình học | 0,0% | 0/26 |
-| Đồ thị | 0,0% | 0/47 |
-| Khác | 0,0% | 0/13 |
+| Tổ hợp | 41,2% | 4/10 |
+| Phương pháp số | 14,9% | 2/5 |
+| Hình học | 13,3% | 6/26 |
+| Đồ thị | 38,6% | 27/47 |
+| Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
 
 ## Theo gói
@@ -47,26 +47,26 @@
 | [P15](packages/P15.md) | Xử lý xâu | Nâng cao | Chưa làm | 0/1 | 6.548 |  |  |
 | [P16](packages/P16.md) | Xử lý xâu | Nâng cao, Bài toán | Chưa làm | 0/4 | 4.230 |  |  |
 | [P17](packages/P17.md) | Đại số tuyến tính | Ma trận | Chưa làm | 0/4 | 2.261 |  |  |
-| [P18](packages/P18.md) | Tổ hợp | Nền tảng | Chưa làm | 0/3 | 2.396 |  |  |
-| [P19](packages/P19.md) | Tổ hợp | Kỹ thuật | Chưa làm | 0/2 | 5.732 |  |  |
-| [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Chưa làm | 0/5 | 3.429 |  |  |
-| [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Chưa làm | 0/5 | 5.455 |  |  |
-| [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Chưa làm | 0/13 | 5.986 |  |  |
-| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Chưa làm | 0/6 | 5.251 |  |  |
+| [P18](packages/P18.md) | Tổ hợp | Nền tảng | Chưa làm | 1/3 | 2.396 |  |  |
+| [P19](packages/P19.md) | Tổ hợp | Kỹ thuật | Chưa làm | 1/2 | 5.732 |  |  |
+| [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Chưa làm | 2/5 | 3.429 |  |  |
+| [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Chưa làm | 2/5 | 5.455 |  |  |
+| [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Chưa làm | 5/13 | 5.986 |  |  |
+| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Chưa làm | 1/6 | 5.251 |  |  |
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Chưa làm | 0/4 | 5.047 |  |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Chưa làm | 0/3 | 6.048 |  |  |
-| [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Chưa làm | 0/5 | 5.553 |  |  |
-| [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Chưa làm | 0/3 | 4.555 |  |  |
-| [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Chưa làm | 0/5 | 5.480 |  |  |
-| [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Chưa làm | 0/6 | 5.943 |  |  |
-| [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Chưa làm | 0/6 | 4.396 |  |  |
-| [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Chưa làm | 0/5 | 5.648 |  |  |
-| [P32](packages/P32.md) | Đồ thị | Luồng | Chưa làm | 0/7 | 4.589 |  |  |
-| [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Chưa làm | 0/3 | 3.940 |  |  |
-| [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Chưa làm | 0/3 | 5.740 |  |  |
-| [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Chưa làm | 0/4 | 4.653 |  |  |
-| [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Chưa làm | 0/7 | 5.939 |  |  |
-| [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Chưa làm | 0/6 | 4.173 |  |  |
+| [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Chưa làm | 3/5 | 5.553 |  |  |
+| [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Chưa làm | 2/3 | 4.555 |  |  |
+| [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Chưa làm | 2/5 | 5.480 |  |  |
+| [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Chưa làm | 3/6 | 5.943 |  |  |
+| [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Chưa làm | 3/6 | 4.396 |  |  |
+| [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Chưa làm | 2/5 | 5.648 |  |  |
+| [P32](packages/P32.md) | Đồ thị | Luồng | Chưa làm | 6/7 | 4.589 |  |  |
+| [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Chưa làm | 2/3 | 3.940 |  |  |
+| [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Chưa làm | 2/3 | 5.740 |  |  |
+| [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Chưa làm | 2/4 | 4.653 |  |  |
+| [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Đã dịch | 7/7 | 5.939 | devin |  |
+| [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Chưa làm | 4/6 | 4.173 |  |  |
 | [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Chưa làm | 0/2 | 846 |  |  |
 
 ## Lịch sử phiên

@@ -4,46 +4,46 @@ tags:
 e_maxx_link: maximum_average_segment
 ---
 
-# Search the subarray with the maximum/minimum sum
+# Tìm mảng con có tổng lớn nhất/nhỏ nhất { #search-the-subarray-with-the-maximumminimum-sum }
 
-Here, we consider the problem of finding a subarray with maximum sum, as well as some of its variations (including the algorithm for solving this problem online).
+Ở đây, ta xét bài toán tìm một mảng con có tổng lớn nhất, cũng như một số biến thể của nó (bao gồm thuật toán giải bài toán này trực tuyến).
 
-## Problem statement
+## Phát biểu bài toán { #problem-statement }
 
-Given an array of numbers $a[1 \ldots n]$. It is required to find a subarray $a[l \ldots r]$ with the maximal sum:
+Cho một mảng các số $a[1 \ldots n]$. Yêu cầu tìm một mảng con $a[l \ldots r]$ có tổng lớn nhất:
 
 $$ \max_{ 1 \le l \le r \le n } \sum_{i=l}^{r} a[i].$$
 
-For example, if all integers in array $a[]$ were non-negative, then the answer would be the array itself.
-However, the solution is non-trivial when the array can contain both positive and negative numbers.
+Ví dụ, nếu tất cả các số nguyên trong mảng $a[]$ đều không âm, thì đáp án sẽ là chính mảng đó.
+Tuy nhiên, lời giải trở nên không tầm thường khi mảng có thể chứa cả số dương và số âm.
 
-It is clear that the problem of finding the **minimum** subarray is essentially the same, you just need to change the signs of all numbers.
+Rõ ràng bài toán tìm mảng con **nhỏ nhất** về bản chất là giống nhau, bạn chỉ cần đổi dấu của tất cả các số.
 
-## Algorithm 1
+## Thuật toán 1 { #algorithm-1 }
 
-Here we consider an almost obvious algorithm. (Next, we'll look at another algorithm, which is a little harder to come up with, but its implementation is even shorter.)
+Ở đây ta xét một thuật toán gần như hiển nhiên. (Tiếp theo, ta sẽ xem một thuật toán khác, hơi khó nghĩ ra hơn, nhưng cài đặt của nó còn ngắn hơn.)
 
-### Algorithm description
+### Mô tả thuật toán { #algorithm-description }
 
-The algorithm is very simple.
+Thuật toán rất đơn giản.
 
-We introduce for convenience the **notation**: $s[i] = \sum_{j=1}^{i} a[j]$. That is, the array $s[i]$ is an array of partial sums of array $a[]$. Also, set $s[0] = 0$.
+Ta giới thiệu cho tiện **ký hiệu**: $s[i] = \sum_{j=1}^{i} a[j]$. Tức là, mảng $s[i]$ là mảng các tổng một phần của mảng $a[]$. Ngoài ra, đặt $s[0] = 0$.
 
-Let us now iterate over the index $r = 1 \ldots n$, and learn how to quickly find the optimal $l$ for each current value $r$, at which the maximum sum is reached on the subarray $[l, r]$.
+Bây giờ ta lặp qua chỉ số $r = 1 \ldots n$, và học cách tìm nhanh chỉ số $l$ tối ưu cho mỗi giá trị $r$ hiện tại, mà tại đó tổng lớn nhất đạt được trên mảng con $[l, r]$.
 
-Formally, this means that for the current $r$ we need to find an $l$ (not exceeding $r$), so that the value of $s[r] - s[l-1]$ is maximal. After a trivial transformation, we can see that we need to find in the array $s[]$ a minimum on the segment $[0, r-1]$.
+Về mặt hình thức, điều này nghĩa là với $r$ hiện tại ta cần tìm một $l$ (không vượt quá $r$), sao cho giá trị của $s[r] - s[l-1]$ là lớn nhất. Sau một biến đổi tầm thường, ta có thể thấy rằng ta cần tìm trong mảng $s[]$ giá trị nhỏ nhất trên đoạn $[0, r-1]$.
 
-From here, we immediately obtain a solution: we simply store where the current minimum is in the array $s[]$. Using this minimum, we find the current optimal index $l$ in $O(1)$, and when moving from the current index $r$ to the next one, we simply update this minimum.
+Từ đây, ta thu ngay một lời giải: ta đơn giản lưu vị trí của giá trị nhỏ nhất hiện tại trong mảng $s[]$. Dùng giá trị nhỏ nhất này, ta tìm chỉ số tối ưu hiện tại $l$ trong $O(1)$, và khi di chuyển từ chỉ số $r$ hiện tại sang chỉ số tiếp theo, ta đơn giản cập nhật giá trị nhỏ nhất này.
 
-Obviously, this algorithm works in $O(n)$ and is asymptotically optimal.
+Hiển nhiên, thuật toán này chạy trong $O(n)$ và là tối ưu tiệm cận.
 
-### Implementation
+### Cài đặt { #implementation }
 
-To implement it, we don't even need to explicitly store an array of partial sums $s[]$ — we will only need the current element from it.
+Để cài đặt, ta thậm chí không cần lưu tường minh mảng các tổng một phần $s[]$ — ta chỉ cần phần tử hiện tại từ nó.
 
-The implementation is given in 0-indexed arrays, not in 1-numbering as described above.
+Cài đặt được đưa ra với mảng đánh chỉ số từ 0, không phải đánh số 1 như mô tả ở trên.
 
-We first give a solution that finds a simple numerical answer without finding the indices of the desired segment:
+Trước tiên ta đưa ra lời giải tìm một đáp án số đơn giản mà không tìm chỉ số của đoạn mong muốn:
 
 ```cpp
 int ans = a[0], sum = 0, min_sum = 0;
@@ -55,7 +55,7 @@ for (int r = 0; r < n; ++r) {
 }
 ```
 
-Now we give a full version of the solution, which additionally also finds the boundaries of the desired segment:
+Bây giờ ta đưa ra phiên bản đầy đủ của lời giải, cũng tìm thêm các biên của đoạn mong muốn:
 
 ```cpp
 int ans = a[0], ans_l = 0, ans_r = 0;
@@ -76,27 +76,27 @@ for (int r = 0; r < n; ++r) {
 }
 ```
 
-## Algorithm 2
+## Thuật toán 2 { #algorithm-2 }
 
-Here we consider a different algorithm. It is a little more difficult to understand, but it is more elegant than the above, and its implementation is a little bit shorter. This algorithm was proposed by Jay Kadane in 1984.
+Ở đây ta xét một thuật toán khác. Nó hơi khó hiểu hơn, nhưng thanh lịch hơn cái ở trên, và cài đặt của nó ngắn hơn một chút. Thuật toán này được Jay Kadane đề xuất vào năm 1984.
 
-### Algorithm description
+### Mô tả thuật toán { #algorithm-description_1 }
 
-The algorithm itself is as follows. Let's go through the array and accumulate the current partial sum in some variable $s$. If at some point $s$ is negative, we just assign $s=0$. It is argued that the maximum all the values that the variable $s$ is assigned to during the algorithm will be the answer to the problem.
+Bản thân thuật toán như sau. Ta duyệt qua mảng và tích lũy tổng một phần hiện tại vào một biến nào đó $s$. Nếu ở một điểm nào đó $s$ âm, ta chỉ đặt $s=0$. Người ta lập luận rằng giá trị lớn nhất trong số tất cả các giá trị mà biến $s$ được gán trong thuật toán sẽ là đáp án của bài toán.
 
-**Proof:**
+**Chứng minh:**
 
-Consider the first index when the sum of $s$ becomes negative. This means that starting with a zero partial sum, we eventually obtain a negative partial sum — so this whole prefix of the array, as well as any suffix, has a negative sum. Therefore, this subarray never contributes to the partial sum of any subarray of which it is a prefix, and can simply be dropped.
+Xét chỉ số đầu tiên khi tổng của $s$ trở nên âm. Điều này nghĩa là bắt đầu với một tổng một phần bằng 0, cuối cùng ta thu được một tổng một phần âm — vậy toàn bộ tiền tố của mảng này, cũng như bất kỳ hậu tố nào, đều có tổng âm. Vì vậy, mảng con này không bao giờ đóng góp vào tổng một phần của bất kỳ mảng con nào mà nó là tiền tố, và có thể đơn giản bị bỏ qua.
 
-However, this is not enough to prove the algorithm. In the algorithm, we are actually limited in finding the answer only to such segments that begin immediately after the places when $s<0$ happened.
+Tuy nhiên, điều này chưa đủ để chứng minh thuật toán. Trong thuật toán, ta thực sự bị giới hạn trong việc tìm đáp án chỉ trong các đoạn bắt đầu ngay sau những vị trí mà $s<0$ xảy ra.
 
-But, in fact, consider an arbitrary segment $[l, r]$, and $l$ is not in such a "critical" position (i.e. $l > p+1$, where $p$ is the last such position, in which $s<0$). Since the last critical position is strictly earlier than in $l-1$, it turns out that the sum of $a[p+1 \ldots l-1]$ is non-negative. This means that by moving $l$ to position $p+1$, we will increase the answer or, in extreme cases, we will not change it.
+Nhưng, thực tế, xét một đoạn $[l, r]$ tùy ý, và $l$ không ở một vị trí “tới hạn” như vậy (tức là $l > p+1$, trong đó $p$ là vị trí cuối cùng như vậy, mà $s<0$). Vì vị trí tới hạn cuối cùng nằm sớm hơn nghiêm ngặt so với $l-1$, hóa ra tổng của $a[p+1 \ldots l-1]$ là không âm. Điều này nghĩa là bằng cách di chuyển $l$ đến vị trí $p+1$, ta sẽ tăng đáp án hoặc, trong các trường hợp cực đoan, ta sẽ không thay đổi nó.
 
-One way or another, it turns out that when searching for an answer, you can limit yourself to only segments that begin immediately after the positions in which $s<0$ appeared. This proves that the algorithm is correct.
+Một cách hay cách khác, hóa ra rằng khi tìm đáp án, bạn có thể giới hạn mình chỉ trong các đoạn bắt đầu ngay sau các vị trí mà $s<0$ xuất hiện. Điều này chứng minh rằng thuật toán là đúng.
 
-### Implementation
+### Cài đặt { #implementation_1 }
 
-As in algorithm 1, we first gave a simplified implementation that looks for only a numerical answer without finding the boundaries of the desired segment:
+Như thuật toán 1, trước tiên ta đưa cài đặt đơn giản hóa chỉ tìm đáp án số mà không tìm các biên của đoạn mong muốn:
 
 ```cpp
 int ans = a[0], sum = 0;
@@ -108,7 +108,7 @@ for (int r = 0; r < n; ++r) {
 }
 ```
 
-A complete solution, maintaining the indexes of the boundaries of the corresponding segment:
+Một lời giải đầy đủ, duy trì các chỉ số của các biên của đoạn tương ứng:
 
 ```cpp
 int ans = a[0], ans_l = 0, ans_r = 0;
@@ -128,42 +128,42 @@ for (int r = 0; r < n; ++r) {
 }
 ```
 
-## Related tasks
+## Các bài toán liên quan { #related-tasks }
 
-### Finding the maximum/minimum subarray with constraints
+### Tìm mảng con có/không ràng buộc { #finding-the-maximumminimum-subarray-with-constraints }
 
-If the problem condition imposes additional restrictions on the required segment $[l, r]$ (for example, that the length $r-l+1$ of the segment must be within the specified limits), then the described algorithm is likely to be easily generalized to these cases — anyway, the problem will still be to find the minimum in the array $s[]$ with the specified additional restrictions.
+Nếu điều kiện bài toán áp đặt các ràng buộc bổ sung lên đoạn $[l, r]$ mong muốn (ví dụ, rằng độ dài $r-l+1$ của đoạn phải nằm trong các giới hạn chỉ định), thì thuật toán đã mô tả có khả năng dễ dàng tổng quát hóa cho các trường hợp này — dù sao thì bài toán vẫn sẽ là tìm giá trị nhỏ nhất trong mảng $s[]$ với các ràng buộc bổ sung chỉ định.
 
-### Two-dimensional case of the problem: search for maximum/minimum submatrix
+### Trường hợp hai chiều của bài toán: tìm ma trận con lớn nhất/nhỏ nhất { #two-dimensional-case-of-the-problem-search-for-maximumminimum-submatrix }
 
-The problem described in this article is naturally generalized to large dimensions. For example, in a two-dimensional case, it turns into a search for such a submatrix $[l_1 \ldots r_1, l_2 \ldots r_2]$ of a given matrix, which has the maximum sum of numbers in it.
+Bài toán được mô tả trong bài viết này được tổng quát hóa tự nhiên sang các chiều lớn hơn. Ví dụ, trong trường hợp hai chiều, nó trở thành bài toán tìm một ma trận con $[l_1 \ldots r_1, l_2 \ldots r_2]$ của một ma trận cho trước, có tổng các số trong nó là lớn nhất.
 
-Using the solution for the one-dimensional case, it is easy to obtain a solution in $O(n^3)$ for the two-dimensions case:
-we iterate over all possible values of $l_1$ and $r_1$, and calculate the sums from $l_1$ to $r_1$ in each row of the matrix. Now we have the one-dimensional problem of finding the indices $l_2$ and $r_2$ in this array, which can already be solved in linear time.
+Dùng lời giải cho trường hợp một chiều, dễ dàng thu được lời giải trong $O(n^3)$ cho trường hợp hai chiều:
+ta lặp qua tất cả các giá trị có thể của $l_1$ và $r_1$, và tính các tổng từ $l_1$ đến $r_1$ trong mỗi hàng của ma trận. Bây giờ ta có bài toán một chiều tìm các chỉ số $l_2$ và $r_2$ trong mảng này, đã có thể được giải trong thời gian tuyến tính.
 
-**Faster** algorithms for solving this problem are known, but they are not much faster than $O(n^3)$, and are very complex (so complex that many of them are inferior to the trivial algorithm for all reasonable constraints by the hidden constant). Currently, the best known algorithm works in $O\left(n^3 \frac{ \log^3 \log n }{ \log^2 n} \right)$ time (T. Chan 2007 "More algorithms for all-pairs shortest paths in weighted graphs")
+Các thuật toán **nhanh hơn** cho bài toán này đã được biết, nhưng chúng không nhanh hơn nhiều so với $O(n^3)$, và rất phức tạp (phức tạp đến mức nhiều trong số chúng kém hơn thuật toán tầm thường cho tất cả các ràng buộc hợp lý về hằng số ẩn). Hiện tại, thuật toán nhanh nhất đã biết chạy trong thời gian $O\left(n^3 \frac{ \log^3 \log n }{ \log^2 n} \right)$ (T. Chan 2007 "More algorithms for all-pairs shortest paths in weighted graphs")
 
-This algorithm by Chan, as well as many other results in this area, actually describe **fast matrix multiplication** (where matrix multiplication means modified multiplication: minimum is used instead of addition, and addition is used instead of multiplication). The problem of finding the submatrix with the largest sum can be reduced to the problem of finding the shortest paths between all pairs of vertices, and this problem, in turn, can be reduced to such a multiplication of matrices.
+Thuật toán của Chan này, cũng như nhiều kết quả khác trong lĩnh vực này, thực chất mô tả **phép nhân ma trận nhanh** (trong đó phép nhân ma trận nghĩa là phép nhân đã sửa đổi: dùng giá trị nhỏ nhất thay cho phép cộng, và dùng phép cộng thay cho phép nhân). Bài toán tìm ma trận con có tổng lớn nhất có thể được quy về bài toán tìm các đường đi ngắn nhất giữa tất cả các cặp đỉnh, và bài toán này, lần lượt, có thể được quy về phép nhân các ma trận như vậy.
 
-### Search for a subarray with a maximum/minimum average
+### Tìm mảng con có trung bình lớn nhất/nhỏ nhất { #search-for-a-subarray-with-a-maximumminimum-average }
 
-This problem lies in finding such a segment $a[l, r]$, such that the average value is maximal:
+Bài toán này nằm trong việc tìm một đoạn $a[l, r]$ sao cho giá trị trung bình là lớn nhất:
 
 $$ \max_{l \le r} \frac{ 1 }{ r-l+1 } \sum_{i=l}^{r} a[i].$$
 
-Of course, if no other conditions are imposed on the required segment $[l, r]$, then the solution will always be a segment of length $1$ at the maximum element of the array. 
-The problem only makes sense, if there are additional restrictions (for example, the length of the desired segment is bounded below).
+Tất nhiên, nếu không có điều kiện nào khác áp đặt lên đoạn $[l, r]$ mong muốn, thì lời giải sẽ luôn là một đoạn có độ dài $1$ tại phần tử lớn nhất của mảng.
+Bài toán chỉ có ý nghĩa, nếu có các ràng buộc bổ sung (ví dụ, độ dài của đoạn mong muốn bị chặn dưới).
 
-In this case, we apply the **standard technique** when working with the problems of the average value: we will select the desired maximum average value by **binary search**.
+Trong trường hợp này, ta áp dụng **kỹ thuật chuẩn** khi làm việc với các bài toán về giá trị trung bình: ta sẽ chọn giá trị trung bình lớn nhất mong muốn bằng **tìm kiếm nhị phân**.
 
-To do this, we need to learn how to solve the following subproblem: given the number $x$, and we need to check whether there is a subarray of array $a[]$ (of course, satisfying all additional constraints of the problem), where the average value is greater than $x$.
+Để làm điều này, ta cần học cách giải bài toán con sau: cho số $x$, và ta cần kiểm tra xem có mảng con nào của mảng $a[]$ (tất nhiên, thỏa mãn tất cả các ràng buộc bổ sung của bài toán), mà giá trị trung bình lớn hơn $x$.
 
-To solve this subproblem, subtract $x$ from each element of array $a[]$. Then our subproblem actually turns into this one: whether or not there are positive sum subarrays in this array. And we already know how to solve this problem.
+Để giải bài toán con này, trừ $x$ khỏi mỗi phần tử của mảng $a[]$. Khi đó bài toán con của chúng ta thực chất trở thành bài toán này: có hay không các mảng con có tổng dương trong mảng này. Và ta đã biết cách giải bài toán này.
 
-Thus, we obtained the solution for the asymptotic $O(T(n) \log W)$, where $W$ is the required accuracy, $T(n)$ is the time of solving the subtask for an array of length $n$ (which may vary depending on the specific additional restrictions imposed).
+Vậy, ta thu được lời giải với tiệm cận $O(T(n) \log W)$, trong đó $W$ là độ chính xác yêu cầu, $T(n)$ là thời gian giải bài toán con cho mảng có độ dài $n$ (có thể thay đổi tùy theo các ràng buộc bổ sung cụ thể được áp đặt).
 
-### Solving the online problem
+### Giải bài toán trực tuyến { #solving-the-online-problem }
 
-The condition of the problem is as follows: given an array of $n$ numbers, and a number $L$. There are queries of the form $(l,r)$, and in response to each query, it is required to find a subarray of the segment $[l, r]$ of length not less than $L$ with the maximum possible arithmetic mean.
+Điều kiện bài toán như sau: cho một mảng $n$ số, và một số $L$. Có các truy vấn có dạng $(l,r)$, và để trả lời mỗi truy vấn, yêu cầu tìm một mảng con của đoạn $[l, r]$ có độ dài không nhỏ hơn $L$ với trung bình cộng tối đa có thể.
 
-The algorithm for solving this problem is quite complex. KADR (Yaroslav Tverdokhleb) described his algorithm on the [Russian forum](http://e-maxx.ru/forum/viewtopic.php?id=410).
+Thuật toán giải bài toán này khá phức tạp. KADR (Yaroslav Tverdokhleb) đã mô tả thuật toán của mình trên [diễn đàn Nga](http://e-maxx.ru/forum/viewtopic.php?id=410).

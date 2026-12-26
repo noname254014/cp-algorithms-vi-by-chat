@@ -4,42 +4,42 @@ tags:
 e_maxx_link: mst_kruskal
 ---
 
-# Minimum spanning tree - Kruskal's algorithm
+# Cây khung nhỏ nhất — Thuật toán Kruskal { #minimum-spanning-tree-kruskals-algorithm }
 
-Given a weighted undirected graph.
-We want to find a subtree of this graph which connects all vertices (i.e. it is a spanning tree) and has the least weight (i.e. the sum of weights of all the edges is minimum) of all possible spanning trees.
-This spanning tree is called a minimum spanning tree.
+Cho một đồ thị vô hướng có trọng số.
+Ta muốn tìm một cây con của đồ thị này nối tất cả các đỉnh (tức là một cây khung) và có trọng số nhỏ nhất (tức là tổng trọng số của tất cả các cạnh là nhỏ nhất) trong số tất cả các cây khung có thể.
+Cây khung này được gọi là cây khung nhỏ nhất.
 
-In the left image you can see a weighted undirected graph, and in the right image you can see the corresponding minimum spanning tree.
+Trong hình bên trái bạn có thể thấy một đồ thị vô hướng có trọng số, và trong hình bên phải bạn có thể thấy cây khung nhỏ nhất tương ứng.
 
-![Random graph](MST_before.png) ![MST of this graph](MST_after.png)
+![Đồ thị ngẫu nhiên](MST_before.png) ![MST của đồ thị này](MST_after.png)
 
-This article will discuss few important facts associated with minimum spanning trees, and then will give the simplest implementation of Kruskal's algorithm for finding minimum spanning tree.
+Bài viết này sẽ bàn về một số sự kiện quan trọng liên quan đến cây khung nhỏ nhất, rồi đưa ra cài đặt đơn giản nhất của thuật toán Kruskal để tìm cây khung nhỏ nhất.
 
-## Properties of the minimum spanning tree
+## Tính chất của cây khung nhỏ nhất { #properties-of-the-minimum-spanning-tree }
 
-* A minimum spanning tree of a graph is unique, if the weight of all the edges are distinct. Otherwise, there may be multiple minimum spanning trees.
-  (Specific algorithms typically output one of the possible minimum spanning trees).
-* If all edge weights are positive, a minimum spanning tree is also a tree with minimum product of edge weights.
-  (It can be proved by replacing every edge weight with its logarithm; this preserves the ordering of edge weights.)
-* In a minimum spanning tree of a graph, the maximum weight of an edge is the minimum possible from all possible spanning trees of that graph.
-  (This follows from the validity of Kruskal's algorithm).
-* The maximum spanning tree (spanning tree with the sum of weights of edges being maximum) of a graph can be obtained similarly to that of the minimum spanning tree, by changing the signs of the weights of all the edges to their opposite and then applying any of the minimum spanning tree algorithm.
+* Cây khung nhỏ nhất của một đồ thị là duy nhất nếu trọng số của tất cả các cạnh là khác nhau. Ngược lại, có thể có nhiều cây khung nhỏ nhất.
+  (Các thuật toán cụ thể thường xuất ra một trong các cây khung nhỏ nhất có thể).
+* Nếu tất cả trọng số cạnh là dương, cây khung nhỏ nhất cũng là cây có tích trọng số các cạnh nhỏ nhất.
+  (Có thể chứng minh bằng cách thay mỗi trọng số cạnh bằng logarit của nó; điều này bảo toàn thứ tự của trọng số các cạnh).
+* Trong cây khung nhỏ nhất của một đồ thị, trọng số lớn nhất của một cạnh là nhỏ nhất có thể trong số tất cả các cây khung có thể của đồ thị đó.
+  (Điều này suy ra từ tính đúng đắn của thuật toán Kruskal).
+* Cây khung lớn nhất (cây khung có tổng trọng số các cạnh là lớn nhất) của một đồ thị có thể được thu theo cách tương tự như cây khung nhỏ nhất, bằng cách đổi dấu các trọng số của tất cả các cạnh sang dấu ngược rồi áp dụng một trong các thuật toán cây khung nhỏ nhất.
 
-## Kruskal's algorithm
+## Thuật toán Kruskal { #kruskals-algorithm }
 
-This algorithm was described by Joseph Bernard Kruskal, Jr. in 1956.
+Thuật toán này được Joseph Bernard Kruskal, Jr. mô tả vào năm 1956.
 
-Kruskal's algorithm initially places all the nodes of the original graph isolated from each other, to form a forest of single node trees, and then gradually merges these trees, combining at each iteration any two of all the trees with some edge of the original graph. Before the execution of the algorithm, all edges are sorted by weight (in non-decreasing order). Then begins the process of unification: pick all edges from the first to the last (in sorted order), and if the ends of the currently picked edge belong to different subtrees, these subtrees are combined, and the edge is added to the answer. If the graph is connected, after iterating through all the edges all vertices will belong to the same subtree and we obtain a minimum spanning tree. If the graph is disconnected, the same procedure produces a minimum spanning forest instead.
+Thuật toán Kruskal ban đầu đặt tất cả các nút của đồ thị gốc ở trạng thái cô lập với nhau, tạo thành một rừng gồm các cây một nút, rồi dần dần hợp nhất các cây này, kết hợp ở mỗi vòng lặp bất kỳ hai trong tất cả các cây bằng một cạnh nào đó của đồ thị gốc. Trước khi thực thi thuật toán, tất cả các cạnh được sắp xếp theo trọng số (theo thứ tự không giảm). Sau đó bắt đầu quá trình hợp nhất: lấy tất cả các cạnh từ đầu đến cuối (theo thứ tự đã sắp xếp), và nếu hai đầu của cạnh được chọn hiện tại thuộc các cây con khác nhau, các cây con này được kết hợp, và cạnh được thêm vào đáp án. Nếu đồ thị liên thông, sau khi duyệt qua tất cả các cạnh, tất cả các đỉnh sẽ thuộc cùng một cây con và ta thu được một cây khung nhỏ nhất. Nếu đồ thị mất liên thông, cùng thủ tục đó sẽ tạo ra một rừng khung nhỏ nhất thay thế.
 
-## The simplest implementation
+## Cài đặt đơn giản nhất { #the-simplest-implementation }
 
-The following code directly implements the algorithm described above, and is having $O(M \log M + N^2)$ time complexity.
-Sorting edges requires $O(M \log N)$ (which is the same as $O(M \log M)$) operations.
-Information regarding the subtree to which a vertex belongs is maintained with the help of an array `tree_id[]` - for each vertex `v`, `tree_id[v]` stores the number of the tree , to which `v` belongs.
-For each edge, whether it belongs to the ends of different trees, can be determined in $O(1)$.
-Finally, the union of the two trees is carried out in $O(N)$ by a simple pass through `tree_id[]` array.
-Given that the total number of merge operations is $N-1$, we obtain the asymptotic behavior of $O(M \log N + N^2)$.
+Mã sau cài đặt trực tiếp thuật toán đã mô tả ở trên, và có độ phức tạp thời gian $O(M \log M + N^2)$.
+Sắp xếp các cạnh cần $O(M \log N)$ (tương đương $O(M \log M)$) phép toán.
+Thông tin về cây con mà một đỉnh thuộc về được duy trì bằng mảng `tree_id[]` — với mỗi đỉnh `v`, `tree_id[v]` lưu số của cây mà `v` thuộc về.
+Với mỗi cạnh, việc nó có hai đầu thuộc các cây khác nhau có thể được xác định trong $O(1)$.
+Cuối cùng, phép hợp nhất hai cây được thực hiện trong $O(N)$ bằng một lượt duyệt đơn giản qua mảng `tree_id[]`.
+Vì tổng số phép hợp nhất là $N-1$, ta thu được hành vi tiệm cận $O(M \log N + N^2)$.
 
 ```cpp
 struct Edge {
@@ -74,44 +74,44 @@ for (Edge e : edges) {
 }
 ```
 
-## Proof of correctness
+## Chứng minh tính đúng đắn { #proof-of-correctness }
 
-Why does Kruskal's algorithm give us the correct result?
+Tại sao thuật toán Kruskal cho ta kết quả đúng?
 
-If the original graph was connected, then also the resulting graph will be connected.
-Because otherwise there would be two components that could be connected with at least one edge. Though this is impossible, because Kruskal would have chosen one of these edges, since the ids of the components are different.
-Also the resulting graph doesn't contain any cycles, since we forbid this explicitly in the algorithm.
-Therefore the algorithm generates a spanning tree.
+Nếu đồ thị gốc liên thông, thì đồ thị kết quả cũng sẽ liên thông.
+Vì nếu không sẽ có hai thành phần có thể được nối bởi ít nhất một cạnh. Dù vậy điều này không thể xảy ra, vì Kruskal sẽ đã chọn một trong các cạnh đó, vì các id của các thành phần là khác nhau.
+Đồ thị kết quả cũng không chứa chu trình nào, vì ta cấm điều này một cách tường minh trong thuật toán.
+Vì vậy thuật toán tạo ra một cây khung.
 
-So why does this algorithm give us a minimum spanning tree?
+Vậy tại sao thuật toán này cho ta một cây khung nhỏ nhất?
 
-We can show the proposal "if $F$ is a set of edges chosen by the algorithm at any stage in the algorithm, then there exists a MST that contains all edges of $F$" using induction.
+Ta có thể chứng minh mệnh đề “nếu $F$ là một tập cạnh được thuật toán chọn ở bất kỳ giai đoạn nào trong thuật toán, thì tồn tại một MST chứa tất cả các cạnh của $F$” bằng quy nạp.
 
-The proposal is obviously true at the beginning, the empty set is a subset of any MST.
+Mệnh đề hiển nhiên đúng ở đầu, tập rỗng là tập con của bất kỳ MST nào.
 
-Now let's assume $F$ is some edge set at any stage of the algorithm, $T$ is a MST containing $F$ and $e$ is the new edge we want to add using Kruskal.
+Bây giờ giả sử $F$ là một tập cạnh nào đó ở một giai đoạn bất kỳ của thuật toán, $T$ là một MST chứa $F$ và $e$ là cạnh mới ta muốn thêm bằng Kruskal.
 
-If $e$ generates a cycle, then we don't add it, and so the proposal is still true after this step.
+Nếu $e$ tạo ra chu trình, thì ta không thêm nó, và do đó mệnh đề vẫn đúng sau bước này.
 
-In case that $T$ already contains $e$, the proposal is also true after this step.
+Trong trường hợp $T$ đã chứa $e$, mệnh đề cũng đúng sau bước này.
 
-In case $T$ doesn't contain the edge $e$, then $T + e$ will contain a cycle $C$.
-This cycle will contain at least one edge $f$, that is not in $F$.
-The set of edges $T - f + e$ will also be a spanning tree. 
-Notice that the weight of $f$ cannot be smaller than the weight of $e$, because otherwise Kruskal would have chosen $f$ earlier.
-It also cannot have a bigger weight, since that would make the total weight of $T - f + e$ smaller than the total weight of $T$, which is impossible since $T$ is already a MST.
-This means that the weight of $e$ has to be the same as the weight of $f$.
-Therefore $T - f + e$ is also a MST, and it contains all edges from $F + e$.
-So also here the proposal is still fulfilled after the step.
+Trong trường hợp $T$ không chứa cạnh $e$, thì $T + e$ sẽ chứa một chu trình $C$.
+Chu trình này sẽ chứa ít nhất một cạnh $f$ không thuộc $F$.
+Tập cạnh $T - f + e$ cũng sẽ là một cây khung.
+Lưu ý rằng trọng số của $f$ không thể nhỏ hơn trọng số của $e$, vì nếu không Kruskal sẽ đã chọn $f$ trước đó.
+Nó cũng không thể có trọng số lớn hơn, vì điều đó sẽ làm tổng trọng số của $T - f + e$ nhỏ hơn tổng trọng số của $T$, điều không thể vì $T$ đã là một MST.
+Điều này nghĩa là trọng số của $e$ phải bằng trọng số của $f$.
+Vì vậy $T - f + e$ cũng là một MST, và nó chứa tất cả các cạnh của $F + e$.
+Vậy ở đây cũng mệnh đề vẫn được thỏa sau bước này.
 
-This proves the proposal.
-Which means that after iterating over all edges the resulting edge set will be connected, and will be contained in a MST, which means that it has to be a MST already.
+Điều này chứng minh mệnh đề.
+Nghĩa là sau khi duyệt qua tất cả các cạnh, tập cạnh kết quả sẽ liên thông, và sẽ được chứa trong một MST, nghĩa là nó đã phải là một MST.
 
-## Improved implementation
+## Cài đặt cải tiến { #improved-implementation }
 
-We can use the [**Disjoint Set Union** (DSU)](../data_structures/disjoint_set_union.md) data structure to write a faster implementation of the Kruskal's algorithm with the time complexity of about $O(M \log N)$. [This article](mst_kruskal_with_dsu.md) details such an approach.
+Ta có thể dùng cấu trúc dữ liệu [**Disjoint Set Union** (DSU)](../data_structures/disjoint_set_union.md) để viết một cài đặt nhanh hơn của thuật toán Kruskal với độ phức tạp thời gian khoảng $O(M \log N)$. [Bài viết này](mst_kruskal_with_dsu.md) trình bày chi tiết cách tiếp cận như vậy.
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
 * [SPOJ - Koicost](http://www.spoj.com/problems/KOICOST/)
 * [SPOJ - MaryBMW](http://www.spoj.com/problems/MARYBMW/)

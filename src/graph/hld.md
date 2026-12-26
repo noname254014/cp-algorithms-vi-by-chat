@@ -4,115 +4,115 @@ tags:
 e_maxx_link: heavy_light
 ---
 
-# Heavy-light decomposition
+# Phân rã nặng-nhẹ { #heavy-light-decomposition }
 
-**Heavy-light decomposition** is a fairly general technique that allows us to effectively solve many problems that come down to **queries on a tree** .
-
-
-## Description
-
-Let there be a tree $G$ of $n$ vertices, with an arbitrary root.
-
-The essence of this tree decomposition is to **split the tree into several paths** so that we can reach the root vertex from any $v$ by traversing at most $\log n$ paths. In addition, none of these paths should intersect with another.
-
-It is clear that if we find such a decomposition for any tree, it will allow us to reduce certain single queries of the form *“calculate something on the path from $a$ to $b$”* to several queries of the type *”calculate something on the segment $[l, r]$ of the $k^{th}$ path”*.
+**Phân rã nặng-nhẹ** là một kỹ thuật khá tổng quát cho phép ta giải hiệu quả nhiều bài toán quy về **các truy vấn trên cây**.
 
 
-### Construction algorithm
+## Mô tả { #description }
 
-We calculate for each vertex $v$ the size of its subtree  $s(v)$, i.e. the number of vertices in the subtree of the vertex $v$ including itself.
+Giả sử có một cây $G$ gồm $n$ đỉnh, với một gốc tùy ý.
 
-Next, consider all the edges leading to the children of a vertex $v$. We call an edge  **heavy** if it leads to a vertex $c$ such that:
+Bản chất của phép phân rã cây này là **chia cây thành nhiều đường đi** sao cho ta có thể đi từ bất kỳ đỉnh $v$ nào đến đỉnh gốc bằng cách đi qua tối đa $\log n$ đường đi. Ngoài ra, không đường đi nào trong số này được giao nhau.
 
-$$
-s(c) \ge \frac{s(v)}{2} \iff \text{edge }(v, c)\text{ is heavy}
-$$
-
-All other edges are labeled **light**.
-
-It is obvious that at most one heavy edge can emanate from one vertex downward, because otherwise the vertex $v$ would have at least two children of size $\ge \frac{s(v)}{2}$, and therefore the size of subtree of $v$ would be too big, $s(v) \ge 1 + 2 \frac{s(v)}{2} > s(v)$, which leads to a contradiction.
-
-Now we will decompose the tree into disjoint paths. Consider all the vertices from which no heavy edges come down. We will go up from each such vertex until we reach the root of the tree or go through a light edge. As a result, we will get several paths which are made up of zero or more heavy edges plus one light edge. The path which has an end at the root is an exception to this and will not have a light edge. Let these be called **heavy paths** - these are the desired paths of heavy-light decomposition.
+Rõ ràng rằng nếu ta tìm được một phép phân rã như vậy cho bất kỳ cây nào, nó sẽ cho phép ta rút gọn một số truy vấn đơn lẻ có dạng *"tính toán một giá trị nào đó trên đường đi từ $a$ đến $b$"* thành nhiều truy vấn thuộc dạng *"tính toán một giá trị nào đó trên đoạn $[l, r]$ của đường đi thứ $k$"*.
 
 
-### Proof of correctness
+### Thuật toán xây dựng { #construction-algorithm }
 
-First, we note that the heavy paths obtained by the algorithm will be **disjoint** . In fact, if two such paths have a common edge, it would imply that there are two heavy edges coming out of one vertex, which is impossible.
+Ta tính cho mỗi đỉnh $v$ kích thước của cây con của nó $s(v)$, tức là số đỉnh trong cây con của đỉnh $v$ bao gồm cả chính nó.
 
-Secondly, we will show that going down from the root of the tree to an arbitrary vertex, we will **change no more than $\log n$ heavy paths along the way** . Moving down a light edge reduces the size of the current subtree to half or lower:
+Tiếp theo, xét tất cả các cạnh dẫn đến các con của một đỉnh $v$. Ta gọi một cạnh là **nặng** nếu nó dẫn đến một đỉnh $c$ sao cho:
 
 $$
-s(c) < \frac{s(v)}{2} \iff \text{edge }(v, c)\text{ is light}
+s(c) \ge \frac{s(v)}{2} \iff \text{cạnh }(v, c)\text{ là nặng}
+$$
+
+Tất cả các cạnh khác được gán nhãn **nhẹ**.
+
+Hiển nhiên rằng tối đa một cạnh nặng có thể đi ra từ một đỉnh xuống dưới, vì nếu không đỉnh $v$ sẽ có ít nhất hai con có kích thước $\ge \frac{s(v)}{2}$, và do đó kích thước của cây con của $v$ sẽ quá lớn, $s(v) \ge 1 + 2 \frac{s(v)}{2} > s(v)$, điều này dẫn đến mâu thuẫn.
+
+Bây giờ ta sẽ phân rã cây thành các đường đi rời nhau. Xét tất cả các đỉnh mà không có cạnh nặng nào đi xuống từ chúng. Ta sẽ đi lên từ mỗi đỉnh như vậy cho đến khi ta đạt đến gốc của cây hoặc đi qua một cạnh nhẹ. Kết quả, ta sẽ thu được nhiều đường đi được tạo thành từ không hoặc nhiều cạnh nặng cộng một cạnh nhẹ. Đường đi có một đầu tại gốc là ngoại lệ cho điều này và sẽ không có cạnh nhẹ. Gọi các đường này là **đường đi nặng** - đây là các đường đi mong muốn của phân rã nặng-nhẹ.
+
+
+### Chứng minh tính đúng đắn { #proof-of-correctness }
+
+Trước tiên, ta lưu ý rằng các đường đi nặng thu được bởi thuật toán sẽ là **rời nhau**. Thực tế, nếu hai đường đi như vậy có một cạnh chung, điều đó sẽ ngụ ý rằng có hai cạnh nặng đi ra từ một đỉnh, điều là không thể.
+
+Thứ hai, ta sẽ chứng minh rằng đi xuống từ gốc của cây đến một đỉnh tùy ý, ta sẽ **thay đổi không quá $\log n$ đường đi nặng trên đường đi**. Di chuyển xuống một cạnh nhẹ làm kích thước của cây con hiện tại giảm xuống một nửa hoặc thấp hơn:
+
+$$
+s(c) < \frac{s(v)}{2} \iff \text{cạnh }(v, c)\text{ là nhẹ}
 $$
 
 
-Thus, we can go through at most $\log n$ light edges before subtree size reduces to one.
+Vậy, ta có thể đi qua tối đa $\log n$ cạnh nhẹ trước khi kích thước cây con giảm xuống một.
 
-Since we can move from one heavy path to another only through a light edge (each heavy path, except the one starting at the root, has one light edge), we cannot change heavy paths more than $\log n$ times along the path from the root to any vertex, as required.
+Vì ta chỉ có thể di chuyển từ một đường đi nặng sang đường đi nặng khác qua một cạnh nhẹ (mỗi đường đi nặng, ngoại trừ đường bắt đầu tại gốc, có một cạnh nhẹ), ta không thể thay đổi đường đi nặng quá $\log n$ lần dọc theo đường đi từ gốc đến bất kỳ đỉnh nào, như yêu cầu.
 
 
-The following image illustrates the decomposition of a sample tree. The heavy edges are thicker than the light edges. The heavy paths are marked by dotted boundaries.
+Hình ảnh sau minh họa phép phân rã của một cây mẫu. Các cạnh nặng dày hơn các cạnh nhẹ. Các đường đi nặng được đánh dấu bằng ranh giới chấm chấm.
 
 <div style="text-align: center;">
-  <img src="hld.png" alt="Image of HLD">
+  <img src="hld.png" alt="Hình ảnh của HLD">
 </div>
 
 
-## Sample problems
+## Các bài toán mẫu { #sample-problems }
 
-When solving problems, it is sometimes more convenient to consider the heavy-light decomposition as a set of **vertex disjoint** paths (rather than edge disjoint paths). To do this, it suffices to exclude the last edge from each heavy path if it is a light edge, then no properties are violated, but now each vertex belongs to exactly one heavy path.
+Khi giải các bài toán, đôi khi tiện lợi hơn khi xem xét phân rã nặng-nhẹ như một tập hợp các đường đi **rời nhau về đỉnh** (thay vì các đường đi rời nhau về cạnh). Để làm điều này, chỉ cần loại bỏ cạnh cuối cùng khỏi mỗi đường đi nặng nếu nó là một cạnh nhẹ, sau đó không tính chất nào bị vi phạm, nhưng bây giờ mỗi đỉnh thuộc đúng một đường đi nặng.
 
-Below we will look at some typical tasks that can be solved with the help of heavy-light decomposition.
+Dưới đây ta sẽ xem xét một số bài toán điển hình có thể được giải bằng phân rã nặng-nhẹ.
 
-Separately, it is worth paying attention to the problem of the **sum of numbers on the path**, since this is an example of a problem that can be solved by simpler techniques.
-
-
-### Maximum value on the path between two vertices
-
-Given a tree, each vertex is assigned a value. There are queries of the form $(a, b)$, where $a$ and $b$ are two vertices in the tree, and it is required to find the maximum value on the path between the vertices $a$ and $b$.
-
-We construct in advance a heavy-light decomposition of the tree. Over each heavy path we will construct a [segment tree](../data_structures/segment_tree.md), which will allow us to search for a vertex with the maximum assigned value in the specified segment of the specified heavy path in $\mathcal{O}(\log n)$.  Although the number of heavy paths in heavy-light decomposition can reach $n - 1$, the total size of all paths is bounded by $\mathcal{O}(n)$, therefore the total size of the segment trees will also be linear.
-
-In order to answer a query $(a, b)$, we find the [lowest common ancestor](https://en.wikipedia.org/wiki/Lowest_common_ancestor) of $a$ and $b$ as $l$, by any preferred method. Now the task has been reduced to two queries $(a, l)$ and $(b, l)$, for each of which we can do the following: find the heavy path that the lower vertex lies in, make a query on this path, move to the top of this path, again determine which heavy path we are on and make a query on it, and so on, until we get to the path containing $l$.
-
-One should be careful with the case when, for example, $a$ and $l$ are on the same heavy path - then the maximum query on this path should be done not on any prefix, but on the internal section between $a$ and $l$.
-
-Responding to the subqueries $(a, l)$ and $(b, l)$ each requires going through $\mathcal{O}(\log n)$ heavy paths and for each path a maximum query is made on some section of the path, which again requires $\mathcal{O}(\log n)$ operations in the segment tree.
-Hence, one query $(a, b)$ takes $\mathcal{O}(\log^2 n)$ time.
-
-If you additionally calculate and store maximums of all prefixes for each heavy path, then you get a $\mathcal{O}(\log n)$ solution because all maximum queries are on prefixes except at most once when we reach the ancestor $l$.
+Riêng biệt, đáng chú ý là bài toán **tổng các số trên đường đi**, vì đây là ví dụ về một bài toán có thể được giải bằng các kỹ thuật đơn giản hơn.
 
 
-###  Sum of the numbers on the path between two vertices
+### Giá trị tối đa trên đường đi giữa hai đỉnh { #maximum-value-on-the-path-between-two-vertices }
 
-Given a tree, each vertex is assigned a value. There are queries of the form $(a, b)$, where $a$ and $b$ are two vertices in the tree, and it is required to find the sum of the values on the path between the vertices $a$ and $b$. A variant of this task is possible where additionally there are update operations that change the number assigned to one or more vertices.
+Cho một cây, mỗi đỉnh được gán một giá trị. Có các truy vấn có dạng $(a, b)$, trong đó $a$ và $b$ là hai đỉnh trong cây, và yêu cầu tìm giá trị tối đa trên đường đi giữa các đỉnh $a$ và $b$.
 
-This task can be solved similar to the previous problem of maximums with the help of heavy-light decomposition by building segment trees on heavy paths. Prefix sums can be used instead if there are no updates. However, this problem can be solved by simpler techniques too.
+Ta xây dựng trước một phân rã nặng-nhẹ của cây. Trên mỗi đường đi nặng ta sẽ xây dựng một [cây đoạn](../data_structures/segment_tree.md), cho phép ta tìm đỉnh có giá trị gán tối đa trong đoạn chỉ định của đường đi nặng chỉ định trong $\mathcal{O}(\log n)$. Mặc dù số đường đi nặng trong phân rã nặng-nhẹ có thể đạt đến $n - 1$, tổng kích thước của tất cả các đường đi bị chặn bởi $\mathcal{O}(n)$, do đó tổng kích thước của các cây đoạn cũng sẽ là tuyến tính.
 
-If there are no updates, then it is possible to find out the sum on the path between two vertices in parallel with the LCA search of two vertices by [binary lifting](lca_binary_lifting.md) — for this, along with the $2^k$-th ancestors of each vertex it is also necessary to store the sum on the paths up to those ancestors during the preprocessing.
+Để trả lời một truy vấn $(a, b)$, ta tìm [tổ tiên chung thấp nhất](https://en.wikipedia.org/wiki/Lowest_common_ancestor) của $a$ và $b$ là $l$, bằng bất kỳ phương pháp ưa thích nào. Bây giờ bài toán đã được rút gọn thành hai truy vấn $(a, l)$ và $(b, l)$, cho mỗi truy vấn ta có thể làm như sau: tìm đường đi nặng mà đỉnh thấp hơn nằm trong, thực hiện truy vấn trên đường đi này, di chuyển đến đỉnh trên của đường đi này, lại xác định ta đang ở đường đi nặng nào và thực hiện truy vấn trên nó, và cứ thế, cho đến khi ta đến đường đi chứa $l$.
 
-There is a fundamentally different approach to this problem - to consider the [Euler tour](https://en.wikipedia.org/wiki/Euler_tour_technique) of the tree, and build a segment tree on it. This algorithm is considered in an [article about a similar problem](tree_painting.md). Again, if there are no updates, storing prefix sums is enough and a segment tree is not required.
+Cần cẩn thận với trường hợp khi, ví dụ, $a$ và $l$ nằm trên cùng một đường đi nặng - khi đó truy vấn tối đa trên đường đi này nên được thực hiện không phải trên bất kỳ tiền tố nào, mà trên phần bên trong giữa $a$ và $l$.
 
-Both of these methods provide relatively simple solutions taking $\mathcal{O}(\log n)$ for one query.
+Trả lời các truy vấn con $(a, l)$ và $(b, l)$ mỗi cái yêu cầu đi qua $\mathcal{O}(\log n)$ đường đi nặng và cho mỗi đường đi một truy vấn tối đa được thực hiện trên một phần nào đó của đường đi, điều này lại yêu cầu $\mathcal{O}(\log n)$ phép toán trong cây đoạn.
+Do đó, một truy vấn $(a, b)$ mất $\mathcal{O}(\log^2 n)$ thời gian.
 
-### Repainting the edges of the path between two vertices
+Nếu bạn bổ sung tính và lưu các giá trị tối đa của tất cả các tiền tố cho mỗi đường đi nặng, thì bạn thu được một lời giải $\mathcal{O}(\log n)$ vì tất cả các truy vấn tối đa đều trên các tiền tố ngoại trừ tối đa một lần khi ta đạt đến tổ tiên $l$.
 
-Given a tree, each edge is initially painted white. There are updates of the form $(a, b, c)$, where $a$ and $b$ are two vertices and $c$ is a color, which instructs that all the edges on the path from $a$ to $b$ must be repainted with color $c$. After all repaintings, it is required to report how many edges of each color were obtained.
 
-Similar to the above problems, the solution is to simply apply heavy-light decomposition and make a [segment tree](../data_structures/segment_tree.md) over each heavy path.
+###  Tổng các số trên đường đi giữa hai đỉnh { #sum-of-the-numbers-on-the-path-between-two-vertices }
 
-Each repainting on the path $(a, b)$ will turn into two updates $(a, l)$ and $(b, l)$, where $l$ is the lowest common ancestor of the vertices $a$ and $b$.   
-$\mathcal{O}(\log n)$ per path for $\mathcal{O}(\log n)$ paths leads to a complexity of $\mathcal{O}(\log^2 n)$ per update.
+Cho một cây, mỗi đỉnh được gán một giá trị. Có các truy vấn có dạng $(a, b)$, trong đó $a$ và $b$ là hai đỉnh trong cây, và yêu cầu tìm tổng các giá trị trên đường đi giữa các đỉnh $a$ và $b$. Một biến thể của bài toán này có thể xảy ra trong đó bổ sung có các phép toán cập nhật thay đổi số được gán cho một hoặc nhiều đỉnh.
 
-## Implementation
+Bài toán này có thể được giải tương tự bài toán các giá trị tối đa trước đó với sự trợ giúp của phân rã nặng-nhẹ bằng cách xây dựng các cây đoạn trên các đường đi nặng. Các tổng tiền tố có thể được dùng thay thế nếu không có cập nhật. Tuy nhiên, bài toán này cũng có thể được giải bằng các kỹ thuật đơn giản hơn.
 
-Certain parts of the above discussed approach can be modified to make implementation easier without losing efficiency.
+Nếu không có cập nhật, thì có thể tìm tổng trên đường đi giữa hai đỉnh song song với việc tìm LCA của hai đỉnh bằng [binary lifting](lca_binary_lifting.md) — cho việc này, cùng với các tổ tiên thứ $2^k$ của mỗi đỉnh ta cũng cần lưu tổng trên các đường đi đến các tổ tiên đó trong quá trình tiền xử lý.
 
-* The definition of **heavy edge** can be changed to **the edge leading to the child with largest subtree**, with ties broken arbitrarily. This may result in some light edges being converted to heavy, which means some heavy paths will combine to form a single path, but all heavy paths will remain disjoint. It is also still guaranteed that going down a light edge reduces subtree size to half or less.
-* Instead of building a segment tree over every heavy path, a single segment tree can be used with disjoint segments allocated to each heavy path.
-* It has been mentioned that answering queries requires calculation of the LCA. While LCA can be calculated separately, it is also possible to integrate LCA calculation in the process of answering queries.
+Có một cách tiếp cận hoàn toàn khác cho bài toán này - xét [tour Euler](https://en.wikipedia.org/wiki/Euler_tour_technique) của cây, và xây dựng một cây đoạn trên nó. Thuật toán này được xét trong [bài viết về một bài toán tương tự](tree_painting.md). Lại nữa, nếu không có cập nhật, lưu các tổng tiền tố là đủ và cây đoạn không cần thiết.
 
-To perform heavy-light decomposition:
+Cả hai phương pháp này cung cấp các lời giải tương đối đơn giản mất $\mathcal{O}(\log n)$ cho một truy vấn.
+
+### Tô lại các cạnh của đường đi giữa hai đỉnh { #repainting-the-edges-of-the-path-between-two-vertices }
+
+Cho một cây, mỗi cạnh ban đầu được tô màu trắng. Có các cập nhật có dạng $(a, b, c)$, trong đó $a$ và $b$ là hai đỉnh và $c$ là một màu, chỉ thị rằng tất cả các cạnh trên đường đi từ $a$ đến $b$ phải được tô lại bằng màu $c$. Sau tất cả các lần tô lại, yêu cầu báo cáo có bao nhiêu cạnh của mỗi màu thu được.
+
+Tương tự các bài toán trên, lời giải chỉ là áp dụng phân rã nặng-nhẹ và làm một [cây đoạn](../data_structures/segment_tree.md) trên mỗi đường đi nặng.
+
+Mỗi lần tô lại trên đường đi $(a, b)$ sẽ chuyển thành hai cập nhật $(a, l)$ và $(b, l)$, trong đó $l$ là tổ tiên chung thấp nhất của các đỉnh $a$ và $b$.
+$\mathcal{O}(\log n)$ cho mỗi đường đi với $\mathcal{O}(\log n)$ đường đi dẫn đến độ phức tạp $\mathcal{O}(\log^2 n)$ cho mỗi cập nhật.
+
+## Cài đặt { #implementation }
+
+Một số phần của cách tiếp cận đã thảo luận ở trên có thể được sửa đổi để làm cài đặt dễ hơn mà không mất hiệu quả.
+
+* Định nghĩa **cạnh nặng** có thể được thay đổi thành **cạnh dẫn đến đứa con có cây con lớn nhất**, với các trường hợp hòa được phá tùy ý. Điều này có thể dẫn đến một số cạnh nhẹ được chuyển thành nặng, nghĩa là một số đường đi nặng sẽ kết hợp thành một đường đi duy nhất, nhưng tất cả các đường đi nặng vẫn sẽ rời nhau. Vẫn được đảm bảo rằng đi xuống một cạnh nhẹ làm kích thước cây con giảm xuống một nửa hoặc ít hơn.
+* Thay vì xây dựng một cây đoạn trên mỗi đường đi nặng, có thể dùng một cây đoạn duy nhất với các đoạn rời nhau được cấp cho mỗi đường đi nặng.
+* Đã đề cập rằng trả lời truy vấn yêu cầu tính LCA. Mặc dù LCA có thể được tính riêng, cũng có thể tích hợp việc tính LCA vào quá trình trả lời truy vấn.
+
+Để thực hiện phân rã nặng-nhẹ:
 
 ```cpp
 vector<int> parent, depth, heavy, head, pos;
@@ -157,13 +157,13 @@ void init(vector<vector<int>> const& adj) {
 }
 ```
 
-The adjacency list of the tree must be passed to the `init` function, and decomposition is performed assuming vertex `0` as root.
+Danh sách kề của cây phải được truyền vào hàm `init`, và phép phân rã được thực hiện giả định đỉnh `0` là gốc.
 
-The `dfs` function is used to calculate `heavy[v]`, the child at the other end of the heavy edge from `v`, for every vertex `v`. Additionally `dfs` also stores the parent and depth of each vertex, which will be useful later during queries.
+Hàm `dfs` được dùng để tính `heavy[v]`, đứa con ở đầu kia của cạnh nặng từ `v`, cho mỗi đỉnh `v`. Bổ sung, `dfs` cũng lưu đỉnh cha và độ sâu của mỗi đỉnh, điều này sẽ hữu ích sau này trong các truy vấn.
 
-The `decompose` function assigns for each vertex `v` the values `head[v]` and `pos[v]`, which are respectively the head of the heavy path `v` belongs to and the position of `v` on the single segment tree that covers all vertices.
+Hàm `decompose` gán cho mỗi đỉnh `v` các giá trị `head[v]` và `pos[v]`, tương ứng là đầu của đường đi nặng mà `v` thuộc về và vị trí của `v` trên cây đoạn duy nhất bao phủ tất cả các đỉnh.
 
-To answer queries on paths, for example the maximum query discussed, we can do something like this:
+Để trả lời các truy vấn trên đường đi, ví dụ truy vấn tối đa đã thảo luận, ta có thể làm như thế này:
 
 ```cpp
 int query(int a, int b) {
@@ -182,7 +182,7 @@ int query(int a, int b) {
 }
 ```
 
-## Practice problems
+## Bài tập { #practice-problems }
 
 - [SPOJ - QTREE - Query on a tree](https://www.spoj.com/problems/QTREE/)
 - [CSES - Path Queries II](https://cses.fi/problemset/task/2134)

@@ -4,22 +4,22 @@ tags:
 e_maxx_link: oriented_area
 ---
 
-# Oriented area of a triangle
+# Diện tích có hướng của tam giác { #oriented-area-of-a-triangle }
 
-Given three points $p_1$, $p_2$ and $p_3$, calculate an oriented (signed) area of a triangle formed by them. The sign of the area is determined in the following way: imagine you are standing in the plane at point $p_1$ and are facing $p_2$. You go to $p_2$ and if $p_3$ is to your right (then we say the three vectors turn "clockwise"), the sign of the area is negative, otherwise it is positive. If the three points are collinear, the area is zero.
+Cho ba điểm $p_1$, $p_2$ và $p_3$, hãy tính diện tích có hướng (có dấu) của tam giác tạo bởi chúng. Dấu của diện tích được xác định như sau: hãy tưởng tượng bạn đang đứng trên mặt phẳng tại điểm $p_1$ và quay mặt về phía $p_2$. Bạn đi đến $p_2$ và nếu $p_3$ nằm bên phải bạn (khi đó ta nói ba vectơ xoay theo chiều “thuận kim đồng hồ”), dấu của diện tích là âm, ngược lại là dương. Nếu ba điểm thẳng hàng, diện tích bằng 0.
 
-Using this signed area, we can both get the regular unsigned area (as the absolute value of the signed area) and determine if the points lie clockwise or counterclockwise in their specified order (which is useful, for example, in convex hull algorithms).
+Sử dụng diện tích có dấu này, ta có thể vừa lấy được diện tích thông thường không dấu (bằng giá trị tuyệt đối của diện tích có dấu), vừa xác định được các điểm nằm theo chiều kim đồng hồ hay ngược chiều kim đồng hồ theo đúng thứ tự đã cho (điều này hữu ích, chẳng hạn, trong các thuật toán bao lồi).
 
 
-## Calculation
-We can use the fact that a determinant of a $2\times 2$ matrix is equal to the signed area of a parallelogram spanned by column (or row) vectors of the matrix.
-This is analog to the definition of the cross product in 2D (see [Basic Geometry](basic-geometry.md)).
-By dividing this area by two we get the area of a triangle that we are interested in.
-We will use $\vec{p_1p_2}$ and $\vec{p_2p_3}$ as the column vectors and calculate a $2\times 2$ determinant:
+## Cách tính { #calculation }
+Ta có thể dùng tính chất rằng định thức của ma trận $2\times 2$ bằng diện tích có dấu của hình bình hành được căng bởi các vectơ cột (hoặc vectơ hàng) của ma trận.
+Điều này tương tự định nghĩa của tích vectơ trong 2D (xem [Hình học cơ bản](basic-geometry.md)).
+Chia diện tích này cho hai, ta được diện tích tam giác mà ta quan tâm.
+Ta sẽ dùng $\vec{p_1p_2}$ và $\vec{p_2p_3}$ làm các vectơ cột và tính định thức $2\times 2$:
 
 $$2S=\left|\begin{matrix}x_2-x_1 & x_3-x_2\\y_2-y_1 & y_3-y_2\end{matrix}\right|=(x_2-x_1)(y_3-y_2)-(x_3-x_2)(y_2-y_1)$$
 
-## Implementation
+## Cài đặt { #implementation }
 
 ```cpp
 int signed_area_parallelogram(point2d p1, point2d p2, point2d p3) {
@@ -39,5 +39,5 @@ bool counter_clockwise(point2d p1, point2d p2, point2d p3) {
 }
 ```
 
-## Practice Problems
+## Bài tập { #practice-problems }
 * [Codechef - Chef and Polygons](https://www.codechef.com/problems/CHEFPOLY)

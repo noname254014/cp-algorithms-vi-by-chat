@@ -4,48 +4,48 @@ tags:
 e_maxx_link: dijkstra_sparse
 ---
 
-# Dijkstra on sparse graphs
+# Dijkstra trên đồ thị thưa { #dijkstra-on-sparse-graphs }
 
-For the statement of the problem, the algorithm with implementation and proof can be found on the article [Dijkstra's algorithm](dijkstra.md).
+Đối với phát biểu bài toán, thuật toán kèm cài đặt và chứng minh có thể được tìm trong bài viết [Thuật toán Dijkstra](dijkstra.md).
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-We recall in the derivation of the complexity of Dijkstra's algorithm we used two factors:
-the time of finding the unmarked vertex with the smallest distance $d[v]$, and the time of the relaxation, i.e. the time of changing the values $d[\text{to}]$.
+Như đã nhắc lại trong phần suy ra độ phức tạp của thuật toán Dijkstra, ta đã dùng hai yếu tố:
+thời gian tìm đỉnh chưa được đánh dấu có khoảng cách nhỏ nhất $d[v]$, và thời gian của phép thư giãn, tức là thời gian thay đổi các giá trị $d[\text{to}]$.
 
-In the simplest implementation these operations require $O(n)$ and $O(1)$ time.
-Therefore, since we perform the first operation $O(n)$ times, and the second one $O(m)$ times, we obtained the complexity $O(n^2 + m)$.
+Trong cài đặt đơn giản nhất, các phép toán này yêu cầu thời gian $O(n)$ và $O(1)$.
+Vì vậy, vì ta thực hiện phép toán thứ nhất $O(n)$ lần, và phép toán thứ hai $O(m)$ lần, ta thu được độ phức tạp $O(n^2 + m)$.
 
-It is clear, that this complexity is optimal for a dense graph, i.e. when $m \approx n^2$.
-However in sparse graphs, when $m$ is much smaller than the maximal number of edges $n^2$, the complexity gets less optimal because of the first term.
-Thus it is necessary to improve the execution time of the first operation (and of course without greatly affecting the second operation by much).
+Rõ ràng, độ phức tạp này là tối ưu cho đồ thị dày, tức là khi $m \approx n^2$.
+Tuy nhiên trong các đồ thị thưa, khi $m$ nhỏ hơn nhiều so với số cạnh tối đa $n^2$, độ phức tạp trở nên kém tối ưu hơn vì hạng thứ nhất.
+Do đó cần cải thiện thời gian thực thi của phép toán thứ nhất (và tất nhiên mà không ảnh hưởng nhiều đến phép toán thứ hai).
 
-To accomplish that we can use a variation of multiple auxiliary data structures.
-The most efficient is the **Fibonacci heap**, which allows the first operation to run in $O(\log n)$, and the second operation in $O(1)$.
-Therefore we will get the complexity $O(n \log n + m)$ for Dijkstra's algorithm, which is also the theoretical minimum for the shortest path search problem.
-Therefore this algorithm works optimal, and Fibonacci heaps are the optimal data structure.
-There doesn't exist any data structure, that can perform both operations in $O(1)$, because this would also allow to sort a list of random numbers in linear time, which is impossible.
-Interestingly there exists an algorithm by Thorup that finds the shortest path in $O(m)$ time, however only works for integer weights, and uses a completely different idea.
-So this doesn't lead to any contradictions.
-Fibonacci heaps provide the optimal complexity for this task.
-However they are quite complex to implement, and also have a quite large hidden constant.
+Để đạt được điều đó, ta có thể dùng một biến thể của nhiều cấu trúc dữ liệu phụ trợ.
+Hiệu quả nhất là **heap Fibonacci**, cho phép phép toán thứ nhất chạy trong $O(\log n)$, và phép toán thứ hai trong $O(1)$.
+Vì vậy ta sẽ thu được độ phức tạp $O(n \log n + m)$ cho thuật toán Dijkstra, đây cũng là cận dưới lý thuyết cho bài toán tìm đường đi ngắn nhất.
+Vậy thuật toán này chạy tối ưu, và heap Fibonacci là cấu trúc dữ liệu tối ưu.
+Không tồn tại cấu trúc dữ liệu nào có thể thực hiện cả hai phép toán trong $O(1)$, vì điều đó cũng sẽ cho phép sắp xếp một danh sách các số ngẫu nhiên trong thời gian tuyến tính, điều không thể.
+Thú vị là tồn tại một thuật toán của Thorup tìm đường đi ngắn nhất trong thời gian $O(m)$, tuy nhiên nó chỉ hoạt động cho các trọng số nguyên, và dùng một ý tưởng hoàn toàn khác.
+Vậy điều này không dẫn đến mâu thuẫn nào.
+Heap Fibonacci cung cấp độ phức tạp tối ưu cho bài toán này.
+Tuy nhiên chúng khá phức tạp để cài đặt, và cũng có hằng số ẩn khá lớn.
 
-As a compromise you can use data structures, that perform both types of operations (extracting a minimum and updating an item) in $O(\log n)$.
-Then the complexity of Dijkstra's algorithm is $O(n \log n + m \log n) = O(m \log n)$.
+Như một thỏa hiệp, bạn có thể dùng các cấu trúc dữ liệu thực hiện cả hai loại phép toán (trích xuất phần tử nhỏ nhất và cập nhật một phần tử) trong $O(\log n)$.
+Khi đó độ phức tạp của thuật toán Dijkstra là $O(n \log n + m \log n) = O(m \log n)$.
 
-C++ provides two such data structures: `set` and `priority_queue`.
-The first is based on red-black trees, and the second one on heaps.
-Therefore `priority_queue` has a smaller hidden constant, but also has a drawback:
-it doesn't support the operation of removing an element.
-Because of this we need to do a "workaround", that actually leads to a slightly worse factor $\log m$ instead of $\log n$ (although in terms of complexity they are identical).
+C++ cung cấp hai cấu trúc dữ liệu như vậy: `set` và `priority_queue`.
+Cái thứ nhất dựa trên cây đỏ-đen, và cái thứ hai dựa trên heap.
+Vì vậy `priority_queue` có hằng số ẩn nhỏ hơn, nhưng cũng có một nhược điểm:
+nó không hỗ trợ phép toán xóa một phần tử.
+Vì điều này ta cần làm một “giải pháp thay thế”, thực chất dẫn đến hệ số $\log m$ hơi tệ hơn thay vì $\log n$ (mặc dù về độ phức tạp chúng giống nhau).
 
-## Implementation
+## Cài đặt { #implementation }
 
-### set
+### set { #set }
 
-Let us start with the container `set`.
-Since we need to store vertices ordered by their values $d[]$, it is convenient to store actual pairs: the distance and the index of the vertex.
-As a result in a `set` pairs are automatically sorted by their distances.
+Hãy bắt đầu với container `set`.
+Vì ta cần lưu các đỉnh được sắp xếp theo các giá trị $d[]$ của chúng, nó thuận tiện để lưu các cặp thực tế: khoảng cách và chỉ số của đỉnh.
+Kết quả là trong `set` các cặp được sắp xếp tự động theo khoảng cách của chúng.
 
 ```{.cpp file=dijkstra_sparse_set}
 const int INF = 1000000000;
@@ -78,26 +78,26 @@ void dijkstra(int s, vector<int> & d, vector<int> & p) {
 }
 ```
 
-We don't need the array $u[]$ from the normal Dijkstra's algorithm implementation any more.
-We will use the `set` to store that information, and also find the vertex with the shortest distance with it.
-It kinda acts like a queue.
-The main loops executes until there are no more vertices in the set/queue.
-A vertex with the smallest distance gets extracted, and for each successful relaxation we first remove the old pair, and then after the relaxation add the new pair into the queue.
+Ta không còn cần mảng $u[]$ từ cài đặt thuật toán Dijkstra thông thường nữa.
+Ta sẽ dùng `set` để lưu thông tin đó, và cũng tìm đỉnh có khoảng cách ngắn nhất bằng nó.
+Nó hoạt động giống một hàng đợi.
+Vòng lặp chính thực thi cho đến khi không còn đỉnh nào trong set/hàng đợi.
+Một đỉnh có khoảng cách nhỏ nhất được trích xuất, và với mỗi phép thư giãn thành công ta trước tiên xóa cặp cũ, rồi sau phép thư giãn thêm cặp mới vào hàng đợi.
 
-### priority_queue
+### priority_queue { #priority_queue }
 
-The main difference to the implementation with `set` is that in many languages, including C++, we cannot remove elements from the `priority_queue` (although heaps can support that operation in theory).
-Therefore we have to use a workaround:
-We simply don't delete the old pair from the queue.
-As a result a vertex can appear multiple times with different distance in the queue at the same time.
-Among these pairs we are only interested in the pairs where the first element is equal to the corresponding value in $d[]$, all the other pairs are old.
-Therefore we need to make a small modification:
-at the beginning of each iteration, after extracting the next pair, we check if it is an important pair or if it is already an old and handled pair.
-This check is important, otherwise the complexity can increase up to $O(n m)$.
+Sự khác biệt chính so với cài đặt dùng `set` là trong nhiều ngôn ngữ, bao gồm C++, ta không thể xóa các phần tử khỏi `priority_queue` (mặc dù các heap về mặt lý thuyết có thể hỗ trợ phép toán đó).
+Vì vậy ta phải dùng một giải pháp thay thế:
+Ta đơn giản không xóa cặp cũ khỏi hàng đợi.
+Kết quả là một đỉnh có thể xuất hiện nhiều lần với các khoảng cách khác nhau trong hàng đợi cùng một lúc.
+Trong số các cặp này ta chỉ quan tâm đến các cặp mà phần tử đầu tiên bằng giá trị tương ứng trong $d[]$, tất cả các cặp khác là cũ.
+Vì vậy ta cần thực hiện một sửa đổi nhỏ:
+ở đầu mỗi vòng lặp, sau khi trích xuất cặp tiếp theo, ta kiểm tra xem nó là cặp quan trọng hay nó đã là cặp cũ và đã được xử lý.
+Phép kiểm tra này là quan trọng, nếu không độ phức tạp có thể tăng lên đến $O(n m)$.
 
-By default a `priority_queue` sorts elements in descending order.
-To make it sort the elements in ascending order, we can either store the negated distances in it, or pass it a different sorting function.
-We will do the second option.
+Theo mặc định, `priority_queue` sắp xếp các phần tử theo thứ tự giảm dần.
+Để làm cho nó sắp xếp các phần tử theo thứ tự tăng dần, ta có thể hoặc lưu các khoảng cách bị phủ định trong nó, hoặc truyền cho nó một hàm sắp xếp khác.
+Ta sẽ làm cách thứ hai.
 
 ```{.cpp file=dijkstra_sparse_pq}
 const int INF = 1000000000;
@@ -133,20 +133,20 @@ void dijkstra(int s, vector<int> & d, vector<int> & p) {
 }
 ```
 
-In practice the `priority_queue` version is a little bit faster than the version with `set`.
+Trong thực tế, phiên bản `priority_queue` nhanh hơn một chút so với phiên bản dùng `set`.
 
-Interestingly, a [2007 technical report](https://www3.cs.stonybrook.edu/~rezaul/papers/TR-07-54.pdf) concluded the variant of the algorithm not using decrease-key operations ran faster than the decrease-key variant, with a greater performance gap for sparse graphs.
+Thú vị là một [báo cáo kỹ thuật năm 2007](https://www3.cs.stonybrook.edu/~rezaul/papers/TR-07-54.pdf) kết luận rằng biến thể của thuật toán không dùng các phép toán decrease-key chạy nhanh hơn biến thể có decrease-key, với khoảng cách hiệu năng lớn hơn cho các đồ thị thưa.
 
-### Getting rid of pairs
+### Loại bỏ các cặp { #getting-rid-of-pairs }
 
-You can improve the performance a little bit more if you don't store pairs in the containers, but only the vertex indices.
-In this case we must overload the comparison operator:
-it must compare two vertices using the distances stored in $d[]$.
+Bạn có thể cải thiện hiệu năng thêm một chút nếu không lưu các cặp trong các container, mà chỉ lưu các chỉ số đỉnh.
+Trong trường hợp này ta phải nạp chồng toán tử so sánh:
+nó phải so sánh hai đỉnh bằng cách dùng các khoảng cách được lưu trong $d[]$.
 
-As a result of the relaxation, the distance of some vertices will change.
-However the data structure will not resort itself automatically.
-In fact changing distances of vertices in the queue, might destroy the data structure.
-As before, we need to remove the vertex before we relax it, and then insert it again afterwards.
+Kết quả của phép thư giãn, khoảng cách của một số đỉnh sẽ thay đổi.
+Tuy nhiên cấu trúc dữ liệu sẽ không tự sắp xếp lại.
+Thực tế, thay đổi khoảng cách của các đỉnh trong hàng đợi, có thể phá hủy cấu trúc dữ liệu.
+Như trước, ta cần xóa đỉnh trước khi thư giãn nó, rồi chèn lại nó sau đó.
 
-Since we only can remove from `set`, this optimization is only applicable for the `set` method, and doesn't work with `priority_queue` implementation.
-In practice this significantly increases the performance, especially when larger data types are used to store distances, like `long long` or `double`.
+Vì ta chỉ có thể xóa khỏi `set`, tối ưu này chỉ áp dụng được cho phương pháp `set`, và không hoạt động với cài đặt `priority_queue`.
+Trong thực tế điều này tăng hiệu năng đáng kể, đặc biệt khi các kiểu dữ liệu lớn hơn được dùng để lưu khoảng cách, như `long long` hoặc `double`.

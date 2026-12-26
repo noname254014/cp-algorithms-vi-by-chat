@@ -3,77 +3,77 @@ tags:
   - Original
 ---
 
-# Stars and bars
+# Sao và vạch { #stars-and-bars }
 
-Stars and bars is a mathematical technique for solving certain combinatorial problems.
-It occurs whenever you want to count the number of ways to group identical objects.
+Sao và vạch là một kỹ thuật toán học để giải một số bài toán tổ hợp nhất định.
+Nó xuất hiện mỗi khi bạn muốn đếm số cách nhóm các vật giống nhau.
 
-## Theorem
+## Định lý { #theorem }
 
-The number of ways to put $n$ identical objects into $k$ labeled boxes is
+Số cách đặt $n$ vật giống nhau vào $k$ hộp có nhãn là
 
 $$\binom{n + k - 1}{n}.$$
 
-The proof involves turning the objects into stars and separating the boxes using bars (therefore the name).
-E.g. we can represent with $\bigstar | \bigstar \bigstar |~| \bigstar \bigstar$ the following situation:
-in the first box is one object, in the second box are two objects, the third one is empty and in the last box are two objects.
-This is one way of dividing 5 objects into 4 boxes.
+Chứng minh bao gồm việc biến các vật thành các ngôi sao và phân tách các hộp bằng các vạch (do đó có tên gọi).
+Ví dụ ta có thể biểu diễn bằng $\bigstar | \bigstar \bigstar |~| \bigstar \bigstar$ tình huống sau:
+trong hộp thứ nhất có một vật, trong hộp thứ hai có hai vật, hộp thứ ba rỗng và trong hộp cuối có hai vật.
+Đây là một cách chia 5 vật vào 4 hộp.
 
-It should be pretty obvious, that every partition can be represented using $n$ stars and $k - 1$ bars and every stars and bars permutation using $n$ stars and $k - 1$ bars represents one partition.
-Therefore the number of ways to divide $n$ identical objects into $k$ labeled boxes is the same number as there are permutations of $n$ stars and $k - 1$ bars.
-The [Binomial Coefficient](binomial-coefficients.md) gives us the desired formula.
+Nên khá rõ ràng rằng mỗi cách chia đều có thể biểu diễn bằng $n$ ngôi sao và $k - 1$ vạch, và mỗi hoán vị sao-vạch dùng $n$ ngôi sao và $k - 1$ vạch đều biểu diễn một cách chia.
+Do đó số cách chia $n$ vật giống nhau vào $k$ hộp có nhãn bằng đúng số hoán vị của $n$ ngôi sao và $k - 1$ vạch.
+[Hệ số nhị thức](binomial-coefficients.md) cho ta công thức mong muốn.
 
-## Number of non-negative integer sums
+## Số tổng các số nguyên không âm { #number-of-non-negative-integer-sums }
 
-This problem is a direct application of the theorem.
+Bài toán này là ứng dụng trực tiếp của định lý.
 
-You want to count the number of solution of the equation 
-
-$$x_1 + x_2 + \dots + x_k = n$$
-
-with $x_i \ge 0$.
-
-Again we can represent a solution using stars and bars.
-E.g. the solution $1 + 3 + 0 = 4$ for $n = 4$, $k = 3$ can be represented using $\bigstar | \bigstar \bigstar \bigstar |$.
-
-It is easy to see, that this is exactly the stars and bars theorem.
-Therefore the solution is $\binom{n + k - 1}{n}$.
-
-## Number of positive integer sums
-
-A second theorem provides a nice interpretation for positive integers. Consider solutions to 
+Bạn muốn đếm số nghiệm của phương trình
 
 $$x_1 + x_2 + \dots + x_k = n$$
 
-with $x_i \ge 1$.
+với $x_i \ge 0$.
 
-We can consider $n$ stars, but this time we can put at most _one bar_ between stars, since two bars between stars would represent $x_i=0$, i.e. an empty box. 
-There are $n-1$ gaps between stars to place $k-1$ bars, so the solution is $\binom{n-1}{k-1}$. 
+Lại, ta có thể biểu diễn một nghiệm bằng sao và vạch.
+Ví dụ nghiệm $1 + 3 + 0 = 4$ cho $n = 4$, $k = 3$ có thể biểu diễn bằng $\bigstar | \bigstar \bigstar \bigstar |$.
 
-## Number of lower-bound integer sums
+Dễ thấy rằng đây chính xác là định lý sao và vạch.
+Do đó nghiệm là $\binom{n + k - 1}{n}$.
 
-This can easily be extended to integer sums with different lower bounds.
-I.e. we want to count the number of solutions for  the equation
+## Số tổng các số nguyên dương { #number-of-positive-integer-sums }
+
+Định lý thứ hai cung cấp một cách diễn giải hay cho số nguyên dương. Xét các nghiệm của
 
 $$x_1 + x_2 + \dots + x_k = n$$
 
-with $x_i \ge a_i$.
+với $x_i \ge 1$.
 
-After substituting $x_i' := x_i - a_i$ we receive the modified equation
+Ta có thể xét $n$ ngôi sao, nhưng lần này ta chỉ đặt _tối đa một vạch_ giữa các ngôi sao, vì hai vạch giữa các ngôi sao sẽ biểu diễn $x_i=0$, tức một hộp rỗng.
+Có $n-1$ khoảng trống giữa các ngôi sao để đặt $k-1$ vạch, nên nghiệm là $\binom{n-1}{k-1}$.
+
+## Số tổng các số nguyên có cận dưới { #number-of-lower-bound-integer-sums }
+
+Điều này có thể dễ dàng mở rộng cho tổng số nguyên với các cận dưới khác nhau.
+Tức ta muốn đếm số nghiệm của phương trình
+
+$$x_1 + x_2 + \dots + x_k = n$$
+
+với $x_i \ge a_i$.
+
+Sau khi thay $x_i' := x_i - a_i$, ta nhận được phương trình biến đổi
 
 $$(x_1' + a_i) + (x_2' + a_i) + \dots + (x_k' + a_k) = n$$
 
 $$\Leftrightarrow ~ ~ x_1' + x_2' + \dots + x_k' = n - a_1 - a_2 - \dots - a_k$$
 
-with $x_i' \ge 0$.
-So we have reduced the problem to the simpler case with $x_i' \ge 0$ and again can apply the stars and bars theorem.
+với $x_i' \ge 0$.
+Vậy ta đã quy bài toán về trường hợp đơn giản hơn với $x_i' \ge 0$ và lại có thể áp dụng định lý sao và vạch.
 
-## Number of upper-bound integer sums
+## Số tổng các số nguyên có cận trên { #number-of-upper-bound-integer-sums }
 
-With some help of the [Inclusion-Exclusion Principle](./inclusion-exclusion.md), you can also restrict the integers with upper bounds.
-See the [Number of upper-bound integer sums](./inclusion-exclusion.md#number-of-upper-bound-integer-sums) section in the corresponding article.
+Với sự trợ giúp của [nguyên lý bù trừ](./inclusion-exclusion.md), bạn cũng có thể đặt giới hạn cận trên cho các số nguyên.
+Xem mục [Số tổng các số nguyên có cận trên](./inclusion-exclusion.md#number-of-upper-bound-integer-sums) trong bài viết tương ứng.
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
 * [Codeforces - Array](https://codeforces.com/contest/57/problem/C)
 * [Codeforces - Kyoya and Coloured Balls](https://codeforces.com/problemset/problem/553/A)

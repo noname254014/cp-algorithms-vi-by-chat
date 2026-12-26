@@ -4,48 +4,48 @@ tags:
 e_maxx_link: catalan_numbers
 ---
 
-# Catalan Numbers
-Catalan numbers form a number sequence which is useful in a number of combinatorial problems, often involving recursively-defined objects.
+# Số Catalan { #catalan-numbers }
+Số Catalan tạo thành một dãy số hữu ích trong nhiều bài toán tổ hợp, thường liên quan đến các đối tượng được định nghĩa đệ quy.
 
-This sequence was named after the Belgian mathematician [Catalan](https://en.wikipedia.org/wiki/Eug%C3%A8ne_Charles_Catalan), who lived in the 19th century. (In fact it was known before to Euler, who lived a century before Catalan).
+Dãy số này được đặt theo nhà toán học Bỉ [Catalan](https://en.wikipedia.org/wiki/Eug%C3%A8ne_Charles_Catalan), sống ở thế kỷ 19. (Thực tế nó đã được Euler biết đến từ trước, người sống một thế kỷ trước Catalan).
 
-The first few Catalan numbers $C_n$ (starting from zero):
+Vài số Catalan đầu tiên $C_n$ (bắt đầu từ không):
 
  $1, 1, 2, 5, 14, 42, 132, 429, 1430, \ldots$
 
-### Application in some combinatorial problems
+### Ứng dụng trong một số bài toán tổ hợp { #application-in-some-combinatorial-problems }
 
-The Catalan number $C_n$ is the solution for
+Số Catalan $C_n$ là nghiệm cho
 
-- Number of correct bracket sequence consisting of $n$ opening and $n$ closing brackets.
-- The number of rooted full binary trees with $n + 1$ leaves (vertices are not numbered). A rooted binary tree is full if every vertex has either two children or no children.
-- The number of ways to completely parenthesize $n + 1$ factors.
-- The number of triangulations of a convex polygon with $n + 2$ sides (i.e. the number of partitions of polygon into disjoint triangles by using the diagonals).
-- The number of ways to connect the $2n$ points on a circle to form $n$ disjoint chords.
-- The number of [non-isomorphic](https://en.wikipedia.org/wiki/Graph_isomorphism) full binary trees with $n$ internal nodes (i.e. nodes having at least one son).
-- The number of monotonic lattice paths from point $(0, 0)$ to point $(n, n)$ in a square lattice of size $n \times n$, which do not pass above the main diagonal (i.e. connecting $(0, 0)$ to $(n, n)$).
-- Number of permutations of length $n$ that can be [stack sorted](https://en.wikipedia.org/wiki/Stack-sortable_permutation) (i.e. it can be shown that the rearrangement is stack sorted if and only if there is no such index $i < j < k$, such that $a_k < a_i < a_j$ ).
-- The number of [non-crossing partitions](https://en.wikipedia.org/wiki/Noncrossing_partition) of a set of $n$ elements.
-- The number of ways to cover the ladder $1 \ldots n$ using $n$ rectangles (The ladder consists of $n$ columns, where $i^{th}$ column has a height $i$).
+- Số dãy ngoặc đúng gồm $n$ ngoặc mở và $n$ ngoặc đóng.
+- Số cây nhị phân đầy đủ có gốc với $n + 1$ lá (các đỉnh không được đánh số). Một cây nhị phân có gốc là đầy đủ nếu mỗi đỉnh có hai con hoặc không có con nào.
+- Số cách đặt ngoặc hoàn toàn cho $n + 1$ thừa số.
+- Số cách tam giác hóa một đa giác lồi có $n + 2$ cạnh (tức số cách chia đa giác thành các tam giác rời nhau bằng các đường chéo).
+- Số cách nối $2n$ điểm trên một đường tròn để tạo thành $n$ dây cung rời nhau.
+- Số cây nhị phân đầy đủ [không đồng cấu](https://en.wikipedia.org/wiki/Graph_isomorphism) với $n$ đỉnh trong (tức các đỉnh có ít nhất một con).
+- Số đường đi đơn điệu trên lưới từ điểm $(0, 0)$ đến điểm $(n, n)$ trong lưới vuông kích thước $n \times n$, không đi phía trên đường chéo chính (tức đường nối $(0, 0)$ với $(n, n)$).
+- Số hoán vị độ dài $n$ có thể được [sắp xếp bằng ngăn xếp](https://en.wikipedia.org/wiki/Stack-sortable_permutation) (tức có thể chứng minh rằng sự sắp xếp lại là sắp xếp bằng ngăn xếp khi và chỉ khi không tồn tại chỉ số $i < j < k$ nào đó sao cho $a_k < a_i < a_j$).
+- Số [phân hoạch không cắt](https://en.wikipedia.org/wiki/Noncrossing_partition) của một tập có $n$ phần tử.
+- Số cách phủ cái thang $1 \ldots n$ bằng $n$ hình chữ nhật (cái thang gồm $n$ cột, trong đó cột thứ $i$ có chiều cao $i$).
 
 
-## Calculations
+## Tính toán { #calculations }
 
-There are two formulas for the Catalan numbers: **Recursive and Analytical**. Since, we believe that all the mentioned above problems are equivalent (have the same solution), for the proof of the formulas below we will choose the task which it is easiest to do.
+Có hai công thức cho số Catalan: **đệ quy và giải tích**. Vì chúng ta cho rằng tất cả các bài toán đã nêu trên là tương đương (có cùng nghiệm), để chứng minh các công thức dưới đây ta sẽ chọn bài toán dễ làm nhất.
 
-### Recursive formula
+### Công thức đệ quy { #recursive-formula }
  
 $$C_0 = C_1 = 1$$
 
 $$C_n = \sum_{k = 0}^{n-1} C_k C_{n-1-k} , {n} \geq 2$$
 
-The recurrence formula can be easily deduced from the problem of the correct bracket sequence.
+Công thức truy hồi có thể dễ dàng suy ra từ bài toán dãy ngoặc đúng.
 
-The leftmost opening parenthesis $l$ corresponds to some closing parenthesis $r$. Suppose that there are $k$ pairs of parentheses between $l$ and $r$. The substring between them can be any correct bracket sequence with $k$ pairs, and the suffix after $r$ can be any correct bracket sequence with $n-1-k$ pairs. Thus, for a fixed $k$, there are exactly $C_k C_{n-1-k}$ such bracket sequences. Summing over all $k=0,1,\ldots,n-1$ gives the recurrence for $C_n$.
+Ngoặc mở ngoài cùng bên trái $l$ tương ứng với một ngoặc đóng $r$ nào đó. Giả sử có $k$ cặp ngoặc giữa $l$ và $r$. Chuỗi con giữa chúng có thể là bất kỳ dãy ngoặc đúng nào với $k$ cặp, và hậu tố sau $r$ có thể là bất kỳ dãy ngoặc đúng nào với $n-1-k$ cặp. Như vậy, với $k$ cố định, có đúng $C_k C_{n-1-k}$ dãy ngoặc như vậy. Cộng trên tất cả $k=0,1,\ldots,n-1$ cho ta công thức truy hồi cho $C_n$.
 
-Equivalently, every nonempty correct bracket sequence can be decomposed uniquely as $(A)B$, where $A$ and $B$ are correct bracket sequences. If $A$ contains $k$ pairs, then $B$ contains $n-1-k$ pairs, which gives the same recurrence.
+Tương đương, mọi dãy ngoặc đúng khác rỗng đều có thể phân rã duy nhất thành $(A)B$, trong đó $A$ và $B$ là các dãy ngoặc đúng. Nếu $A$ chứa $k$ cặp, thì $B$ chứa $n-1-k$ cặp, cho cùng công thức truy hồi.
 
-#### C++ implementation 
+#### Cài đặt C++ { #c-implementation }
 
 ```cpp
 const int MOD = ....
@@ -65,26 +65,26 @@ void init(int n) {
 }
 ```
 
-### Analytical formula
+### Công thức giải tích { #analytical-formula }
 
 $$C_n = \frac{1}{n + 1} {\binom{2n}{n}}$$
 
-(here $\binom{n}{k}$ denotes the usual binomial coefficient, i.e. number of ways to select $k$ objects from set of $n$ objects).
+(ở đây $\binom{n}{k}$ chỉ hệ số nhị thức thông thường, tức số cách chọn $k$ vật từ tập $n$ vật).
 
-The above formula can be easily concluded from the problem of the monotonic paths in square grid. The total number of  monotonic paths in the lattice size of $n \times n$ is given by $\binom{2n}{n}$.
+Công thức trên có thể dễ dàng suy ra từ bài toán đường đi đơn điệu trên lưới vuông. Tổng số đường đi đơn điệu trên lưới kích thước $n \times n$ là $\binom{2n}{n}$.
 
-Now we count the number of monotonic paths which cross the main diagonal. Consider such paths crossing the main diagonal and find the first edge in it which is above the diagonal. Reflect the path about the diagonal all the way, going after this edge. The result is always a monotonic path in the grid $(n - 1) \times (n + 1)$. On the other hand, any monotonic path in the lattice $(n - 1) \times (n + 1)$ must intersect the diagonal. Hence, we enumerated all monotonic paths crossing the main diagonal in the lattice $n \times n$.
+Bây giờ ta đếm số đường đi đơn điệu cắt đường chéo chính. Xét các đường đi như vậy cắt đường chéo chính và tìm cạnh đầu tiên trong nó nằm phía trên đường chéo. Phản chiếu đường đi qua đường chéo suốt quãng đường, đi sau cạnh này. Kết quả luôn là một đường đi đơn điệu trên lưới $(n - 1) \times (n + 1)$. Mặt khác, bất kỳ đường đi đơn điệu nào trên lưới $(n - 1) \times (n + 1)$ đều phải cắt đường chéo. Vậy, ta đã liệt kê tất cả các đường đi đơn điệu cắt đường chéo chính trên lưới $n \times n$.
 
-The number of monotonic paths in the lattice $(n - 1) \times (n + 1)$ are $\binom{2n}{n-1}$ . Let us call such paths as "bad" paths. As a result, to obtain the number of monotonic paths which do not cross the main diagonal, we subtract the above "bad" paths, obtaining the formula:
+Số đường đi đơn điệu trên lưới $(n - 1) \times (n + 1)$ là $\binom{2n}{n-1}$. Gọi các đường đi đó là đường đi "xấu". Kết quả là, để có số đường đi đơn điệu không cắt đường chéo chính, ta trừ các đường đi "xấu" trên, nhận được công thức:
 
 $$C_n = \binom{2n}{n} - \binom{2n}{n-1} = \frac{1}{n + 1} \binom{2n}{n} , {n} \geq 0$$
 
-## Reference
+## Tài liệu tham khảo { #reference }
 
 - [Catalan Number by Tom Davis](http://www.geometer.org/mathcircles/catalan.pdf)
 - [Catalan Numbers and Catalan Convolution](https://codeforces.com/blog/entry/87585)
 
-## Practice Problems
+## Bài tập { #practice-problems }
 - [Codechef - PANSTACK](https://www.codechef.com/APRIL12/problems/PANSTACK/)
 - [Spoj - Skyline](http://www.spoj.com/problems/SKYLINE/)
 - [UVA - Safe Salutations](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=932)

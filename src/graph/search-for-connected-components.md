@@ -4,19 +4,19 @@ tags:
 e_maxx_link: connected_components
 ---
 
-# Search for connected components in a graph
+# Tìm các thành phần liên thông trong đồ thị { #search-for-connected-components-in-a-graph }
 
-Given an undirected graph $G$ with $n$ nodes and $m$ edges. We are required to find in it all the connected components, i.e, several groups of vertices such that within a group each vertex can be reached from another and no path exists between different groups.
+Cho một đồ thị vô hướng $G$ có $n$ nút và $m$ cạnh. Yêu cầu là tìm tất cả các thành phần liên thông trong nó, tức là một số nhóm đỉnh sao cho trong mỗi nhóm, mỗi đỉnh đều có thể đến được từ đỉnh khác, và không có đường đi nào giữa các nhóm khác nhau.
 
-## An algorithm for solving the problem
+## Thuật toán giải bài toán { #an-algorithm-for-solving-the-problem }
 
-* To solve the problem, we can use Depth First Search or Breadth First Search.
+* Để giải bài toán, ta có thể dùng Tìm kiếm theo chiều sâu hoặc Tìm kiếm theo chiều rộng.
 
-* In fact, we will be doing a series of rounds of DFS: The first round will start from first node and all the nodes in the first connected component will be traversed (found). Then we find the first unvisited node of the remaining nodes, and run Depth First Search on it, thus finding a second connected component. And so on, until all the nodes are visited.
+* Thực tế, ta sẽ thực hiện một chuỗi các vòng DFS: Vòng đầu tiên sẽ bắt đầu từ nút đầu tiên và tất cả các nút trong thành phần liên thông đầu tiên sẽ được duyệt qua (tìm thấy). Sau đó ta tìm nút chưa được thăm đầu tiên trong số các nút còn lại, và chạy Tìm kiếm theo chiều sâu trên nó, qua đó tìm thành phần liên thông thứ hai. Cứ thế, cho đến khi tất cả các nút được thăm.
 
-* The total asymptotic running time of this algorithm is $O(n + m)$ : In fact, this algorithm will not run on the same vertex twice, which means that each edge will be seen exactly two times (at one end and at the other end).
+* Tổng thời gian chạy tiệm cận của thuật toán này là $O(n + m)$: Thực tế, thuật toán này sẽ không chạy trên cùng một đỉnh hai lần, nghĩa là mỗi cạnh sẽ được nhìn thấy đúng hai lần (ở một đầu và ở đầu kia).
 
-## Implementation
+## Cài đặt { #implementation }
 
 ``` cpp
 int n;
@@ -48,20 +48,20 @@ void find_comps() {
 }
 ```
 
-* The most important function that is used is `find_comps()` which finds and displays connected components of the graph.
+* Hàm quan trọng nhất được dùng là `find_comps()` — nó tìm và hiển thị các thành phần liên thông của đồ thị.
 
-* The graph is stored in adjacency list representation, i.e `adj[v]` contains a list of vertices that have edges from the vertex `v`.
+* Đồ thị được lưu dưới dạng danh sách kề, tức `adj[v]` chứa danh sách các đỉnh có cạnh từ đỉnh `v`.
 
-* Vector `comp` contains a list of nodes in the current connected component.
+* Vector `comp` chứa danh sách các nút trong thành phần liên thông hiện tại.
 
-## Iterative implementation of the code 
+## Cài đặt lặp của mã { #iterative-implementation-of-the-code }
 
-Deeply recursive functions are in general bad.
-Every single recursive call will require a little bit of memory in the stack, and per default programs only have a limited amount of stack space.
-So when you do a recursive DFS over a connected graph with millions of nodes, you might run into stack overflows.
+Hàm đệ quy sâu nói chung là xấu.
+Mỗi lời gọi đệ quy sẽ chiếm một chút bộ nhớ trên ngăn xếp, và theo mặc định chương trình chỉ có một lượng bộ nhớ ngăn xếp giới hạn.
+Vì vậy khi bạn thực hiện DFS đệ quy trên đồ thị liên thông có hàng triệu nút, bạn có thể gặp tràn ngăn xếp (stack overflow).
 
-It is always possible to translate a recursive program into an iterative program, by manually maintaining a stack data structure.
-Since this data structure is allocated on the heap, no stack overflow will occur.
+Luôn có thể chuyển một chương trình đệ quy thành chương trình lặp, bằng cách tự duy trì một cấu trúc dữ liệu ngăn xếp.
+Vì cấu trúc dữ liệu này được cấp phát trên heap, sẽ không xảy ra tràn ngăn xếp.
 
 ```cpp
 int n;
@@ -101,7 +101,7 @@ void find_comps() {
 }
 ```
 
-## Practice Problems
+## Bài tập { #practice-problems }
  - [SPOJ: CT23E](http://www.spoj.com/problems/CT23E/)
  - [CODECHEF: GERALD07](https://www.codechef.com/MARCH14/problems/GERALD07)
  - [CSES : Building Roads](https://cses.fi/problemset/task/1666)

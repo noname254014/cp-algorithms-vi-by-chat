@@ -4,39 +4,39 @@ tags:
 e_maxx_link: segments_intersection
 ---
 
-# Finding intersection of two segments
+# Tìm giao điểm của hai đoạn thẳng { #finding-intersection-of-two-segments }
 
-You are given two segments AB and CD, described as pairs of their endpoints. Each segment can be a single point if its endpoints are the same. 
-You have to find the intersection of these segments, which can be empty (if the segments don't intersect), a single point or a segment (if the given segments overlap).
+Cho hai đoạn thẳng AB và CD, được mô tả bởi các cặp đầu mút của chúng. Mỗi đoạn có thể là một điểm đơn nếu hai đầu mút của nó trùng nhau.
+Bạn phải tìm giao của các đoạn thẳng này, có thể là rỗng (nếu các đoạn không giao nhau), một điểm đơn, hoặc một đoạn (nếu các đoạn cho trước chồng lấn lên nhau).
 
-## Solution
+## Cách giải { #solution }
 
-We can find the intersection point of segments in the same way as [the intersection of lines](lines-intersection.md): 
-reconstruct line equations from the segments' endpoints and check whether they are parallel. 
+Ta có thể tìm điểm giao của các đoạn theo cùng cách như [giao điểm của các đường thẳng](lines-intersection.md):
+tái dựng phương trình đường thẳng từ các đầu mút của đoạn và kiểm tra xem chúng có song song không.
 
-If the lines are not parallel, we need to find their point of intersection and check whether it belongs to both segments
-(to do this it's sufficient to verify that the intersection point belongs to each segment projected on X and Y axes). 
-In this case the answer will be either "no intersection" or the single point of lines' intersection.
+Nếu các đường thẳng không song song, ta cần tìm điểm giao của chúng và kiểm tra xem nó có thuộc cả hai đoạn không
+(để làm điều này chỉ cần kiểm tra điểm giao thuộc mỗi đoạn khi chiếu lên các trục X và Y).
+Trong trường hợp này đáp án sẽ là “không giao” hoặc điểm giao đơn của hai đường thẳng.
 
-The case of parallel lines is slightly more complicated (the case of one or more segments being a single point also belongs here).
-In this case we need to check that both segments belong to the same line.
-If they don't, the answer is "no intersection".
-If they do, the answer is the intersection of the segments belonging to the same line, which is obtained by 
-ordering the endpoints of both segments in the increasing order of certain coordinate and taking the rightmost of left endpoints and the leftmost of right endpoints.
+Trường hợp các đường thẳng song song phức tạp hơn một chút (trường hợp một hoặc nhiều đoạn là điểm đơn cũng thuộc đây).
+Trong trường hợp này ta cần kiểm tra cả hai đoạn thuộc cùng một đường thẳng.
+Nếu không, đáp án là “không giao”.
+Nếu có, đáp án là giao của các đoạn thuộc cùng một đường thẳng, được thu được bằng cách
+sắp xếp các đầu mút của cả hai đoạn theo thứ tự tăng dần của một tọa độ nào đó và lấy đầu mút trái ngoài cùng bên phải và đầu mút phải trong cùng bên trái.
 
-If both segments are single points, these points have to be identical, and it makes sense to perform this check separately.
+Nếu cả hai đoạn đều là điểm đơn, các điểm này phải trùng nhau, và nên thực hiện kiểm tra này riêng.
 
-In the beginning of the algorithm let's add a bounding box check - it is necessary for the case when the segments belong to the same line, 
-and (being a lightweight check) it allows the algorithm to work faster on average on random tests.
+Ở đầu thuật toán, ta hãy thêm kiểm tra hộp bao — điều này cần thiết cho trường hợp khi các đoạn thuộc cùng một đường thẳng,
+và (là một kiểm tra nhẹ) nó cho phép thuật toán chạy nhanh hơn trung bình trên các bài kiểm tra ngẫu nhiên.
 
 
-## Implementation
+## Cài đặt { #implementation }
 
-Here is the implementation, including all helper functions for lines and segments processing.
+Dưới đây là cài đặt, bao gồm tất cả các hàm phụ trợ cho việc xử lý đường thẳng và đoạn thẳng.
 
-The main function `intersect` returns true if the segments have a non-empty intersection, 
-and stores endpoints of the intersection segment in arguments `left` and `right`. 
-If the answer is a single point, the values written to `left` and `right` will be the same.
+Hàm chính `intersect` trả về true nếu các đoạn có giao khác rỗng,
+và lưu các đầu mút của đoạn giao vào các tham số `left` và `right`.
+Nếu đáp án là một điểm đơn, các giá trị ghi vào `left` và `right` sẽ giống nhau.
 
 ```{.cpp file=segment_intersection}
 const double EPS = 1E-9;

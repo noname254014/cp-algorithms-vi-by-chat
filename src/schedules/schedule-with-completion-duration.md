@@ -4,22 +4,22 @@ tags:
 e_maxx_link: schedule_with_completion_duration
 ---
 
-# Optimal schedule of jobs given their deadlines and durations
+# Lịch trình tối ưu cho các công việc khi biết thời hạn và thời lượng { #optimal-schedule-of-jobs-given-their-deadlines-and-durations }
 
-Suppose, we have a set of jobs, and we are aware of every job’s deadline and its duration. The execution of a job cannot be interrupted prior to its ending. It is required to create such a schedule to accomplish the biggest number of jobs.
+Giả sử ta có một tập hợp các công việc, và ta biết thời hạn cũng như thời lượng của mỗi công việc. Việc thực hiện một công việc không thể bị gián đoạn trước khi kết thúc. Yêu cầu là tạo ra một lịch trình để hoàn thành được số lượng công việc lớn nhất.
 
-## Solving
+## Cách giải { #solving }
 
-The algorithm of the solving is **greedy**. Let’s sort all the jobs by their deadlines and look at them in descending order. Also, let’s create a queue $q$, in which we’ll gradually put the jobs and extract one with the least run-time (for instance, we can use set or priority_queue). Initially, $q$ is empty.
+Thuật toán giải bài toán này là **tham lam**. Ta sắp xếp tất cả các công việc theo thời hạn và xét chúng theo thứ tự giảm dần. Đồng thời, ta tạo một hàng đợi $q$, trong đó ta sẽ dần dần đưa các công việc vào và lấy ra công việc có thời gian chạy ngắn nhất (chẳng hạn, có thể dùng `set` hoặc `priority_queue`). Ban đầu, $q$ rỗng.
 
-Suppose, we’re looking at the $i$-th job. First of all, let’s put it into $q$. Let’s consider the period of time between the deadline of $i$-th job and the deadline of $i-1$-th job. That is the segment of some length $T$. We will extract jobs from $q$ (in their left duration ascending order) and execute them until the whole segment $T$ is filled. Important: if at any moment of time the extracted job can only be partly executed until segment $T$ is filled, then we execute this job partly just as far as possible, i.e., during the $T$-time, and we put the remaining part of a job back into $q$.
+Giả sử ta đang xét công việc thứ $i$. Trước hết, hãy đưa nó vào $q$. Xét khoảng thời gian giữa thời hạn của công việc thứ $i$ và thời hạn của công việc thứ $i-1$. Đó là một đoạn có độ dài $T$. Ta sẽ lấy các công việc ra khỏi $q$ (theo thứ tự thời lượng tăng dần) và thực hiện chúng cho đến khi toàn bộ đoạn $T$ được lấp đầy. Lưu ý quan trọng: nếu tại một thời điểm nào đó công việc được lấy ra chỉ có thể được thực hiện một phần cho đến khi đoạn $T$ đầy, thì ta thực hiện công việc đó một phần xa nhất có thể, tức là trong suốt thời gian $T$, và đưa phần còn lại của công việc trở lại $q$.
 
-On the algorithm’s completion we’ll choose the optimal solution (or, at least, one of several solutions). The running time of algorithm is $O(n \log n)$.
+Khi thuật toán kết thúc, ta sẽ chọn được nghiệm tối ưu (hoặc ít nhất là một trong nhiều nghiệm). Thời gian chạy của thuật toán là $O(n \log n)$.
 
-## Implementation
+## Cài đặt { #implementation }
 
-The following function takes a vector of jobs (consisting of a deadline, a duration, and the job's index) and computes a vector containing all indices of the used jobs in the optimal schedule.
-Notice that you still need to sort these jobs by their deadline, if you want to write down the plan explicitly.
+Hàm sau nhận một vector các công việc (gồm thời hạn, thời lượng và chỉ số của công việc) và tính ra một vector chứa tất cả các chỉ số của các công việc được dùng trong lịch trình tối ưu.
+Lưu ý rằng bạn vẫn cần sắp xếp các công việc theo thời hạn nếu muốn ghi rõ ràng kế hoạch ra.
 
 ```{.cpp file=schedule_deadline_duration}
 struct Job {

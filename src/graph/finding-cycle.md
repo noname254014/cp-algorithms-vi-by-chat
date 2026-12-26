@@ -1,23 +1,24 @@
 ---
-title: Checking a graph for acyclicity and finding a cycle in O(M)
+title: Kiểm tra đồ thị không chu trình và tìm chu trình trong $O(M)$
 tags:
   - Translated
 e_maxx_link: finding_cycle
 ---
-# Checking a graph for acyclicity and finding a cycle in $O(M)$
 
-Consider a directed or undirected graph without loops and multiple edges. We have to check whether it is acyclic, and if it is not, then find any cycle.
+# Kiểm tra đồ thị không chu trình và tìm chu trình trong $O(M)$ { #checking-a-graph-for-acyclicity-and-finding-a-cycle-in-om }
 
-We can solve this problem by using [Depth First Search](depth-first-search.md) in $O(M)$, where $M$ is the number of edges. An isolated vertex can never lie on a cycle, so it is enough to start the search from the at most $2M$ vertices that are incident to an edge. The implementation below simply iterates over all vertices, which adds an $O(N)$ term that the algorithm itself does not require.
+Xét một đồ thị có hướng hoặc vô hướng không có vòng lặp và cạnh song song. Ta phải kiểm tra xem nó có không chu trình không, và nếu không, thì tìm một chu trình bất kỳ.
 
-## Algorithm
+Ta có thể giải bài toán này bằng [Tìm kiếm theo chiều sâu](depth-first-search.md) trong $O(M)$, trong đó $M$ là số cạnh. Một đỉnh cô lập không bao giờ nằm trên chu trình, nên chỉ cần bắt đầu tìm kiếm từ tối đa $2M$ đỉnh kề một cạnh. Cài đặt dưới đây đơn giản duyệt qua tất cả các đỉnh, điều này thêm một hạng $O(N)$ mà bản thân thuật toán không cần.
 
-We will run a series of DFS in the graph. Initially all vertices are colored white (0). From each unvisited (white) vertex, start the DFS, mark it gray (1) while entering and mark it black (2) on exit. If DFS moves to a gray vertex, then we have found a cycle (if the graph is undirected, the edge to parent is not considered).
-The cycle itself can be reconstructed using parent array.
+## Thuật toán { #algorithm }
 
-## Implementation
+Ta sẽ chạy một chuỗi DFS trong đồ thị. Ban đầu tất cả các đỉnh được tô màu trắng (0). Từ mỗi đỉnh chưa được thăm (trắng), bắt đầu DFS, đánh dấu nó xám (1) khi vào và đánh dấu nó đen (2) khi thoát. Nếu DFS đi đến một đỉnh xám, thì ta đã tìm được chu trình (nếu đồ thị vô hướng, cạnh đến cha không được xét).
+Bản thân chu trình có thể được tái dựng bằng mảng cha.
 
-Here is an implementation for directed graph.
+## Cài đặt { #implementation }
+
+Dưới đây là cài đặt cho đồ thị có hướng.
 
 ```cpp
 int n;
@@ -71,12 +72,12 @@ void find_cycle() {
 }
 ```
 
-Here is an implementation for undirected graph.
-Note that in the undirected version, if a vertex `v` gets colored black, it will never be visited again by the DFS.
-This is because we already explored all connected edges of `v` when we first visited it.
-The connected component containing `v` (after removing the edge between `v` and its parent) must be a tree, if the DFS has completed processing `v` without finding a cycle.
-So we don't even need to distinguish between gray and black states.
-Thus we can turn the char vector `color` into a boolean vector `visited`.
+Dưới đây là cài đặt cho đồ thị vô hướng.
+Lưu ý rằng trong phiên bản vô hướng, nếu một đỉnh `v` được tô màu đen, nó sẽ không bao giờ được DFS thăm lại.
+Điều này là vì ta đã duyệt qua tất cả các cạnh liên thông của `v` khi ta thăm nó lần đầu.
+Thành phần liên thông chứa `v` (sau khi xóa cạnh giữa `v` và cha của nó) phải là một cây, nếu DFS đã hoàn thành việc xử lý `v` mà không tìm thấy chu trình.
+Vậy ta thậm chí không cần phân biệt giữa trạng thái xám và đen.
+Do đó ta có thể chuyển vector ký tự `color` thành vector boolean `visited`.
 
 ```cpp
 int n;
@@ -127,7 +128,7 @@ void find_cycle() {
     }
 }
 ```
-### Practice problems:
+### Bài tập: { #practice-problems }
 
 - [AtCoder : Reachability in Functional Graph](https://atcoder.jp/contests/abc357/tasks/abc357_e)
 - [CSES : Round Trip](https://cses.fi/problemset/task/1669)

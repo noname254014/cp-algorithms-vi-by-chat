@@ -4,83 +4,83 @@ tags:
 e_maxx_link: johnson_problem_2
 ---
 
-# Scheduling jobs on two machines
+# Lập lịch các công việc trên hai máy { #scheduling-jobs-on-two-machines }
 
-This task is about finding an optimal schedule for $n$ jobs on two machines.
-Every item must first be processed on the first machine, and afterwards on the second one.
-The $i$-th job takes $a_i$ time on the first machine, and $b_i$ time on the second machine.
-Each machine can only process one job at a time.
+Bài toán này là tìm lịch trình tối ưu cho $n$ công việc trên hai máy.
+Mỗi công việc trước hết phải được xử lý trên máy thứ nhất, và sau đó trên máy thứ hai.
+Công việc thứ $i$ mất thời gian $a_i$ trên máy thứ nhất, và thời gian $b_i$ trên máy thứ hai.
+Mỗi máy chỉ có thể xử lý một công việc tại một thời điểm.
 
-We want to find the optimal order of the jobs, so that the final processing time is the minimum possible.
+Ta muốn tìm thứ tự tối ưu của các công việc, sao cho thời gian xử lý cuối cùng là nhỏ nhất có thể.
 
-This solution that is discussed here is called Johnson's rule (named after S. M. Johnson).
+Lời giải được bàn ở đây được gọi là quy tắc Johnson (đặt theo tên S. M. Johnson).
 
-It is worth noting, that the task becomes NP-complete, if we have more than two machines.
+Đáng lưu ý rằng bài toán trở nên NP-đầy đủ nếu ta có nhiều hơn hai máy.
 
-## Construction of the algorithm
+## Dựng thuật toán { #construction-of-the-algorithm }
 
-Note first, that we can assume that the order of jobs for the first and the second machine have to coincide.
-In fact, since the jobs for the second machine become available after processing them at the first, and if there are several jobs available for the second machine, than the processing time will be equal to the sum of their $b_i$, regardless of their order.
-Therefore it is only advantageous to send the jobs to the second machine in the same order as we sent them to the first machine.
+Trước tiên, lưu ý rằng ta có thể giả sử thứ tự các công việc cho máy thứ nhất và máy thứ hai phải trùng nhau.
+Thực tế, vì các công việc cho máy thứ hai trở nên sẵn sàng sau khi chúng được xử lý trên máy thứ nhất, và nếu có nhiều công việc sẵn sàng cho máy thứ hai, thì thời gian xử lý sẽ bằng tổng các $b_i$ của chúng, bất kể thứ tự của chúng.
+Vì vậy chỉ có lợi khi gửi các công việc đến máy thứ hai theo cùng thứ tự như ta đã gửi chúng đến máy thứ nhất.
 
-Consider the order of the jobs, which coincides with their input order $1, 2, \dots, n$.
+Xét thứ tự các công việc trùng với thứ tự đầu vào $1, 2, \dots, n$.
 
-We denote by $x_i$ the **idle time** of the second machine immediately before processing $i$.
-Our goal is to **minimize the total idle time**:
+Ta ký hiệu $x_i$ là **thời gian nhàn rỗi** của máy thứ hai ngay trước khi xử lý công việc $i$.
+Mục tiêu của ta là **tối thiểu hóa tổng thời gian nhàn rỗi**:
 
 $$F(x) = \sum x_i ~ \rightarrow \min$$
 
-For the first job we have $x_1 = a_1$.
-For the second job, since it gets sent to the machine at the time $a_1 + a_2$, and the second machine gets free at $x_1 + b_1$, we have $x_2 = \max\left((a_1 + a_2) - (x_1 + b_1), 0\right)$.
-In general we get the equation:
+Với công việc thứ nhất, ta có $x_1 = a_1$.
+Với công việc thứ hai, vì nó được gửi đến máy tại thời điểm $a_1 + a_2$, và máy thứ hai rảnh lúc $x_1 + b_1$, ta có $x_2 = \max\left((a_1 + a_2) - (x_1 + b_1), 0\right)$.
+Nói chung ta có phương trình:
 
 $$x_k = \max\left(\sum_{i=1}^k a_i - \sum_{i=1}^{k-1} b_i - \sum_{i=1}^{k-1} x_i, 0 \right)$$
 
-We can now calculate the **total idle time** $F(x)$.
-It is claimed that it has the form
+Bây giờ ta có thể tính **tổng thời gian nhàn rỗi** $F(x)$.
+Người ta khẳng định nó có dạng
 
 $$F(x) = \max_{k=1 \dots n} K_i,$$
 
-where
+trong đó
 
 $$K_i = \sum_{i=1}^k a_i - \sum_{i=1}^{k-1} b_i.$$
 
-This can be easily verified using induction.
+Điều này có thể dễ dàng kiểm chứng bằng quy nạp.
 
-We now use the **permutation method**:
-we will exchange two neighboring jobs $j$ and $j+1$ and see how this will change the total idle time.
+Bây giờ ta dùng **phương pháp hoán vị**:
+ta sẽ đổi chỗ hai công việc kề nhau $j$ và $j+1$ và xem điều này thay đổi tổng thời gian nhàn rỗi như thế nào.
 
-By the form of the expression of $K_i$, it is clear that only $K_j$ and $K_{j+1}$ change, we denote their new values with $K_j'$ and $K_{j+1}'$.
+Theo dạng của biểu thức $K_i$, rõ ràng chỉ $K_j$ và $K_{j+1}$ thay đổi, ta ký hiệu các giá trị mới của chúng là $K_j'$ và $K_{j+1}'$.
 
-If this change from of the jobs $j$ and $j+1$ increased the total idle time, it has to be the case that:
+Nếu sự thay đổi thứ tự này của các công việc $j$ và $j+1$ làm tăng tổng thời gian nhàn rỗi, thì phải có:
 
 $$\max(K_j, K_{j+1}) \le \max(K_j', K_{j+1}')$$
 
-(Switching two jobs might also have no impact at all.
-The above condition is only a sufficient one, but not a necessary one.)
+(Đổi chỗ hai công việc cũng có thể không ảnh hưởng gì.
+Điều kiện trên chỉ là điều kiện đủ, không phải điều kiện cần.)
 
-After removing $\sum_{i=1}^{j+1} a_i - \sum_{i=1}^{j-1} b_i$ from both sides of the inequality, we get:
+Sau khi trừ $\sum_{i=1}^{j+1} a_i - \sum_{i=1}^{j-1} b_i$ khỏi cả hai vế của bất đẳng thức, ta được:
 
 $$\max(-a_{j+1}, -b_j) \le \max(-b_{j+1}, -a_j)$$
 
-And after getting rid of the negative signs:
+Và sau khi bỏ các dấu âm:
 
 $$\min(a_j, b_{j+1}) \le \min(b_j, a_{j+1})$$
 
-Thus we obtained a **comparator**:
-by sorting the jobs on it, we obtain an optimal order of the jobs, in which no two jobs can be switched with an improvement of the final time.
+Như vậy ta thu được một **bộ so sánh**:
+bằng cách sắp xếp các công việc theo nó, ta thu được thứ tự tối ưu của các công việc, trong đó không có hai công việc nào có thể đổi chỗ để cải thiện thời gian cuối cùng.
 
-However you can further **simplify** the sorting, if you look at the comparator from a different angle.
-The comparator can be interpreted in the following way:
-If we have the four times $(a_j, a_{j+1}, b_j, b_{j+1})$, and the minimum of them is a time corresponding to the first machine, then the corresponding job should be done first.
-If the minimum time is a time from the second machine, then it should go later.
-Thus we can sort the jobs by $\min(a_i, b_i)$, and if the processing time of the current job on the first machine is less then the processing time on the second machine, then this job must be done before all the remaining jobs, and otherwise after all remaining tasks.
+Tuy nhiên bạn có thể **đơn giản hóa** việc sắp xếp hơn nữa, nếu nhìn bộ so sánh từ một góc khác.
+Bộ so sánh có thể được diễn giải như sau:
+Nếu ta có bốn thời gian $(a_j, a_{j+1}, b_j, b_{j+1})$, và giá trị nhỏ nhất trong số đó là thời gian tương ứng với máy thứ nhất, thì công việc tương ứng phải được làm trước.
+Nếu thời gian nhỏ nhất là thời gian của máy thứ hai, thì nó phải được làm sau.
+Vậy ta có thể sắp xếp các công việc theo $\min(a_i, b_i)$, và nếu thời gian xử lý của công việc hiện tại trên máy thứ nhất nhỏ hơn thời gian xử lý trên máy thứ hai, thì công việc này phải được làm trước tất cả các công việc còn lại, và ngược lại sau tất cả các công việc còn lại.
 
-One way or another, it turns out that by Johnson's rule we can solve the problem by sorting the jobs, and thus receive a time complexity of $O(n \log n)$.
+Dù sao đi nữa, hóa ra theo quy tắc Johnson ta có thể giải bài toán bằng cách sắp xếp các công việc, và như vậy đạt độ phức tạp thời gian $O(n \log n)$.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Here we implement the second variation of the described algorithm.
+Ở đây ta cài đặt biến thể thứ hai của thuật toán đã mô tả.
 
 ```{.cpp file=johnsons_rule}
 struct Job {
@@ -114,6 +114,6 @@ pair<int, int> finish_times(vector<Job> const& jobs) {
 }
 ```
 
-All the information about each job is store in struct.
-The first function sorts all jobs and computes the optimal schedule.
-The second function computes the finish times of both machines given a schedule.
+Tất cả thông tin về mỗi công việc được lưu trong struct.
+Hàm thứ nhất sắp xếp tất cả các công việc và tính lịch trình tối ưu.
+Hàm thứ hai tính thời gian hoàn thành của cả hai máy khi cho một lịch trình.

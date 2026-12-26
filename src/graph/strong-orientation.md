@@ -3,56 +3,56 @@ tags:
   - Original
 ---
 
-# Strong Orientation
+# Định hướng mạnh { #strong-orientation }
 
-A **strong orientation** of an undirected graph is an assignment of a direction to each edge that makes it a [strongly connected graph](strongly-connected-components.md).
-That is, after the *orientation* we should be able to visit any vertex from any vertex by following the directed edges.
+Một **định hướng mạnh** của một đồ thị vô hướng là phép gán hướng cho mỗi cạnh sao cho nó trở thành một [đồ thị liên thông mạnh](strongly-connected-components.md).
+Tức là, sau khi *định hướng* ta phải có thể đi từ bất kỳ đỉnh nào đến bất kỳ đỉnh nào bằng cách đi theo các cạnh có hướng.
 
-## Solution
+## Lời giải { #solution }
 
-Of course, this cannot be done to *every* graph.
-Consider a [bridge](bridge-searching.md) in a graph.
-We have to assign a direction to it and by doing so we make this bridge "crossable" in only one direction. That means we can't go from one of the bridge's ends to the other, so we can't make the graph strongly connected.
+Tất nhiên, điều này không thể thực hiện được với *mọi* đồ thị.
+Hãy xét một [cầu](bridge-searching.md) trong đồ thị.
+Ta phải gán hướng cho nó và khi làm vậy, ta khiến cây cầu này chỉ “đi qua được” theo một chiều. Nghĩa là ta không thể đi từ một đầu của cầu đến đầu kia, nên không thể làm đồ thị liên thông mạnh.
 
-Now consider a [DFS](depth-first-search.md) through a bridgeless connected graph.
-Clearly, we will visit each vertex.
-And since there are no bridges, we can remove any DFS tree edge and still be able to go
-from below the edge to above the edge by using a path that contains at least one back edge.
-From this follows that from any vertex we can go to the root of the DFS tree.
-Also, from the root of the DFS tree we can visit any vertex we choose.
-We found a strong orientation!
+Bây giờ hãy xét một [DFS](depth-first-search.md) trên một đồ thị liên thông không có cầu.
+Rõ ràng, ta sẽ thăm mỗi đỉnh.
+Và vì không có cầu, ta có thể xóa bất kỳ cạnh cây DFS nào mà vẫn có thể đi
+từ phía dưới cạnh lên phía trên cạnh bằng một đường đi chứa ít nhất một cạnh quay ngược.
+Từ đây suy ra rằng từ bất kỳ đỉnh nào ta có thể đi đến gốc của cây DFS.
+Ngoài ra, từ gốc của cây DFS ta có thể thăm bất kỳ đỉnh nào ta chọn.
+Ta đã tìm được một định hướng mạnh!
 
-In other words, to strongly orient a bridgeless connected graph,
-run a DFS on it and let the DFS tree edges point away from the DFS root and
-all other edges from the descendant to the ancestor in the DFS tree.
+Nói cách khác, để định hướng mạnh một đồ thị liên thông không có cầu,
+chạy DFS trên nó và để các cạnh cây DFS hướng ra xa khỏi gốc DFS,
+còn tất cả các cạnh khác hướng từ con cháu đến tổ tiên trong cây DFS.
 
-The result that bridgeless connected graphs are exactly the graphs that have strong orientations is called **Robbins' theorem**.
+Kết quả rằng các đồ thị liên thông không có cầu chính xác là các đồ thị có định hướng mạnh được gọi là **định lý Robbins**.
 
-## Problem extension
+## Mở rộng bài toán { #problem-extension }
 
-Let's consider the problem of finding a graph orientation so that the number of SCCs is minimal.
+Hãy xét bài toán tìm một phép định hướng đồ thị sao cho số lượng SCC là tối thiểu.
 
-Of course, each graph component can be considered separately.
-Now, since only bridgeless graphs are strongly orientable, let's remove all bridges temporarily.
-We end up with some number of bridgeless components
-(exactly *how many components there were at the beginning* + *how many bridges there were*)
- and we know that we can strongly orient each of them.
+Tất nhiên, mỗi thành phần đồ thị có thể được xét riêng.
+Bây giờ, vì chỉ các đồ thị không có cầu mới định hướng mạnh được, hãy tạm thời xóa tất cả các cầu.
+Ta thu được một số lượng thành phần không có cầu
+(đúng bằng *số thành phần ban đầu* + *số cầu ban đầu*)
+và ta biết rằng ta có thể định hướng mạnh từng thành phần trong số đó.
 
-We were only allowed to orient edges, not remove them, but it turns out we can orient the bridges arbitrarily.
-Of course, the easiest way to orient them is to run the algorithm described above without modifications on each original connected component.
+Ta chỉ được phép định hướng các cạnh, không được xóa chúng, nhưng hóa ra ta có thể định hướng các cầu một cách tùy ý.
+Tất nhiên, cách dễ nhất để định hướng chúng là chạy thuật toán mô tả ở trên không thay đổi trên mỗi thành phần liên thông gốc.
 
-### Implementation
+### Cài đặt { #implementation }
 
-Here, the input is *n* — the number of vertices, *m* — the number of edges, then *m* lines describing the edges.
+Ở đây, đầu vào là *n* — số đỉnh, *m* — số cạnh, sau đó là *m* dòng mô tả các cạnh.
 
-The output is the minimal number of SCCs on the first line and on the second line
-a string of *m* characters,
-either `>` — telling us that the corresponding edge from the input
-is oriented from the left to the right vertex (as in the input),
-or `<` — the opposite.
+Đầu ra là số SCC tối thiểu ở dòng đầu tiên và ở dòng thứ hai
+là một chuỗi *m* ký tự,
+hoặc `>` — cho ta biết cạnh tương ứng từ đầu vào
+được định hướng từ đỉnh trái sang đỉnh phải (như trong đầu vào),
+hoặc `<` — ngược lại.
 
-This is a bridge search algorithm modified to also orient the edges,
-you can as well orient the edges as a first step and count the SCCs on the oriented graph as a second.
+Đây là thuật toán tìm cầu được sửa đổi để cũng định hướng các cạnh,
+bạn cũng có thể định hướng các cạnh như bước đầu tiên và đếm các SCC trên đồ thị đã định hướng như bước thứ hai.
 
 ```cpp
 vector<vector<pair<int, int>>> adj; // adjacency list - vertex and edge pairs
@@ -111,6 +111,6 @@ int main() {
 }
 ```
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
 * [26th Polish OI - Osiedla](https://szkopul.edu.pl/problemset/problem/nldsb4EW1YuZykBlf4lcZL1Y/site/)

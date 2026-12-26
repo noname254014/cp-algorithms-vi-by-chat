@@ -4,19 +4,19 @@ tags:
 e_maxx_link: bipartite_checking
 ---
 
-# Check whether a graph is bipartite
+# Kiểm tra một đồ thị có phải là đồ thị hai phía hay không { #check-whether-a-graph-is-bipartite }
 
-A bipartite graph is a graph whose vertices can be divided into two disjoint sets so that every edge connects two vertices from different sets (i.e. there are no edges which connect vertices from the same set). These sets are usually called sides.
+Đồ thị hai phía (bipartite) là đồ thị mà các đỉnh của nó có thể chia thành hai tập rời nhau sao cho mỗi cạnh nối hai đỉnh thuộc hai tập khác nhau (tức là không có cạnh nào nối hai đỉnh cùng tập). Hai tập này thường được gọi là hai phía.
 
-You are given an undirected graph. Check whether it is bipartite, and if it is, output its sides.
+Cho một đồ thị vô hướng. Hãy kiểm tra xem nó có phải đồ thị hai phía không, và nếu đúng, hãy xuất ra hai phía của nó.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-There exists a theorem which claims that a graph is bipartite if and only if all its cycles have even length. However, in practice it's more convenient to use a different formulation of the definition: a graph is bipartite if and only if it is two-colorable.
+Có một định lý khẳng định rằng một đồ thị là hai phía nếu và chỉ nếu tất cả các chu trình của nó đều có độ dài chẵn. Tuy nhiên, trong thực hành sẽ tiện hơn khi dùng một phát biểu khác tương đương của định nghĩa: một đồ thị là hai phía nếu và chỉ nếu nó có thể tô hai màu.
 
-Let's use a series of [breadth-first searches](breadth-first-search.md), starting from each vertex which hasn't been visited yet. In each search, assign the vertex from which we start to side 1. Each time we visit a yet unvisited neighbor of a vertex assigned to one side, we assign it to the other side. When we try to go to a neighbor of a vertex assigned to one side which has already been visited, we check that it has been assigned to the other side; if it has been assigned to the same side, we conclude that the graph is not bipartite. Once we've visited all vertices and successfully assigned them to sides, we know that the graph is bipartite and we have constructed its partitioning.
+Ta dùng một chuỗi các [tìm kiếm theo chiều rộng](breadth-first-search.md), bắt đầu từ mỗi đỉnh chưa được thăm. Trong mỗi lần tìm kiếm, gán đỉnh mà ta bắt đầu cho phía 1. Mỗi khi ta thăm một đỉnh kề chưa được thăm của một đỉnh đã được gán cho một phía, ta gán nó cho phía còn lại. Khi ta cố đi đến một đỉnh kề của một đỉnh đã được gán phía mà đỉnh đó đã được thăm, ta kiểm tra xem nó đã được gán cho phía còn lại chưa; nếu nó được gán cho cùng phía, ta kết luận đồ thị không phải hai phía. Khi đã thăm hết tất cả các đỉnh và gán chúng vào các phía thành công, ta biết đồ thị là hai phía và đã dựng được phép chia hai phía của nó.
 
-## Implementation
+## Cài đặt { #implementation }
 
 ```cpp
 int n;
@@ -47,7 +47,7 @@ for (int st = 0; st < n; ++st) {
 cout << (is_bipartite ? "YES" : "NO") << endl;
 ```
 
-### Practice problems:
+### Bài tập: { #practice-problems }
 
 - [SPOJ - BUGLIFE](http://www.spoj.com/problems/BUGLIFE/)
 - [Codeforces - Beautiful Graph](https://codeforces.com/contest/1093/problem/D)

@@ -4,48 +4,48 @@ tags:
 e_maxx_link: simpson_integrating
 ---
 
-# Integration by Simpson's formula
+# Tích phân theo công thức Simpson { #integration-by-simpsons-formula }
 
-We are going to calculate the value of a definite integral
+Ta sẽ tính giá trị của một tích phân xác định
 
 $$\int_a ^ b f (x) dx$$
 
-The solution described here was published in one of the dissertations of **Thomas Simpson** in 1743.
+Cách giải được mô tả ở đây được công bố trong một trong các luận văn của **Thomas Simpson** vào năm 1743.
 
-## Simpson's formula
+## Công thức Simpson { #simpsons-formula }
 
-Let $n$ be some natural number. We divide the integration segment $[a, b]$ into $2n$ equal parts:
+Gọi $n$ là một số tự nhiên nào đó. Ta chia đoạn tích phân $[a, b]$ thành $2n$ phần bằng nhau:
 
 $$x_i = a + i h, ~~ i = 0 \ldots 2n,$$
 
 $$h = \frac {b-a} {2n}.$$
 
-Now we calculate the integral separately on each of the segments $[x_ {2i-2}, x_ {2i}]$, $i = 1 \ldots n$, and then add all the values.
+Bây giờ ta tính riêng tích phân trên mỗi đoạn $[x_ {2i-2}, x_ {2i}]$, $i = 1 \ldots n$, rồi cộng tất cả các giá trị lại.
 
-So, suppose we consider the next segment $[x_ {2i-2}, x_ {2i}],  i = 1 \ldots n$. Replace the function $f(x)$ on it with a parabola $P(x)$ passing through the three graph points $(x_{2i-2}, f(x_{2i-2}))$, $(x_{2i-1}, f(x_{2i-1}))$, and $(x_{2i}, f(x_{2i}))$. Such a parabola always exists and is unique; it can be found analytically.
-For instance we could construct it using the Lagrange polynomial interpolation.
-The only remaining thing left to do is to integrate this polynomial.
-If you do this for a general function $f$, you receive a remarkably simple expression:
+Vậy, giả sử ta xét đoạn tiếp theo $[x_ {2i-2}, x_ {2i}],  i = 1 \ldots n$. Thay hàm $f(x)$ trên đoạn đó bằng một parabol $P(x)$ đi qua ba điểm của đồ thị $(x_{2i-2}, f(x_{2i-2}))$, $(x_{2i-1}, f(x_{2i-1}))$ và $(x_{2i}, f(x_{2i}))$. Parabol như vậy luôn tồn tại và duy nhất; nó có thể được tìm một cách giải tích.
+Chẳng hạn ta có thể dựng nó bằng nội suy đa thức Lagrange.
+Việc duy nhất còn lại là tích phân hóa đa thức này.
+Nếu bạn làm điều này cho một hàm tổng quát $f$, bạn sẽ nhận được một biểu thức đơn giản đáng ngạc nhiên:
 
 $$\int_{x_ {2i-2}} ^ {x_ {2i}} f (x) ~dx \approx \int_{x_ {2i-2}} ^ {x_ {2i}} P (x) ~dx = \left(f(x_{2i-2}) + 4f(x_{2i-1}) + f(x_{2i})\right)\frac {h} {3} $$
 
-Adding these values over all segments, we obtain the final **Simpson's formula**:
+Cộng các giá trị này trên tất cả các đoạn, ta thu được **công thức Simpson** cuối cùng:
 
 $$\int_a ^ b f (x) dx \approx \left(f (x_0) + 4 f (x_1) + 2 f (x_2) + 4f(x_3) + 2 f(x_4) + \ldots + 4 f(x_{2n-1}) + f(x_{2n}) \right)\frac {h} {3} $$
 
-## Error
+## Sai số { #error }
 
-For one Simpson panel spanning an interval $[a,b]$, the error is
+Đối với một bảng Simpson trải trên khoảng $[a,b]$, sai số là
 
 $$ -\tfrac{1}{90} \left(\tfrac{b-a}{2}\right)^5 f^{(4)}(\xi)$$
 
-where $\xi$ is some number between $a$ and $b$.
+trong đó $\xi$ là một số nào đó giữa $a$ và $b$.
 
-Thus the single-panel error is fifth-order in the panel width. In the composite rule above, the interval is split into panels of width $2h$. Assuming the fourth derivative remains bounded, summing the panel errors gives a global error of order $O((b-a)h^4)$. Simpson's rule gains an extra order compared with a naive interpolation-error estimate because the points at which the integrand is evaluated are distributed symmetrically in each panel.
+Vậy sai số của một bảng là bậc năm theo độ rộng của bảng. Trong quy tắc tổ hợp ở trên, khoảng được chia thành các bảng có độ rộng $2h$. Giả sử đạo hàm bậc bốn vẫn bị chặn, việc cộng các sai số của các bảng cho ta sai số toàn cục có bậc $O((b-a)h^4)$. Quy tắc Simpson đạt thêm một bậc so với ước lượng sai số nội suy ngây thơ vì các điểm mà hàm dưới tích phân được đánh giá phân bố đối xứng trong mỗi bảng.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Here, $f(x)$ is some user-defined function. The number of steps $N$ must be even.
+Ở đây, $f(x)$ là một hàm do người dùng định nghĩa. Số bước $N$ phải là số chẵn.
 
 ```cpp
 const int N = 1000 * 1000; // number of steps (already multiplied by 2)
@@ -62,6 +62,6 @@ double simpson_integration(double a, double b){
 }
 ```
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
 * [Latin American Regionals 2012 - Environment Protection](https://matcomgrader.com/problem/9335/environment-protection/)

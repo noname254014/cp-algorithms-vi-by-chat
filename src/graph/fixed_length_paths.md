@@ -4,90 +4,89 @@ tags:
 e_maxx_link: fixed_length_paths
 ---
 
-# Number of paths of fixed length / Shortest paths of fixed length
+# Số đường đi có độ dài cố định / Đường đi ngắn nhất có độ dài cố định { #number-of-paths-of-fixed-length-shortest-paths-of-fixed-length }
 
-The following article describes solutions to these two problems built on the same idea:
-reduce the problem to the construction of matrix and compute the solution with the usual matrix multiplication or with a modified multiplication.
+Bài viết sau mô tả các lời giải cho hai bài toán này được xây dựng trên cùng một ý tưởng:
+quy bài toán về việc dựng một ma trận và tính nghiệm bằng phép nhân ma trận thông thường hoặc bằng phép nhân đã biến đổi.
 
-## Number of paths of a fixed length
+## Số đường đi có độ dài cố định { #number-of-paths-of-a-fixed-length }
 
-We are given a directed, unweighted graph $G$ with $n$ vertices and we are given an integer $k$.
-The task is the following:
-for each pair of vertices $(i, j)$ we have to find the number of paths of length $k$ between these vertices.
-Paths don't have to be simple, i.e. vertices and edges can be visited any number of times in a single path.
+Cho một đồ thị có hướng, không trọng số $G$ có $n$ đỉnh và một số nguyên $k$.
+Bài toán như sau:
+với mỗi cặp đỉnh $(i, j)$ ta phải tìm số đường đi có độ dài $k$ giữa hai đỉnh này.
+Các đường đi không nhất thiết phải là đường đi đơn, tức là các đỉnh và cạnh có thể được đi qua nhiều lần trong một đường đi.
 
-We assume that the graph is specified with an adjacency matrix, i.e. the matrix $G[][]$ of size $n \times n$, where each element $G[i][j]$ equal to $1$ if the vertex $i$ is connected with $j$ by an edge, and $0$ is they are not connected by an edge.
-The following algorithm works also in the case of multiple edges:
-if some pair of vertices $(i, j)$ is connected with $m$ edges, then we can record this in the adjacency matrix by setting $G[i][j] = m$.
-Also the algorithm works if the graph contains loops (a loop is an edge that connect a vertex with itself).
+Ta giả sử đồ thị được biểu diễn bằng ma trận kề, tức là ma trận $G[][]$ có kích thước $n \times n$, trong đó mỗi phần tử $G[i][j]$ bằng $1$ nếu đỉnh $i$ được nối với $j$ bởi một cạnh, và $0$ nếu chúng không được nối bởi cạnh.
+Thuật toán sau cũng hoạt động trong trường hợp có nhiều cạnh:
+nếu một cặp đỉnh $(i, j)$ được nối bởi $m$ cạnh, thì ta có thể ghi điều này vào ma trận kề bằng cách đặt $G[i][j] = m$.
+Thuật toán cũng hoạt động nếu đồ thị chứa các vòng lặp (vòng lặp là một cạnh nối một đỉnh với chính nó).
 
-It is obvious that the constructed adjacency matrix is the answer to the problem for the case $k = 1$.
-It contains the number of paths of length $1$ between each pair of vertices.
+Rõ ràng ma trận kề được dựng chính là đáp án cho bài toán trong trường hợp $k = 1$.
+Nó chứa số đường đi có độ dài $1$ giữa mỗi cặp đỉnh.
 
-We will build the solution iteratively:
-Let's assume we know the answer for some $k$.
-Here we describe a method how we can construct the answer for $k + 1$.
-Denote by $C_k$ the matrix for the case $k$, and by $C_{k+1}$ the matrix we want to construct.
-With the following formula we can compute every entry of $C_{k+1}$:
+Ta sẽ dựng nghiệm một cách lặp:
+Giả sử ta đã biết đáp án cho một $k$ nào đó.
+Ở đây ta mô tả cách ta có thể dựng đáp án cho $k + 1$.
+Ký hiệu $C_k$ là ma trận cho trường hợp $k$, và $C_{k+1}$ là ma trận ta muốn dựng.
+Với công thức sau, ta có thể tính mọi phần tử của $C_{k+1}$:
 
 $$C_{k+1}[i][j] = \sum_{p = 1}^{n} C_k[i][p] \cdot G[p][j]$$
 
-It is easy to see that the formula computes nothing other than the product of the matrices $C_k$ and $G$:
+Dễ thấy công thức này không tính gì khác ngoài tích của các ma trận $C_k$ và $G$:
 
 $$C_{k+1} = C_k \cdot G$$
 
-Thus the solution of the problem can be represented as follows:
+Vậy nghiệm của bài toán có thể được biểu diễn như sau:
 
-$$C_k = \underbrace{G \cdot G \cdots G}_{k \text{ times}} = G^k$$
+$$C_k = \underbrace{G \cdot G \cdots G}_{k \text{ lần}} = G^k$$
 
-It remains to note that the matrix products can be raised to a high power efficiently using [Binary exponentiation](../algebra/binary-exp.md).
-This gives a solution with $O(n^3 \log k)$ complexity.
+Còn lại cần lưu ý rằng các tích ma trận có thể được nâng lên lũy thừa cao một cách hiệu quả bằng [Lũy thừa nhị phân](../algebra/binary-exp.md).
+Điều này cho ra lời giải với độ phức tạp $O(n^3 \log k)$.
 
-## Shortest paths of a fixed length
+## Đường đi ngắn nhất có độ dài cố định { #shortest-paths-of-a-fixed-length }
 
-We are given a directed weighted graph $G$ with $n$ vertices and an integer $k$.
-For each pair of vertices $(i, j)$ we have to find the length of the shortest path between $i$ and $j$ that consists of exactly $k$ edges.
+Cho một đồ thị có hướng có trọng số $G$ có $n$ đỉnh và một số nguyên $k$.
+Với mỗi cặp đỉnh $(i, j)$ ta phải tìm độ dài đường đi ngắn nhất giữa $i$ và $j$ gồm đúng $k$ cạnh.
 
-We assume that the graph is specified by an adjacency matrix, i.e. via the matrix $G[][]$ of size $n \times n$ where each element $G[i][j]$ contains the length of the edges from the vertex $i$ to the vertex $j$.
-If there is no edge between two vertices, then the corresponding element of the matrix will be assigned to infinity $\infty$.
+Ta giả sử đồ thị được biểu diễn bằng ma trận kề, tức là qua ma trận $G[][]$ có kích thước $n \times n$ trong đó mỗi phần tử $G[i][j]$ chứa độ dài cạnh từ đỉnh $i$ đến đỉnh $j$.
+Nếu không có cạnh giữa hai đỉnh, thì phần tử tương ứng của ma trận sẽ được gán là vô cực $\infty$.
 
-It is obvious that in this form the adjacency matrix is the answer to the problem for $k = 1$.
-It contains the lengths of shortest paths between each pair of vertices, or $\infty$ if a path consisting of one edge doesn't exist.
+Rõ ràng ở dạng này, ma trận kề chính là đáp án cho bài toán với $k = 1$.
+Nó chứa độ dài các đường đi ngắn nhất giữa mỗi cặp đỉnh, hoặc $\infty$ nếu không tồn tại đường đi gồm một cạnh.
 
-Again we can build the solution to the problem iteratively:
-Let's assume we know the answer for some $k$.
-We show how we can compute the answer for $k+1$.
-Let us denote $L_k$ the matrix for $k$ and $L_{k+1}$ the matrix we want to build.
-Then the following formula computes each entry of $L_{k+1}$:
+Lại một lần nữa, ta có thể dựng nghiệm cho bài toán một cách lặp:
+Giả sử ta đã biết đáp án cho một $k$ nào đó.
+Ta chỉ ra cách tính đáp án cho $k+1$.
+Gọi $L_k$ là ma trận cho $k$ và $L_{k+1}$ là ma trận ta muốn dựng.
+Khi đó công thức sau tính mỗi phần tử của $L_{k+1}$:
 
 $$L_{k+1}[i][j] = \min_{p = 1 \ldots n} \left(L_k[i][p] + G[p][j]\right)$$
 
-When looking closer at this formula, we can draw an analogy with the matrix multiplication:
-in fact the matrix $L_k$ is multiplied by the matrix $G$, the only difference is that instead in the multiplication operation we take the minimum instead of the sum, and the sum instead of the multiplication as the inner operation.
+Khi nhìn kỹ công thức này, ta có thể rút ra sự tương tự với phép nhân ma trận:
+trên thực tế ma trận $L_k$ được nhân với ma trận $G$, khác biệt duy nhất là thay vì phép cộng ta lấy giá trị nhỏ nhất, và thay vì phép nhân ta lấy phép cộng làm phép toán bên trong.
 
 $$L_{k+1} = L_k \odot G,$$
 
-where the operation $\odot$ is defined as follows:
+trong đó phép toán $\odot$ được định nghĩa như sau:
 
 $$A \odot B = C~~\Longleftrightarrow~~C_{i j} = \min_{p = 1 \ldots n}\left(A_{i p} + B_{p j}\right)$$
 
-Thus the solution of the task can be represented using the modified multiplication:
+Vậy nghiệm của bài toán có thể được biểu diễn bằng phép nhân đã biến đổi:
 
-$$L_k = \underbrace{G \odot \ldots \odot G}_{k~\text{times}} = G^{\odot k}$$
+$$L_k = \underbrace{G \odot \ldots \odot G}_{k~\text{lần}} = G^{\odot k}$$
 
-It remains to note that we also can compute this exponentiation efficiently with [Binary exponentiation](../algebra/binary-exp.md), because the modified multiplication is obviously associative.
-So also this solution has $O(n^3 \log k)$ complexity.
+Còn lại cần lưu ý rằng ta cũng có thể tính phép lũy thừa này một cách hiệu quả bằng [Lũy thừa nhị phân](../algebra/binary-exp.md), vì phép nhân đã biến đổi rõ ràng là kết hợp.
+Như vậy lời giải này cũng có độ phức tạp $O(n^3 \log k)$.
 
-## Generalization of the problems for paths with length up to $k$ {data-toc-label="Generalization of the problems for paths with length up to k"}
+## Tổng quát hóa bài toán cho đường đi có độ dài tối đa $k$ { #generalization-of-the-problems-for-paths-with-length-up-to-k data-toc-label="Tổng quát hóa bài toán cho đường đi có độ dài tối đa k" }
 
-The above solutions solve the problems for a fixed $k$.
-However the solutions can be adapted for solving problems for which the paths are allowed to contain no more than $k$ edges.
+Các lời giải trên có thể được thích nghi để giải các bài toán mà đường đi được phép chứa không quá $k$ cạnh.
 
-This can be done by slightly modifying the input graph.
+Điều này có thể thực hiện bằng cách sửa đổi nhẹ đồ thị đầu vào.
 
-We duplicate each vertex:
-for each vertex $v$ we create one more vertex $v'$ and add the edge $(v, v')$ and the loop $(v', v')$.
-The number of paths between $i$ and $j$ with at most $k$ edges is the same number as the number of paths between $i$ and $j'$ with exactly $k + 1$ edges, since there is a bijection that maps every path $[p_0 = i,~p_1,~\ldots,~p_{m-1},~p_m = j]$ of length $m \le k$ to the path $[p_0 = i,~p_1,~\ldots,~p_{m-1},~p_m = j, j', \ldots, j']$ of length $k + 1$.
+Ta nhân đôi mỗi đỉnh:
+với mỗi đỉnh $v$ ta tạo thêm một đỉnh $v'$ và thêm cạnh $(v, v')$ và vòng lặp $(v', v')$.
+Số đường đi giữa $i$ và $j$ có tối đa $k$ cạnh bằng đúng số đường đi giữa $i$ và $j'$ có đúng $k + 1$ cạnh, vì tồn tại một song ánh ánh xạ mỗi đường đi $[p_0 = i,~p_1,~\ldots,~p_{m-1},~p_m = j]$ có độ dài $m \le k$ sang đường đi $[p_0 = i,~p_1,~\ldots,~p_{m-1},~p_m = j, j', \ldots, j']$ có độ dài $k + 1$.
 
-The same trick can be applied to compute the shortest paths with at most $k$ edges.
-We again duplicate each vertex and add the two mentioned edges with weight $0$.
+Cùng mẹo này có thể được áp dụng để tính các đường đi ngắn nhất có tối đa $k$ cạnh.
+Ta lại nhân đôi mỗi đỉnh và thêm hai cạnh đã nêu với trọng số $0$.

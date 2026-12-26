@@ -4,28 +4,28 @@ tags:
 e_maxx_link: joseph_problem
 ---
 
-# Josephus Problem
+# Bài toán Josephus { #josephus-problem }
 
-## Statement
+## Phát biểu { #statement }
 
-We are given the natural numbers $n$ and $k$.
-All natural numbers from $1$ to $n$ are written in a circle. 
-First, count the $k$-th number starting from the first one and delete it.
-Then $k$ numbers are counted starting from the next one and the $k$-th one is removed again, and so on.
-The process stops when one number remains.
-It is required to find the last number.
+Cho các số tự nhiên $n$ và $k$.
+Tất cả các số tự nhiên từ $1$ đến $n$ được viết thành một vòng tròn.
+Đầu tiên, đếm số thứ $k$ bắt đầu từ số đầu tiên và xóa nó.
+Sau đó $k$ số được đếm bắt đầu từ số tiếp theo và số thứ $k$ lại bị xóa, cứ thế.
+Quá trình dừng khi chỉ còn một số.
+Yêu cầu tìm số cuối cùng.
 
-This task was set by **Flavius Josephus** in the 1st century (though in a somewhat narrower formulation: for $k = 2$).
+Bài toán này được **Flavius Josephus** đặt ra vào thế kỷ thứ 1 (mặc dù trong một phát biểu hơi hẹp hơn: cho $k = 2$).
 
-This problem can be solved by modeling the procedure.
-Brute force modeling will work $O(n^{2})$. Using a [Segment Tree](../data_structures/segment_tree.md), we can improve it to $O(n \log n)$.
-We want something better though.
+Bài toán này có thể được giải bằng cách mô phỏng thủ tục.
+Mô phỏng bằng lực lượng thô sẽ chạy $O(n^{2})$. Sử dụng [Cây đoạn](../data_structures/segment_tree.md), ta có thể cải thiện nó thành $O(n \log n)$.
+Tuy nhiên ta muốn một cái gì đó tốt hơn.
 
-## Modeling a $O(n)$ solution
+## Mô phỏng lời giải $O(n)$ { #modeling-a-on-solution }
 
-We will try to find a pattern expressing the answer for the problem $J_{n, k}$ through the solution of the previous problems.
+Ta sẽ cố tìm một quy luật biểu thị đáp án cho bài toán $J_{n, k}$ qua nghiệm của các bài toán trước.
 
-Using brute force modeling we can construct a table of values, for example, the following:
+Sử dụng mô phỏng bằng lực lượng thô, ta có thể dựng một bảng giá trị, ví dụ như sau:
 
 $$\begin{array}{ccccccccccc}
 n\setminus k & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
@@ -41,21 +41,21 @@ n\setminus k & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
 10 & 10 & 5 & 4 & 5 & 3 & 3 & 9 & 1 & 7 & 8 \\
 \end{array}$$
 
-And here we can clearly see the following **pattern**:
+Và ở đây ta có thể thấy rõ ràng **quy luật** sau:
 
 $$J_{n,k} = \left( (J_{n-1,k} + k - 1) \bmod n \right) + 1$$
 
 $$J_{1,k} = 1$$
 
-Here, 1-indexing makes for a somewhat messy formula; if you instead number the positions from 0, you get a very elegant formula:
+Ở đây, việc đánh chỉ số từ 1 khiến công thức hơi rườm rà; nếu thay vào đó bạn đánh số các vị trí từ 0, bạn sẽ thu được một công thức rất thanh lịch:
 
 $$J_{n,k} = (J_{n-1,k} + k) \bmod n$$
 
-So, we found a solution to the problem of Josephus, working in $O(n)$ operations.
+Vậy, ta đã tìm được lời giải cho bài toán Josephus, chạy trong $O(n)$ phép toán.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Simple **recursive implementation** (in 1-indexing)
+**Cài đặt đệ quy** đơn giản (với đánh chỉ số từ 1)
 
 ```{.cpp file=josephus_rec}
 int josephus(int n, int k) {
@@ -63,7 +63,7 @@ int josephus(int n, int k) {
 }
 ```
 
-**Non-recursive form** :
+**Dạng không đệ quy**:
 
 ```{.cpp file=josephus_iter}
 int josephus(int n, int k) {
@@ -74,25 +74,25 @@ int josephus(int n, int k) {
 }
 ```
 
-This formula can also be found analytically.
-Again here we assume 0-indexing.
-After we delete the first number, we have $n-1$ numbers left.
-When we repeat the procedure, we will start with the number that had originally the index $k \bmod n$.
-$J_{n-1, k}$ would be the answer for the remaining circle, if we start counting at $0$, but because we actually start with $k$ we have $J_{n, k} = (J_{n-1,k} + k) \ \bmod n$.
+Công thức này cũng có thể được tìm một cách giải tích.
+Lại ở đây ta giả sử đánh chỉ số từ 0.
+Sau khi ta xóa số đầu tiên, ta còn $n-1$ số.
+Khi ta lặp lại thủ tục, ta sẽ bắt đầu với số ban đầu có chỉ số $k \bmod n$.
+$J_{n-1, k}$ sẽ là đáp án cho vòng tròn còn lại, nếu ta bắt đầu đếm tại $0$, nhưng vì ta thực sự bắt đầu tại $k$ nên ta có $J_{n, k} = (J_{n-1,k} + k) \ \bmod n$.
 
-## Modeling a $O(k \log n)$ solution
+## Mô phỏng lời giải $O(k \log n)$ { #modeling-a-ok-log-n-solution }
 
-For relatively small $k$ we can come up with a better solution than the above recursive solution in $O(n)$.
-If $k$ is a lot smaller than $n$, then we can delete multiple numbers ($\lfloor \frac{n}{k} \rfloor$) in one run without looping over.
-Afterwards we have $n - \lfloor \frac{n}{k} \rfloor$ numbers left, and we start with the $(\lfloor \frac{n}{k} \rfloor \cdot k)$-th number.
-So we have to shift by that many.
-We can notice that $\lfloor \frac{n}{k} \rfloor \cdot k$ is simply $-n \bmod k$.
-And because we removed every $k$-th number, we have to add the number of numbers that we removed before the result index.
-Which we can compute by dividing the result index by $k - 1$.
+Với $k$ tương đối nhỏ, ta có thể nghĩ ra lời giải tốt hơn lời giải đệ quy $O(n)$ ở trên.
+Nếu $k$ nhỏ hơn nhiều so với $n$, thì ta có thể xóa nhiều số ($\lfloor \frac{n}{k} \rfloor$) trong một lần chạy mà không cần lặp.
+Sau đó ta còn $n - \lfloor \frac{n}{k} \rfloor$ số, và ta bắt đầu với số thứ $(\lfloor \frac{n}{k} \rfloor \cdot k)$.
+Vậy ta phải dịch chuyển đi đúng số đó.
+Ta có thể nhận thấy rằng $\lfloor \frac{n}{k} \rfloor \cdot k$ đơn giản là $-n \bmod k$.
+Và vì ta đã xóa mỗi số thứ $k$, ta phải cộng số lượng các số mà ta đã xóa trước chỉ số kết quả.
+Điều này có thể tính bằng cách chia chỉ số kết quả cho $k - 1$.
 
-Also, we need to handle the case when $n$ becomes less than $k$. In this case, the above optimization would cause an infinite loop.
+Ngoài ra, ta cần xử lý trường hợp khi $n$ trở nên nhỏ hơn $k$. Trong trường hợp này, tối ưu ở trên sẽ gây ra vòng lặp vô hạn.
 
-**Implementation** (for convenience in 0-indexing):
+**Cài đặt** (để tiện, với đánh chỉ số từ 0):
 
 ```{.cpp file=josephus_fast0}
 int josephus(int n, int k) {
@@ -113,37 +113,37 @@ int josephus(int n, int k) {
 }
 ```
 
-Let us estimate the **complexity** of this algorithm. Immediately note that the case $n < k$ is analyzed by the old solution, which will work in this case for $O(k)$. Now consider the algorithm itself. In fact, after every iteration, instead of $n$ numbers, we are left with $n \left( 1 - \frac{1}{k} \right)$ numbers, so the total number of iterations $x$ of the algorithm can be found roughly from the following equation:
+Hãy ước lượng **độ phức tạp** của thuật toán này. Lưu ý ngay rằng trường hợp $n < k$ được phân tích bằng lời giải cũ, sẽ chạy trong trường hợp này trong $O(k)$. Bây giờ xét bản thân thuật toán. Thực tế, sau mỗi vòng lặp, thay vì $n$ số, ta còn lại $n \left( 1 - \frac{1}{k} \right)$ số, nên tổng số vòng lặp $x$ của thuật toán có thể được tìm gần đúng từ phương trình sau:
 
 $$ n \left(1 - \frac{1}{k} \right) ^ x = 1, $$
 
-on taking logarithm on both sides, we obtain:
+khi lấy logarit ở cả hai vế, ta thu được:
 
 $$\ln n + x \ln \left(1 - \frac{1}{k} \right) = 0,$$ 
 $$x = - \frac{\ln n}{\ln \left(1 - \frac{1}{k} \right)},$$
 
-using the decomposition of the logarithm into Taylor series, we obtain an approximate estimate:
+sử dụng khai triển logarit thành chuỗi Taylor, ta thu được ước lượng gần đúng:
 
 $$x \approx k \ln n$$
 
-Thus, the complexity of the algorithm is actually $O (k \log n)$.
+Như vậy, độ phức tạp của thuật toán thực ra là $O (k \log n)$.
 
-## Analytical solution for $k = 2$
+## Lời giải giải tích cho $k = 2$ { #analytical-solution-for-k-2 }
 
-In this particular case (in which this task was set by Josephus Flavius) the problem is solved much easier.
+Trong trường hợp đặc biệt này (mà bài toán được đặt ra bởi Josephus Flavius), bài toán được giải dễ hơn nhiều.
 
-In the case of even $n$ we get that all even numbers will be crossed out, and then there will be a problem remaining for $\frac{n}{2}$, then the answer for $n$ will be obtained from the answer for $\frac{n}{2}$ by multiplying by two and subtracting one (by shifting positions):
+Trong trường hợp $n$ chẵn, ta được rằng tất cả các số chẵn sẽ bị gạch đi, và sau đó sẽ còn lại bài toán cho $\frac{n}{2}$, rồi đáp án cho $n$ sẽ được thu từ đáp án cho $\frac{n}{2}$ bằng cách nhân hai và trừ một (bằng cách dịch chuyển vị trí):
 
 $$ J_{2n, 2} = 2 J_{n, 2} - 1 $$
 
-Similarly, in the case of an odd $n$, all even numbers will be crossed out, then the first number, and the problem for $\frac{n-1}{2}$ will remain, and taking into account the shift of positions, we obtain the second formula:
+Tương tự, trong trường hợp $n$ lẻ, tất cả các số chẵn sẽ bị gạch đi, sau đó là số đầu tiên, và bài toán cho $\frac{n-1}{2}$ sẽ còn lại, và xét đến sự dịch chuyển của các vị trí, ta thu được công thức thứ hai:
 
 $$J_{2n+1,2} = 2 J_{n, 2} + 1 $$
 
-We can use this recurrent dependency directly in our implementation. This pattern can be translated into another form: $J_{n, 2}$ represents a sequence of all odd numbers, "restarting" from one whenever $n$ turns out to be a power of two. This can be written as a single formula:
+Ta có thể dùng trực tiếp phụ thuộc đệ quy này trong cài đặt của mình. Quy luật này có thể được chuyển sang một dạng khác: $J_{n, 2}$ biểu diễn một dãy tất cả các số lẻ, “khởi động lại” từ một mỗi khi $n$ là lũy thừa của hai. Điều này có thể được viết dưới dạng một công thức duy nhất:
 
 $$J_{n, 2} = 1 + 2 \left(n-2^{\lfloor \log_2 n \rfloor} \right)$$
 
-## Analytical solution for $k > 2$
+## Lời giải giải tích cho $k > 2$ { #analytical-solution-for-k-2_1 }
 
-Despite the simple form of the problem and a large number of articles on this and related problems, a simple analytical representation of the solution of Josephus' problem has not yet been found. For small $k$, some formulas are derived, but apparently they are all difficult to apply in practice (for example, see Halbeisen, Hungerbuhler "The Josephus Problem" and Odlyzko, Wilf "Functional iteration and the Josephus problem").
+Mặc dù bài toán có dạng đơn giản và có rất nhiều bài viết về nó và các bài toán liên quan, một biểu diễn giải tích đơn giản của lời giải bài toán Josephus vẫn chưa được tìm ra. Với $k$ nhỏ, một số công thức được suy ra, nhưng rõ ràng tất cả chúng đều khó áp dụng trong thực tế (ví dụ, xem Halbeisen, Hungerbuhler "The Josephus Problem" và Odlyzko, Wilf "Functional iteration and the Josephus problem").

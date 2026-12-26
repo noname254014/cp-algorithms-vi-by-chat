@@ -4,30 +4,30 @@ tags:
 e_maxx_link: johnson_problem_1
 ---
 
-# Scheduling jobs on one machine
+# Lập lịch các công việc trên một máy { #scheduling-jobs-on-one-machine }
 
-This task is about finding an optimal schedule for $n$ jobs on a single machine, if the job $i$ can be processed in $t_i$ time, but for the $t$ seconds waiting before processing the job a penalty of $f_i(t)$ has to be paid.
+Bài toán này là tìm lịch trình tối ưu cho $n$ công việc trên một máy duy nhất, nếu công việc $i$ có thể được xử lý trong thời gian $t_i$, nhưng phải trả một khoản phạt $f_i(t)$ cho $t$ giây chờ đợi trước khi xử lý công việc.
 
-Thus the task asks to find such an permutation of the jobs, so that the total penalty is minimal.
-If we denote by $\pi$ the permutation of the jobs ($\pi_1$ is the first processed item, $\pi_2$ the second, etc.), then the total penalty is equal to:
+Như vậy bài toán yêu cầu tìm một hoán vị của các công việc sao cho tổng khoản phạt là nhỏ nhất.
+Nếu ta ký hiệu hoán vị các công việc bởi $\pi$ ($\pi_1$ là công việc được xử lý đầu tiên, $\pi_2$ là công việc thứ hai, v.v.), thì tổng khoản phạt bằng:
 
 $$F(\pi) = f_{\pi_1}(0) + f_{\pi_2}(t_{\pi_1}) + f_{\pi_3}(t_{\pi_1} + t_{\pi_2}) + \dots + f_{\pi_n}\left(\sum_{i=1}^{n-1} t_{\pi_i}\right)$$
 
-## Solutions for special cases
+## Lời giải cho các trường hợp đặc biệt { #solutions-for-special-cases }
 
-### Linear penalty functions
+### Hàm phạt tuyến tính { #linear-penalty-functions }
 
-First we will solve the problem in the case that all penalty functions $f_i(t)$ are linear, i.e. they have the form $f_i(t) = c_i \cdot t$, where $c_i$ is a non-negative number.
-Note that these functions don't have a constant term.
-Otherwise we can sum up all constant term, and resolve the problem without them.
+Trước hết ta sẽ giải bài toán trong trường hợp tất cả các hàm phạt $f_i(t)$ là tuyến tính, tức là chúng có dạng $f_i(t) = c_i \cdot t$, trong đó $c_i$ là một số không âm.
+Lưu ý rằng các hàm này không có số hạng hằng.
+Nếu không, ta có thể cộng tất cả các số hạng hằng lại và giải bài toán không chứa chúng.
 
-Let us fixate some permutation $\pi$, and take an index $i = 1 \dots n-1$.
-Let the permutation $\pi'$ be equal to the permutation $\pi$ with the elements $i$ and $i+1$ switched.
-Let's see how much the penalty changed.
+Hãy cố định một hoán vị $\pi$, và lấy một chỉ số $i = 1 \dots n-1$.
+Gọi hoán vị $\pi'$ bằng hoán vị $\pi$ với hai phần tử $i$ và $i+1$ được đổi chỗ cho nhau.
+Hãy xem khoản phạt thay đổi bao nhiêu.
 
 $$F(\pi') - F(\pi) =$$
 
-It is easy to see that the changes only occur in the $i$-th and $(i+1)$-th summands:
+Dễ thấy rằng các thay đổi chỉ xảy ra ở số hạng thứ $i$ và thứ $(i+1)$:
 
 $$\begin{align}
 &= c_{\pi_i'} \cdot \sum_{k = 1}^{i-1} t_{\pi_k'} + c_{\pi_{i+1}'} \cdot \sum_{k = 1}^i t_{\pi_k'} - c_{\pi_i} \cdot \sum_{k = 1}^{i-1} t_{\pi_k} - c_{\pi_{i+1}} \cdot \sum_{k = 1}^i t_{\pi_k} \\
@@ -35,47 +35,47 @@ $$\begin{align}
 &= c_{\pi_i} \cdot t_{\pi_{i+1}} - c_{\pi_{i+1}} \cdot t_{\pi_i}
 \end{align}$$
 
-It is easy to see, that if the schedule $\pi$ is optimal, than any change in it leads to an increased penalty (or to the identical penalty), therefore for the optimal schedule we can write down the following condition:
+Dễ thấy rằng nếu lịch trình $\pi$ là tối ưu, thì bất kỳ thay đổi nào trong nó cũng dẫn đến khoản phạt tăng (hoặc không đổi), do đó đối với lịch trình tối ưu ta có thể viết điều kiện sau:
 
 $$c_{\pi_{i}} \cdot t_{\pi_{i+1}} - c_{\pi_{i+1}} \cdot t_{\pi_i} \ge 0 \quad \forall i = 1 \dots n-1$$
 
-And after rearranging we get:
+Và sau khi biến đổi, ta được:
 
 $$\frac{c_{\pi_i}}{t_{\pi_i}} \ge \frac{c_{\pi_{i+1}}}{t_{\pi_{i+1}}} \quad \forall i = 1 \dots n-1$$
 
-Thus we obtain the **optimal schedule** by simply **sorting** the jobs by the fraction $\frac{c_i}{t_i}$ in non-ascending order.
+Như vậy ta thu được **lịch trình tối ưu** bằng cách đơn giản **sắp xếp** các công việc theo phân số $\frac{c_i}{t_i}$ theo thứ tự không tăng.
 
-It should be noted, that we constructed this algorithm by the so-called **permutation method**:
-we tried to swap two adjacent elements, calculated how much the penalty changed, and then derived the algorithm for finding the optimal method.
+Cần lưu ý rằng ta đã dựng thuật toán này bằng cái gọi là **phương pháp hoán vị**:
+ta thử đổi chỗ hai phần tử kề nhau, tính xem khoản phạt thay đổi bao nhiêu, rồi suy ra thuật toán tìm nghiệm tối ưu.
 
-### Exponential penalty function
+### Hàm phạt mũ { #exponential-penalty-function }
 
-Let the penalty function look like this:
+Cho hàm phạt có dạng:
 
 $$f_i(t) = c_i \cdot e^{\alpha \cdot t},$$
 
-where all numbers $c_i$ are non-negative and the constant $\alpha$ is positive.
+trong đó tất cả các số $c_i$ là không âm và hằng số $\alpha$ là dương.
 
-By applying the permutation method, it is easy to determine that the jobs must be sorted in non-ascending order of the value:
+Bằng cách áp dụng phương pháp hoán vị, dễ dàng xác định rằng các công việc phải được sắp xếp theo thứ tự không tăng của giá trị:
 
 $$v_i = \frac{1 - e^{\alpha \cdot t_i}}{c_i}$$
 
-### Identical monotone penalty function
+### Hàm phạt đơn điệu giống nhau { #identical-monotone-penalty-function }
 
-In this case we consider the case that all $f_i(t)$ are equal, and this function is monotone increasing.
+Trong trường hợp này ta xét trường hợp tất cả $f_i(t)$ bằng nhau, và hàm này là hàm đơn điệu tăng.
 
-It is obvious that in this case the optimal permutation is to arrange the jobs by non-descending processing time $t_i$.
+Rõ ràng trong trường hợp này hoán vị tối ưu là sắp xếp các công việc theo thời gian xử lý $t_i$ không giảm.
 
-## The Livshits-Kladov theorem
+## Định lý Livshits-Kladov { #the-livshits-kladov-theorem }
 
-The Livshits-Kladov theorem establishes that the permutation method is only applicable for the above mentioned three cases, i.e.:
+Định lý Livshits-Kladov khẳng định rằng phương pháp hoán vị chỉ áp dụng được cho ba trường hợp đã nêu ở trên, tức là:
 
-- Linear case: $f_i(t) = c_i(t) + d_i$, where $c_i$ are non-negative constants,
-- Exponential case: $f_i(t) = c_i \cdot e_{\alpha \cdot t} + d_i$, where $c_i$ and $\alpha$ are positive constants,
-- Identical case: $f_i(t) = \phi(t)$, where $\phi$ is a monotone increasing function.
+- Trường hợp tuyến tính: $f_i(t) = c_i(t) + d_i$, trong đó $c_i$ là các hằng số không âm,
+- Trường hợp mũ: $f_i(t) = c_i \cdot e_{\alpha \cdot t} + d_i$, trong đó $c_i$ và $\alpha$ là các hằng số dương,
+- Trường hợp giống nhau: $f_i(t) = \phi(t)$, trong đó $\phi$ là một hàm đơn điệu tăng.
 
-In all other cases the method cannot be applied.
+Trong tất cả các trường hợp khác, phương pháp không thể áp dụng.
 
-The theorem is proven under the assumption that the penalty functions are sufficiently smooth (the third derivatives exists).
+Định lý được chứng minh dưới giả thiết rằng các hàm phạt đủ trơn (đạo hàm bậc ba tồn tại).
 
-In all three case we apply the permutation method, through which the desired optimal schedule can be found by sorting, hence in $O(n \log n)$ time.
+Trong cả ba trường hợp, ta áp dụng phương pháp hoán vị, qua đó lịch trình tối ưu mong muốn có thể được tìm bằng cách sắp xếp, tức là trong thời gian $O(n \log n)$.

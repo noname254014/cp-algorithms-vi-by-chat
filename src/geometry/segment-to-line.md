@@ -4,25 +4,25 @@ tags:
 e_maxx_link: segment_to_line
 ---
 
-# Finding the equation of a line for a segment
+# Tìm phương trình đường thẳng đi qua một đoạn thẳng { #finding-the-equation-of-a-line-for-a-segment }
 
-The task is: given the coordinates of the ends of a segment, construct a line passing through it.
+Bài toán là: cho tọa độ hai đầu mút của một đoạn thẳng, hãy dựng đường thẳng đi qua nó.
 
-We assume that the segment is non-degenerate, i.e. has a length greater than zero (otherwise, of course, infinitely many different lines pass through it).
+Ta giả sử đoạn thẳng không suy biến, tức là có độ dài lớn hơn không (nếu không, tất nhiên có vô số đường thẳng khác nhau đi qua nó).
 
-### Two-dimensional case
+### Trường hợp hai chiều { #two-dimensional-case }
 
-Let the given segment be $PQ$ i.e. the known coordinates of its ends $P_x , P_y , Q_x , Q_y$ .
+Gọi đoạn thẳng đã cho là $PQ$, tức là ta biết tọa độ các đầu mút $P_x , P_y , Q_x , Q_y$ của nó.
 
-It is necessary to construct **the equation of a line in the plane** passing through this segment, i.e. find the coefficients $A , B , C$ in the equation of a line:
+Ta cần dựng **phương trình của đường thẳng trong mặt phẳng** đi qua đoạn thẳng này, tức là tìm các hệ số $A , B , C$ trong phương trình đường thẳng:
 
 $$A x + B y + C = 0.$$
 
-Note that for the required triples $(A, B, C)$ there are **infinitely many** solutions which describe the given segment:
-you can multiply all three coefficients by an arbitrary non-zero number and get the same straight line.
-Therefore, our task is to find one of these triples.
+Lưu ý rằng với các bộ ba $(A, B, C)$ cần tìm có **vô số** nghiệm mô tả đoạn thẳng đã cho:
+bạn có thể nhân cả ba hệ số với một số khác không bất kỳ và vẫn thu được cùng một đường thẳng.
+Vì vậy, bài toán của ta là tìm một trong các bộ ba đó.
 
-It is easy to verify (by substitution of these expressions and the coordinates of the points $P$ and $Q$ into the equation of a straight line) that the following set of coefficients fits:
+Dễ dàng kiểm tra (bằng cách thay các biểu thức này và tọa độ của các điểm $P$ và $Q$ vào phương trình đường thẳng) rằng bộ hệ số sau phù hợp:
 
 $$\begin{align}
 A &= P_y - Q_y, \\
@@ -30,39 +30,39 @@ B &= Q_x - P_x, \\
 C &= - A P_x - B P_y.
 \end{align}$$
 
-### Integer case
+### Trường hợp số nguyên { #integer-case }
 
-An important advantage of this method of constructing a straight line is that if the coordinates of the ends were integer, then the coefficients obtained will also be **integer** . In some cases, this allows one to perform geometric operations without resorting to real numbers at all.
+Một ưu điểm quan trọng của phương pháp dựng đường thẳng này là nếu tọa độ các đầu mút là số nguyên, thì các hệ số thu được cũng sẽ là **số nguyên**. Trong một số trường hợp, điều này cho phép thực hiện các phép toán hình học mà không cần dùng đến số thực.
 
-However, there is a small drawback: for the same straight line different triples of coefficients can be obtained.
-To avoid this while retaining integer coefficients, normalize the coefficients as follows. Find the [greatest common divisor](../algebra/euclid-algorithm.md) of numbers $| A | , | B | , | C |$ , divide all three coefficients by it, and then normalize the sign: if $A <0$ or $A = 0, B <0$ then multiply all three coefficients by $-1$ .
-As a result, identical straight lines will produce identical triples of coefficients, which makes it easy to check straight lines for equality.
+Tuy nhiên, có một nhược điểm nhỏ: với cùng một đường thẳng, các bộ ba hệ số khác nhau có thể thu được.
+Để tránh điều này trong khi vẫn giữ hệ số nguyên, chuẩn hóa các hệ số như sau. Tìm [ước chung lớn nhất](../algebra/euclid-algorithm.md) của các số $| A | , | B | , | C |$, chia cả ba hệ số cho nó, rồi chuẩn hóa dấu: nếu $A <0$ hoặc $A = 0, B <0$ thì nhân cả ba hệ số với $-1$.
+Kết quả là các đường thẳng giống nhau sẽ cho ra các bộ ba hệ số giống nhau, giúp việc so sánh hai đường thẳng có dễ dàng.
 
-### Real case
+### Trường hợp số thực { #real-case }
 
-When working with real numbers, you should always be aware of errors.
+Khi làm việc với số thực, bạn nên luôn ý thức đến sai số.
 
-The coefficients $A$ and $B$ will have the order of the original coordinates, the coefficient $C$ is of the order of the square of them. This may already be quite large numbers, and, for example, when we [intersect straight lines](lines-intersection.md), they will become even larger, which can lead to large rounding errors already when the coordinates of the end points are of order $10^3$.
+Các hệ số $A$ và $B$ sẽ có bậc của tọa độ ban đầu, hệ số $C$ có bậc bình phương của chúng. Đây có thể đã là các số khá lớn, và chẳng hạn khi ta [giao hai đường thẳng](lines-intersection.md), chúng sẽ trở nên lớn hơn nữa, có thể dẫn đến sai số làm tròn lớn ngay cả khi tọa độ các điểm đầu mút chỉ có bậc $10^3$.
 
-Therefore, when working with real numbers, it is desirable to produce the so-called **normalization**, this is straightforward: namely, to make the coefficients such that $A ^ 2 + B ^ 2 = 1$ . To do this, calculate the number $Z$ :
+Vì vậy, khi làm việc với số thực, nên thực hiện **chuẩn hóa**, điều này khá đơn giản: cụ thể là chọn các hệ số sao cho $A ^ 2 + B ^ 2 = 1$. Để làm điều đó, tính số $Z$:
 
 $$Z = \sqrt{A ^ 2 + B ^ 2},$$
 
-and divide all three coefficients $A , B , C$ by it.
+rồi chia cả ba hệ số $A , B , C$ cho nó.
 
-Thus, the order of the coefficients $A$ and $B$ will not depend on the order of the input coordinates, and the coefficient $C$ will be of the same order as the input coordinates. In practice, this leads to a significant improvement in the accuracy of calculations.
+Như vậy, bậc của các hệ số $A$ và $B$ sẽ không phụ thuộc vào bậc của tọa độ đầu vào, và hệ số $C$ sẽ có cùng bậc với tọa độ đầu vào. Trong thực tế, điều này dẫn đến cải thiện đáng kể độ chính xác của tính toán.
 
-Finally, we mention the **comparison** of straight lines - in fact, after such a normalization, for the same straight line, only two triples of coefficients can be obtained: up to multiplication by $-1$.
-Accordingly, if we make an additional normalization taking into account the sign (if $A < -\varepsilon$  or $| A | < \varepsilon$, $B <- \varepsilon$ then multiply by $-1$ ), the resulting coefficients will be unique.
+Cuối cùng, ta đề cập đến **so sánh** các đường thẳng — thực ra, sau chuẩn hóa như vậy, với cùng một đường thẳng chỉ có thể thu được hai bộ ba hệ số: sai khác nhau ở phép nhân với $-1$.
+Tương ứng, nếu ta chuẩn hóa thêm có xét dấu (nếu $A < -\varepsilon$ hoặc $| A | < \varepsilon$, $B <- \varepsilon$ thì nhân với $-1$), các hệ số thu được sẽ là duy nhất.
 
-### Three-dimensional and multidimensional case
+### Trường hợp ba chiều và đa chiều { #three-dimensional-and-multidimensional-case }
 
-Already in the three-dimensional case there is **no simple equation** describing a straight line (it can be defined as the intersection of two planes, that is, a system of two equations, but this is an inconvenient method).
+Ngay cả trong trường hợp ba chiều cũng **không có phương trình đơn giản** nào mô tả một đường thẳng (nó có thể được định nghĩa là giao của hai mặt phẳng, tức là một hệ hai phương trình, nhưng đây là phương pháp bất tiện).
 
-Consequently, in the three-dimensional and multidimensional cases we must use the **parametric method of defining a straight line** , i.e. as a point $p$ and a vector $v$ :
+Do đó, trong trường hợp ba chiều và đa chiều ta phải dùng **phương pháp tham số hóa đường thẳng**, tức là biểu diễn đường thẳng bằng một điểm $p$ và một vectơ $v$:
 
 $$p + v t, ~~~ t \in \mathbb{R}.$$
 
-That is, a straight line is the set of all points that can be obtained from a point $p$ by adding a vector $v$ multiplied by an arbitrary coefficient.
+Tức là, đường thẳng là tập hợp tất cả các điểm có thể thu được từ một điểm $p$ bằng cách cộng vectơ $v$ nhân với một hệ số bất kỳ.
 
-The **construction** of a straight line in a parametric form along the coordinates of the ends of a segment is trivial, we just take one end of the segment for the point $p$, and the vector from the first to the second end — for the vector $v$.
+**Dựng** đường thẳng theo dạng tham số từ tọa độ các đầu mút của đoạn thẳng là tầm thường, ta chỉ cần lấy một đầu mút của đoạn làm điểm $p$, và vectơ từ đầu mút thứ nhất đến đầu mút thứ hai làm vectơ $v$.

@@ -4,215 +4,214 @@ tags:
 e_maxx_link: sprague_grundy
 ---
 
-# Sprague-Grundy theorem. Nim
+# Định lý Sprague-Grundy. Nim { #sprague-grundy-theorem-nim }
 
-## Introduction
+## Giới thiệu { #introduction }
 
-This theorem describes the so-called **impartial** two-player game,
-i.e. those in which the available moves and winning/losing depends only on the state of the game.
-In other words, the only difference between the two players is that one of them moves first.
+Định lý này mô tả cái gọi là trò chơi hai người chơi **công bằng** (impartial),
+tức là những trò chơi trong đó các nước đi khả dụng và thắng/thua chỉ phụ thuộc vào trạng thái của trò chơi.
+Nói cách khác, khác biệt duy nhất giữa hai người chơi là một trong số họ đi trước.
 
-Additionally, we assume that the game has **perfect information**, i.e. no information is hidden from the players (they know the rules and the possible moves).
+Ngoài ra, ta giả sử rằng trò chơi có **thông tin hoàn hảo**, tức là không có thông tin nào bị giấu khỏi người chơi (họ biết các quy tắc và các nước đi có thể).
 
-It is assumed that the game is **finite**, i.e. after a certain number of moves, one of the players will end up in a losing position — from which they can't move to another position.
-On the other side, the player who set up this position for the opponent wins.
-Understandably, there are no draws in this game.
+Ta giả sử rằng trò chơi là **hữu hạn**, tức là sau một số nước đi nhất định, một trong hai người chơi sẽ kết thúc ở một vị trí thua — mà từ đó họ không thể đi đến một vị trí khác.
+Ở phía bên kia, người chơi đặt ra vị trí này cho đối thủ sẽ thắng.
+Có thể hiểu rằng, không có hòa trong trò chơi này.
 
-Such games can be completely described by a *directed acyclic graph*: the vertices are game states and the edges are transitions (moves).
-A vertex without outgoing edges is a losing vertex (a player who must make a move from this vertex loses).
+Các trò chơi như vậy có thể được mô tả hoàn toàn bằng một *đồ thị có hướng không chu trình*: các đỉnh là các trạng thái trò chơi và các cạnh là các chuyển đổi (nước đi).
+Một đỉnh không có cạnh đi ra là một đỉnh thua (người chơi phải đi từ đỉnh này sẽ thua).
 
-Since there are no draws, we can classify all game states as either **winning** or **losing**.
-Winning states are those from which there is a move that causes inevitable defeat of the other player, even with their best response.
-Losing states are those from which all moves lead to winning states for the other player.
-Summarizing, a state is winning if there is at least one transition to a losing state and is losing if there isn't at least one transition to a losing state.
+Vì không có hòa, ta có thể phân loại tất cả các trạng thái trò chơi là **thắng** hoặc **thua**.
+Các trạng thái thắng là những trạng thái mà từ đó có một nước đi gây ra thất bại không thể tránh khỏi của đối thủ, ngay cả với câu trả lời tốt nhất của họ.
+Các trạng thái thua là những trạng thái mà từ đó tất cả các nước đi dẫn đến các trạng thái thắng cho đối thủ.
+Tóm lại, một trạng thái là thắng nếu có ít nhất một chuyển đổi đến một trạng thái thua và là thua nếu không có ít nhất một chuyển đổi đến một trạng thái thua.
 
-Our task is to classify the states of a given game.
+Nhiệm vụ của chúng ta là phân loại các trạng thái của một trò chơi cho trước.
 
-The theory of such games was independently developed by Roland Sprague in 1935 and Patrick Michael Grundy in 1939.
+Lý thuyết của các trò chơi như vậy được Roland Sprague phát triển độc lập vào năm 1935 và Patrick Michael Grundy vào năm 1939.
 
-## Nim
+## Nim { #nim }
 
-This game obeys the restrictions described above.
-Moreover, *any* perfect-information impartial two-player game can be reduced to the game of Nim.
-Studying this game will allow us to solve all other similar games, but more on that later.
+Trò chơi này tuân thủ các ràng buộc mô tả ở trên.
+Hơn nữa, *bất kỳ* trò chơi hai người chơi công bằng có thông tin hoàn hảo nào cũng có thể được quy về trò chơi Nim.
+Nghiên cứu trò chơi này sẽ cho phép ta giải tất cả các trò chơi tương tự khác, nhưng nói thêm về điều đó sau.
 
-Historically this game was popular in ancient times.
-Its origin is probably in China — or at least the game *Jianshizi* is very similar to it.
-In Europe the earliest references to it are from the 16th century.
-The name was given by Charles Bouton, who in 1901 published a full analysis of this game.
+Về mặt lịch sử, trò chơi này phổ biến trong thời cổ đại.
+Nguồn gốc của nó có lẽ ở Trung Quốc — hoặc ít nhất trò chơi *Jianshizi* rất giống với nó.
+Ở châu Âu, các tài liệu tham khảo sớm nhất về nó là từ thế kỷ 16.
+Cái tên được Charles Bouton đặt, người vào năm 1901 đã công bố một phân tích đầy đủ về trò chơi này.
 
-### Game description
+### Mô tả trò chơi { #game-description }
 
-There are several piles, each with several stones.
-In a move a player can take any positive number of stones from any one pile and throw them away.
-A player loses if they can't make a move, which happens when all the piles are empty.
+Có một số đống, mỗi đống có một số viên đá.
+Trong một nước đi, người chơi có thể lấy bất kỳ số dương nào viên đá từ một đống bất kỳ và vứt chúng đi.
+Người chơi thua nếu họ không thể đi, điều xảy ra khi tất cả các đống đều trống.
 
-The game state is unambiguously described by a multiset of positive integers.
-A move consists of strictly decreasing a chosen integer (if it becomes zero, it is removed from the set).
+Trạng thái trò chơi được mô tả rõ ràng bởi một đa tập các số nguyên dương.
+Một nước đi gồm việc giảm nghiêm ngặt một số nguyên đã chọn (nếu nó trở thành 0, nó bị xóa khỏi tập).
 
-### The solution
+### Lời giải { #the-solution }
 
-The solution by Charles L. Bouton looks like this:
+Lời giải của Charles L. Bouton trông như sau:
 
-**Theorem.**
-The current player has a winning strategy if and only if the xor-sum of the pile sizes is non-zero.
-The xor-sum of a sequence $a$ is $a_1 \oplus a_2 \oplus \ldots \oplus  a_n$, where $\oplus$ is the *bitwise exclusive or*.
+**Định lý.**
+Người chơi hiện tại có chiến lược thắng nếu và chỉ nếu tổng xor của các kích thước đống khác 0.
+Tổng xor của một dãy $a$ là $a_1 \oplus a_2 \oplus \ldots \oplus  a_n$, trong đó $\oplus$ là *phép or loại trừ theo bit*.
 
-**Proof.**
-The key to the proof is the presence of a **symmetric strategy for the opponent**.
-We show that a once in a position with the xor-sum equal to zero, the player won't be able to make it non-zero in the long term —
-if they transition to a position with a non-zero xor-sum, the opponent will always have a move returning the xor-sum back to zero.
+**Chứng minh.**
+Chìa khóa của chứng minh là sự tồn tại của một **chiến lược đối xứng cho đối thủ**.
+Ta chỉ ra rằng một khi ở một vị trí có tổng xor bằng 0, người chơi sẽ không thể làm cho nó khác 0 trong dài hạn —
+nếu họ chuyển đến một vị trí có tổng xor khác 0, đối thủ sẽ luôn có một nước đi đưa tổng xor trở lại 0.
 
-We will prove the theorem by mathematical induction.
+Ta sẽ chứng minh định lý bằng quy nạp toán học.
 
-For an empty Nim (where all the piles are empty i.e. the multiset is empty) the xor-sum is zero and the theorem is true.
+Với một Nim rỗng (trong đó tất cả các đống đều trống, tức là đa tập rỗng) tổng xor là 0 và định lý đúng.
 
-Now suppose we are in a non-empty state.
-Using the assumption of induction (and the acyclicity of the game) we assume that the theorem is proven for all states reachable from the current one.
+Bây giờ giả sử ta ở một trạng thái không rỗng.
+Dùng giả thiết quy nạp (và tính không chu trình của trò chơi) ta giả sử rằng định lý đã được chứng minh cho tất cả các trạng thái có thể đạt được từ trạng thái hiện tại.
 
-Then the proof splits into two parts:
-if for the current position the xor-sum $s = 0$, we have to prove that this state is losing, i.e. all reachable states have xor-sum $t \neq 0$.
-If $s \neq 0$, we have to prove that there is a move leading to a state with $t = 0$.
+Sau đó chứng minh chia thành hai phần:
+nếu với vị trí hiện tại tổng xor $s = 0$, ta phải chứng minh rằng trạng thái này là thua, tức là tất cả các trạng thái có thể đạt được có tổng xor $t \neq 0$.
+Nếu $s \neq 0$, ta phải chứng minh rằng có một nước đi dẫn đến một trạng thái có $t = 0$.
 
-*   Let $s = 0$ and let's consider any move.
-    This move reduces the size of a pile $x$ to a size $y$.
-    Using elementary properties of $\oplus$, we have
-    
+*   Cho $s = 0$ và xét một nước đi bất kỳ.
+    Nước đi này giảm kích thước của một đống $x$ xuống kích thước $y$.
+    Dùng các tính chất cơ bản của $\oplus$, ta có
+
     \[ t = s \oplus x \oplus y = 0 \oplus x \oplus y = x \oplus y \]
-    
-    Since $y < x$, $y \oplus x$ can't be zero, so $t \neq 0$.
-    That means any reachable state is a winning one (by the assumption of induction), so we are in a losing position.
 
-*   Let $s \neq 0$.
-    Consider the binary representation of the number $s$.
-    Let $d$ be the index of its leading (biggest value) non-zero bit.
-    Our move will be on a pile whose size's bit number $d$ is set (it must exist, otherwise the bit wouldn't be set in $s$).
-    We will reduce its size $x$ to $y = x \oplus s$.
-    All bits at positions greater than $d$ in $x$ and $y$ match and bit $d$ is set in $x$ but not set in $y$.
-    Therefore, $y < x$, which is all we need for a move to be legal.
-    Now we have:
-    
+    Vì $y < x$, $y \oplus x$ không thể bằng 0, nên $t \neq 0$.
+    Điều đó nghĩa là bất kỳ trạng thái nào có thể đạt được đều là trạng thái thắng (theo giả thiết quy nạp), nên ta ở một vị trí thua.
+
+*   Cho $s \neq 0$.
+    Xét biểu diễn nhị phân của số $s$.
+    Gọi $d$ là chỉ số của bit khác 0 cao nhất (giá trị lớn nhất) của nó.
+    Nước đi của chúng ta sẽ là trên một đống mà bit số $d$ của kích thước được đặt (nó phải tồn tại, nếu không bit sẽ không được đặt trong $s$).
+    Ta sẽ giảm kích thước $x$ của nó xuống $y = x \oplus s$.
+    Tất cả các bit ở các vị trí lớn hơn $d$ trong $x$ và $y$ khớp nhau và bit $d$ được đặt trong $x$ nhưng không được đặt trong $y$.
+    Vì vậy, $y < x$, đây là tất cả những gì ta cần để nước đi hợp lệ.
+    Bây giờ ta có:
+
     \[ t = s \oplus x \oplus y = s \oplus x \oplus (s \oplus x) = 0 \]
-    
-    This means we found a reachable losing state (by the assumption of induction) and the current state is winning.
 
-**Corollary.**
-Any state of Nim can be replaced by an equivalent state as long as the xor-sum doesn't change.
-Moreover, when analyzing a Nim with several piles, we can replace it with a single pile of size $s$.
+    Điều này nghĩa là ta tìm được một trạng thái thua có thể đạt được (theo giả thiết quy nạp) và trạng thái hiện tại là thắng.
 
-### Misère Game
+**Hệ quả.**
+Bất kỳ trạng thái nào của Nim đều có thể được thay bằng một trạng thái tương đương miễn là tổng xor không thay đổi.
+Hơn nữa, khi phân tích một Nim với nhiều đống, ta có thể thay nó bằng một đống duy nhất có kích thước $s$.
 
-In a **misère game**, the goal of the game is opposite, so the player who removes the last stone loses the game.
-It turns out that the misère nim game can be optimally played almost like a standard nim game.
- The idea is to first play the misère game like the standard game, but change the strategy at the end of the game.
- The new strategy will be introduced in a situation where each pile would contain at most one stone after the next move.
-In the standard game, we should choose a move after which there is an even number of piles with one stone. However, in 
-the misère game, we choose a move so that there is an odd number of piles with one stone.
-  This strategy works because a state where the strategy changes always appears in the game, and this state is a 
-  winning state, because it contains exactly one pile that has more than one stone so the nim sum is not 0.
+### Trò chơi misère { #misere-game }
 
-## The equivalence of impartial games and Nim (Sprague-Grundy theorem)
+Trong một **trò chơi misère**, mục tiêu của trò chơi ngược lại, nên người chơi lấy que cuối cùng sẽ thua trò chơi.
+Hóa ra trò chơi nim misère có thể được chơi tối ưu gần như giống trò chơi nim chuẩn.
+Ý tưởng là trước tiên chơi trò chơi misère giống trò chơi chuẩn, nhưng thay đổi chiến lược ở cuối trò chơi.
+Chiến lược mới sẽ được giới thiệu trong tình huống mà sau nước đi tiếp theo mỗi đống sẽ chứa tối đa một que.
+Trong trò chơi chuẩn, ta nên chọn một nước đi mà sau đó có một số chẵn các đống với một que. Tuy nhiên, trong
+trò chơi misère, ta chọn một nước đi sao cho có một số lẻ các đống với một que.
+Chiến lược này hoạt động vì một trạng thái mà chiến lược thay đổi luôn xuất hiện trong trò chơi, và trạng thái này là một
+trạng thái thắng, vì nó chứa chính xác một đống có nhiều hơn một que nên tổng nim không phải 0.
 
-Now we will learn how to find, for any game state of any impartial game, a corresponding state of Nim.
+## Sự tương đương của các trò chơi công bằng và Nim (định lý Sprague-Grundy) { #the-equivalence-of-impartial-games-and-nim-sprague-grundy-theorem }
 
-### Lemma about Nim with increases
+Bây giờ ta sẽ học cách tìm, cho bất kỳ trạng thái trò chơi nào của bất kỳ trò chơi công bằng nào, một trạng thái tương ứng của Nim.
 
-We consider the following modification to Nim: we also allow **adding stones to a chosen pile**.
-The exact rules about how and when increasing is allowed **do not interest us**, however the rules should keep our game **acyclic**. In later sections, example games are considered.
+### Bổ đề về Nim với phép tăng { #lemma-about-nim-with-increases }
 
-**Lemma.**
-The addition of increasing to Nim doesn't change how winning and losing states are determined.
-In other words, increases are useless, and we don't have to use them in a winning strategy.
+Ta xét sửa đổi sau của Nim: ta cũng cho phép **thêm đá vào một đống đã chọn**.
+Các quy tắc chính xác về cách và khi nào phép tăng được phép **không quan tâm đến chúng ta**, tuy nhiên các quy tắc phải giữ trò chơi của chúng ta **không chu trình**. Ở các phần sau, một số trò chơi ví dụ được xét.
 
-**Proof.**
-Suppose a player added stones to a pile. Then his opponent can simply undo his move — decrease the number back to the previous value.
-Since the game is acyclic, sooner or later the current player won't be able to use an increase move and will have to do the usual Nim move.
+**Bổ đề.**
+Việc thêm phép tăng vào Nim không thay đổi cách các trạng thái thắng và thua được xác định.
+Nói cách khác, các phép tăng là vô ích, và ta không cần dùng chúng trong một chiến lược thắng.
 
-### Sprague-Grundy theorem
+**Chứng minh.**
+Giả sử một người chơi đã thêm đá vào một đống. Khi đó đối thủ của anh ta có thể đơn giản hoàn tác nước đi của anh ta — giảm số lượng trở lại giá trị trước đó.
+Vì trò chơi không chu trình, sớm muộn người chơi hiện tại sẽ không thể dùng nước đi tăng và sẽ phải thực hiện nước đi Nim thông thường.
 
-Let's consider a state $v$ of a two-player impartial game and let $v_i$ be the states reachable from it (where $i \in \{ 1, 2, \dots, k \} , k \ge 0$).
-To this state, we can assign a fully equivalent game of Nim with one pile of size $x$.
-The number $x$ is called the Grundy value or nim-value of state $v$.
+### Định lý Sprague-Grundy { #sprague-grundy-theorem }
 
-Moreover, this number can be found in the following recursive way:
+Hãy xét một trạng thái $v$ của một trò chơi hai người chơi công bằng và gọi $v_i$ là các trạng thái có thể đạt được từ nó (trong đó $i \in \{ 1, 2, \dots, k \} , k \ge 0$).
+Với trạng thái này, ta có thể gán một trò chơi Nim tương đương hoàn toàn với một đống có kích thước $x$.
+Số $x$ được gọi là giá trị Grundy hoặc nim-value của trạng thái $v$.
+
+Hơn nữa, số này có thể được tìm theo cách đệ quy sau:
 
 $$ x = \text{mex}\ \{ x_1, \ldots, x_k \}, $$
 
-where $x_i$ is the Grundy value for state $v_i$ and the function $\text{mex}$ (*minimum excludant*) is the smallest non-negative integer not found in the given set.
+trong đó $x_i$ là giá trị Grundy cho trạng thái $v_i$ và hàm $\text{mex}$ (*minimum excludant*) là số nguyên không âm nhỏ nhất không có trong tập đã cho.
 
-Viewing the game as a graph, we can gradually calculate the Grundy values starting from vertices without outgoing edges.
-Grundy value being equal to zero means a state is losing.
+Xem trò chơi như một đồ thị, ta có thể tính dần các giá trị Grundy bắt đầu từ các đỉnh không có cạnh đi ra.
+Giá trị Grundy bằng không nghĩa là trạng thái thua.
 
-**Proof.**
-We will use a proof by induction.
+**Chứng minh.**
+Ta sẽ dùng chứng minh quy nạp.
 
-For vertices without a move, the value $x$ is the $\text{mex}$ of an empty set, which is zero.
-That is correct, since an empty Nim is losing.
+Với các đỉnh không có nước đi, giá trị $x$ là $\text{mex}$ của một tập rỗng, đó là 0.
+Điều đó đúng, vì một Nim rỗng là thua.
 
-Now consider any other vertex $v$.
-By induction, we assume the values $x_i$ corresponding to its reachable vertices are already calculated.
+Bây giờ xét một đỉnh bất kỳ khác $v$.
+Theo quy nạp, ta giả sử các giá trị $x_i$ tương ứng với các đỉnh có thể đạt được từ nó đã được tính.
 
-Let $p = \text{mex}\ \{ x_1, \ldots, x_k \}$.
-Then we know that for any integer $i \in [0, p)$ there exists a reachable vertex with Grundy value $i$.
-This means $v$ is **equivalent to a state of the game of Nim with increases with one pile of size $p$**.
-In such a game we have transitions to piles of every size smaller than $p$ and possibly transitions to piles with sizes greater than $p$.
-Therefore, $p$ is indeed the desired Grundy value for the currently considered state.
+Gọi $p = \text{mex}\ \{ x_1, \ldots, x_k \}$.
+Khi đó ta biết rằng với bất kỳ số nguyên $i \in [0, p)$ nào tồn tại một đỉnh có thể đạt được có giá trị Grundy $i$.
+Điều này nghĩa là $v$ **tương đương với một trạng thái của trò chơi Nim có phép tăng với một đống có kích thước $p$**.
+Trong trò chơi như vậy ta có các chuyển đổi đến các đống có mọi kích thước nhỏ hơn $p$ và có thể có các chuyển đổi đến các đống có kích thước lớn hơn $p$.
+Vì vậy, $p$ thực sự là giá trị Grundy mong muốn cho trạng thái đang xét.
 
-## Application of the theorem
+## Ứng dụng của định lý { #application-of-the-theorem }
 
-Finally, we describe an algorithm to determine the win/loss outcome of a game, which is applicable to any impartial two-player game.
+Cuối cùng, ta mô tả một thuật toán để xác định kết quả thắng/thua của một trò chơi, áp dụng được cho bất kỳ trò chơi hai người chơi công bằng nào.
 
-To calculate the Grundy value of a given state you need to:
+Để tính giá trị Grundy của một trạng thái cho trước bạn cần:
 
-* Get all possible transitions from this state
+* Lấy tất cả các chuyển đổi có thể từ trạng thái này
 
-* Each transition can lead to a **sum of independent games** (one game in the degenerate case).
-Calculate the Grundy value for each independent game and xor-sum them.
-Of course xor does nothing if there is just one game.
+* Mỗi chuyển đổi có thể dẫn đến một **tổng của các trò chơi độc lập** (một trò chơi trong trường hợp suy biến).
+Tính giá trị Grundy cho mỗi trò chơi độc lập và xor-sum chúng.
+Tất nhiên xor không làm gì nếu chỉ có một trò chơi.
 
-* After we calculated Grundy values for each transition we find the state's value as the $\text{mex}$ of these numbers.
+* Sau khi ta tính các giá trị Grundy cho mỗi chuyển đổi, ta tìm giá trị của trạng thái là $\text{mex}$ của các số này.
 
-* If the value is zero, then the current state is losing, otherwise it is winning.
+* Nếu giá trị là 0, thì trạng thái hiện tại là thua, nếu không nó là thắng.
 
-In comparison to the previous section, we take into account the fact that there can be transitions to combined games.
-We consider them a Nim with pile sizes equal to the independent games' Grundy values.
-We can xor-sum them just like usual Nim according to Bouton's theorem.
+So với phần trước, ta tính đến việc có thể có các chuyển đổi đến các trò chơi kết hợp.
+Ta coi chúng là một Nim với các kích thước đống bằng các giá trị Grundy của các trò chơi độc lập.
+Ta có thể xor-sum chúng giống như Nim thông thường theo định lý của Bouton.
 
-## Patterns in Grundy values
+## Các quy luật trong giá trị Grundy { #patterns-in-grundy-values }
 
-Very often when solving specific tasks using Grundy values, it may be beneficial to **study the table of the values** in search of patterns.
+Rất thường xuyên khi giải các bài toán cụ thể dùng giá trị Grundy, có thể có lợi khi **nghiên cứu bảng các giá trị** để tìm các quy luật.
 
-In many games, which may seem rather difficult for theoretical analysis,
-the Grundy values turn out to be periodic or of an easily understandable form.
-In the overwhelming majority of cases the observed pattern turns out to be true and can be proved by induction if desired.
+Trong nhiều trò chơi, có thể có vẻ khá khó cho phân tích lý thuyết,
+các giá trị Grundy hóa ra có tính chu kỳ hoặc có dạng dễ hiểu.
+Trong đa số áp đảo các trường hợp, quy luật quan sát được hóa ra là đúng và có thể được chứng minh bằng quy nạp nếu muốn.
 
-However, Grundy values are far from *always* containing such regularities and even for some very simple games, the problem asking if those regularities exist is still open (e.g. "Grundy's game").
+Tuy nhiên, các giá trị Grundy còn lâu mới *luôn* chứa các quy luật như vậy và ngay cả với một số trò chơi rất đơn giản, bài toán hỏi xem các quy luật đó có tồn tại không vẫn còn mở (ví dụ “Grundy's game”).
 
-## Example games
+## Các trò chơi ví dụ { #example-games }
 
-### Crosses-crosses
+### Crosses-crosses { #crosses-crosses }
 
-**The rules.**
-Consider a checkered strip of size $1 \times n$. In one move, the player must put one cross, but it is forbidden to put two crosses next to each other (in adjacent cells). As usual, the player without a valid move loses.
+**Quy tắc.**
+Xét một dải bàn cờ có kích thước $1 \times n$. Trong một nước đi, người chơi phải đặt một chữ thập, nhưng cấm đặt hai chữ thập cạnh nhau (trong các ô kề). Như thường lệ, người chơi không có nước đi hợp lệ sẽ thua.
 
-**The solution.**
-When a player puts a cross in any cell, we can think of the strip being split into two independent parts:
-to the left of the cross and to the right of it.
-In this case, the cell with a cross, as well as its left and right neighbours are destroyed — nothing more can be put in them.
-Therefore, if we number the cells from $1$ to $n$ then putting the cross in position $1 < i < n$ breaks the strip
-into two strips of length $i-2$ and $n-i-1$ i.e. we go to the sum of games $i-2$ and $n-i-1$.
-For the edge case of the cross being marked on position $1$ or $n$, we go to the game $n-2$.
+**Lời giải.**
+Khi một người chơi đặt một chữ thập trong bất kỳ ô nào, ta có thể nghĩ rằng dải bị chia thành hai phần độc lập:
+bên trái chữ thập và bên phải nó.
+Trong trường hợp này, ô có chữ thập, cũng như các láng giềng trái và phải của nó bị phá hủy — không thể đặt thêm gì vào chúng.
+Vì vậy, nếu ta đánh số các ô từ $1$ đến $n$ thì đặt chữ thập ở vị trí $1 < i < n$ phá vỡ dải
+thành hai dải có độ dài $i-2$ và $n-i-1$, tức là ta đi đến tổng các trò chơi $i-2$ và $n-i-1$.
+Với trường hợp biên của chữ thập được đánh ở vị trí $1$ hoặc $n$, ta đi đến trò chơi $n-2$.
 
-Thus, the Grundy value $g(n)$ has the form:
+Vậy, giá trị Grundy $g(n)$ có dạng:
 
 $$g(n) = \text{mex} \Bigl( \{ g(n-2) \} \cup \{g(i-2) \oplus g(n-i-1) \mid 2 \leq i \leq n-1\} \Bigr) .$$
 
-So we've got a $O(n^2)$ solution.
+Vậy ta có một lời giải $O(n^2)$.
 
-In fact, $g(n)$ has a period of length 34 starting with $n=52$.
+Thực tế, $g(n)$ có chu kỳ có độ dài 34 bắt đầu từ $n=52$.
 
-
-## Practice Problems
+## Bài tập { #practice-problems }
 
 - [KATTIS S-Nim](https://open.kattis.com/problems/snim)
 - [CodeForces - Marbles (2018-2019 ACM-ICPC Brazil Subregional)](https://codeforces.com/gym/101908/problem/B)

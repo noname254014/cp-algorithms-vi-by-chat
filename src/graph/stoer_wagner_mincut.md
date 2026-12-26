@@ -4,97 +4,97 @@ tags:
 e_maxx_link: stoer_wagner_mincut
 ---
 
-# Minimum cut - Stoer-Wagner algorithm
+# Lát cắt nhỏ nhất — Thuật toán Stoer-Wagner { #minimum-cut-stoer-wagner-algorithm }
 
-## Problem statement
+## Phát biểu bài toán { #problem-statement }
 
-Given an undirected weighted graph $G$ with $n$ vertices and $m$ edges. A cut $C$ is a non-empty proper subset of the vertices (effectively, a cut is a partition of the vertices into two non-empty sets: the ones belonging to $C$ and all the others). The weight of a cut is the sum of the weights of the edges crossing the cut, i.e. the edges that have exactly one endpoint in $C$:
+Cho một đồ thị vô hướng có trọng số $G$ với $n$ đỉnh và $m$ cạnh. Một lát cắt $C$ là một tập con không rỗng, không toàn bộ các đỉnh (thực chất, một lát cắt là một phép chia các đỉnh thành hai tập không rỗng: các đỉnh thuộc $C$ và tất cả các đỉnh còn lại). Trọng số của một lát cắt là tổng trọng số của các cạnh băng qua lát cắt, tức là các cạnh có đúng một đầu mút trong $C$:
 
 $$ w(C) = \sum_{\substack{(v,u) \in E \\ u \in C,\ v \not\in C}} c(v,u), $$
 
-where $E$ denotes the set of all edges of the graph $G$, and $c(v,u)$ is the weight of the edge $(v,u)$.
+trong đó $E$ ký hiệu tập tất cả các cạnh của đồ thị $G$, và $c(v,u)$ là trọng số của cạnh $(v,u)$.
 
-The task is to find a **cut of minimum weight**.
+Bài toán là tìm một **lát cắt có trọng số nhỏ nhất**.
 
-Sometimes this problem is called the "global minimum cut" — in contrast to the problem where a source vertex and a sink vertex are given, and we have to find a minimum cut $C$ containing the sink but not the source. The global minimum cut equals the minimum among the minimum-cost cuts over all possible source-sink pairs.
+Đôi khi bài toán này được gọi là “lát cắt nhỏ nhất toàn cục” — trái ngược với bài toán trong đó một đỉnh nguồn và một đỉnh bể được cho trước, và ta phải tìm lát cắt nhỏ nhất $C$ chứa bể nhưng không chứa nguồn. Lát cắt nhỏ nhất toàn cục bằng giá trị nhỏ nhất trong số các lát cắt có chi phí nhỏ nhất trên tất cả các cặp nguồn-bể có thể.
 
-Although this problem can be solved with a maximum flow algorithm (by running it $O(n^2)$ times for all possible pairs of source and sink), below we describe a much simpler and faster algorithm, proposed by Mechthild Stoer and Frank Wagner in 1994.
+Mặc dù bài toán này có thể được giải bằng thuật toán dòng chảy cực đại (bằng cách chạy nó $O(n^2)$ lần cho tất cả các cặp nguồn và bể có thể), dưới đây ta mô tả một thuật toán đơn giản và nhanh hơn nhiều, được Mechthild Stoer và Frank Wagner đề xuất vào năm 1994.
 
-In general, loops and multiple edges are allowed, although loops obviously do not influence the result in any way, and multiple edges can always be replaced by a single edge with their combined weight. Therefore, for simplicity, we will assume that the input graph contains no loops or multiple edges.
+Nói chung, các vòng lặp và cạnh song song được phép, mặc dù các vòng lặp hiển nhiên không ảnh hưởng đến kết quả theo bất kỳ cách nào, và các cạnh song song luôn có thể được thay bằng một cạnh đơn với trọng số kết hợp của chúng. Vì vậy, để đơn giản, ta sẽ giả sử đồ thị đầu vào không chứa vòng lặp hay cạnh song song.
 
-## Description of the algorithm
+## Mô tả thuật toán { #description-of-the-algorithm }
 
-The **basic idea** of the algorithm is very simple. We iteratively repeat the following process: find the minimum cut between some pair of vertices $s$ and $t$, and then merge these two vertices into one (connecting their adjacency lists). Eventually, after $n-1$ iterations, the graph will be compressed into a single vertex and the process stops. After that, the answer is the minimum among all $n-1$ cuts found. Indeed, at every $i$-th stage, the found minimum cut $C_i$ between the vertices $s_i$ and $t_i$ either turns out to be the desired global minimum cut, or, on the contrary, it is disadvantageous to put $s_i$ and $t_i$ into different sets, so we do not worsen anything by merging these two vertices into one.
+**Ý tưởng cơ bản** của thuật toán rất đơn giản. Ta lặp lại một cách lặp quy trình sau: tìm lát cắt nhỏ nhất giữa một cặp đỉnh $s$ và $t$ nào đó, rồi hợp nhất hai đỉnh này thành một (nối các danh sách kề của chúng). Cuối cùng, sau $n-1$ vòng lặp, đồ thị sẽ bị nén thành một đỉnh duy nhất và quá trình dừng. Sau đó, đáp án là giá trị nhỏ nhất trong số tất cả $n-1$ lát cắt tìm được. Thật vậy, ở mỗi giai đoạn thứ $i$, lát cắt nhỏ nhất tìm được $C_i$ giữa các đỉnh $s_i$ và $t_i$ hoặc là lát cắt nhỏ nhất toàn cục mong muốn, hoặc ngược lại, việc đặt $s_i$ và $t_i$ vào các tập khác nhau là bất lợi, nên ta không làm xấu đi điều gì bằng cách hợp nhất hai đỉnh này thành một.
 
-Thus we reduced the problem to the following one: for a given graph, find the **minimum cut between some, arbitrary, pair of vertices** $s$ and $t$. To solve this problem, the following, also iterative, process was proposed. We introduce a set of vertices $A$, which initially contains a single arbitrary vertex. At every step, we find the vertex **most strongly connected** to the set $A$, i.e. the vertex $v \not\in A$ for which the following quantity is maximal:
+Như vậy ta đã quy bài toán về bài toán sau: cho một đồ thị, tìm **lát cắt nhỏ nhất giữa một cặp đỉnh $s$ và $t$ bất kỳ**. Để giải bài toán này, quy trình sau cũng lặp đã được đề xuất. Ta giới thiệu một tập đỉnh $A$, ban đầu chứa một đỉnh tùy ý. Ở mỗi bước, ta tìm đỉnh **liên kết mạnh nhất** với tập $A$, tức là đỉnh $v \not\in A$ mà đại lượng sau là lớn nhất:
 
 $$ w(v,A) = \sum_{\substack{(v,u) \in E \\ u \in A}} c(v,u) $$
 
-(i.e. the sum of the weights of the edges with one endpoint at $v$ and the other in $A$ is maximal).
+(tức là tổng trọng số của các cạnh có một đầu mút tại $v$ và đầu kia trong $A$ là lớn nhất).
 
-Again, this process terminates after $n-1$ iterations, when all vertices have moved into the set $A$ (incidentally, this process strongly resembles [Prim's algorithm](mst_prim.md)). Then, as the **Stoer-Wagner theorem** states, if we denote by $s$ and $t$ the last two vertices added to $A$, the minimum cut between the vertices $s$ and $t$ consists of a single vertex — $t$. The proof of this theorem will be given in the next section (as is often the case, by itself it does not contribute to the understanding of the algorithm in any way).
+Lại một lần nữa, quá trình này kết thúc sau $n-1$ vòng lặp, khi tất cả các đỉnh đã chuyển vào tập $A$ (nhân tiện, quá trình này rất giống [thuật toán Prim](mst_prim.md)). Sau đó, như **định lý Stoer-Wagner** khẳng định, nếu ta ký hiệu $s$ và $t$ là hai đỉnh cuối cùng được thêm vào $A$, lát cắt nhỏ nhất giữa các đỉnh $s$ và $t$ gồm đúng một đỉnh — $t$. Chứng minh định lý này sẽ được đưa ra ở phần tiếp theo (như thường thấy, bản thân nó không góp phần gì vào việc hiểu thuật toán).
 
-Thus the overall **scheme of the Stoer-Wagner algorithm** is as follows. The algorithm consists of $n-1$ phases. In every phase, the set $A$ is initially set to contain some vertex, and the starting weights $w(v,A)$ of the vertices are computed. Then $n-1$ iterations follow, in each of which the vertex $u$ with the largest value $w(v,A)$ is chosen and added to the set $A$, after which the values of $w$ for the remaining vertices are recalculated (for which, obviously, we have to go through all the edges in the adjacency list of the selected vertex $u$). After performing all the iterations, we record in $s$ and $t$ the last two added vertices, and the value $w(t,A \setminus t)$ can be taken as the cost of the found minimum cut between $s$ and $t$. Then we compare the found minimum cut with the current answer, and if it is smaller, we update the answer, and proceed to the next phase.
+Vậy **sơ đồ tổng thể của thuật toán Stoer-Wagner** như sau. Thuật toán gồm $n-1$ pha. Ở mỗi pha, tập $A$ ban đầu được đặt chứa một đỉnh nào đó, và các trọng số ban đầu $w(v,A)$ của các đỉnh được tính. Sau đó là $n-1$ vòng lặp, trong mỗi vòng đỉnh $u$ có giá trị $w(v,A)$ lớn nhất được chọn và thêm vào tập $A$, sau đó các giá trị $w$ của các đỉnh còn lại được tính lại (cho việc đó, hiển nhiên ta phải duyệt qua tất cả các cạnh trong danh sách kề của đỉnh $u$ được chọn). Sau khi thực hiện tất cả các vòng lặp, ta ghi vào $s$ và $t$ hai đỉnh được thêm cuối cùng, và giá trị $w(t,A \setminus t)$ có thể được lấy làm chi phí của lát cắt nhỏ nhất tìm được giữa $s$ và $t$. Sau đó ta so sánh lát cắt nhỏ nhất tìm được với đáp án hiện tại, và nếu nó nhỏ hơn, ta cập nhật đáp án, và chuyển sang pha tiếp theo.
 
-If we do not use any sophisticated data structures, the most critical part is finding the vertex with the largest value of $w$. If we do this in $O(n)$, then, given that there are $n-1$ phases with $n-1$ iterations each, the resulting **complexity of the algorithm** is $O(n^3)$.
+Nếu ta không dùng cấu trúc dữ liệu phức tạp nào, phần quan trọng nhất là tìm đỉnh có giá trị $w$ lớn nhất. Nếu ta làm điều này trong $O(n)$, thì, vì có $n-1$ pha với $n-1$ vòng lặp mỗi pha, **độ phức tạp kết quả của thuật toán** là $O(n^3)$.
 
-If we use **Fibonacci heaps** for finding the vertex with the largest value of $w$ (which allow increasing the value of a key in $O(1)$ amortized and extracting the maximum in $O(\log n)$ amortized), then all operations related to the set $A$ in one phase are performed in $O(m + n \log n)$. The resulting complexity of the algorithm in this case is $O(n m + n^2 \log n)$.
+Nếu ta dùng **heap Fibonacci** để tìm đỉnh có giá trị $w$ lớn nhất (cho phép tăng giá trị khóa trong $O(1)$ trung bình và trích xuất phần tử lớn nhất trong $O(\log n)$ trung bình), thì tất cả các phép toán liên quan đến tập $A$ trong một pha được thực hiện trong $O(m + n \log n)$. Độ phức tạp kết quả của thuật toán trong trường hợp này là $O(n m + n^2 \log n)$.
 
-## Proof of the Stoer-Wagner theorem
+## Chứng minh định lý Stoer-Wagner { #proof-of-the-stoer-wagner-theorem }
 
-Let us recall the statement of this theorem. If we add all the vertices to the set $A$ one by one, every time adding the vertex most strongly connected to this set, then denote the second-to-last added vertex by $s$ and the last one by $t$. Then the minimum $s$-$t$ cut consists of a single vertex — $t$.
+Hãy nhắc lại phát biểu của định lý này. Nếu ta thêm tất cả các đỉnh vào tập $A$ từng cái một, mỗi lần thêm đỉnh liên kết mạnh nhất với tập này, sau đó ký hiệu đỉnh được thêm áp chót là $s$ và đỉnh cuối cùng là $t$. Khi đó lát cắt $s$-$t$ nhỏ nhất gồm đúng một đỉnh — $t$.
 
-To prove it, consider an arbitrary $s$-$t$ cut $C$ and show that its weight cannot be less than the weight of the cut consisting of the single vertex $t$:
+Để chứng minh, hãy xét một lát cắt $s$-$t$ bất kỳ $C$ và chỉ ra rằng trọng số của nó không thể nhỏ hơn trọng số của lát cắt gồm một đỉnh duy nhất $t$:
 
 $$ w(\{t\}) \le w(C). $$
 
-To do this, we prove the following fact. Let $A_v$ be the state of the set $A$ immediately before adding the vertex $v$. Let $C_v$ be the cut of the set $A_v \cup \{v\}$ induced by the cut $C$ (simply put, $C_v$ equals the intersection of these two sets of vertices). Further, a vertex $v$ is called active (with respect to the cut $C$) if the vertex $v$ and the previously added vertex belong to different parts of the cut $C$. Then, we claim, for any active vertex $v$ the following inequality holds:
+Để làm điều này, ta chứng minh sự kiện sau. Gọi $A_v$ là trạng thái của tập $A$ ngay trước khi thêm đỉnh $v$. Gọi $C_v$ là lát cắt của tập $A_v \cup \{v\}$ được cảm sinh bởi lát cắt $C$ (nói đơn giản, $C_v$ bằng giao của hai tập đỉnh này). Tiếp theo, đỉnh $v$ được gọi là hoạt động (với lát cắt $C$) nếu đỉnh $v$ và đỉnh được thêm trước đó thuộc các phần khác nhau của lát cắt $C$. Khi đó, ta khẳng định, với mọi đỉnh $v$ hoạt động, bất đẳng thức sau đúng:
 
 $$ w(v,A_v) \le w(C_v). $$
 
-In particular, $t$ is an active vertex (since the vertex added before it was $s$), and for $v = t$ this inequality turns into the statement of the theorem:
+Đặc biệt, $t$ là một đỉnh hoạt động (vì đỉnh được thêm trước nó là $s$), và với $v = t$ bất đẳng thức này trở thành phát biểu của định lý:
 
 $$ w(t,A_t) = w(\{t\}) \le w(C_t) = w(C). $$
 
-So, we will prove this inequality using mathematical induction.
+Vậy, ta sẽ chứng minh bất đẳng thức này bằng quy nạp toán học.
 
-For the first active vertex $v$ the inequality holds (moreover, it turns into an equality) — since all vertices of $A_v$ belong to one part of the cut, and $v$ belongs to the other.
+Với đỉnh hoạt động đầu tiên $v$, bất đẳng thức đúng (hơn nữa, nó trở thành đẳng thức) — vì tất cả các đỉnh của $A_v$ thuộc một phần của lát cắt, và $v$ thuộc phần kia.
 
-Now suppose this inequality holds for all active vertices up to some vertex $v$; let us prove it for the next active vertex $u$. To do this, transform the left-hand side:
+Bây giờ giả sử bất đẳng thức này đúng với tất cả các đỉnh hoạt động cho đến một đỉnh $v$ nào đó; hãy chứng minh nó cho đỉnh hoạt động tiếp theo $u$. Để làm điều này, biến đổi vế trái:
 
 $$ w(u,A_u) \equiv w(u,A_v) + w(u,A_u \setminus A_v). $$
 
-First, note that:
+Trước tiên, lưu ý rằng:
 
 $$ w(u,A_v) \le w(v,A_v), $$
 
-which follows from the fact that when the set $A$ was equal to $A_v$, the vertex added to it was precisely $v$ and not $u$, which means it had the largest value of $w$.
+điều này suy ra từ việc khi tập $A$ bằng $A_v$, đỉnh được thêm vào nó chính xác là $v$ chứ không phải $u$, nghĩa là nó có giá trị $w$ lớn nhất.
 
-Further, since $w(v,A_v) \le w(C_v)$ by the induction hypothesis, we obtain:
+Tiếp theo, vì $w(v,A_v) \le w(C_v)$ theo giả thiết quy nạp, ta thu được:
 
 $$ w(u,A_v) \le w(C_v), $$
 
-from which we have:
+từ đó ta có:
 
 $$ w(u,A_u) \le w(C_v) + w(u,A_u \setminus A_v). $$
 
-Now note that the vertex $u$ and all vertices of $A_u \setminus A_v$ are in different parts of the cut $C$, so the quantity $w(u,A_u \setminus A_v)$ denotes the sum of the weights of the edges that are counted in $w(C_u)$ but were not yet counted in $w(C_v)$, from which we get:
+Bây giờ lưu ý rằng đỉnh $u$ và tất cả các đỉnh của $A_u \setminus A_v$ nằm ở các phần khác nhau của lát cắt $C$, nên đại lượng $w(u,A_u \setminus A_v)$ ký hiệu tổng trọng số của các cạnh được tính trong $w(C_u)$ nhưng chưa được tính trong $w(C_v)$, từ đó ta được:
 
 $$ w(u,A_u) \le w(C_v) + w(u,A_u \setminus A_v) \le w(C_u), $$
 
-as required.
+như yêu cầu.
 
-We have proven the relation $w(v,A_v) \le w(C_v)$, and, as mentioned above, the whole theorem follows from it.
+Ta đã chứng minh quan hệ $w(v,A_v) \le w(C_v)$, và, như đã đề cập ở trên, toàn bộ định lý suy ra từ nó.
 
-## Implementation
+## Cài đặt { #implementation }
 
-For the simplest and clearest implementation (with $O(n^3)$ complexity), the graph is represented as an adjacency matrix. The answer is stored in the variables `best_cost` and `best_cut` (the cost of the minimum cut and the vertices contained in it).
+Đối với cài đặt đơn giản và rõ ràng nhất (với độ phức tạp $O(n^3)$), đồ thị được biểu diễn dưới dạng ma trận kề. Đáp án được lưu trong các biến `best_cost` và `best_cut` (chi phí của lát cắt nhỏ nhất và các đỉnh chứa trong nó).
 
-For every vertex, the array `exist` stores whether it still exists, or whether it has been merged with some other vertex. The list `v[i]` for every compressed vertex $i$ stores the numbers of the original vertices that were compressed into this vertex $i$.
+Với mỗi đỉnh, mảng `exist` lưu xem nó còn tồn tại hay không, hay nó đã bị hợp nhất với một đỉnh khác nào đó. Danh sách `v[i]` cho mỗi đỉnh đã nén $i$ lưu số của các đỉnh gốc đã được nén vào đỉnh $i$ này.
 
-The algorithm consists of $n-1$ phases (the loop over the variable `ph`). In every phase, all vertices are initially outside the set $A$, so the array `in_a` is filled with zeros, and the connectivities $w$ of all vertices are zero. In each of the $n-\mathrm{ph}$ iterations, the vertex `sel` with the largest value of $w$ is found. If this is the last iteration, the answer is updated if necessary, and the second-to-last `prev` and the last `sel` selected vertices are merged into one. If the iteration is not the last one, then `sel` is added to the set $A$, after which the weights of all the remaining vertices are recalculated.
+Thuật toán gồm $n-1$ pha (vòng lặp qua biến `ph`). Ở mỗi pha, tất cả các đỉnh ban đầu nằm ngoài tập $A$, nên mảng `in_a` được điền bằng các số 0, và các mức liên kết $w$ của tất cả các đỉnh bằng 0. Trong mỗi $n-\mathrm{ph}$ vòng lặp, đỉnh `sel` có giá trị $w$ lớn nhất được tìm. Nếu đây là vòng lặp cuối, đáp án được cập nhật nếu cần, và hai đỉnh được chọn áp chót `prev` và cuối cùng `sel` được hợp nhất thành một. Nếu vòng lặp không phải là cuối cùng, thì `sel` được thêm vào tập $A$, sau đó các trọng số của tất cả các đỉnh còn lại được tính lại.
 
-Note that the algorithm "spoils" the graph `g` during its work, so if you still need it later, you have to save a copy of it before calling the function.
+Lưu ý rằng thuật toán “phá hỏng” đồ thị `g` trong quá trình hoạt động, nên nếu bạn vẫn cần nó sau đó, bạn phải lưu một bản sao của nó trước khi gọi hàm.
 
 ```{.cpp file=stoer_wagner_mincut}
 const int MAXN = 500;
@@ -138,7 +138,7 @@ void mincut() {
 }
 ```
 
-## Literature
+## Tài liệu tham khảo { #literature }
 
 - [Mechthild Stoer, Frank Wagner. A Simple Min-Cut Algorithm. Journal of the ACM, 44(4):585-591, 1997](https://dl.acm.org/doi/10.1145/263867.263872)
 - [Kurt Mehlhorn, Christian Uhrig. The minimum cut algorithm of Stoer and Wagner [1995]](https://www.researchgate.net/publication/2483703_The_minimum_cut_algorithm_of_Stoer_and_Wagner)

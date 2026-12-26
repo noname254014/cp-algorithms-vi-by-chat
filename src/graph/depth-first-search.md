@@ -4,91 +4,90 @@ tags:
 e_maxx_link: dfs
 ---
 
-# Depth First Search
+# Tìm kiếm theo chiều sâu (Depth First Search) { #depth-first-search }
 
-Depth First Search is one of the main graph algorithms.
+Tìm kiếm theo chiều sâu (DFS) là một trong những thuật toán đồ thị cơ bản nhất.
 
-Depth First Search finds the lexicographical first path in the graph from a source vertex $u$ to each vertex.
-Depth First Search will also find the shortest paths in a tree (because there only exists one simple path), but on general graphs this is not the case.
+DFS tìm đường đi có thứ tự từ điển đầu tiên trong đồ thị từ một đỉnh nguồn $u$ đến mỗi đỉnh.
+DFS cũng sẽ tìm các đường đi ngắn nhất trong một cây (vì ở đó chỉ tồn tại một đường đi đơn), nhưng trong các đồ thị tổng quát thì không phải vậy.
 
-The algorithm works in $O(m + n)$ time where $n$ is the number of vertices and $m$ is the number of edges.
+Thuật toán chạy trong thời gian $O(m + n)$ trong đó $n$ là số đỉnh và $m$ là số cạnh.
 
-## Description of the algorithm
+## Mô tả thuật toán { #description-of-the-algorithm }
 
-The idea behind DFS is to go as deep into the graph as possible, and backtrack once you are at a vertex without any unvisited adjacent vertices.
+Ý tưởng đằng sau DFS là đi sâu nhất có thể vào đồ thị, và quay ngược khi bạn ở một đỉnh không còn đỉnh kề chưa được thăm nào.
 
-It is very easy to describe / implement the algorithm recursively:
-We start the search at one vertex.
-After visiting a vertex, we further perform a DFS for each adjacent vertex that we haven't visited before.
-This way we visit all vertices that are reachable from the starting vertex.
+Mô tả / cài đặt thuật toán theo cách đệ quy rất dễ dàng:
+Ta bắt đầu tìm kiếm tại một đỉnh.
+Sau khi thăm một đỉnh, ta tiếp tục thực hiện DFS cho mỗi đỉnh kề mà ta chưa thăm trước đó.
+Bằng cách này ta thăm tất cả các đỉnh có thể đạt được từ đỉnh bắt đầu.
 
-For more details check out the implementation.
+Để biết thêm chi tiết, xem phần cài đặt.
 
-## Applications of Depth First Search
+## Các ứng dụng của Tìm kiếm theo chiều sâu { #applications-of-depth-first-search }
 
-  * Find any path in the graph from source vertex $u$ to all vertices.
-  
-  * Find lexicographical first path in the graph from source $u$ to all vertices.
-  
-  * Check if a vertex in a tree is an ancestor of some other vertex:
-  
-    At the beginning and end of each search call we remember the entry and exit "time" of each vertex.
-    Now you can find the answer for any pair of vertices $(i, j)$ in $O(1)$:
-    vertex $i$ is an ancestor of vertex $j$ if and only if $\text{entry}[i] < \text{entry}[j]$ and $\text{exit}[i] > \text{exit}[j]$.
-  
-  * Find the lowest common ancestor (LCA) of two vertices.
-  
-  * Topological sorting:
-  
-    Run a series of depth first searches so as to visit each vertex exactly once in $O(n + m)$ time.
-    The required topological ordering will be the vertices sorted in descending order of exit time.
-  
-  
-  * Check whether a given graph is acyclic and find cycles in a graph. (As mentioned below by counting back edges in every connected components).
-  
-  * Find strongly connected components in a directed graph:
-  
-    First do a topological sorting of the graph.
-    Then transpose the graph and run another series of depth first searches in the order defined by the topological sort. For each DFS call the component created by it is a strongly connected component.
-  
-  * Find bridges in an undirected graph:
-  
-    First convert the given graph into a directed graph by running a series of depth first searches and making each edge directed as we go through it, in the direction we went. Second, find the strongly connected components in this directed graph. Bridges are the edges whose ends belong to different strongly connected components.
+  * Tìm một đường đi bất kỳ trong đồ thị từ đỉnh nguồn $u$ đến tất cả các đỉnh.
 
-## Classification of edges of a graph
+  * Tìm đường đi có thứ tự từ điển đầu tiên trong đồ thị từ đỉnh nguồn $u$ đến tất cả các đỉnh.
 
-We can classify the edges of a graph, $G$, using the entry and exit time of the end nodes $u$ and $v$ of the edges $(u,v)$.
-These classifications are often used for problems like [finding bridges](bridge-searching.md) and [finding articulation points](cutpoints.md).
+  * Kiểm tra xem một đỉnh trong cây có phải là tổ tiên của một đỉnh khác không:
 
-We perform a DFS and classify the encountered edges using the following rules:
+    Ở đầu và cuối mỗi lời gọi tìm kiếm, ta lưu lại “thời điểm” vào và ra của mỗi đỉnh.
+    Bây giờ bạn có thể tìm đáp án cho bất kỳ cặp đỉnh nào $(i, j)$ trong $O(1)$:
+    đỉnh $i$ là tổ tiên của đỉnh $j$ nếu và chỉ nếu $\text{entry}[i] < \text{entry}[j]$ và $\text{exit}[i] > \text{exit}[j]$.
 
-If $v$ is not visited:
+  * Tìm tổ tiên chung gần nhất (LCA) của hai đỉnh.
 
-* Tree Edge - If $v$ is visited after $u$ then edge $(u,v)$ is called a tree edge. In other words, if $v$ is visited for the first time and $u$ is currently being visited then $(u,v)$ is called tree edge.
-These edges form a DFS tree and hence the name tree edges.
+  * Sắp xếp topo:
 
-If $v$ is visited before $u$:
+    Chạy một chuỗi tìm kiếm theo chiều sâu sao cho thăm mỗi đỉnh đúng một lần trong thời gian $O(n + m)$.
+    Thứ tự topo mong muốn sẽ là các đỉnh được sắp xếp theo thứ tự giảm dần của thời điểm thoát.
 
-* Back edges - If $v$ is an ancestor of $u$, then the edge $(u,v)$ is a back edge. $v$ is an ancestor exactly if we already entered $v$, but not exited it yet. Back edges complete a cycle as there is a path from ancestor $v$ to descendant $u$ (in the recursion of DFS) and an edge from descendant $u$ to ancestor $v$ (back edge), thus a cycle is formed. Cycles can be detected using back edges.
+  * Kiểm tra xem một đồ thị cho trước có không chu trình không và tìm các chu trình trong đồ thị. (Như đã đề cập ở dưới bằng cách đếm các cạnh ngược trong mỗi thành phần liên thông).
 
-* Forward Edges - If $v$ is a descendant of $u$, then edge $(u, v)$ is a forward edge. In other words, if we already visited and exited $v$ and $\text{entry}[u] < \text{entry}[v]$ then the edge $(u,v)$ forms a forward edge.
-* Cross Edges: if $v$ is neither an ancestor or descendant of $u$, then edge $(u, v)$ is a cross edge. In other words, if we already visited and exited $v$ and $\text{entry}[u] > \text{entry}[v]$ then $(u,v)$ is a cross edge.
+  * Tìm các thành phần liên thông mạnh trong một đồ thị có hướng:
 
-**Theorem**. Let $G$ be an undirected graph. Then, performing a DFS upon $G$ will classify every encountered edge as either a tree edge or back edge, i.e., forward and cross edges only exist in directed graphs.
+    Trước tiên thực hiện sắp xếp topo của đồ thị.
+    Sau đó chuyển vị đồ thị và chạy một chuỗi tìm kiếm theo chiều sâu khác theo thứ tự được định nghĩa bởi sắp xếp topo. Với mỗi lời gọi DFS, thành phần được tạo ra bởi nó là một thành phần liên thông mạnh.
 
-Suppose $(u,v)$ is an arbitrary edge of $G$ and without loss of generality, $u$ is visited before $v$, i.e., $\text{entry}[u] < \text{entry}[v]$. Because the DFS only processes edges once, there are only two ways in which we can process the edge $(u,v)$ and thus classify it: 
+  * Tìm các cầu (bridge) trong một đồ thị vô hướng:
 
-* The first time we explore the edge $(u,v)$ is in the direction from $u$ to $v$. Because $\text{entry}[u] < \text{entry}[v]$, the recursive nature of the DFS means that node $v$ will be fully explored and thus exited before we can "move back up the call stack" to exit node $u$. Thus, node $v$ must be unvisited when the DFS first explores the edge $(u,v)$ from $u$ to $v$ because otherwise the search would have explored $(u,v)$ from $v$ to $u$ before exiting node $v$, as nodes $u$ and $v$ are neighbors. Therefore, edge $(u,v)$ is a tree edge.
+    Trước tiên chuyển đồ thị cho trước thành đồ thị có hướng bằng cách chạy một chuỗi tìm kiếm theo chiều sâu và định hướng mỗi cạnh khi ta đi qua nó, theo hướng ta đi. Thứ hai, tìm các thành phần liên thông mạnh trong đồ thị có hướng này. Các cầu là các cạnh có hai đầu mút thuộc các thành phần liên thông mạnh khác nhau.
 
-* The first time we explore the edge $(u,v)$ is in the direction from $v$ to $u$. Because we discovered node $u$ before discovering node $v$, and we only process edges once, the only way that we could explore the edge $(u,v)$ in the direction from $v$ to $u$ is if there's another path from $u$ to $v$ that does not involve the edge $(u,v)$, thus making $u$ an ancestor of $v$. The edge $(u,v)$ thus completes a cycle as it is going from the descendant, $v$, to the ancestor, $u$, which we have not exited yet. Therefore, edge $(u,v)$ is a back edge.
+## Phân loại các cạnh của đồ thị { #classification-of-edges-of-a-graph }
 
-Since there are only two ways to process the edge $(u,v)$, with the two cases and their resulting classifications outlined above, performing a DFS upon $G$ will therefore classify every encountered edge as either a tree edge or back edge, i.e., forward and cross edges only exist in directed graphs. This completes the proof.
+Ta có thể phân loại các cạnh của đồ thị, $G$, bằng cách dùng thời điểm vào và ra của các đỉnh cuối $u$ và $v$ của các cạnh $(u,v)$.
+Các phân loại này thường được dùng cho các bài toán như [tìm cầu](bridge-searching.md) và [tìm điểm khớp](cutpoints.md).
 
-## Implementation
+Ta thực hiện một DFS và phân loại các cạnh gặp được bằng các quy tắc sau:
+
+Nếu $v$ chưa được thăm:
+
+* Cạnh cây — Nếu $v$ được thăm sau $u$, thì cạnh $(u,v)$ được gọi là cạnh cây. Nói cách khác, nếu $v$ được thăm lần đầu và $u$ đang được thăm, thì $(u,v)$ được gọi là cạnh cây.
+Các cạnh này tạo thành cây DFS và vì vậy có tên là cạnh cây.
+
+Nếu $v$ được thăm trước $u$:
+
+* Cạnh ngược (back edges) — Nếu $v$ là tổ tiên của $u$, thì cạnh $(u,v)$ là cạnh ngược. $v$ là tổ tiên chính xác khi ta đã vào $v$ nhưng chưa thoát khỏi nó. Các cạnh ngược hoàn thành một chu trình vì có một đường đi từ tổ tiên $v$ đến hậu duệ $u$ (trong đệ quy DFS) và một cạnh từ hậu duệ $u$ đến tổ tiên $v$ (cạnh ngược), do đó một chu trình được tạo thành. Các chu trình có thể được phát hiện bằng các cạnh ngược.
+
+* Cạnh xuôi (forward edges) — Nếu $v$ là hậu duệ của $u$, thì cạnh $(u, v)$ là cạnh xuôi. Nói cách khác, nếu ta đã thăm và thoát khỏi $v$ và $\text{entry}[u] < \text{entry}[v]$ thì cạnh $(u,v)$ tạo thành một cạnh xuôi.
+* Cạnh chéo (cross edges): nếu $v$ không phải tổ tiên hay hậu duệ của $u$, thì cạnh $(u, v)$ là cạnh chéo. Nói cách khác, nếu ta đã thăm và thoát khỏi $v$ và $\text{entry}[u] > \text{entry}[v]$ thì $(u,v)$ là một cạnh chéo.
+
+**Định lý**. Cho $G$ là một đồ thị vô hướng. Khi đó, thực hiện một DFS trên $G$ sẽ phân loại mọi cạnh gặp được là cạnh cây hoặc cạnh ngược, tức là, các cạnh xuôi và chéo chỉ tồn tại trong các đồ thị có hướng.
+
+Giả sử $(u,v)$ là một cạnh tùy ý của $G$ và không mất tính tổng quát, $u$ được thăm trước $v$, tức là, $\text{entry}[u] < \text{entry}[v]$. Vì DFS chỉ xử lý mỗi cạnh một lần, chỉ có hai cách ta có thể xử lý cạnh $(u,v)$ và do đó phân loại nó:
+
+* Lần đầu ta khám phá cạnh $(u,v)$ là theo hướng từ $u$ đến $v$. Vì $\text{entry}[u] < \text{entry}[v]$, tính chất đệ quy của DFS nghĩa là nút $v$ sẽ được khám phá hoàn toàn và do đó thoát ra trước khi ta có thể “quay lại stack lời gọi” để thoát nút $u$. Vậy, nút $v$ phải chưa được thăm khi DFS lần đầu khám phá cạnh $(u,v)$ từ $u$ đến $v$, vì nếu không phép tìm kiếm sẽ đã khám phá $(u,v)$ từ $v$ đến $u$ trước khi thoát nút $v$, vì các nút $u$ và $v$ là láng giềng. Vì vậy, cạnh $(u,v)$ là cạnh cây.
+
+* Lần đầu ta khám phá cạnh $(u,v)$ là theo hướng từ $v$ đến $u$. Vì ta phát hiện nút $u$ trước khi phát hiện nút $v$, và ta chỉ xử lý mỗi cạnh một lần, cách duy nhất ta có thể khám phá cạnh $(u,v)$ theo hướng từ $v$ đến $u$ là nếu có một đường đi khác từ $u$ đến $v$ không đi qua cạnh $(u,v)$, do đó biến $u$ thành tổ tiên của $v$. Cạnh $(u,v)$ do đó hoàn thành một chu trình vì nó đi từ hậu duệ, $v$, đến tổ tiên, $u$, mà ta chưa thoát ra. Vì vậy, cạnh $(u,v)$ là cạnh ngược.
+
+Vì chỉ có hai cách xử lý cạnh $(u,v)$, với hai trường hợp và các phân loại kết quả đã nêu ở trên, việc thực hiện một DFS trên $G$ sẽ do đó phân loại mọi cạnh gặp được là cạnh cây hoặc cạnh ngược, tức là, các cạnh xuôi và chéo chỉ tồn tại trong các đồ thị có hướng. Điều này hoàn thành chứng minh.
+
+## Cài đặt { #implementation }
 
 ```cpp
-vector<vector<int>> adj; // graph represented as an adjacency list
-int n; // number of vertices
+vector<vector<int>> adj; // đồ thị được biểu diễn dưới dạng danh sách kề
+int n; // số đỉnh
 
 vector<bool> visited;
 
@@ -100,15 +99,15 @@ void dfs(int v) {
     }
 }
 ```
-This is the most simple implementation of Depth First Search.
-As described in the applications it might be useful to also compute the entry and exit times and vertex color.
-We will color all vertices with the color 0, if we haven't visited them, with the color 1 if we visited them, and with the color 2, if we already exited the vertex.
+Đây là cài đặt đơn giản nhất của Tìm kiếm theo chiều sâu.
+Như đã mô tả trong phần ứng dụng, có thể hữu ích khi cũng tính thời gian vào và ra cùng màu của đỉnh.
+Ta sẽ tô tất cả các đỉnh với màu 0, nếu ta chưa thăm chúng, với màu 1 nếu ta đã thăm chúng, và với màu 2, nếu ta đã thoát khỏi đỉnh đó.
 
-Here is a generic implementation that additionally computes those:
+Dưới đây là một cài đặt tổng quát tính thêm các giá trị đó:
 
 ```cpp
-vector<vector<int>> adj; // graph represented as an adjacency list
-int n; // number of vertices
+vector<vector<int>> adj; // đồ thị được biểu diễn dưới dạng danh sách kề
+int n; // số đỉnh
 
 vector<int> color;
 
@@ -126,7 +125,7 @@ void dfs(int v) {
 }
 ```
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
 * [SPOJ: ABCPATH](http://www.spoj.com/problems/ABCPATH/)
 * [SPOJ: EAGLE1](http://www.spoj.com/problems/EAGLE1/)

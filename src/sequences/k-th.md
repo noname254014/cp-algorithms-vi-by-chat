@@ -1,16 +1,17 @@
 ---
-title: K-th order statistic in O(N)
+title: Thống kê bậc $K$ trong $O(N)$
 tags:
   - Translated
 e_maxx_link: kth_order_statistics
 ---
-# $K$th order statistic in $O(N)$
 
-Given an array $A$ of size $N$ and a number $K$. The problem is to find $K$-th largest number in the array, i.e., $K$-th order statistic.
+# Phần tử thống kê bậc $K$ trong $O(N)$ { #kth-order-statistic-in-on }
 
-The basic idea - to use the idea of quick sort algorithm. Actually, the algorithm is simple, it is more difficult to prove that it runs in an average of $O(N)$, in contrast to the quick sort.
+Cho một mảng $A$ có kích thước $N$ và một số $K$. Bài toán là tìm số lớn thứ $K$ trong mảng, tức là thống kê bậc $K$.
 
-## Implementation (not recursive)
+Ý tưởng cơ bản là dùng ý tưởng của thuật toán sắp xếp nhanh. Thực ra, thuật toán thì đơn giản; phần khó hơn là chứng minh rằng nó chạy trung bình trong $O(N)$, khác với sắp xếp nhanh.
+
+## Cài đặt (không đệ quy) { #implementation-not-recursive }
 
 ```cpp
 template <class T>
@@ -66,11 +67,11 @@ T order_statistics (std::vector<T> a, unsigned n, unsigned k)
 }
 ```
 
-## Notes
-* The randomized algorithm above is named [quickselect](https://en.wikipedia.org/wiki/Quickselect). You should do random shuffle on $A$ before calling it or use a random element as a barrier for it to run properly. There are also deterministic algorithms that solve the specified problem in linear time, such as [median of medians](https://en.wikipedia.org/wiki/Median_of_medians).
-* [std::nth_element](https://en.cppreference.com/w/cpp/algorithm/nth_element) solves this in C++ but gcc's implementation runs in worst case $O(n \log n )$ time.
-* Finding $K$ smallest elements can be reduced to finding $K$-th element with a linear overhead, as they're exactly the elements that are smaller than $K$-th.
+## Ghi chú { #notes }
+* Thuật toán ngẫu nhiên ở trên được gọi là [quickselect](https://en.wikipedia.org/wiki/Quickselect). Bạn nên xáo trộn ngẫu nhiên $A$ trước khi gọi nó hoặc dùng một phần tử ngẫu nhiên làm rào chắn để nó chạy đúng. Cũng có các thuật toán xác định giải bài toán đã nêu trong thời gian tuyến tính, chẳng hạn [median of medians](https://en.wikipedia.org/wiki/Median_of_medians).
+* [std::nth_element](https://en.cppreference.com/w/cpp/algorithm/nth_element) giải bài này trong C++ nhưng cài đặt của gcc chạy trong trường hợp xấu nhất là $O(n \log n )$.
+* Việc tìm $K$ phần tử nhỏ nhất có thể được quy về việc tìm phần tử thứ $K$ với độ phức tạp tuyến tính, vì chúng chính là các phần tử nhỏ hơn phần tử thứ $K$.
 
-## Practice Problems
+## Bài tập { #practice-problems }
 - [Leetcode: Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/description/)
 - [CODECHEF: Median](https://www.codechef.com/problems/CD1IT1)

@@ -4,85 +4,85 @@ tags:
 e_maxx_link: bracket_sequences
 ---
 
-# Balanced bracket sequences
+# Dãy ngoặc cân bằng { #balanced-bracket-sequences }
 
-A **balanced bracket sequence** is a string consisting of only brackets, such that this sequence, when inserted certain numbers and mathematical operations, gives a valid mathematical expression.
-Formally you can define balanced bracket sequence with:
+**Dãy ngoặc cân bằng** là một chuỗi chỉ gồm các dấu ngoặc, sao cho dãy này, khi chèn một số số và các phép toán, tạo thành một biểu thức toán hợp lệ.
+Về hình thức, ta có thể định nghĩa dãy ngoặc cân bằng như sau:
 
-- $e$ (the empty string) is a balanced bracket sequence.
-- if $s$ is a balanced bracket sequence, then so is $(s)$.
-- if $s$ and $t$ are balanced bracket sequences, then so is $s t$.
+- $e$ (chuỗi rỗng) là một dãy ngoặc cân bằng.
+- nếu $s$ là dãy ngoặc cân bằng, thì $(s)$ cũng là.
+- nếu $s$ và $t$ là dãy ngoặc cân bằng, thì $s t$ cũng là.
 
-For instance $(())()$ is a balanced bracket sequence, but $())($ is not.
+Ví dụ $(())()$ là dãy ngoặc cân bằng, nhưng $())($ thì không.
 
-Of course you can define other bracket sequences also with multiple bracket types in a similar fashion.
+Đương nhiên ta có thể định nghĩa các dãy ngoặc khác với nhiều loại ngoặc một cách tương tự.
 
-In this article we discuss some classic problems involving balanced bracket sequences (for simplicity we will only call them sequences): validation, number of sequences, finding the lexicographical next sequence, generating all sequences of a certain size, finding the index of sequence, and generating the $k$-th sequences.
-We will also discuss two variations for the problems, the simpler version when only one type of brackets is allowed, and the harder case when there are multiple types.
+Trong bài viết này ta bàn một số bài toán kinh điển liên quan đến dãy ngoặc cân bằng (để đơn giản ta sẽ chỉ gọi chúng là dãy): kiểm tra tính cân bằng, số lượng dãy, tìm dãy kế tiếp theo thứ tự từ điển, sinh tất cả các dãy có kích thước nhất định, tìm chỉ số của dãy, và sinh dãy thứ $k$.
+Ta cũng sẽ bàn hai biến thể của các bài toán, phiên bản đơn giản hơn khi chỉ cho phép một loại ngoặc, và trường hợp khó hơn khi có nhiều loại.
 
-## Balance validation
+## Kiểm tra tính cân bằng { #balance-validation }
 
-We want to check if a given string is balanced or not.
+Ta muốn kiểm tra một chuỗi cho trước có cân bằng hay không.
 
-At first suppose there is only one type of bracket.
-For this case there exists a very simple algorithm.
-Let $\text{depth}$ be the current number of open brackets.
-Initially $\text{depth} = 0$.
-We iterate over all character of the string, if the current bracket character is an opening bracket, then we increment $\text{depth}$, otherwise we decrement it.
-If at any time the variable $\text{depth}$ gets negative, or at the end it is different from $0$, then the string is not a balanced sequence.
-Otherwise it is.
+Trước tiên giả sử chỉ có một loại ngoặc.
+Với trường hợp này tồn tại một thuật toán rất đơn giản.
+Gọi $\text{depth}$ là số ngoặc mở hiện tại.
+Ban đầu $\text{depth} = 0$.
+Ta duyệt qua tất cả các ký tự của chuỗi; nếu ký tự ngoặc hiện tại là ngoặc mở, ta tăng $\text{depth}$, ngược lại ta giảm nó.
+Nếu tại bất kỳ thời điểm nào biến $\text{depth}$ trở nên âm, hoặc ở cuối nó khác $0$, thì chuỗi không phải dãy cân bằng.
+Ngược lại thì là.
 
-If there are several bracket types involved, then the algorithm needs to be changed.
-Instead of a counter $\text{depth}$ we create a stack, in which we will store all opening brackets that we meet.
-If the current bracket character is an opening one, we put it onto the stack.
-If it is a closing one, then we check if the stack is non-empty, and if the top element of the stack is of the same type as the current closing bracket.
-If both conditions are fulfilled, then we remove the opening bracket from the stack.
-If at any time one of the conditions is not fulfilled, or at the end the stack is not empty, then the string is not balanced.
-Otherwise it is.
+Nếu có nhiều loại ngoặc, thuật toán cần thay đổi.
+Thay vì bộ đếm $\text{depth}$, ta tạo một ngăn xếp, trong đó lưu tất cả các ngoặc mở mà ta gặp.
+Nếu ký tự ngoặc hiện tại là ngoặc mở, ta đẩy nó lên ngăn xếp.
+Nếu nó là ngoặc đóng, ta kiểm tra xem ngăn xếp có rỗng không, và phần tử đỉnh của ngăn xếp có cùng loại với ngoặc đóng hiện tại hay không.
+Nếu cả hai điều kiện thỏa mãn, ta xóa ngoặc mở khỏi ngăn xếp.
+Nếu tại bất kỳ thời điểm nào một trong hai điều kiện không thỏa mãn, hoặc ở cuối ngăn xếp không rỗng, thì chuỗi không cân bằng.
+Ngược lại thì là.
 
-## Number of balanced sequences
+## Số lượng dãy cân bằng { #number-of-balanced-sequences }
 
-### Formula
+### Công thức { #formula }
 
-The number of balanced bracket sequences with only one bracket type can be calculated using the [Catalan numbers](catalan-numbers.md).
-The number of balanced bracket sequences of length $2n$ ($n$ pairs of brackets) is:
+Số dãy ngoặc cân bằng chỉ với một loại ngoặc có thể tính bằng [số Catalan](catalan-numbers.md).
+Số dãy ngoặc cân bằng có độ dài $2n$ ($n$ cặp ngoặc) là:
 
 $$\frac{1}{n+1} \binom{2n}{n}$$
 
-If we allow $k$ types of brackets, then each pair can be of any of the $k$ types (independently of the others), thus the number of balanced bracket sequences is:
+Nếu ta cho phép $k$ loại ngoặc, thì mỗi cặp có thể thuộc bất kỳ loại nào trong $k$ loại (độc lập với các loại khác), do đó số dãy ngoặc cân bằng là:
 
 $$\frac{1}{n+1} \binom{2n}{n} k^n$$
 
-### Dynamic programming
+### Quy hoạch động { #dynamic-programming }
 
-On the other hand these numbers can be computed using **dynamic programming**.
-Let $d[n]$ be the number of regular bracket sequences with $n$ pairs of bracket.
-Note that in the first position there is always an opening bracket.
-And somewhere later is the corresponding closing bracket of the pair.
-It is clear that inside this pair there is a balanced bracket sequence, and similarly after this pair there is a balanced bracket sequence.
-So to compute $d[n]$, we will look at how many balanced sequences of $i$ pairs of brackets are inside this first bracket pair, and how many balanced sequences with $n-1-i$ pairs are after this pair.
-Consequently the formula has the form:
+Mặt khác, các số này có thể tính bằng **quy hoạch động**.
+Gọi $d[n]$ là số dãy ngoặc thường có $n$ cặp ngoặc.
+Lưu ý rằng ở vị trí đầu tiên luôn là ngoặc mở.
+Và ở một chỗ nào đó phía sau là ngoặc đóng tương ứng của cặp đó.
+Rõ ràng rằng bên trong cặp này là một dãy ngoặc cân bằng, và tương tự sau cặp này cũng là một dãy ngoặc cân bằng.
+Vậy để tính $d[n]$, ta xem có bao nhiêu dãy ngoặc cân bằng gồm $i$ cặp ngoặc nằm bên trong cặp ngoặc đầu tiên này, và có bao nhiêu dãy cân bằng với $n-1-i$ cặp nằm sau cặp này.
+Do đó công thức có dạng:
 
 $$d[n] = \sum_{i=0}^{n-1} d[i] \cdot d[n-1-i]$$
 
-The initial value for this recurrence is $d[0] = 1$.
+Giá trị khởi đầu của công thức truy hồi này là $d[0] = 1$.
 
-## Finding the lexicographical next balanced sequence
+## Tìm dãy cân bằng kế tiếp theo thứ tự từ điển { #finding-the-lexicographical-next-balanced-sequence }
 
-Here we only consider the case with one valid bracket type.
+Ở đây ta chỉ xét trường hợp có một loại ngoặc hợp lệ.
 
-Given a balanced sequence, we have to find the next (in lexicographical order) balanced sequence.
+Cho một dãy cân bằng, ta phải tìm dãy cân bằng kế tiếp (theo thứ tự từ điển).
 
-It should be obvious, that we have to find the rightmost opening bracket, which we can replace by a closing bracket without violation the condition, that there are more closing brackets than opening brackets up to this position.
-After replacing this position, we can fill the remaining part of the string with the lexicographically minimal one: i.e. first with as much opening brackets as possible, and then fill up the remaining positions with closing brackets.
-In other words we try to leave a long as possible prefix unchanged, and the suffix gets replaced by the lexicographically minimal one.
+Nên rõ ràng rằng ta phải tìm ngoặc mở ngoài cùng bên phải, mà ta có thể thay bằng ngoặc đóng mà không vi phạm điều kiện: số ngoặc đóng không vượt quá số ngoặc mở cho đến vị trí này.
+Sau khi thay vị trí này, ta có thể điền phần còn lại của chuỗi bằng phần tử nhỏ nhất theo thứ tự từ điển: tức là trước hết càng nhiều ngoặc mở càng tốt, rồi điền các vị trí còn lại bằng ngoặc đóng.
+Nói cách khác, ta cố gắng giữ nguyên tiền tố dài nhất có thể, và hậu tố được thay bằng phần tử nhỏ nhất theo thứ tự từ điển.
 
-To find this position, we can iterate over the character from right to left, and maintain the balance $\text{depth}$ of open and closing brackets.
-When we meet an opening brackets, we will decrement $\text{depth}$, and when we meet a closing bracket, we increase it.
-If we are at some point meet an opening bracket, and the balance after processing this symbol is positive, then we have found the rightmost position that we can change.
-We change the symbol, compute the number of opening and closing brackets that we have to add to the right side, and arrange them in the lexicographically minimal way.
+Để tìm vị trí này, ta có thể duyệt các ký tự từ phải sang trái, và duy trì độ cân bằng $\text{depth}$ của ngoặc mở và đóng.
+Khi gặp ngoặc mở, ta giảm $\text{depth}$, và khi gặp ngoặc đóng, ta tăng nó.
+Nếu tại một điểm nào đó ta gặp ngoặc mở, và độ cân bằng sau khi xử lý ký hiệu này là dương, thì ta đã tìm được vị trí ngoài cùng bên phải có thể thay đổi.
+Ta đổi ký hiệu, tính số ngoặc mở và đóng phải thêm vào phía bên phải, và sắp xếp chúng theo cách nhỏ nhất theo thứ tự từ điển.
 
-If we don't find a suitable position, then this sequence is already the maximal possible one, and there is no answer.
+Nếu không tìm được vị trí phù hợp, thì dãy này đã là lớn nhất có thể, và không có đáp án.
 
 ```{.cpp file=next_balanced_brackets_sequence}
 bool next_balanced_sequence(string & s) {
@@ -107,71 +107,71 @@ bool next_balanced_sequence(string & s) {
 }
 ```
 
-This function computes in $O(n)$ time the next balanced bracket sequence, and returns false if there is no next one.
+Hàm này tính dãy ngoặc cân bằng kế tiếp trong thời gian $O(n)$, và trả về false nếu không có dãy kế tiếp.
 
-## Finding all balanced sequences
+## Tìm tất cả các dãy cân bằng { #finding-all-balanced-sequences }
 
-Sometimes it is required to find and output all balanced bracket sequences of a specific length $n$.
+Đôi khi cần tìm và xuất ra tất cả các dãy ngoặc cân bằng có độ dài $2n$ cụ thể.
 
-To generate then, we can start with the lexicographically smallest sequence $((\dots(())\dots))$, and then continue to find the next lexicographically sequences with the algorithm described in the previous section.
+Để sinh chúng, ta có thể bắt đầu với dãy nhỏ nhất theo thứ tự từ điển $((\dots(())\dots))$, rồi tiếp tục tìm các dãy kế tiếp theo thứ tự từ điển bằng thuật toán mô tả ở phần trước.
 
-However, if the length of the sequence is not very long (e.g. $n$ smaller than $12$), then we can also generate all permutations conveniently with the C++ STL function `next_permutation`, and check each one for balanceness.
+Tuy nhiên, nếu độ dài dãy không quá lớn (ví dụ $n$ nhỏ hơn $12$), ta cũng có thể sinh tất cả các hoán vị một cách tiện lợi bằng hàm STL của C++ `next_permutation`, và kiểm tra từng cái xem có cân bằng không.
 
-Also they can be generated using the ideas we used for counting all sequences with dynamic programming.
-We will discuss the ideas in the next two sections.
+Chúng cũng có thể được sinh bằng các ý tưởng đã dùng để đếm tất cả các dãy bằng quy hoạch động.
+Ta sẽ bàn các ý tưởng này trong hai mục tiếp theo.
 
-## Sequence index
+## Chỉ số của dãy { #sequence-index }
 
-Given a balanced bracket sequence with $n$ pairs of brackets.
-We have to find its index in the lexicographically ordered list of all balanced sequences with $n$ bracket pairs.
+Cho một dãy ngoặc cân bằng có $n$ cặp ngoặc.
+Ta phải tìm chỉ số của nó trong danh sách sắp xếp theo thứ tự từ điển tất cả các dãy cân bằng có $n$ cặp ngoặc.
 
-Let's define an auxiliary array $d[i][j]$, where $i$ is the length of the bracket sequence (semi-balanced, each closing bracket has a corresponding opening bracket, but not every opening bracket has necessarily a corresponding closing one), and $j$ is the current balance (difference between opening and closing brackets).
-$d[i][j]$ is the number of such sequences that fit the parameters.
-We will calculate these numbers with only one bracket type.
+Hãy định nghĩa một mảng phụ $d[i][j]$, trong đó $i$ là độ dài của dãy ngoặc (bán cân bằng: mỗi ngoặc đóng có một ngoặc mở tương ứng, nhưng không phải mọi ngoặc mở đều nhất thiết có ngoặc đóng tương ứng), và $j$ là độ cân bằng hiện tại (hiệu giữa ngoặc mở và đóng).
+$d[i][j]$ là số các dãy như vậy thỏa các tham số.
+Ta sẽ tính các số này với chỉ một loại ngoặc.
 
-For the start value $i = 0$ the answer is obvious: $d[0][0] = 1$, and $d[0][j] = 0$ for $j > 0$.
-Now let $i > 0$, and we look at the last character in the sequence.
-If the last character was an opening bracket $($, then the state before was $(i-1, j-1)$, if it was a closing bracket $)$, then the previous state was $(i-1, j+1)$.
-Thus we obtain the recursion formula:
+Với giá trị khởi đầu $i = 0$, đáp án rõ ràng: $d[0][0] = 1$, và $d[0][j] = 0$ với $j > 0$.
+Bây giờ xét $i > 0$, và ta nhìn ký tự cuối cùng trong dãy.
+Nếu ký tự cuối là ngoặc mở $($, thì trạng thái trước đó là $(i-1, j-1)$; nếu nó là ngoặc đóng $)$, thì trạng thái trước là $(i-1, j+1)$.
+Vậy ta có công thức đệ quy:
 
 $$d[i][j] = d[i-1][j-1] + d[i-1][j+1]$$
 
-$d[i][j] = 0$ holds obviously for negative $j$.
-Thus we can compute this array in $O(n^2)$.
+Rõ ràng $d[i][j] = 0$ với $j$ âm.
+Vậy ta có thể tính mảng này trong $O(n^2)$.
 
-Now let us generate the index for a given sequence.
+Bây giờ hãy sinh chỉ số cho một dãy cho trước.
 
-First let there be only one type of brackets.
-We will use the counter $\text{depth}$ which tells us how nested we currently are, and iterate over the characters of the sequence.
-If the current character $s[i]$ is equal to $($, then we increment $\text{depth}$.
-If the current character $s[i]$ is equal to $)$, then we must add $d[2n-i-1][\text{depth}+1]$ to the answer, taking all possible endings starting with a $($ into account (which are lexicographically smaller sequences), and then decrement $\text{depth}$.
+Trước tiên giả sử chỉ có một loại ngoặc.
+Ta sẽ dùng bộ đếm $\text{depth}$ cho biết hiện tại ta đang lồng nhau ở độ sâu nào, và duyệt qua các ký tự của dãy.
+Nếu ký tự hiện tại $s[i]$ bằng $($, ta tăng $\text{depth}$.
+Nếu ký tự hiện tại $s[i]$ bằng $)$, thì ta phải cộng $d[2n-i-1][\text{depth}+1]$ vào đáp án, tính đến tất cả các phần kết thúc khả dĩ bắt đầu bằng $($ (là các dãy nhỏ hơn theo thứ tự từ điển), rồi giảm $\text{depth}$.
 
-New let there be $k$ different bracket types.
+Bây giờ giả sử có $k$ loại ngoặc khác nhau.
 
-Thus, when we look at the current character $s[i]$ before recomputing $\text{depth}$, we have to go through all bracket types that are smaller than the current character, and try to place this bracket into the current position (obtaining a new balance $\text{ndepth} = \text{depth} \pm 1$), and add the number of ways to finish the sequence (length $2n-i-1$, balance $ndepth$) to the answer:
+Như vậy, khi ta nhìn ký tự hiện tại $s[i]$ trước khi tính lại $\text{depth}$, ta phải duyệt qua tất cả các loại ngoặc nhỏ hơn ký tự hiện tại, và thử đặt loại ngoặc này vào vị trí hiện tại (nhận được độ cân bằng mới $\text{ndepth} = \text{depth} \pm 1$), rồi cộng số cách hoàn thành dãy (độ dài $2n-i-1$, độ cân bằng $ndepth$) vào đáp án:
 
 $$d[2n - i - 1][\text{ndepth}] \cdot k^{\frac{2n - i - 1 - ndepth}{2}}$$
 
-This formula can be derived as follows:
-First we "forget" that there are multiple bracket types, and just take the answer $d[2n - i - 1][\text{ndepth}]$.
-Now we consider how the answer will change if we have $k$ types of brackets.
-We have $2n - i - 1$ undefined positions, of which $\text{ndepth}$ are already predetermined because of the opening brackets.
-But all the other brackets ($(2n - i - 1 - \text{ndepth})/2$ pairs) can be of any type, therefore we multiply the number by such a power of $k$.
+Công thức này có thể suy ra như sau:
+Trước hết ta "quên" rằng có nhiều loại ngoặc, và chỉ lấy đáp án $d[2n - i - 1][\text{ndepth}]$.
+Bây giờ ta xét đáp án sẽ thay đổi thế nào nếu ta có $k$ loại ngoặc.
+Ta có $2n - i - 1$ vị trí chưa xác định, trong đó $\text{ndepth}$ đã được xác định trước do các ngoặc mở.
+Nhưng tất cả các ngoặc khác ($(2n - i - 1 - \text{ndepth})/2$ cặp) có thể thuộc loại bất kỳ, do đó ta nhân số đó với lũy thừa $k$ tương ứng.
 
-## Finding the $k$-th sequence {data-toc-label="Finding the k-th sequence"}
+## Tìm dãy thứ $k$ { #finding-the-k-th-sequence data-toc-label="Tìm dãy thứ k" }
 
-Let $n$ be the number of bracket pairs in the sequence.
-We have to find the $k$-th balanced sequence in lexicographically sorted list of all balanced sequences for a given $k$.
+Gọi $n$ là số cặp ngoặc trong dãy.
+Ta phải tìm dãy cân bằng thứ $k$ trong danh sách sắp xếp theo thứ tự từ điển tất cả các dãy cân bằng cho một $k$ cho trước.
 
-As in the previous section we compute the auxiliary array $d[i][j]$, the number of semi-balanced bracket sequences of length $i$ with balance $j$.
+Như ở phần trước, ta tính mảng phụ $d[i][j]$, số các dãy ngoặc bán cân bằng có độ dài $i$ với độ cân bằng $j$.
 
-First, we start with only one bracket type.
+Trước tiên, ta bắt đầu với chỉ một loại ngoặc.
 
-We will iterate over the characters in the string we want to generate.
-As in the previous problem we store a counter $\text{depth}$, the current nesting depth.
-At each position, we have to decide whether to place an opening or a closing bracket. To place an opening bracket, $d[2n - i - 1][\text{depth}+1] \ge k$ must be true.
-If so, we increment the counter $\text{depth}$, and move on to the next character.
-Otherwise, we decrement $k$ by $d[2n - i - 1][\text{depth}+1]$, place a closing bracket, and move on.
+Ta sẽ duyệt qua các ký tự trong chuỗi muốn sinh.
+Như ở bài toán trước, ta lưu bộ đếm $\text{depth}$, độ sâu lồng hiện tại.
+Ở mỗi vị trí, ta phải quyết định đặt ngoặc mở hay ngoặc đóng. Để đặt ngoặc mở, $d[2n - i - 1][\text{depth}+1] \ge k$ phải đúng.
+Nếu vậy, ta tăng bộ đếm $\text{depth}$, và chuyển sang ký tự tiếp theo.
+Ngược lại, ta giảm $k$ đi $d[2n - i - 1][\text{depth}+1]$, đặt ngoặc đóng, và chuyển tiếp.
 
 ```{.cpp file=kth_balances_bracket}
 string kth_balanced(int n, int k) {
@@ -201,10 +201,10 @@ string kth_balanced(int n, int k) {
 }
 ```
 
-Now let there be $k$ types of brackets.
-The solution will only differ slightly in that we have to multiply the value $d[2n-i-1][\text{ndepth}]$ by $k^{(2n-i-1-\text{ndepth})/2}$ and take into account that there can be different bracket types for the next character.
+Bây giờ giả sử có $k$ loại ngoặc.
+Lời giải sẽ chỉ khác một chút ở chỗ ta phải nhân giá trị $d[2n-i-1][\text{ndepth}]$ với $k^{(2n-i-1-\text{ndepth})/2}$ và tính đến việc có thể có các loại ngoặc khác nhau cho ký tự tiếp theo.
 
-Here is an implementation using two types of brackets: round and square:
+Dưới đây là một cài đặt dùng hai loại ngoặc: tròn và vuông:
 
 ```{.cpp file=kth_balances_bracket_multiple}
 string kth_balanced2(int n, int k) {

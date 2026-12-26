@@ -4,39 +4,39 @@ tags:
 e_maxx_link: burnside_polya
 ---
 
-# Burnside's lemma / Pólya enumeration theorem
+# Bổ đề Burnside / định lý đếm Pólya { #burnsides-lemma-polya-enumeration-theorem }
 
-## Burnside's lemma
+## Bổ đề Burnside { #burnsides-lemma }
 
-**Burnside's lemma** was formulated and proven by **Burnside** in 1897, but historically it was already discovered in 1887 by **Frobenius**, and even earlier in 1845 by **Cauchy**.
-Therefore it is also sometimes named the **Cauchy-Frobenius lemma**.
+**Bổ đề Burnside** được phát biểu và chứng minh bởi **Burnside** năm 1897, nhưng về mặt lịch sử nó đã được **Frobenius** phát hiện năm 1887, và thậm chí sớm hơn vào năm 1845 bởi **Cauchy**.
+Do đó nó đôi khi còn được gọi là **bổ đề Cauchy-Frobenius**.
 
-Burnside's lemma allows us to count the number of equivalence classes in sets, based on internal symmetry.
+Bổ đề Burnside cho phép ta đếm số lớp tương đương trong các tập hợp, dựa trên tính đối xứng bên trong.
 
-### Objects and representations
+### Đối tượng và biểu diễn { #objects-and-representations }
 
-We have to clearly distinguish between the number of objects and the number of representations.
+Ta phải phân biệt rõ giữa số lượng đối tượng và số lượng biểu diễn.
 
-Different representations can correspond to the same objects, but of course any representation corresponds to exactly one object.
-Consequently the set of all representations is divided into equivalence classes.
-Our task is to compute the number of objects, or equivalently, the number of equivalence classes.
-The following example will make the difference between object and representation clearer.
+Các biểu diễn khác nhau có thể tương ứng với cùng một đối tượng, nhưng đương nhiên mỗi biểu diễn chỉ tương ứng với đúng một đối tượng.
+Do đó tập tất cả các biểu diễn được chia thành các lớp tương đương.
+Nhiệm vụ của ta là tính số đối tượng, hay tương đương, số lớp tương đương.
+Ví dụ sau sẽ làm rõ hơn sự khác biệt giữa đối tượng và biểu diễn.
 
-### Example: coloring of binary trees
+### Ví dụ: tô màu cây nhị phân { #example-coloring-of-binary-trees }
 
-Suppose we have the following problem.
-We have to count the number of ways to color a rooted binary tree with $n$ vertices with two colors, where at each vertex we do not distinguish between the left and the right children.
+Giả sử ta có bài toán sau.
+Ta phải đếm số cách tô màu một cây nhị phân có gốc gồm $n$ đỉnh bằng hai màu, trong đó tại mỗi đỉnh ta không phân biệt con trái và con phải.
 
-Here the set of objects is the set of different colorings of the tree.
+Ở đây tập đối tượng là tập các cách tô màu khác nhau của cây.
 
-We now define the set of representations.
-A representation of a coloring is a function $f(v)$, which assigns each vertex a color (here we use the colors $0$ and $1$).
-The set of representations is the set containing all possible functions of this kind, and its size is obviously equal to $2^n$.
+Bây giờ ta định nghĩa tập biểu diễn.
+Một biểu diễn của một cách tô màu là một hàm $f(v)$, gán cho mỗi đỉnh một màu (ở đây ta dùng các màu $0$ và $1$).
+Tập biểu diễn là tập chứa tất cả các hàm có dạng này, và kích thước của nó hiển nhiên bằng $2^n$.
 
-At the same time we introduce a partition of this set into equivalence classes.
+Đồng thời ta đưa vào một phân hoạch của tập này thành các lớp tương đương.
 
-For example, suppose $n = 3$, and the tree consists of the root $1$ and its two children $2$ and $3$.
-Then the following functions $f_1$ and $f_2$ are considered equivalent.
+Ví dụ, giả sử $n = 3$, và cây gồm gốc $1$ cùng hai con $2$ và $3$ của nó.
+Khi đó các hàm $f_1$ và $f_2$ sau được coi là tương đương.
 
 $$\begin{array}{ll}
 f_1(1) = 0 & f_2(1) = 0\\
@@ -44,116 +44,116 @@ f_1(2) = 1 & f_2(2) = 0\\
 f_1(3) = 0 & f_2(3) = 1
 \end{array}$$
 
-### Invariant permutations
+### Hoán vị bất biến { #invariant-permutations }
 
-Why do these two function $f_1$ and $f_2$ belong to the same equivalence class?
-Intuitively this is understandable - we can rearrange the children of vertex $1$, the vertices $2$ and $3$, and after such a transformation of the function $f_1$ it will coincide with $f_2$.
+Vì sao hai hàm $f_1$ và $f_2$ này thuộc cùng một lớp tương đương?
+Trực giác thì dễ hiểu — ta có thể hoán đổi các con của đỉnh $1$, tức các đỉnh $2$ và $3$, và sau biến đổi như vậy hàm $f_1$ sẽ trùng với $f_2$.
 
-But formally this means that there exists an **invariant permutation** $\pi$ (i.e. a permutation which does not change the object itself, but only its representation), such that:
+Nhưng về hình thức điều này nghĩa là tồn tại một **hoán vị bất biến** $\pi$ (tức một hoán vị không làm thay đổi bản thân đối tượng, mà chỉ thay đổi biểu diễn của nó), sao cho:
 
 $$f_2 \pi \equiv f_1$$
 
-So starting from the definition of objects, we can find all the invariant permutations, i.e. all permutations which do not change the object when applying the permutation to the representation.
-Then we can check whether two functions $f_1$ and $f_2$ are equivalent (i.e. if they correspond to the same object) by checking the condition $f_2 \pi \equiv f_1$ for each invariant permutation (or equivalently $f_1 \pi \equiv f_2$).
-If at least one permutation is found for which the condition is satisfied, then $f_1$ and $f_2$ are equivalent, otherwise they are not equivalent.
+Vậy bắt đầu từ định nghĩa đối tượng, ta có thể tìm tất cả các hoán vị bất biến, tức tất cả các hoán vị không làm thay đổi đối tượng khi áp dụng hoán vị đó lên biểu diễn.
+Sau đó ta có thể kiểm tra hai hàm $f_1$ và $f_2$ có tương đương không (tức chúng có tương ứng cùng một đối tượng không) bằng cách kiểm tra điều kiện $f_2 \pi \equiv f_1$ với mỗi hoán vị bất biến (hoặc tương đương $f_1 \pi \equiv f_2$).
+Nếu tìm được ít nhất một hoán vị thỏa điều kiện, thì $f_1$ và $f_2$ tương đương, ngược lại thì không.
 
-Finding all such invariant permutations with respect to the object definition is a key step for the application of both Burnside's lemma and the Pólya enumeration theorem.
-It is clear that these invariant permutations depend on the specific problem, and their finding is a purely heuristic process based on intuitive considerations.
-However in most cases it is sufficient to manually find several "basic" permutations, with which all other permutations can be generated (and this part of the work can be shifted to a computer).
+Tìm tất cả các hoán vị bất biến như vậy theo định nghĩa đối tượng là một bước then chốt cho việc áp dụng cả bổ đề Burnside lẫn định lý đếm Pólya.
+Rõ ràng các hoán vị bất biến này phụ thuộc vào bài toán cụ thể, và việc tìm chúng là một quá trình thuần túy heuristic dựa trên các cân nhắc trực giác.
+Tuy nhiên trong hầu hết các trường hợp, chỉ cần tìm thủ công vài hoán vị "cơ bản", mà từ đó tất cả các hoán vị khác có thể được sinh ra (và phần công việc này có thể giao cho máy tính).
 
-It is not difficult to understand that invariant permutations form a **group**, since the product (composition) of invariant permutations is again an invariant permutation.
-We denote the **group of invariant permutations** by $G$.
+Không khó để hiểu rằng các hoán vị bất biến tạo thành một **nhóm**, vì tích (hợp thành) của các hoán vị bất biến lại là một hoán vị bất biến.
+Ta ký hiệu **nhóm các hoán vị bất biến** là $G$.
 
-### The statement of the lemma
+### Phát biểu bổ đề { #the-statement-of-the-lemma }
 
-For the formulation of the lemma we need one more definition from algebra.
-A **fixed point** $f$ for a permutation $\pi$ is an element that is invariant under this permutation: $f \equiv f \pi$.
-For example in our example the fixed points are those functions $f$, which correspond to colorings that do not change when the permutation $\pi$ is applied to them (i.e. they do not change in the formal sense of the equality of functions).
-We denote by $I(\pi)$ the **number of fixed points** for the permutation $\pi$.
+Để phát biểu bổ đề, ta cần thêm một định nghĩa từ đại số.
+Một **điểm bất động** $f$ đối với hoán vị $\pi$ là một phần tử bất biến dưới hoán vị này: $f \equiv f \pi$.
+Ví dụ trong ví dụ của ta, các điểm bất động là những hàm $f$ tương ứng với các cách tô màu không thay đổi khi áp dụng hoán vị $\pi$ (tức chúng không thay đổi theo nghĩa hình thức của đẳng thức hàm).
+Ta ký hiệu $I(\pi)$ là **số điểm bất động** của hoán vị $\pi$.
 
-Then **Burnside's lemma** goes as follows:
-the number of equivalence classes is equal to the sum of the numbers of fixed points with respect to all permutations from the group $G$, divided by the size of this group:
+Khi đó **bổ đề Burnside** phát biểu như sau:
+số lớp tương đương bằng tổng số điểm bất động đối với tất cả các hoán vị trong nhóm $G$, chia cho kích thước của nhóm này:
 
 $$|\text{Classes}| = \frac{1}{|G|} \sum_{\pi \in G} I(\pi)$$
 
-Although Burnside's lemma itself is not so convenient to use in practice (it is unclear how to quickly look for the value $I(\pi)$, it most clearly reveals the mathematical essence on which the idea of calculating equivalence classes is based.
+Mặc dù bản thân bổ đề Burnside không tiện dùng lắm trong thực tế (không rõ làm sao để nhanh chóng tìm giá trị $I(\pi)$), nó thể hiện rõ nhất bản chất toán học mà ý tưởng tính các lớp tương đương dựa trên.
 
-### Proof of Burnside's lemma
+### Chứng minh bổ đề Burnside { #proof-of-burnsides-lemma }
 
-The proof of Burnside's lemma described here is not important for the practical applications, so it can be skipped on the first reading.
+Chứng minh bổ đề Burnside mô tả ở đây không quan trọng cho các ứng dụng thực tế, nên có thể bỏ qua khi đọc lần đầu.
 
-The proof here is the simplest known, and does not use group theory.
-The proof was published by Kenneth P. Bogart in 1991.
+Chứng minh ở đây là chứng minh đơn giản nhất đã biết, và không dùng lý thuyết nhóm.
+Chứng minh được công bố bởi Kenneth P. Bogart năm 1991.
 
-We need to prove the following statement:
+Ta cần chứng minh phát biểu sau:
 
 $$|\text{Classes}| \cdot |G| = \sum_{\pi \in G} I(\pi)$$
 
-The value on the right side is nothing more than the number of "invariant pairs" $(f, \pi)$, i.e. pairs such that $f \pi \equiv f$.
-It is obvious that we can change the order of summation.
-We let the sum iterate over all elements $f$ and sum over the values $J(f)$ - the number of permutations for which $f$ is a fixed point.
+Giá trị vế phải chẳng qua là số các "cặp bất động" $(f, \pi)$, tức các cặp sao cho $f \pi \equiv f$.
+Rõ ràng ta có thể đổi thứ tự cộng.
+Ta để tổng chạy qua tất cả các phần tử $f$ và cộng các giá trị $J(f)$ — số hoán vị mà với chúng $f$ là điểm bất động.
 
 $$|\text{Classes}| \cdot |G| = \sum_{f} J(f)$$
 
-To prove this formula we will compose a table with columns labeled with all functions $f_i$ and rows labeled with all permutations $\pi_j$.
-And we fill the cells with $f_i \pi_j$.
-If we look at the columns in this table as sets, then some of them will coincide, and this means that the corresponding functions $f$ for these columns are also equivalent.
-Thus the numbers of different (as sets) columns is equal to the number of classes.
-Incidentally, from the standpoint of group theory, the column labeled with $f_i$ is the orbit of this element.
-For equivalent elements the orbits coincides, and the number of orbits gives exactly the number of classes.
+Để chứng minh công thức này, ta sẽ lập một bảng với các cột được ghi nhãn bởi tất cả các hàm $f_i$ và các hàng được ghi nhãn bởi tất cả các hoán vị $\pi_j$.
+Và ta điền các ô bằng $f_i \pi_j$.
+Nếu ta nhìn các cột trong bảng này như các tập hợp, thì một số cột sẽ trùng nhau, và điều này nghĩa là các hàm $f$ tương ứng với các cột đó cũng tương đương.
+Vậy số các cột khác nhau (như các tập hợp) bằng số lớp.
+Nhân tiện, từ góc độ lý thuyết nhóm, cột được ghi nhãn bởi $f_i$ là quỹ đạo của phần tử này.
+Đối với các phần tử tương đương, các quỹ đạo trùng nhau, và số quỹ đạo cho đúng số lớp.
 
-Thus the columns of the table decompose into equivalence classes.
-Let us fix a class, and look at the columns in it.
-First, note that these columns can only contain elements $f_i$ of the equivalence class (otherwise some permutation $\pi_j$ moved one of the functions into a different equivalence class, which is impossible since we only look at invariant permutations).
-Secondly each element $f_i$ will occur the same number of times in each column (this also follows from the fact that the columns correspond to equivalent elements).
-From this we can conclude, that all the columns within the same equivalence class coincide with each other as multisets.
+Như vậy các cột của bảng phân rã thành các lớp tương đương.
+Hãy cố định một lớp, và nhìn các cột trong nó.
+Thứ nhất, lưu ý rằng các cột này chỉ có thể chứa các phần tử $f_i$ của lớp tương đương (nếu không thì một hoán vị $\pi_j$ nào đó đã chuyển một trong các hàm sang lớp tương đương khác, điều bất khả thi vì ta chỉ nhìn các hoán vị bất biến).
+Thứ hai, mỗi phần tử $f_i$ sẽ xuất hiện cùng một số lần trong mỗi cột (điều này cũng suy ra từ việc các cột tương ứng với các phần tử tương đương).
+Từ đây ta có thể kết luận rằng tất cả các cột trong cùng một lớp tương đương trùng nhau như các đa tập.
 
-Now fix an arbitrary element $f$.
-On the one hand, it occurs in its column exactly $J(f)$ times (by definition).
-On the other hand, all columns within the same equivalence class are the same as multisets.
-Therefore within each column of a given equivalence class any element $g$ occurs exactly $J(g)$ times.
+Bây giờ cố định một phần tử $f$ tùy ý.
+Một mặt, nó xuất hiện trong cột của nó đúng $J(f)$ lần (theo định nghĩa).
+Mặt khác, tất cả các cột trong cùng một lớp tương đương giống nhau như các đa tập.
+Do đó trong mỗi cột của một lớp tương đương cho trước, bất kỳ phần tử $g$ nào cũng xuất hiện đúng $J(g)$ lần.
 
-Thus if we arbitrarily take one column from each equivalence class, and sum the number of elements in them, we obtain on one hand $|\text{Classes}| \cdot |G|$ (simply by multiplying the number of columns by the number of rows), and on the other hand the sum of the quantities $J(f)$ for all $f$ (this follows from all the previous arguments):
+Vậy nếu ta tùy ý lấy một cột từ mỗi lớp tương đương, và cộng số phần tử trong chúng, ta nhận được một mặt là $|\text{Classes}| \cdot |G|$ (đơn giản là nhân số cột với số hàng), mặt khác là tổng các đại lượng $J(f)$ cho tất cả $f$ (điều này suy ra từ tất cả các lập luận trước):
 
 $$|\text{Classes}| \cdot |G| = \sum_{f} J(f)$$
 
-## Pólya enumeration theorem
+## Định lý đếm Pólya { #polya-enumeration-theorem }
 
-The Pólya enumeration theorem is a generalization of Burnside's lemma, and it also provides a more convenient tool for finding the number of equivalence classes.
-It should be noted that this theorem was already discovered before Pólya by Redfield in 1927, but his publication went unnoticed by mathematicians.
-Pólya independently came to the same results in 1937, and his publication was more successful.
+Định lý đếm Pólya là sự tổng quát hóa của bổ đề Burnside, và nó cũng cung cấp một công cụ tiện lợi hơn để tìm số lớp tương đương.
+Cần lưu ý rằng định lý này đã được Redfield phát hiện trước Pólya vào năm 1927, nhưng bài công bố của ông không được các nhà toán học chú ý.
+Pólya độc lập đạt đến cùng kết quả vào năm 1937, và bài công bố của ông thành công hơn.
 
-Here we discuss only a special case of the Pólya enumeration theorem, which will turn out very useful in practice.
-The general formula of the theorem will not be discussed.
+Ở đây ta chỉ bàn một trường hợp đặc biệt của định lý đếm Pólya, sẽ rất hữu ích trong thực tế.
+Công thức tổng quát của định lý sẽ không được bàn.
 
-We denote by $C(\pi)$ the number of cycles in the permutation $\pi$.
-Then the following formula (a **special case of the Pólya enumeration theorem**) holds:
+Ta ký hiệu $C(\pi)$ là số chu trình trong hoán vị $\pi$.
+Khi đó công thức sau (một **trường hợp đặc biệt của định lý đếm Pólya**) đúng:
 
 $$|\text{Classes}| = \frac{1}{|G|} \sum_{\pi \in G} k^{C(\pi)}$$
 
-$k$ is the number of values that each representation element can take, in the case of the coloring of a binary tree this would be $k = 2$.
+$k$ là số giá trị mà mỗi phần tử biểu diễn có thể nhận; trong trường hợp tô màu cây nhị phân thì $k = 2$.
 
-### Evidence
+### Chứng minh { #evidence }
 
-This formula is a direct consequence of Burnside's lemma.
-To get it, we just need to find an explicit expression for $I(\pi)$, which appears in the lemma.
-Recall, that $I(\pi)$ is the number of fixed points in the permutation $\pi$.
+Công thức này là hệ quả trực tiếp của bổ đề Burnside.
+Để có được nó, ta chỉ cần tìm biểu thức tường minh cho $I(\pi)$ xuất hiện trong bổ đề.
+Nhớ rằng $I(\pi)$ là số điểm bất động trong hoán vị $\pi$.
 
-Thus we consider a permutation $\pi$ and some element $f$.
-During the application of $\pi$, the elements in $f$ move via the cycles in the permutation.
-Since the result should obtain $f \equiv f \pi$, the elements touched by one cycle must all be equal.
-At the same time different cycles are independent.
-Thus for each permutation cycle $\pi$ we can choose one value (among $k$ possible) and thus we get the number of fixed points:
+Vậy ta xét một hoán vị $\pi$ và một phần tử $f$ nào đó.
+Trong quá trình áp dụng $\pi$, các phần tử trong $f$ di chuyển theo các chu trình của hoán vị.
+Vì kết quả phải thỏa $f \equiv f \pi$, các phần tử bị một chu trình chạm tới phải bằng nhau.
+Đồng thời các chu trình khác nhau là độc lập.
+Vậy với mỗi chu trình hoán vị $\pi$ ta có thể chọn một giá trị (trong $k$ giá trị có thể) và như vậy ta nhận được số điểm bất động:
 
 $$I(\pi) = k^{C(\pi)}$$
 
-## Application: Coloring necklaces
+## Ứng dụng: Tô màu chuỗi hạt { #application-coloring-necklaces }
 
-The problem "Necklace" is one of the classical combinatorial problems.
-The task is to count the number of different necklaces from $n$ beads, each of which can be painted in one of the $k$ colors.
-When comparing two necklaces, they can be rotated, but not reversed (i.e. a cyclic shift is permitted).
+Bài toán "Chuỗi hạt" (Necklace) là một trong các bài toán tổ hợp kinh điển.
+Nhiệm vụ là đếm số chuỗi hạt khác nhau gồm $n$ hạt, mỗi hạt có thể được sơn một trong $k$ màu.
+Khi so sánh hai chuỗi hạt, chúng có thể được xoay, nhưng không được lật ngược (tức cho phép phép dịch vòng).
 
-In this problem we can immediately find the group of invariant permutations:
+Trong bài toán này ta có thể tìm ngay nhóm các hoán vị bất biến:
 
 $$\begin{align}
 \pi_0 &= 1 2 3 \dots n\\
@@ -162,57 +162,57 @@ $$\begin{align}
 &\dots\\
 \pi_{n-1} &= n 1 2 3\dots\end{align}$$
 
-Let us find an explicit formula for calculating $C(\pi_i)$.
-First we note, that the permutation $\pi_i$ has at the $j$-th position the value $i + j$ (taken modulo $n$).
-If we check the cycle structure for $\pi_i$.
-We see that $1$ goes to $1 + i$, $1 + i$ goes to $1 + 2i$, which goes to $1 + 3i$, etc., until we come to a number of the form $1 + k n$.
-Similar statements can be made for the remaining elements.
-Hence we see that all cycles have the same length, namely $\frac{\text{lcm}(i, n)}{i} = \frac{n}{\gcd(i, n)}$.
-Thus the number of cycles in $\pi_i$ will be equal to $\gcd(i, n)$.
+Hãy tìm công thức tường minh để tính $C(\pi_i)$.
+Trước tiên lưu ý rằng hoán vị $\pi_i$ có ở vị trí thứ $j$ giá trị $i + j$ (lấy modulo $n$).
+Nếu ta kiểm tra cấu trúc chu trình của $\pi_i$.
+Ta thấy $1$ đi đến $1 + i$, $1 + i$ đi đến $1 + 2i$, đi đến $1 + 3i$, v.v., cho đến khi đến một số có dạng $1 + k n$.
+Các phát biểu tương tự có thể đưa ra cho các phần tử còn lại.
+Vậy ta thấy tất cả các chu trình có cùng độ dài, cụ thể là $\frac{\text{lcm}(i, n)}{i} = \frac{n}{\gcd(i, n)}$.
+Do đó số chu trình trong $\pi_i$ sẽ bằng $\gcd(i, n)$.
 
-Substituting these values into the Pólya enumeration theorem, we obtain the solution:
+Thay các giá trị này vào định lý đếm Pólya, ta nhận được lời giải:
 
 $$\frac{1}{n} \sum_{i=1}^n k^{\gcd(i, n)}$$
 
-You can leave this formula in this form, or you can simplify it even more.
-Let transfer the sum so that it iterates over all divisors of $n$.
-In the original sum there will be many equivalent terms: if $i$ is not a divisor of $n$, then such a divisor can be found after computing $\gcd(i, n)$.
-Therefore for each divisor $d ~|~ n$ its term $k^{\gcd(d, n)} = k^d$ will appear in the sum multiple times, i.e. the answer to the problem can be rewritten as
+Bạn có thể để công thức ở dạng này, hoặc đơn giản hóa nó hơn nữa.
+Hãy chuyển tổng để nó chạy qua tất cả các ước số của $n$.
+Trong tổng ban đầu sẽ có nhiều số hạng tương đương: nếu $i$ không phải ước số của $n$, thì một ước số như vậy có thể tìm được sau khi tính $\gcd(i, n)$.
+Do đó với mỗi ước số $d ~|~ n$, số hạng $k^{\gcd(d, n)} = k^d$ của nó sẽ xuất hiện trong tổng nhiều lần, tức đáp án của bài toán có thể viết lại là
 
 $$\frac{1}{n} \sum_{d ~|~ n} C_d k^d,$$
 
-where $C_d$ is the number of such numbers $i$ with $\gcd(i, n) = d$.
-We can find an explicit expression for this value.
-Any such number $i$ has the form $i = d j$ with $\gcd(j, n / d) = 1$ (otherwise $\gcd(i, n) > d$).
-So we can count the number of $j$ with this behavior.
-[Euler's phi function](../algebra/phi-function.md) gives us the result $C_d = \phi(n / d)$, and therefore we get the answer:
+trong đó $C_d$ là số các số $i$ sao cho $\gcd(i, n) = d$.
+Ta có thể tìm biểu thức tường minh cho giá trị này.
+Bất kỳ số $i$ như vậy đều có dạng $i = d j$ với $\gcd(j, n / d) = 1$ (nếu không $\gcd(i, n) > d$).
+Vậy ta có thể đếm số các $j$ có tính chất này.
+[Hàm phi Euler](../algebra/phi-function.md) cho ta kết quả $C_d = \phi(n / d)$, và do đó ta nhận được đáp án:
 
 $$\frac{1}{n} \sum_{d ~|~ n} \phi\left(\frac{n}{d}\right) k^d$$
 
-## Application: Coloring a torus
+## Ứng dụng: Tô màu hình xuyến { #application-coloring-a-torus }
 
-Quite often we cannot obtain an explicit formula for the number of equivalence classes.
-In many problems the number of permutations in a group can be too large for manual calculations and it is not possible to compute analytically the number of cycles in them.
+Khá thường xuyên ta không thể có công thức tường minh cho số lớp tương đương.
+Trong nhiều bài toán, số hoán vị trong một nhóm có thể quá lớn để tính thủ công và không thể tính giải tích số chu trình trong chúng.
 
-In that case we should manually find several "basic" permutations, so that they can generate the entire group $G$.
-Next we can write a program that will generate all permutations of the group $G$, count the number of cycles in them, and compute the answer with the formula.
+Trong trường hợp đó ta nên tìm thủ công vài hoán vị "cơ bản", sao cho chúng có thể sinh ra toàn bộ nhóm $G$.
+Tiếp theo ta có thể viết một chương trình sẽ sinh tất cả các hoán vị của nhóm $G$, đếm số chu trình trong chúng, và tính đáp án bằng công thức.
 
-Consider the example of the problem for coloring a torus.
-There is a checkered sheet of paper $n \times m$ ($n < m$), some of the cells are black.
-Then a cylinder is obtained from this sheet by gluing together the two sides with lengths $m$.
-Then a torus is obtained from the cylinder by gluing together the two circles (top and bottom) without twisting.
-The task is to compute the number of different colored tori, assuming that we cannot see the glued lines, and the torus can be turned and turned.
+Xét ví dụ bài toán tô màu hình xuyến.
+Có một tờ giấy kẻ ô $n \times m$ ($n < m$), một số ô là đen.
+Sau đó một hình trụ thu được từ tờ giấy này bằng cách dán hai cạnh có độ dài $m$ lại với nhau.
+Rồi một hình xuyến được tạo từ hình trụ bằng cách dán hai đường tròn (trên và dưới) lại với nhau không xoắn.
+Nhiệm vụ là tính số hình xuyến tô màu khác nhau, giả sử ta không nhìn thấy các đường nối, và hình xuyến có thể được xoay.
 
-We again start with a piece of $n \times m$ paper.
-It is easy to see that the following types of transformations preserve the equivalence class:
-a cyclic shift of the rows, a cyclic shift of the columns, and a rotation of the sheet by 180 degrees.
-It is also easy to see, that these transformations can generate the entire group of invariant transformations.
-If we somehow number the cells of the paper, then we can write three permutations $p_1$, $p_2$, $p_3$ corresponding to these types of transformation.
+Ta lại bắt đầu với một tờ giấy $n \times m$.
+Dễ thấy rằng các loại biến đổi sau bảo toàn lớp tương đương:
+dịch vòng các hàng, dịch vòng các cột, và xoay tờ giấy 180 độ.
+Cũng dễ thấy rằng các biến đổi này có thể sinh ra toàn bộ nhóm các biến đổi bất biến.
+Nếu ta đánh số các ô của tờ giấy theo cách nào đó, thì ta có thể viết ba hoán vị $p_1$, $p_2$, $p_3$ tương ứng với các loại biến đổi này.
 
-Next it only remains to generate all permutations obtained as a product.
-It is obvious that all such permutations have the form $p_1^{i_1} p_2^{i_2} p_3^{i_3}$ where $i_1 = 0 \dots m-1$, $i_2 = 0 \dots n-1$, $i_3 = 0 \dots 1$.
+Tiếp theo chỉ còn lại việc sinh tất cả các hoán vị thu được dưới dạng tích.
+Rõ ràng tất cả các hoán vị như vậy có dạng $p_1^{i_1} p_2^{i_2} p_3^{i_3}$ với $i_1 = 0 \dots m-1$, $i_2 = 0 \dots n-1$, $i_3 = 0 \dots 1$.
 
-Thus we can write the implementations to this problem.
+Vậy ta có thể viết các cài đặt cho bài toán này.
 
 ```{.cpp file=burnside_tori}
 using Permutation = vector<int>;
@@ -266,7 +266,7 @@ int solve(int n, int m) {
     return sum / s.size();
 }
 ```
-## Practice Problems
+## Bài tập { #practice-problems }
 * [CSES - Counting Necklaces](https://cses.fi/problemset/task/2209)
 * [CSES - Counting Grids](https://cses.fi/problemset/task/2210)
 * [Codeforces - Buildings](https://codeforces.com/gym/101873/problem/B)

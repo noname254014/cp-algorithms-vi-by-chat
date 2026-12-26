@@ -6,90 +6,90 @@ e_maxx_link:
   - vertex_connectivity
 ---
 
-# Edge connectivity / Vertex connectivity
+# Độ liên thông cạnh / Độ liên thông đỉnh { #edge-connectivity-vertex-connectivity }
 
-## Definition
+## Định nghĩa { #definition }
 
-Given an undirected graph $G$ with $n$ vertices and $m$ edges.
-Both the edge connectivity and the vertex connectivity are characteristics describing the graph.
+Cho một đồ thị vô hướng $G$ có $n$ đỉnh và $m$ cạnh.
+Cả độ liên thông cạnh và độ liên thông đỉnh đều là các đặc trưng mô tả đồ thị.
 
-### Edge connectivity
+### Độ liên thông cạnh { #edge-connectivity }
 
-The **edge connectivity** $\lambda$ of the graph $G$ is the minimum number of edges that need to be deleted, such that the graph $G$ gets disconnected.
+**Độ liên thông cạnh** $\lambda$ của đồ thị $G$ là số cạnh tối thiểu cần xóa đi để đồ thị $G$ bị mất liên thông.
 
-For example an already disconnected graph has an edge connectivity of $0$, a connected graph with at least one bridge has an edge connectivity of $1$, and a connected graph with no bridges has an edge connectivity of at least $2$.
+Ví dụ một đồ thị vốn đã mất liên thông có độ liên thông cạnh bằng $0$, một đồ thị liên thông có ít nhất một cầu có độ liên thông cạnh bằng $1$, và một đồ thị liên thông không có cầu có độ liên thông cạnh ít nhất bằng $2$.
 
-We say that a set $S$ of edges **separates** the vertices $s$ and $t$, if, after removing all edges in $S$ from the graph $G$, the vertices $s$ and $t$ end up in different connected components.
+Ta nói một tập cạnh $S$ **tách** các đỉnh $s$ và $t$, nếu sau khi xóa tất cả các cạnh trong $S$ khỏi đồ thị $G$, các đỉnh $s$ và $t$ nằm ở các thành phần liên thông khác nhau.
 
-It is clear, that the edge connectivity of a graph is equal to the minimum size of such a set separating two vertices $s$ and $t$, taken among all possible pairs $(s, t)$.
+Rõ ràng, độ liên thông cạnh của một đồ thị bằng kích thước nhỏ nhất của tập như vậy tách hai đỉnh $s$ và $t$, lấy trên tất cả các cặp $(s, t)$ có thể.
 
-### Vertex connectivity
+### Độ liên thông đỉnh { #vertex-connectivity }
 
-The **vertex connectivity** $\kappa$ of the graph $G$ is the minimum number of vertices that need to be deleted, such that the graph $G$ gets disconnected.
+**Độ liên thông đỉnh** $\kappa$ của đồ thị $G$ là số đỉnh tối thiểu cần xóa đi để đồ thị $G$ bị mất liên thông.
 
-For example an already disconnected graph has the vertex connectivity $0$, and a connected graph with an articulation point has the vertex connectivity $1$.
-We define that a complete graph has the vertex connectivity $n-1$.
-For all other graphs the vertex connectivity doesn't exceed $n-2$, because you can find a pair of vertices which are not connected by an edge, and remove all other $n-2$ vertices.
+Ví dụ một đồ thị vốn đã mất liên thông có độ liên thông đỉnh $0$, và một đồ thị liên thông có điểm khớp có độ liên thông đỉnh $1$.
+Ta định nghĩa đồ thị đầy đủ có độ liên thông đỉnh $n-1$.
+Với tất cả các đồ thị khác, độ liên thông đỉnh không vượt quá $n-2$, vì bạn có thể tìm một cặp đỉnh không được nối bởi cạnh, và xóa tất cả $n-2$ đỉnh còn lại.
 
-We say that a set $T$ of vertices **separates** the vertices $s$ and $t$, if, after removing all vertices in $T$ from the graph $G$, the vertices end up in different connected components.
+Ta nói một tập đỉnh $T$ **tách** các đỉnh $s$ và $t$, nếu sau khi xóa tất cả các đỉnh trong $T$ khỏi đồ thị $G$, các đỉnh nằm ở các thành phần liên thông khác nhau.
 
-It is clear, that the vertex connectivity of a graph is equal to the minimal size of such a set separating two vertices $s$ and $t$, taken among all possible pairs $(s, t)$.
+Rõ ràng, độ liên thông đỉnh của một đồ thị bằng kích thước nhỏ nhất của tập như vậy tách hai đỉnh $s$ và $t$, lấy trên tất cả các cặp $(s, t)$ có thể.
 
-## Properties
+## Các tính chất { #properties }
 
-### The Whitney inequalities
+### Bất đẳng thức Whitney { #the-whitney-inequalities }
 
-The **Whitney inequalities** (1932) gives a relation between the edge connectivity $\lambda$, the vertex connectivity $\kappa$, and the minimum degree of any vertex in the graph $\delta$:
+**Bất đẳng thức Whitney** (1932) cho quan hệ giữa độ liên thông cạnh $\lambda$, độ liên thông đỉnh $\kappa$ và bậc nhỏ nhất của mọi đỉnh trong đồ thị $\delta$:
 
 $$\kappa \le \lambda \le \delta$$
 
-Intuitively if we have a set of edges of size $\lambda$, which make the graph disconnected, we can choose one of each end point, and create a set of vertices, that also disconnect the graph.
-And this set has size $\le \lambda$.
+Trực giác, nếu ta có một tập cạnh có kích thước $\lambda$ làm đồ thị mất liên thông, ta có thể chọn một trong hai đầu mút của mỗi cạnh, và tạo một tập đỉnh cũng làm đồ thị mất liên thông.
+Và tập này có kích thước $\le \lambda$.
 
-And if we pick the vertex and the minimal degree $\delta$, and remove all edges connected to it, then we also end up with a disconnected graph.
-Therefore the second inequality $\lambda \le \delta$.
+Và nếu ta lấy đỉnh có bậc nhỏ nhất $\delta$, và xóa tất cả các cạnh nối với nó, thì ta cũng thu được một đồ thị mất liên thông.
+Do đó có bất đẳng thức thứ hai $\lambda \le \delta$.
 
-It is interesting to note, that the Whitney inequalities cannot be improved:
-i.e. for any triple of numbers satisfying this inequality there exists at least one corresponding graph.
-One such graph can be constructed in the following way:
-The graph will consists of $2(\delta + 1)$ vertices, the first $\delta + 1$ vertices form a clique (all pairs of vertices are connected via an edge), and the second $\delta + 1$ vertices form a second clique.
-In addition we connect the two cliques with $\lambda$ edges, such that it uses $\lambda$ different vertices in the first clique, and only $\kappa$ vertices in the second clique.
-The resulting graph will have the three characteristics.
+Điều thú vị cần lưu ý là các bất đẳng thức Whitney không thể được cải thiện:
+tức là với bất kỳ bộ ba số nào thỏa mãn bất đẳng thức này đều tồn tại ít nhất một đồ thị tương ứng.
+Một đồ thị như vậy có thể được dựng theo cách sau:
+Đồ thị sẽ gồm $2(\delta + 1)$ đỉnh, $\delta + 1$ đỉnh đầu tiên tạo thành một clique (mọi cặp đỉnh được nối bởi cạnh), và $\delta + 1$ đỉnh thứ hai tạo thành một clique thứ hai.
+Ngoài ra ta nối hai clique bằng $\lambda$ cạnh, sao cho nó sử dụng $\lambda$ đỉnh khác nhau trong clique thứ nhất, và chỉ $\kappa$ đỉnh trong clique thứ hai.
+Đồ thị thu được sẽ có ba đặc trưng đó.
 
-### The Ford-Fulkerson theorem
+### Định lý Ford-Fulkerson { #the-ford-fulkerson-theorem }
 
-The **Ford-Fulkerson theorem** implies, that the biggest number of edge-disjoint paths connecting two vertices, is equal to the smallest number of edges separating these vertices.
+**Định lý Ford-Fulkerson** ngụ ý rằng số đường đi không chung cạnh lớn nhất nối hai đỉnh, bằng số cạnh tối thiểu tách hai đỉnh đó.
 
-## Computing the values
+## Tính các giá trị { #computing-the-values }
 
-### Edge connectivity using maximum flow
+### Độ liên thông cạnh dùng dòng chảy cực đại { #edge-connectivity-using-maximum-flow }
 
-This method is based on the Ford-Fulkerson theorem.
+Phương pháp này dựa trên định lý Ford-Fulkerson.
 
-We iterate over all pairs of vertices $(s, t)$ and between each pair we find the largest number of disjoint paths between them.
-This value can be found using a maximum flow algorithm:
-we use $s$ as the source, $t$ as the sink, and assign each edge a capacity of $1$.
-Then the maximum flow is the number of disjoint paths.
+Ta duyệt qua tất cả các cặp đỉnh $(s, t)$ và giữa mỗi cặp ta tìm số đường đi không chung lớn nhất giữa chúng.
+Giá trị này có thể được tìm bằng thuật toán dòng chảy cực đại:
+ta dùng $s$ làm nguồn, $t$ làm bể, và gán cho mỗi cạnh sức chứa bằng $1$.
+Khi đó dòng chảy cực đại chính là số đường đi không chung.
 
-The complexity for the algorithm using [Edmonds-Karp](../graph/edmonds_karp.md) is $O(V^2 V E^2) = O(V^3 E^2)$. 
-But we should note, that this includes a hidden factor, since it is practically impossible to create a graph such that the maximum flow algorithm will be slow for all sources and sinks.
-Especially the algorithm will run pretty fast for random graphs.
+Độ phức tạp của thuật toán dùng [Edmonds-Karp](../graph/edmonds_karp.md) là $O(V^2 V E^2) = O(V^3 E^2)$.
+Nhưng cần lưu ý rằng con số này bao gồm một hệ số ẩn, vì thực tế gần như không thể tạo ra đồ thị sao cho thuật toán dòng chảy cực đại chạy chậm với mọi nguồn và bể.
+Đặc biệt, thuật toán sẽ chạy khá nhanh đối với đồ thị ngẫu nhiên.
 
-### Special algorithm for edge connectivity 
+### Thuật toán đặc biệt cho độ liên thông cạnh { #special-algorithm-for-edge-connectivity }
 
-The task of finding the edge connectivity is equal to the task of finding the **global minimum cut**.
+Bài toán tìm độ liên thông cạnh tương đương với bài toán tìm **lát cắt nhỏ nhất toàn cục**.
 
-Special algorithms have been developed for this task.
-One of them is the [Stoer-Wagner algorithm](stoer_wagner_mincut.md), which works in $O(V^3)$ or $O(V E + V^2 \log V)$ time.
+Các thuật toán đặc biệt đã được phát triển cho bài toán này.
+Một trong số đó là [thuật toán Stoer-Wagner](stoer_wagner_mincut.md), chạy trong thời gian $O(V^3)$ hoặc $O(V E + V^2 \log V)$.
 
-### Vertex connectivity
+### Độ liên thông đỉnh { #vertex-connectivity_1 }
 
-Again we iterate over all pairs of vertices $s$ and $t$, and for each pair we find the minimum number of vertices that separates $s$ and $t$.
+Lại một lần nữa, ta duyệt qua tất cả các cặp đỉnh $s$ và $t$, và với mỗi cặp ta tìm số đỉnh tối thiểu tách $s$ và $t$.
 
-By doing this, we can apply the same maximum flow approach as described in the previous sections.
+Bằng cách này, ta có thể áp dụng cùng cách tiếp cận dòng chảy cực đại như đã mô tả ở các phần trước.
 
-We split each vertex $x$ with $x \neq s$ and $x \neq t$ into two vertices $x_1$ and $x_2$.
-We connect these to vertices with a directed edge $(x_1, x_2)$ with the capacity $1$, and replace all edges $(u, v)$ by the two directed edges $(u_2, v_1)$ and $(v_2, u_1)$, both with the capacity of 1.
-The by the construction the value of the maximum flow will be equal to the minimum number of vertices that are needed to separate $s$ and $t$.
+Ta tách mỗi đỉnh $x$ với $x \neq s$ và $x \neq t$ thành hai đỉnh $x_1$ và $x_2$.
+Ta nối hai đỉnh này bằng một cạnh có hướng $(x_1, x_2)$ với sức chứa $1$, và thay mọi cạnh $(u, v)$ bằng hai cạnh có hướng $(u_2, v_1)$ và $(v_2, u_1)$, cả hai đều có sức chứa 1.
+Theo cách dựng, giá trị của dòng chảy cực đại sẽ bằng số đỉnh tối thiểu cần thiết để tách $s$ và $t$.
 
-This approach has the same complexity as the flow approach for finding the edge connectivity.
+Cách tiếp cận này có cùng độ phức tạp với cách tiếp cận dòng chảy để tìm độ liên thông cạnh.

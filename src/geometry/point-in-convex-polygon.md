@@ -1,51 +1,52 @@
 ---
-title: Check if point belongs to the convex polygon in O(log N)
+title: Kiểm tra điểm có thuộc đa giác lồi trong $O(\log N)$
 tags:
   - Translated
 e_maxx_link: pt_in_polygon
 ---
-# Check if point belongs to the convex polygon in $O(\log N)$
 
-Consider the following problem: you are given a convex polygon with integer vertices and a lot of queries.
-Each query is a point, for which we should determine whether it lies inside or on the boundary of the polygon or not.
-Suppose the polygon is ordered counter-clockwise. We will answer each query in $O(\log n)$ online.
+# Kiểm tra điểm có thuộc đa giác lồi trong $O(\log N)$ { #check-if-point-belongs-to-the-convex-polygon-in-olog-n }
 
-## Algorithm
-Let's pick the point with the smallest x-coordinate. If there are several of them, we pick the one with the smallest y-coordinate. Let's denote it as $p_0$.
-Now all other points $p_1,\dots,p_n$ of the polygon are ordered by their polar angle from the chosen point (because the polygon is ordered counter-clockwise).
+Xét bài toán sau: cho một đa giác lồi có các đỉnh nguyên và rất nhiều truy vấn.
+Mỗi truy vấn là một điểm, mà ta phải xác định nó nằm bên trong hay trên biên của đa giác hay không.
+Giả sử đa giác được sắp xếp theo chiều ngược kim đồng hồ. Ta sẽ trả lời mỗi truy vấn trong $O(\log n)$ một cách trực tuyến.
 
-If the point belongs to the polygon, it belongs to some triangle $p_0, p_i, p_{i + 1}$ (maybe more than one if it lies on the boundary of triangles).
-Consider the triangle $p_0, p_i, p_{i + 1}$ such that $p$ belongs to this triangle and $i$ is maximum among all such triangles.
+## Thuật toán { #algorithm }
+Hãy chọn điểm có tọa độ x nhỏ nhất. Nếu có nhiều điểm như vậy, ta chọn điểm có tọa độ y nhỏ nhất. Ký hiệu nó là $p_0$.
+Bây giờ tất cả các điểm khác $p_1,\dots,p_n$ của đa giác được sắp xếp theo góc cực của chúng tính từ điểm đã chọn (vì đa giác được sắp xếp theo chiều ngược kim đồng hồ).
 
-There is one special case. $p$ lies on the segment $(p_0, p_1)$. This case we will check separately.
-Otherwise all points $p_j$ with $j \le i$ are counter-clockwise from $p$ with respect to $p_0$, and all other points are not counter-clockwise from $p$.
-This means that we can apply binary search for the point $p_i$, such that $p_i$ is not counter-clockwise from $p$ with respect to $p_0$, and $i$ is maximum among all such points.
-And afterwards we check if the point is actually in the determined triangle.
+Nếu điểm thuộc đa giác, nó thuộc một tam giác nào đó $p_0, p_i, p_{i + 1}$ (có thể nhiều hơn một nếu nó nằm trên biên của các tam giác).
+Xét tam giác $p_0, p_i, p_{i + 1}$ sao cho $p$ thuộc tam giác này và $i$ là lớn nhất trong số tất cả các tam giác như vậy.
 
-The sign of $(a - c) \times (b - c)$ will tell us, if the point $a$ is clockwise or counter-clockwise from the point $b$ with respect to the point $c$.
-If $(a - c) \times (b - c) > 0$, then the point $a$ is to the right of the vector going from $c$ to $b$, which means clockwise from $b$ with respect to $c$.
-And if $(a - c) \times (b - c) < 0$, then the point is to the left, or counter clockwise.
-If it is zero, then the point $a$ lies exactly on the line through the points $b$ and $c$.
+Có một trường hợp đặc biệt. $p$ nằm trên đoạn $(p_0, p_1)$. Trường hợp này ta sẽ kiểm tra riêng.
+Ngược lại, tất cả các điểm $p_j$ với $j \le i$ nằm theo chiều ngược kim đồng hồ tính từ $p$ với tâm $p_0$, và tất cả các điểm khác thì không.
+Điều này nghĩa là ta có thể áp dụng tìm kiếm nhị phân cho điểm $p_i$, sao cho $p_i$ không nằm theo chiều ngược kim đồng hồ tính từ $p$ với tâm $p_0$, và $i$ là lớn nhất trong số tất cả các điểm như vậy.
+Và sau đó ta kiểm tra xem điểm có thực sự nằm trong tam giác đã xác định không.
 
-Back to the algorithm:
-Consider a query point $p$.
-Firstly, we must check if the point lies between $p_1$ and $p_n$.
-Otherwise we already know that it cannot be part of the polygon.
-This can be done by checking if the cross product $(p_1 - p_0)\times(p - p_0)$ is zero or has the same sign with $(p_1 - p_0)\times(p_n - p_0)$, and $(p_n - p_0)\times(p - p_0)$ is zero or has the same sign with $(p_n - p_0)\times(p_1 - p_0)$.
-Then we handle the special case in which $p$ is part of the line $(p_0, p_1)$.
-And then we can binary search the last point from $p_1,\dots p_n$ which is not counter-clockwise from $p$ with respect to $p_0$.
-For a single point $p_i$ this condition can be checked by checking that $(p_i - p_0)\times(p - p_0) \le 0$. After we found such a point $p_i$, we must test if $p$ lies inside the triangle $p_0, p_i, p_{i + 1}$.
-To test if it belongs to the triangle, we may simply check that $|(p_i - p_0)\times(p_{i + 1} - p_0)| = |(p_0 - p)\times(p_i - p)| + |(p_i - p)\times(p_{i + 1} - p)| + |(p_{i + 1} - p)\times(p_0 - p)|$.
-This checks if the area of the triangle $p_0, p_i, p_{i+1}$ has exactly the same size as the sum of the sizes of the triangle $p_0, p_i, p$, the triangle $p_0, p, p_{i+1}$ and the triangle $p_i, p_{i+1}, p$.
-If $p$ is outside, then the sum of those three triangles will be bigger than the size of the triangle.
-If it is inside, then it will be equal.
+Dấu của $(a - c) \times (b - c)$ sẽ cho ta biết điểm $a$ nằm theo chiều kim đồng hồ hay ngược chiều kim đồng hồ tính từ điểm $b$ với tâm là điểm $c$.
+Nếu $(a - c) \times (b - c) > 0$, thì điểm $a$ nằm bên phải của vectơ đi từ $c$ đến $b$, nghĩa là theo chiều kim đồng hồ tính từ $b$ với tâm $c$.
+Và nếu $(a - c) \times (b - c) < 0$, thì điểm nằm bên trái, tức ngược chiều kim đồng hồ.
+Nếu nó bằng 0, thì điểm $a$ nằm chính xác trên đường thẳng đi qua các điểm $b$ và $c$.
 
-## Implementation
+Quay lại thuật toán:
+Xét một điểm truy vấn $p$.
+Trước tiên, ta phải kiểm tra xem điểm có nằm giữa $p_1$ và $p_n$ không.
+Nếu không, ta đã biết nó không thể là một phần của đa giác.
+Điều này có thể thực hiện bằng cách kiểm tra xem tích vect có hướng $(p_1 - p_0)\times(p - p_0)$ có bằng 0 hoặc có cùng dấu với $(p_1 - p_0)\times(p_n - p_0)$, và $(p_n - p_0)\times(p - p_0)$ có bằng 0 hoặc có cùng dấu với $(p_n - p_0)\times(p_1 - p_0)$.
+Sau đó ta xử lý trường hợp đặc biệt khi $p$ là một phần của đường thẳng $(p_0, p_1)$.
+Và sau đó ta có thể tìm kiếm nhị phân điểm cuối cùng trong $p_1,\dots p_n$ không nằm theo chiều ngược kim đồng hồ tính từ $p$ với tâm $p_0$.
+Với một điểm đơn $p_i$, điều kiện này có thể kiểm tra bằng cách kiểm tra $(p_i - p_0)\times(p - p_0) \le 0$. Sau khi tìm được điểm $p_i$ như vậy, ta phải kiểm tra xem $p$ có nằm trong tam giác $p_0, p_i, p_{i + 1}$ không.
+Để kiểm tra xem nó có thuộc tam giác không, ta có thể đơn giản kiểm tra $|(p_i - p_0)\times(p_{i + 1} - p_0)| = |(p_0 - p)\times(p_i - p)| + |(p_i - p)\times(p_{i + 1} - p)| + |(p_{i + 1} - p)\times(p_0 - p)|$.
+Điều này kiểm tra xem diện tích của tam giác $p_0, p_i, p_{i+1}$ có đúng bằng tổng các diện tích của tam giác $p_0, p_i, p$, tam giác $p_0, p, p_{i+1}$ và tam giác $p_i, p_{i+1}, p$ hay không.
+Nếu $p$ nằm ngoài, thì tổng của ba tam giác đó sẽ lớn hơn diện tích của tam giác.
+Nếu nó nằm trong, thì sẽ bằng nhau.
 
-The function `prepare` will make sure that the lexicographically smallest point (smallest x value, and in ties smallest y value) will be $p_0$, and computes the vectors $p_i - p_0$.
-Afterwards the function `pointInConvexPolygon` computes the result of a query.
-We additionally remember the point $p_0$ and translate all queried points relative to it in order to compute the correct distance, as vectors don't have an initial point.
-By translating the query points we can assume that all vectors start at the origin $(0, 0)$, and simplify the computations for distances and lengths.
+## Cài đặt { #implementation }
+
+Hàm `prepare` sẽ đảm bảo điểm nhỏ nhất theo thứ tự từ điển (giá trị x nhỏ nhất, và khi hòa thì giá trị y nhỏ nhất) sẽ là $p_0$, và tính các vectơ $p_i - p_0$.
+Sau đó hàm `pointInConvexPolygon` tính kết quả của một truy vấn.
+Ta lưu thêm điểm $p_0$ và tịnh tiến tất cả các điểm được truy vấn tương đối so với nó để tính khoảng cách đúng, vì vectơ không có điểm đầu.
+Bằng cách tịnh tiến các điểm truy vấn, ta có thể giả sử tất cả các vectơ bắt đầu tại gốc $(0, 0)$, và đơn giản hóa các tính toán về khoảng cách và độ dài.
 
 ```{.cpp file=points_in_convex_polygon}
 struct pt {
@@ -119,7 +120,7 @@ bool pointInConvexPolygon(pt point) {
 }
 ```
 
-## Problems
+## Bài tập { #problems }
 * [SGU253 Theodore Roosevelt](https://codeforces.com/problemsets/acmsguru/problem/99999/253)
 * [Codeforces 55E Very simple problem](https://codeforces.com/contest/55/problem/E)
 * [Codeforces 166B Polygons](https://codeforces.com/problemset/problem/166/B)

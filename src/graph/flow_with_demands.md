@@ -4,56 +4,56 @@ tags:
 e_maxx_link: flow_with_limits
 ---
 
-# Flows with demands
+# Dòng chảy có nhu cầu { #flows-with-demands }
 
-In a normal flow network the flow of an edge is only limited by the capacity $c(e)$ from above and by 0 from below.
-In this article we will discuss flow networks, where we additionally require the flow of each edge to have a certain amount, i.e. we bound the flow from below by a **demand** function $d(e)$:
+Trong một mạng dòng chảy thông thường, dòng chảy trên một cạnh chỉ bị chặn trên bởi sức chứa $c(e)$ và chặn dưới bởi 0.
+Trong bài viết này ta sẽ bàn về các mạng dòng chảy, trong đó ta yêu cầu thêm rằng dòng chảy trên mỗi cạnh phải có một lượng nhất định, tức là ta chặn dòng chảy từ dưới bởi một hàm **nhu cầu** $d(e)$:
 
 $$ d(e) \le f(e) \le c(e)$$
 
-So next each edge has a minimal flow value, that we have to pass along the edge.
+Như vậy mỗi cạnh có một giá trị dòng chảy tối thiểu mà ta bắt buộc phải cho qua cạnh đó.
 
-This is a generalization of the normal flow problem, since setting $d(e) = 0$ for all edges $e$ gives a normal flow network.
-Notice, that in the normal flow network it is extremely trivial to find a valid flow, just setting $f(e) = 0$ is already a valid one.
-However if the flow of each edge has to satisfy a demand, than suddenly finding a valid flow is already pretty complicated.
+Đây là sự tổng quát hóa của bài toán dòng chảy thông thường, vì đặt $d(e) = 0$ cho mọi cạnh $e$ sẽ cho ta một mạng dòng chảy thông thường.
+Lưu ý rằng trong mạng dòng chảy thông thường, việc tìm một dòng chảy hợp lệ là cực kỳ tầm thường — chỉ cần đặt $f(e) = 0$ là đã có một dòng chảy hợp lệ.
+Tuy nhiên nếu dòng chảy trên mỗi cạnh phải thỏa mãn một nhu cầu, thì việc tìm một dòng chảy hợp lệ bỗng trở nên khá phức tạp.
 
-We will consider two problems:
+Ta sẽ xét hai bài toán:
 
-1. finding an arbitrary flow that satisfies all constraints
-2. finding a minimal flow that satisfies all constraints
+1. tìm một dòng chảy bất kỳ thỏa mãn mọi ràng buộc
+2. tìm một dòng chảy tối thiểu thỏa mãn mọi ràng buộc
 
-## Finding an arbitrary flow
+## Tìm một dòng chảy bất kỳ { #finding-an-arbitrary-flow }
 
-We make the following changes in the network.
-We add a new source $s'$ and a new sink $t'$, a new edge from the source $s'$ to every other vertex, a new edge for every vertex to the sink $t'$, and one edge from $t$ to $s$.
-Additionally we define the new capacity function $c'$ as:
+Ta thực hiện các thay đổi sau trên mạng.
+Ta thêm một nguồn mới $s'$ và một bể mới $t'$, một cạnh mới từ nguồn $s'$ đến mọi đỉnh khác, một cạnh mới từ mọi đỉnh đến bể $t'$, và một cạnh từ $t$ đến $s$.
+Ngoài ra ta định nghĩa hàm sức chứa mới $c'$ như sau:
 
-- $c'((s', v)) = \sum_{u \in V} d((u, v))$ for each edge $(s', v)$.
-- $c'((v, t')) = \sum_{w \in V} d((v, w))$ for each edge $(v, t')$.
-- $c'((u, v)) = c((u, v)) - d((u, v))$ for each edge $(u, v)$ in the old network.
+- $c'((s', v)) = \sum_{u \in V} d((u, v))$ cho mỗi cạnh $(s', v)$.
+- $c'((v, t')) = \sum_{w \in V} d((v, w))$ cho mỗi cạnh $(v, t')$.
+- $c'((u, v)) = c((u, v)) - d((u, v))$ cho mỗi cạnh $(u, v)$ trong mạng cũ.
 - $c'((t, s)) = \infty$
 
-If the new network has a saturating flow (a flow where each edge outgoing from $s'$ is completely filled, which is equivalent to every edge incoming to $t'$ is completely filled), then the network with demands has a valid flow, and the actual flow can be easily reconstructed from the new network.
-Otherwise there doesn't exist a flow that satisfies all conditions.
-Since a saturating flow has to be a maximum flow, it can be found by any maximum flow algorithm, like the [Edmonds-Karp algorithm](edmonds_karp.md) or the [Push-relabel algorithm](push-relabel.md).
+Nếu mạng mới có một dòng chảy bão hòa (một dòng chảy mà mọi cạnh đi ra từ $s'$ đều được lấp đầy, tương đương với mọi cạnh đi vào $t'$ đều được lấp đầy), thì mạng có nhu cầu có một dòng chảy hợp lệ, và dòng chảy thực tế có thể dễ dàng khôi phục lại từ mạng mới.
+Ngược lại, không tồn tại dòng chảy nào thỏa mãn mọi điều kiện.
+Vì dòng chảy bão hòa phải là dòng chảy cực đại, nó có thể được tìm bởi bất kỳ thuật toán dòng chảy cực đại nào, như [thuật toán Edmonds-Karp](edmonds_karp.md) hoặc [thuật toán Push-relabel](push-relabel.md).
 
-The correctness of these transformations is more difficult to understand.
-We can think of it in the following way:
-Each edge $e = (u, v)$ with $d(e) > 0$ is originally replaced by two edges: one with the capacity $d(i)$ , and the other with $c(i) - d(i)$.
-We want to find a flow that saturates the first edge (i.e. the flow along this edge must be equal to its capacity).
-The second edge is less important - the flow along it can be anything, assuming that it doesn't exceed its capacity.
-Consider each edge that has to be saturated, and we perform the following operation:
-we draw the edge from the new source $s'$ to its end $v$, draw the edge from its start $u$ to the new sink $t'$, remove the edge itself, and from the old sink $t$ to the old source $s$ we draw an edge of infinite capacity.
-By these actions we simulate the fact that this edge is saturated - from $v$ there will be an additionally $d(e)$ flow outgoing (we simulate it with a new source that feeds the right amount of flow to $v$), and $u$ will also push $d(e)$ additional flow (but instead along the old edge, this flow will go directly to the new sink $t'$).
-A flow with the value $d(e)$, that originally flowed along the path $s - \dots - u - v - \dots t$ can now take the new path $s' - v - \dots - t - s - \dots - u - t'$.
-The only thing that got simplified in the definition of the new network, is that if procedure created multiple edges between the same pair of vertices, then they are combined to one single edge with the summed capacity.
+Tính đúng đắn của các phép biến đổi này khó hiểu hơn.
+Ta có thể nghĩ về nó theo cách sau:
+Mỗi cạnh $e = (u, v)$ có $d(e) > 0$ ban đầu được thay bằng hai cạnh: một cạnh có sức chứa $d(i)$, và cạnh kia có $c(i) - d(i)$.
+Ta muốn tìm một dòng chảy bão hòa cạnh thứ nhất (tức là dòng chảy dọc cạnh này phải bằng sức chứa của nó).
+Cạnh thứ hai ít quan trọng hơn — dòng chảy dọc nó có thể là bất cứ giá trị nào, miễn là không vượt quá sức chứa.
+Xét mỗi cạnh bắt buộc phải bão hòa, ta thực hiện phép toán sau:
+vẽ một cạnh từ nguồn mới $s'$ đến đầu cuối $v$ của nó, vẽ một cạnh từ đầu đầu $u$ đến bể mới $t'$, xóa chính cạnh đó, và từ bể cũ $t$ đến nguồn cũ $s$ ta vẽ một cạnh có sức chứa vô hạn.
+Qua các thao tác này, ta mô phỏng việc cạnh này bị bão hòa — từ $v$ sẽ có thêm $d(e)$ dòng chảy đi ra (ta mô phỏng bằng một nguồn mới cấp đúng lượng dòng chảy cho $v$), và $u$ cũng sẽ đẩy thêm $d(e)$ dòng chảy (nhưng thay vì dọc cạnh cũ, dòng chảy này sẽ đi thẳng đến bể mới $t'$).
+Một dòng chảy có giá trị $d(e)$, vốn chảy dọc đường $s - \dots - u - v - \dots t$, giờ đây có thể đi theo đường mới $s' - v - \dots - t - s - \dots - u - t'$.
+Điều duy nhất được đơn giản hóa trong định nghĩa mạng mới là: nếu thủ tục tạo ra nhiều cạnh giữa cùng một cặp đỉnh, thì chúng được gộp thành một cạnh duy nhất với sức chứa bằng tổng.
 
-## Minimal flow
+## Dòng chảy tối thiểu { #minimal-flow }
 
-Note that along the edge $(t, s)$ (from the old sink to the old source) with the capacity $\infty$ flows the entire flow of the corresponding old network.
-I.e. the capacity of this edge effects the flow value of the old network.
-By giving this edge a sufficient large capacity (i.e. $\infty$), the flow of the old network is unlimited.
-By limiting this edge by smaller capacities, the flow value will decrease.
-However if we limit this edge by a too small value, than the network will not have a saturated solution, e.g. the corresponding solution for the original network will not satisfy the demand of the edges.
-Obviously here can use a binary search to find the lowest value with which all constraints are still satisfied.
-This gives the minimal flow of the original network.
+Lưu ý rằng dọc cạnh $(t, s)$ (từ bể cũ đến nguồn cũ) với sức chứa $\infty$ chảy toàn bộ dòng chảy của mạng cũ tương ứng.
+Tức là sức chứa của cạnh này ảnh hưởng đến giá trị dòng chảy của mạng cũ.
+Bằng cách cho cạnh này một sức chứa đủ lớn (tức là $\infty$), dòng chảy của mạng cũ là không giới hạn.
+Bằng cách giới hạn cạnh này bởi các sức chứa nhỏ hơn, giá trị dòng chảy sẽ giảm.
+Tuy nhiên nếu ta giới hạn cạnh này bởi một giá trị quá nhỏ, thì mạng sẽ không có nghiệm bão hòa, ví dụ nghiệm tương ứng của mạng gốc sẽ không thỏa mãn nhu cầu của các cạnh.
+Rõ ràng ở đây có thể dùng tìm kiếm nhị phân để tìm giá trị nhỏ nhất mà mọi ràng buộc vẫn được thỏa mãn.
+Điều này cho ta dòng chảy tối thiểu của mạng gốc.

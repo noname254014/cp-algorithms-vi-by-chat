@@ -3,63 +3,63 @@ tags:
   - Original
 ---
 
-# Minkowski sum of convex polygons
+# Tổng Minkowski của các đa giác lồi { #minkowski-sum-of-convex-polygons }
 
-## Definition
-Consider two sets $A$ and $B$ of points on a plane. Minkowski sum $A + B$ is defined as $\{a + b| a \in A, b \in B\}$.
-Here we will consider the case when $A$ and $B$ consist of convex polygons $P$ and $Q$ with their interiors.
-Throughout this article we will identify polygons with ordered sequences of their vertices, so that notation like $|P|$ or
-$P_i$ makes sense.
-It turns out that the sum of convex polygons $P$ and $Q$ is a convex polygon with at most $|P| + |Q|$ vertices.
+## Định nghĩa { #definition }
+Xét hai tập điểm $A$ và $B$ trên mặt phẳng. Tổng Minkowski $A + B$ được định nghĩa là $\{a + b| a \in A, b \in B\}$.
+Ở đây ta sẽ xét trường hợp khi $A$ và $B$ gồm các đa giác lồi $P$ và $Q$ cùng phần trong của chúng.
+Trong suốt bài viết này, ta sẽ đồng nhất đa giác với các dãy đỉnh có thứ tự của nó, sao cho ký hiệu như $|P|$ hay
+$P_i$ có nghĩa.
+Hóa ra tổng của các đa giác lồi $P$ và $Q$ là một đa giác lồi có tối đa $|P| + |Q|$ đỉnh.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-Here we consider the polygons to be cyclically enumerated, i. e. $P_{|P|} = P_0,\ Q_{|Q|} = Q_0$ and so on.
+Ở đây ta coi các đa giác được liệt kê theo vòng, tức là $P_{|P|} = P_0,\ Q_{|Q|} = Q_0$ và cứ thế.
 
-Since the size of the sum is linear in terms of the sizes of initial polygons, we should aim at finding a linear-time algorithm.
-Suppose that both polygons are ordered counter-clockwise. Consider sequences of edges $\{\overrightarrow{P_iP_{i+1}}\}$
-and $\{\overrightarrow{Q_jQ_{j+1}}\}$ ordered by polar angle. We claim that the sequence of edges of $P + Q$ can be obtained by merging
-these two sequences preserving polar angle order and replacing consecutive co-directed vectors with their sum. Straightforward usage of this idea results
-in a linear-time algorithm, however, restoring the vertices of $P + Q$ from the sequence of sides requires repeated addition of vectors,
-which may introduce unwanted precision issues if we're working with floating-point coordinates, so we will describe a slight
-modification of this idea.
+Vì kích thước của tổng là tuyến tính theo kích thước của các đa giác ban đầu, ta nên hướng đến một thuật toán chạy tuyến tính.
+Giả sử cả hai đa giác được sắp xếp theo chiều ngược kim đồng hồ. Xét các dãy cạnh $\{\overrightarrow{P_iP_{i+1}}\}$
+và $\{\overrightarrow{Q_jQ_{j+1}}\}$ được sắp xếp theo góc cực. Ta khẳng định rằng dãy cạnh của $P + Q$ có thể thu được bằng cách trộn
+hai dãy này, giữ nguyên thứ tự góc cực và thay các vectơ đồng hướng liên tiếp bằng tổng của chúng. Việc dùng ý tưởng này một cách trực tiếp cho
+thuật toán tuyến tính, tuy nhiên, việc khôi phục các đỉnh của $P + Q$ từ dãy các cạnh đòi hỏi cộng vectơ lặp lại,
+điều này có thể gây ra các vấn đề độ chính xác không mong muốn nếu ta làm việc với tọa độ dấu phẩy động, nên ta sẽ mô tả một sự
+biến đổi nhẹ của ý tưởng này.
 
 
-Firstly we should reorder the vertices in such a way that the first vertex
-of each polygon has the lowest y-coordinate (in case of several such vertices pick the one with the smallest x-coordinate). After that the sides of both polygons
-will become sorted by polar angle, so there is no need to sort them manually.
-Now we create two pointers $i$ (pointing to a vertex of $P$) and $j$ (pointing to a vertex of $Q$), both initially set to 0.
-We repeat the following steps while $i < |P|$ or $j < |Q|$.
+Trước tiên ta nên sắp xếp lại các đỉnh sao cho đỉnh đầu tiên
+của mỗi đa giác có tọa độ y nhỏ nhất (trong trường hợp có nhiều đỉnh như vậy, chọn đỉnh có tọa độ x nhỏ nhất). Sau đó các cạnh của cả hai đa giác
+sẽ trở nên được sắp xếp theo góc cực, nên không cần sắp xếp chúng thủ công.
+Bây giờ ta tạo hai con trỏ $i$ (trỏ đến một đỉnh của $P$) và $j$ (trỏ đến một đỉnh của $Q$), cả hai ban đầu đều đặt bằng 0.
+Ta lặp lại các bước sau trong khi $i < |P|$ hoặc $j < |Q|$.
 
-1. Append $P_i + Q_j$ to $P + Q$.
+1. Thêm $P_i + Q_j$ vào $P + Q$.
 
-2. Compare polar angles of $\overrightarrow{P_iP_{i + 1}}$ and $\overrightarrow{Q_jQ_{j+1}}$.
+2. So sánh các góc cực của $\overrightarrow{P_iP_{i + 1}}$ và $\overrightarrow{Q_jQ_{j+1}}$.
 
-3. Increment the pointer which corresponds to the smallest angle (if the angles are equal, increment both).
+3. Tăng con trỏ tương ứng với góc nhỏ nhất (nếu các góc bằng nhau, tăng cả hai).
 
-## Visualization
+## Minh họa { #visualization }
 
-Here is a nice visualization, which may help you understand what is going on.
+Đây là một hình minh họa đẹp, có thể giúp bạn hiểu chuyện gì đang xảy ra.
 
 <div style="text-align: center;">
-  <img src="minkowski.gif" alt="Visual">
+  <img src="minkowski.gif" alt="Minh họa">
 </div>
 
-## Distance between two polygons
-One of the most common applications of Minkowski sum is computing the distance between two convex polygons (or simply checking whether they intersect).
-The distance between two convex polygons $P$ and $Q$ is defined as $\min\limits_{a \in P, b \in Q} ||a - b||$. If the polygons intersect, this distance is $0$.
-Otherwise, the minimum distance is attained between two vertices or between a vertex and an edge, so a straightforward pairwise check takes $O(|P||Q|)$ time. However,
-with clever usage of Minkowski sum we can reduce the complexity to $O(|P| + |Q|)$.
+## Khoảng cách giữa hai đa giác { #distance-between-two-polygons }
+Một trong những ứng dụng phổ biến nhất của tổng Minkowski là tính khoảng cách giữa hai đa giác lồi (hoặc đơn giản là kiểm tra xem chúng có giao nhau không).
+Khoảng cách giữa hai đa giác lồi $P$ và $Q$ được định nghĩa là $\min\limits_{a \in P, b \in Q} ||a - b||$. Nếu các đa giác giao nhau, khoảng cách này là $0$.
+Ngược lại, khoảng cách nhỏ nhất đạt được giữa hai đỉnh hoặc giữa một đỉnh và một cạnh, nên việc kiểm tra từng cặp một cách trực tiếp mất thời gian $O(|P||Q|)$. Tuy nhiên,
+bằng cách sử dụng tổng Minkowski một cách khéo léo, ta có thể giảm độ phức tạp xuống $O(|P| + |Q|)$.
 
-If we reflect $Q$ through the point $(0, 0)$ obtaining polygon $-Q$, the problem boils down to finding the smallest distance between a point in
-$P + (-Q)$ and $(0, 0)$. We can find that distance in linear time using the following idea.
-If $(0, 0)$ is inside or on the boundary of polygon, the distance is $0$, otherwise the distance is attained between $(0, 0)$ and some vertex or edge of the polygon.
-Since Minkowski sum can be computed
-in linear time, we obtain a linear-time algorithm for finding the distance between two convex polygons.
+Nếu ta phản chiếu $Q$ qua điểm $(0, 0)$ thu được đa giác $-Q$, bài toán quy về việc tìm khoảng cách nhỏ nhất giữa một điểm trong
+$P + (-Q)$ và $(0, 0)$. Ta có thể tìm khoảng cách đó trong thời gian tuyến tính bằng ý tưởng sau.
+Nếu $(0, 0)$ nằm trong hoặc trên biên của đa giác, khoảng cách là $0$, ngược lại khoảng cách đạt được giữa $(0, 0)$ và một đỉnh hoặc cạnh nào đó của đa giác.
+Vì tổng Minkowski có thể được tính
+trong thời gian tuyến tính, ta thu được một thuật toán tuyến tính để tìm khoảng cách giữa hai đa giác lồi.
 
-## Implementation
-Below is the implementation of Minkowski sum for polygons with integer points. Note that in this case all computations can be done in integers since
-instead of computing polar angles and directly comparing them we can look at the sign of cross product of two vectors.
+## Cài đặt { #implementation }
+Dưới đây là cài đặt tổng Minkowski cho các đa giác có điểm nguyên. Lưu ý rằng trong trường hợp này mọi tính toán có thể được thực hiện bằng số nguyên vì
+thay vì tính các góc cực và so sánh trực tiếp chúng, ta có thể nhìn dấu của tích vect có hướng của hai vectơ.
 
 ```{.cpp file=minkowski}
 struct pt{
@@ -109,7 +109,7 @@ vector<pt> minkowski(vector<pt> P, vector<pt> Q){
 
 ```
 
-## Problems
+## Bài tập { #problems }
  * [Codeforces 87E Mogohu-Rea Idol](https://codeforces.com/problemset/problem/87/E)
  * [Codeforces 1195F Geometers Anonymous Club](https://codeforces.com/contest/1195/problem/F)
  * [TIMUS 1894 Non-Flying Weather](https://acm.timus.ru/problem.aspx?space=1&num=1894)

@@ -4,23 +4,23 @@ tags:
 e_maxx_link: mst_kruskal_with_dsu
 ---
 
-# Minimum spanning tree - Kruskal with Disjoint Set Union
+# Cây khung nhỏ nhất — Kruskal với Disjoint Set Union { #minimum-spanning-tree-kruskal-with-disjoint-set-union }
 
-For an explanation of the MST problem and the Kruskal algorithm, first see the [main article on Kruskal's algorithm](mst_kruskal.md).
+Để hiểu bài toán MST và thuật toán Kruskal, trước tiên xem [bài viết chính về thuật toán Kruskal](mst_kruskal.md).
 
-In this article we will consider the data structure ["Disjoint Set Union"](../data_structures/disjoint_set_union.md) for implementing Kruskal's algorithm, which will allow the algorithm to achieve the time complexity of $O(M \log N)$.
+Trong bài viết này ta sẽ xét cấu trúc dữ liệu ["Disjoint Set Union"](../data_structures/disjoint_set_union.md) để cài đặt thuật toán Kruskal, cho phép thuật toán đạt độ phức tạp thời gian $O(M \log N)$.
 
-## Description
+## Mô tả { #description }
 
-Just as in the simple version of the Kruskal algorithm, we sort all the edges of the graph in non-decreasing order of weights.
-Then put each vertex in its own tree (i.e. its set) via calls to the `make_set` function - it will take a total of $O(N)$.
-We iterate through all the edges (in sorted order) and for each edge determine whether the ends belong to different trees (with two `find_set` calls in $O(1)$ each).
-Finally, we need to perform the union of the two trees (sets), for which the DSU `union_sets` function will be called - also in $O(1)$.
-So we get the total time complexity of $O(M \log N + N + M)$ = $O(M \log N)$.
+Giống như phiên bản đơn giản của thuật toán Kruskal, ta sắp xếp tất cả các cạnh của đồ thị theo thứ tự không giảm của trọng số.
+Sau đó đặt mỗi đỉnh vào một cây riêng (tức là tập riêng) thông qua các lời gọi hàm `make_set` — tổng cộng sẽ mất $O(N)$.
+Ta duyệt qua tất cả các cạnh (theo thứ tự đã sắp xếp) và với mỗi cạnh xác định xem hai đầu có thuộc các cây khác nhau không (bằng hai lời gọi `find_set` mỗi lần trong $O(1)$).
+Cuối cùng, ta cần thực hiện hợp nhất hai cây (tập), cho việc đó hàm `union_sets` của DSU sẽ được gọi — cũng trong $O(1)$.
+Như vậy ta có tổng độ phức tạp thời gian là $O(M \log N + N + M)$ = $O(M \log N)$.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Here is an implementation of Kruskal's algorithm with Union by Rank.
+Dưới đây là cài đặt thuật toán Kruskal với Union by Rank.
 
 ```cpp
 vector<int> parent, rank;
@@ -76,8 +76,8 @@ for (Edge e : edges) {
 }
 ```
 
-Notice: since the MST will contain exactly $N-1$ edges, we can stop the for loop once we found that many.
+Lưu ý: vì MST sẽ chứa đúng $N-1$ cạnh, ta có thể dừng vòng lặp `for` ngay khi đã tìm đủ số đó.
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
-See [main article on Kruskal's algorithm](mst_kruskal.md) for the list of practice problems on this topic.
+Xem [bài viết chính về thuật toán Kruskal](mst_kruskal.md) để có danh sách bài tập về chủ đề này.
