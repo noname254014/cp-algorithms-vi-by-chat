@@ -6,7 +6,7 @@ Bạn (Devin) là **người dịch**. Claude là **người soát**. Làm liên
 
 - Làm trên `main`. **Không** merge, rebase hay cherry-pick nhánh `vi-by-chat-translation`: nó xóa `vi/` và đưa `src/` đã dịch về tiếng Anh. Chỉ lấy bản nháp qua `vi/import_draft.py`.
 - Không `push --force`. Chỉ sửa file của gói đang nhận, và `vi/`.
-- Không push được vào `main` (bị chặn quyền): đẩy lên nhánh `devin/vi` tạo từ `main` mới nhất và báo người dùng.
+- Không push được vào `main`: dùng nhánh `devin/vi`. Claude soát rồi merge vào `main`. Trước mỗi gói chạy `git fetch origin && git merge origin/main`.
 - **Không dùng máy dịch** (Google Translate, DeepL hay script gọi chúng). Dịch từ bản tiếng Anh tại `vi/BASE`: `git show $(cat vi/BASE):src/…/bai.md`.
 - **Không tóm tắt.** Một đoạn gốc là một đoạn dịch.
 - Code, công thức, URL, anchor giữ nguyên. Bản gốc sai thì dịch đúng như gốc và thêm khối `vi:them`.
@@ -65,6 +65,8 @@ Tên của bạn là `devin-1` (phiên chạy song song: `devin-2`, `devin-3`). 
 | "we" → "chúng tôi" | "ta" |
 | `$x$` thành `` $x` `` | giữ đúng dấu `$` |
 | sửa code gốc cho "đúng", thêm đoạn tự viết | giữ nguyên; ghi chú trong khối `vi:them` |
+| ghi chú "lỗi bản gốc" suy đoán hoặc dài dòng | chỉ ghi khi đã kiểm chứng, 1–2 câu; đọc lại giả định của bài trước khi kết luận |
+| bàn giao để trống | điền file đã xong, chỗ còn dở |
 
 `tool.py check` cảnh báo "dấu hiệu dịch máy" thì đọc lại cả đoạn đó, không chỉ thay một từ.
 

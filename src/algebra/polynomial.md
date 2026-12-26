@@ -225,10 +225,10 @@ Xét hai đa thức $A(x)$ và $B(x)$ có bậc $n$ và $m$. Như đã nói trư
 
 $$A(x) = B(x) D(x) + R(x), \deg R < \deg B.$$
 
-Gọi $n \geq m$, nó sẽ ngụ ý rằng $\deg D = n - m$ và $n-m+1$ hệ số dẫn đầu của $A$ không ảnh hưởng đến $R$. Nghĩa là bạn có thể khôi phục $D(x)$ từ $n-m+1$ hệ số có bậc cao nhất của $A(x)$ và $B(x)$ nếu bạn coi nó như một hệ phương trình.
+Giả sử $n \geq m$, khi đó $\deg D = n - m$ và $n-m+1$ hệ số dẫn đầu của $A$ không ảnh hưởng đến $R$. Nghĩa là bạn có thể khôi phục $D(x)$ từ $n-m+1$ hệ số có bậc cao nhất của $A(x)$ và $B(x)$ nếu bạn coi nó như một hệ phương trình.
 
 <!-- vi:them -->
-> **Ghi chú của người dịch:** Bản gốc phát biểu các hệ số dẫn đầu của $A$ “không ảnh hưởng” đến $R$ — cách diễn đạt gây nhầm: thực chất chúng bị “dùng hết” để xác định thương $D$, còn số dư $R$ có bậc nhỏ hơn $\deg B$.
+> **Ghi chú của người dịch:** Bản gốc viết ngược. Đúng ra là số dư $R$ không ảnh hưởng đến $n-m+1$ hệ số dẫn đầu của $A$ (vì $\deg R < \deg B$). Nhờ vậy ta khôi phục được $D$ từ các hệ số đó và từ $B$.
 <!-- /vi:them -->
 
 Hệ phương trình tuyến tính mà chúng ta đang nói đến có thể được viết dưới dạng sau:
@@ -261,7 +261,7 @@ Và từ đó, đến lượt mình, bạn có thể khôi phục $R(x)$ là $R(
 Lưu ý rằng ma trận trên là một ma trận [Toeplitz](https://en.wikipedia.org/wiki/Toeplitz_matrix) tam giác, và, như ta thấy ở đây, việc giải hệ phương trình tuyến tính với ma trận Toeplitz tùy ý, trên thực tế, tương đương với việc đảo đa thức. Hơn nữa, ma trận nghịch đảo của nó cũng sẽ là ma trận Toeplitz tam giác và các mục của nó, theo các thuật ngữ được sử dụng ở trên, là các hệ số của $(B^R(x))^{-1} \pmod{x^{n-m+1}}$.
 
 <!-- vi:them -->
-> **Ghi chú của người dịch:** Bản gốc viết “arbitrary Toeplitz matrix” (ma trận Toeplitz tùy ý), nhưng ma trận ở đây là ma trận Toeplitz **tam giác**; cách giải tổng quát cho Toeplitz tùy ý cũng không đơn giản tương đương đảo đa thức như mô tả.
+> **Ghi chú của người dịch:** Đúng ra là ma trận Toeplitz **tam giác** tùy ý, không phải ma trận Toeplitz tùy ý: chỉ hệ tam giác mới tương đương với phép đảo đa thức.
 <!-- /vi:them -->
 
 ## Tính các hàm của đa thức { #calculating-functions-of-polynomial }
@@ -287,7 +287,7 @@ Gọi $F(Q_k) \equiv 0 \pmod{x^{a}}$. Chúng ta cần tìm $Q_{k+1} \equiv Q_k +
 Thay $x = Q_{k+1}$ và $y=Q_k$ vào công thức trên, chúng ta nhận được
 
 <!-- vi:them -->
-> **Ghi chú của người dịch:** Bản gốc viết `\pmod x^{2a}` (thiếu ngoặc) khiến công thức hiển thị sai; người dịch giữ nguyên công thức gốc và ghi nhận lỗi tại đây. Đồng thời $G(x,y)$ trong khai triển Taylor lẽ ra phải là $G(Q_{k+1}, Q_k)$ — tuy nhiên số hạng chứa $G$ bị triệt tiêu mod $x^{2a}$ nên không ảnh hưởng kết quả.
+> **Ghi chú của người dịch:** Bản gốc viết `\pmod x^{2a}` (thiếu ngoặc nhọn) nên công thức hiển thị sai; đúng ra là `\pmod{x^{2a}}`. Ngoài ra, $G(x, y)$ trong công thức đó phải là $G(Q_{k+1}, Q_k)$.
 <!-- /vi:them -->
 
 $$F(Q_{k+1}) \equiv F(Q_k) + (Q_{k+1} - Q_k) F'(Q_k) + (Q_{k+1} - Q_k)^2 G(x, y) \pmod x^{2a}.$$
@@ -366,7 +366,7 @@ $$\boxed{P^k(x) = \alpha^kx^{kt} \exp[k \ln T(x)]}$$
 Lưu ý rằng bạn cũng có thể tính một căn bậc $k$ nào đó của một đa thức nếu bạn có thể tính $\sqrt[k]{\alpha}$, ví dụ đối với $\alpha=1$.
 
 <!-- vi:them -->
-> **Ghi chú của người dịch:** Bản gốc chỉ nêu điều kiện tính được $\sqrt[k]{\alpha}$; thực tế cần thêm điều kiện $k \mid t$ (số mũ của $x$ phải chia hết cho $k$) thì căn mới là đa thức — nếu không kết quả không nguyên.
+> **Ghi chú của người dịch:** Cần thêm điều kiện $k \mid t$ (với $t$ là số mũ của $x$ được tách ra ở trên), nếu không căn bậc $k$ không phải là chuỗi lũy thừa.
 <!-- /vi:them -->
 
 ## Đánh giá và Nội suy { #evaluation-and-interpolation }
@@ -451,7 +451,7 @@ T gcd(const T &a, const T &b) {
 Có thể chứng minh rằng đối với các đa thức $A(x)$ và $B(x)$ nó sẽ hoạt động trong $O(nm)$.
 
 <!-- vi:them -->
-> **Ghi chú của người dịch:** Thuật toán Euclid cho đa thức chỉ đúng trên vành Euclid (ví dụ đa thức trên trường); với vành hệ số tổng quát phép chia có thể không tồn tại. Bản gốc không nêu giả định này.
+> **Ghi chú của người dịch:** Bản gốc viết “an arbitrary domain” (miền bất kỳ). Đúng ra thuật toán cần một miền Euclid, nơi có phép chia có dư, ví dụ đa thức trên một trường.
 <!-- /vi:them -->
 
 
@@ -466,7 +466,7 @@ $$\boxed{\mathcal{R}(A, B) = b_m^n\prod\limits_{j=0}^m A(\mu_j) = b_m^n a_m^n \p
 Giá trị được định nghĩa ở trên được gọi là resultant của các đa thức $A(x)$ và $B(x)$. Từ định nghĩa bạn có thể tìm thấy các tính chất sau:
 
 <!-- vi:them -->
-> **Ghi chú của người dịch:** Trong công thức boxed ở trên, bản gốc viết $b_m^n a_m^n$ — theo định nghĩa chuẩn phải là $b_m^n a_n^m$ (tích theo các nghiệm, $a_n^m$). Các chỉ số của hai tích kép cũng có thể cần đối chiếu lại với bản gốc.
+> **Ghi chú của người dịch:** Đa thức bậc $n$ chỉ có $n$ nghiệm, nên các nghiệm và các tích phải đánh số từ $1$, không phải từ $0$. Ngoài ra vế giữa đúng ra là $b_m^n a_n^m$, không phải $b_m^n a_m^n$. Đây là lỗi của bản gốc.
 <!-- /vi:them -->
 
 1. $\mathcal R(A, B) = (-1)^{nm} \mathcal R(B, A)$.
@@ -498,7 +498,7 @@ T resultant(poly<T> a, poly<T> b) {
 ```
 
 <!-- vi:them -->
-> **Ghi chú của người dịch:** Code trên dùng `base` chưa khai báo trong hàm `resultant` — lỗi có sẵn của bản gốc (hẳn là `T` hoặc kiểu hệ số tương ứng).
+> **Ghi chú của người dịch:** Trong đoạn code, `base` chưa được khai báo (hẳn là kiểu hệ số `T`). Đây là lỗi có sẵn của bản gốc.
 <!-- /vi:them -->
 
 ### Thuật toán Half-GCD { #half-gcd-algorithm }
