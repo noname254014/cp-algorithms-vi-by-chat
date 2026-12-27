@@ -54,7 +54,7 @@ void find_comps() {
 
 * Vector `comp` chứa danh sách các nút trong thành phần liên thông hiện tại.
 
-## Cài đặt lặp của mã { #iterative-implementation-of-the-code }
+## Cài đặt không đệ quy { #iterative-implementation-of-the-code }
 
 Hàm đệ quy sâu nói chung là xấu.
 Mỗi lời gọi đệ quy sẽ chiếm một chút bộ nhớ trên ngăn xếp, và theo mặc định chương trình chỉ có một lượng bộ nhớ ngăn xếp giới hạn.

@@ -48,7 +48,7 @@ Hãy nhắc lại phát biểu của định lý này. Nếu ta thêm tất cả
 
 $$ w(\{t\}) \le w(C). $$
 
-Để làm điều này, ta chứng minh sự kiện sau. Gọi $A_v$ là trạng thái của tập $A$ ngay trước khi thêm đỉnh $v$. Gọi $C_v$ là lát cắt của tập $A_v \cup \{v\}$ được cảm sinh bởi lát cắt $C$ (nói đơn giản, $C_v$ bằng giao của hai tập đỉnh này). Tiếp theo, đỉnh $v$ được gọi là hoạt động (với lát cắt $C$) nếu đỉnh $v$ và đỉnh được thêm trước đó thuộc các phần khác nhau của lát cắt $C$. Khi đó, ta khẳng định, với mọi đỉnh $v$ hoạt động, bất đẳng thức sau đúng:
+Để làm điều này, ta chứng minh điều sau. Gọi $A_v$ là trạng thái của tập $A$ ngay trước khi thêm đỉnh $v$. Gọi $C_v$ là lát cắt của tập $A_v \cup \{v\}$ được cảm sinh bởi lát cắt $C$ (nói đơn giản, $C_v$ bằng giao của hai tập đỉnh này). Tiếp theo, đỉnh $v$ được gọi là hoạt động (với lát cắt $C$) nếu đỉnh $v$ và đỉnh được thêm trước đó thuộc các phần khác nhau của lát cắt $C$. Khi đó, ta khẳng định, với mọi đỉnh $v$ hoạt động, bất đẳng thức sau đúng:
 
 $$ w(v,A_v) \le w(C_v). $$
 

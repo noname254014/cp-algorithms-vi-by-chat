@@ -18,14 +18,14 @@ Yêu cầu tìm số cuối cùng.
 Bài toán này được **Flavius Josephus** đặt ra vào thế kỷ thứ 1 (mặc dù trong một phát biểu hơi hẹp hơn: cho $k = 2$).
 
 Bài toán này có thể được giải bằng cách mô phỏng thủ tục.
-Mô phỏng bằng lực lượng thô sẽ chạy $O(n^{2})$. Sử dụng [Cây đoạn](../data_structures/segment_tree.md), ta có thể cải thiện nó thành $O(n \log n)$.
-Tuy nhiên ta muốn một cái gì đó tốt hơn.
+Mô phỏng vét cạn sẽ chạy trong $O(n^{2})$. Sử dụng [Cây đoạn](../data_structures/segment_tree.md), ta có thể cải thiện nó thành $O(n \log n)$.
+Tuy nhiên ta muốn một cách tốt hơn.
 
-## Mô phỏng lời giải $O(n)$ { #modeling-a-on-solution }
+## Xây dựng lời giải $O(n)$ { #modeling-a-on-solution }
 
 Ta sẽ cố tìm một quy luật biểu thị đáp án cho bài toán $J_{n, k}$ qua nghiệm của các bài toán trước.
 
-Sử dụng mô phỏng bằng lực lượng thô, ta có thể dựng một bảng giá trị, ví dụ như sau:
+Dùng mô phỏng vét cạn, ta có thể dựng một bảng giá trị, ví dụ như sau:
 
 $$\begin{array}{ccccccccccc}
 n\setminus k & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
@@ -75,20 +75,24 @@ int josephus(int n, int k) {
 ```
 
 Công thức này cũng có thể được tìm một cách giải tích.
-Lại ở đây ta giả sử đánh chỉ số từ 0.
+Ở đây ta lại giả sử đánh chỉ số từ 0.
 Sau khi ta xóa số đầu tiên, ta còn $n-1$ số.
 Khi ta lặp lại thủ tục, ta sẽ bắt đầu với số ban đầu có chỉ số $k \bmod n$.
 $J_{n-1, k}$ sẽ là đáp án cho vòng tròn còn lại, nếu ta bắt đầu đếm tại $0$, nhưng vì ta thực sự bắt đầu tại $k$ nên ta có $J_{n, k} = (J_{n-1,k} + k) \ \bmod n$.
 
-## Mô phỏng lời giải $O(k \log n)$ { #modeling-a-ok-log-n-solution }
+## Xây dựng lời giải $O(k \log n)$ { #modeling-a-ok-log-n-solution }
 
 Với $k$ tương đối nhỏ, ta có thể nghĩ ra lời giải tốt hơn lời giải đệ quy $O(n)$ ở trên.
-Nếu $k$ nhỏ hơn nhiều so với $n$, thì ta có thể xóa nhiều số ($\lfloor \frac{n}{k} \rfloor$) trong một lần chạy mà không cần lặp.
+Nếu $k$ nhỏ hơn nhiều so với $n$, thì ta có thể xóa nhiều số ($\lfloor \frac{n}{k} \rfloor$) trong một lượt mà không phải duyệt qua từng số.
 Sau đó ta còn $n - \lfloor \frac{n}{k} \rfloor$ số, và ta bắt đầu với số thứ $(\lfloor \frac{n}{k} \rfloor \cdot k)$.
 Vậy ta phải dịch chuyển đi đúng số đó.
 Ta có thể nhận thấy rằng $\lfloor \frac{n}{k} \rfloor \cdot k$ đơn giản là $-n \bmod k$.
-Và vì ta đã xóa mỗi số thứ $k$, ta phải cộng số lượng các số mà ta đã xóa trước chỉ số kết quả.
-Điều này có thể tính bằng cách chia chỉ số kết quả cho $k - 1$.
+Và vì ta đã xóa mỗi số thứ $k$, ta phải cộng thêm số lượng các số đã bị xóa đứng trước chỉ số kết quả.
+Số lượng đó tính được bằng cách chia chỉ số kết quả cho $k - 1$.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** $-n \bmod k$ ở đây cần hiểu là $-(n \bmod k)$ lấy theo modulo $n$, vì $\lfloor \frac{n}{k} \rfloor \cdot k = n - (n \bmod k)$.
+<!-- /vi:them -->
 
 Ngoài ra, ta cần xử lý trường hợp khi $n$ trở nên nhỏ hơn $k$. Trong trường hợp này, tối ưu ở trên sẽ gây ra vòng lặp vô hạn.
 
@@ -113,7 +117,7 @@ int josephus(int n, int k) {
 }
 ```
 
-Hãy ước lượng **độ phức tạp** của thuật toán này. Lưu ý ngay rằng trường hợp $n < k$ được phân tích bằng lời giải cũ, sẽ chạy trong trường hợp này trong $O(k)$. Bây giờ xét bản thân thuật toán. Thực tế, sau mỗi vòng lặp, thay vì $n$ số, ta còn lại $n \left( 1 - \frac{1}{k} \right)$ số, nên tổng số vòng lặp $x$ của thuật toán có thể được tìm gần đúng từ phương trình sau:
+Hãy ước lượng **độ phức tạp** của thuật toán này. Lưu ý ngay rằng trường hợp $n < k$ được xử lý bằng lời giải cũ, vốn chạy trong $O(k)$ ở trường hợp này. Bây giờ xét bản thân thuật toán. Thực tế, sau mỗi vòng lặp, thay vì $n$ số, ta còn lại $n \left( 1 - \frac{1}{k} \right)$ số, nên tổng số vòng lặp $x$ của thuật toán có thể được tìm gần đúng từ phương trình sau:
 
 $$ n \left(1 - \frac{1}{k} \right) ^ x = 1, $$
 
@@ -130,9 +134,9 @@ Như vậy, độ phức tạp của thuật toán thực ra là $O (k \log n)$.
 
 ## Lời giải giải tích cho $k = 2$ { #analytical-solution-for-k-2 }
 
-Trong trường hợp đặc biệt này (mà bài toán được đặt ra bởi Josephus Flavius), bài toán được giải dễ hơn nhiều.
+Trong trường hợp đặc biệt này (chính là trường hợp Josephus Flavius đặt ra), bài toán được giải dễ hơn nhiều.
 
-Trong trường hợp $n$ chẵn, ta được rằng tất cả các số chẵn sẽ bị gạch đi, và sau đó sẽ còn lại bài toán cho $\frac{n}{2}$, rồi đáp án cho $n$ sẽ được thu từ đáp án cho $\frac{n}{2}$ bằng cách nhân hai và trừ một (bằng cách dịch chuyển vị trí):
+Trong trường hợp $n$ chẵn, ta thấy rằng tất cả các số chẵn sẽ bị gạch đi, và sau đó sẽ còn lại bài toán cho $\frac{n}{2}$, rồi đáp án cho $n$ sẽ được thu từ đáp án cho $\frac{n}{2}$ bằng cách nhân hai và trừ một (bằng cách dịch chuyển vị trí):
 
 $$ J_{2n, 2} = 2 J_{n, 2} - 1 $$
 
@@ -140,10 +144,10 @@ Tương tự, trong trường hợp $n$ lẻ, tất cả các số chẵn sẽ b
 
 $$J_{2n+1,2} = 2 J_{n, 2} + 1 $$
 
-Ta có thể dùng trực tiếp phụ thuộc đệ quy này trong cài đặt của mình. Quy luật này có thể được chuyển sang một dạng khác: $J_{n, 2}$ biểu diễn một dãy tất cả các số lẻ, “khởi động lại” từ một mỗi khi $n$ là lũy thừa của hai. Điều này có thể được viết dưới dạng một công thức duy nhất:
+Ta có thể dùng trực tiếp hệ thức truy hồi này trong cài đặt của mình. Quy luật này có thể được chuyển sang một dạng khác: $J_{n, 2}$ biểu diễn một dãy tất cả các số lẻ, “khởi động lại” từ một mỗi khi $n$ là lũy thừa của hai. Điều này có thể được viết dưới dạng một công thức duy nhất:
 
 $$J_{n, 2} = 1 + 2 \left(n-2^{\lfloor \log_2 n \rfloor} \right)$$
 
 ## Lời giải giải tích cho $k > 2$ { #analytical-solution-for-k-2_1 }
 
-Mặc dù bài toán có dạng đơn giản và có rất nhiều bài viết về nó và các bài toán liên quan, một biểu diễn giải tích đơn giản của lời giải bài toán Josephus vẫn chưa được tìm ra. Với $k$ nhỏ, một số công thức được suy ra, nhưng rõ ràng tất cả chúng đều khó áp dụng trong thực tế (ví dụ, xem Halbeisen, Hungerbuhler "The Josephus Problem" và Odlyzko, Wilf "Functional iteration and the Josephus problem").
+Mặc dù bài toán có dạng đơn giản và có rất nhiều bài viết về nó và các bài toán liên quan, một biểu diễn giải tích đơn giản của lời giải bài toán Josephus vẫn chưa được tìm ra. Với $k$ nhỏ, một số công thức được suy ra, nhưng có vẻ tất cả chúng đều khó áp dụng trong thực tế (ví dụ, xem Halbeisen, Hungerbuhler "The Josephus Problem" và Odlyzko, Wilf "Functional iteration and the Josephus problem").

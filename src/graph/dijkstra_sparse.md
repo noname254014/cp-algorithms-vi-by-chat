@@ -14,13 +14,13 @@ Như đã nhắc lại trong phần suy ra độ phức tạp của thuật toá
 thời gian tìm đỉnh chưa được đánh dấu có khoảng cách nhỏ nhất $d[v]$, và thời gian của phép thư giãn, tức là thời gian thay đổi các giá trị $d[\text{to}]$.
 
 Trong cài đặt đơn giản nhất, các phép toán này yêu cầu thời gian $O(n)$ và $O(1)$.
-Vì vậy, vì ta thực hiện phép toán thứ nhất $O(n)$ lần, và phép toán thứ hai $O(m)$ lần, ta thu được độ phức tạp $O(n^2 + m)$.
+Do ta thực hiện phép toán thứ nhất $O(n)$ lần, và phép toán thứ hai $O(m)$ lần, ta thu được độ phức tạp $O(n^2 + m)$.
 
 Rõ ràng, độ phức tạp này là tối ưu cho đồ thị dày, tức là khi $m \approx n^2$.
 Tuy nhiên trong các đồ thị thưa, khi $m$ nhỏ hơn nhiều so với số cạnh tối đa $n^2$, độ phức tạp trở nên kém tối ưu hơn vì hạng thứ nhất.
-Do đó cần cải thiện thời gian thực thi của phép toán thứ nhất (và tất nhiên mà không ảnh hưởng nhiều đến phép toán thứ hai).
+Do đó cần cải thiện thời gian thực thi của phép toán thứ nhất (và tất nhiên là không làm ảnh hưởng nhiều đến phép toán thứ hai).
 
-Để đạt được điều đó, ta có thể dùng một biến thể của nhiều cấu trúc dữ liệu phụ trợ.
+Để đạt được điều đó, ta có thể dùng nhiều loại cấu trúc dữ liệu phụ trợ khác nhau.
 Hiệu quả nhất là **heap Fibonacci**, cho phép phép toán thứ nhất chạy trong $O(\log n)$, và phép toán thứ hai trong $O(1)$.
 Vì vậy ta sẽ thu được độ phức tạp $O(n \log n + m)$ cho thuật toán Dijkstra, đây cũng là cận dưới lý thuyết cho bài toán tìm đường đi ngắn nhất.
 Vậy thuật toán này chạy tối ưu, và heap Fibonacci là cấu trúc dữ liệu tối ưu.
@@ -44,7 +44,7 @@ Vì điều này ta cần làm một “giải pháp thay thế”, thực chấ
 ### set { #set }
 
 Hãy bắt đầu với container `set`.
-Vì ta cần lưu các đỉnh được sắp xếp theo các giá trị $d[]$ của chúng, nó thuận tiện để lưu các cặp thực tế: khoảng cách và chỉ số của đỉnh.
+Vì ta cần lưu các đỉnh được sắp xếp theo các giá trị $d[]$ của chúng, tiện nhất là lưu luôn các cặp: khoảng cách và chỉ số của đỉnh.
 Kết quả là trong `set` các cặp được sắp xếp tự động theo khoảng cách của chúng.
 
 ```{.cpp file=dijkstra_sparse_set}
@@ -96,7 +96,7 @@ Vì vậy ta cần thực hiện một sửa đổi nhỏ:
 Phép kiểm tra này là quan trọng, nếu không độ phức tạp có thể tăng lên đến $O(n m)$.
 
 Theo mặc định, `priority_queue` sắp xếp các phần tử theo thứ tự giảm dần.
-Để làm cho nó sắp xếp các phần tử theo thứ tự tăng dần, ta có thể hoặc lưu các khoảng cách bị phủ định trong nó, hoặc truyền cho nó một hàm sắp xếp khác.
+Để làm cho nó sắp xếp các phần tử theo thứ tự tăng dần, ta có thể hoặc lưu các khoảng cách đã đổi dấu trong nó, hoặc truyền cho nó một hàm sắp xếp khác.
 Ta sẽ làm cách thứ hai.
 
 ```{.cpp file=dijkstra_sparse_pq}
@@ -143,7 +143,7 @@ Bạn có thể cải thiện hiệu năng thêm một chút nếu không lưu c
 Trong trường hợp này ta phải nạp chồng toán tử so sánh:
 nó phải so sánh hai đỉnh bằng cách dùng các khoảng cách được lưu trong $d[]$.
 
-Kết quả của phép thư giãn, khoảng cách của một số đỉnh sẽ thay đổi.
+Do phép thư giãn, khoảng cách của một số đỉnh sẽ thay đổi.
 Tuy nhiên cấu trúc dữ liệu sẽ không tự sắp xếp lại.
 Thực tế, thay đổi khoảng cách của các đỉnh trong hàng đợi, có thể phá hủy cấu trúc dữ liệu.
 Như trước, ta cần xóa đỉnh trước khi thư giãn nó, rồi chèn lại nó sau đó.

@@ -12,7 +12,7 @@ Thuật toán MPM (Malhotra, Pramodh-Kumar và Maheshwari) giải bài toán lu�
 Giống như thuật toán Dinic, MPM chạy theo các pha, trong mỗi pha ta tìm luồng chặn trong mạng phân tầng của mạng dư của $G$.
 Khác biệt chính so với Dinic là cách ta tìm luồng chặn.
 Xét mạng phân tầng $L$.
-Với mỗi nút ta định nghĩa _thế nội_ và _thế ngoại_ của nó là:
+Với mỗi nút ta định nghĩa _thế vào_ và _thế ra_ của nó là:
 
 $$\begin{align}
 p_{in}(v) &= \sum\limits_{(u, v)\in L}(c(u, v) - f(u, v)) \\\\
@@ -24,12 +24,12 @@ Với $p_{in}$ và $p_{out}$ cho trước ta định nghĩa _thế_ là $p(v) = 
 Ta gọi một nút $r$ là _nút tham chiếu_ nếu $p(r) = min\{p(v)\}$.
 Xét một nút tham chiếu $r$.
 Ta khẳng định rằng luồng có thể được tăng thêm $p(r)$ sao cho $p(r)$ trở thành $0$.
-Điều này đúng vì $L$ là vô chu trình, nên ta có thể đẩy luồng ra khỏi $r$ qua các cạnh đi ra và nó sẽ đến $t$ vì mỗi nút có đủ thế ngoại để đẩy luồng ra khi nó đến nút đó.
+Điều này đúng vì $L$ là vô chu trình, nên ta có thể đẩy luồng ra khỏi $r$ qua các cạnh đi ra và nó sẽ đến $t$ vì mỗi nút có đủ thế ra để đẩy luồng ra khi nó đến nút đó.
 Tương tự, ta có thể kéo luồng từ $s$.
-Việc xây dựng luồng chặn dựa trên sự thật này.
+Việc xây dựng luồng chặn dựa trên nhận xét này.
 Ở mỗi lần lặp ta tìm một nút tham chiếu và đẩy luồng từ $s$ đến $t$ qua $r$.
 Quá trình này có thể được mô phỏng bằng BFS.
-Tất cả các cung bão hòa hoàn toàn có thể bị xóa khỏi $L$ vì chúng sẽ không được dùng sau này trong pha này dù sao đi nữa.
+Tất cả các cung bão hòa hoàn toàn có thể bị xóa khỏi $L$ vì đằng nào chúng cũng không còn được dùng trong pha này.
 Tương tự, tất cả các nút khác $s$ và $t$ không có cung đi ra hoặc đi vào có thể bị xóa.
 
 Mỗi pha hoạt động trong $O(V^2)$ vì có tối đa $V$ lần lặp (vì ít nhất nút tham chiếu được chọn bị xóa), và ở mỗi lần lặp ta xóa tất cả các cạnh ta đi qua ngoại trừ tối đa $V$.

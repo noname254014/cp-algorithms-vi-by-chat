@@ -14,8 +14,8 @@ Trong bài viết này ta sẽ xét cấu trúc dữ liệu ["Disjoint Set Union
 
 Giống như phiên bản đơn giản của thuật toán Kruskal, ta sắp xếp tất cả các cạnh của đồ thị theo thứ tự không giảm của trọng số.
 Sau đó đặt mỗi đỉnh vào một cây riêng (tức là tập riêng) thông qua các lời gọi hàm `make_set` — tổng cộng sẽ mất $O(N)$.
-Ta duyệt qua tất cả các cạnh (theo thứ tự đã sắp xếp) và với mỗi cạnh xác định xem hai đầu có thuộc các cây khác nhau không (bằng hai lời gọi `find_set` mỗi lần trong $O(1)$).
-Cuối cùng, ta cần thực hiện hợp nhất hai cây (tập), cho việc đó hàm `union_sets` của DSU sẽ được gọi — cũng trong $O(1)$.
+Ta duyệt qua tất cả các cạnh (theo thứ tự đã sắp xếp) và với mỗi cạnh xác định xem hai đầu có thuộc các cây khác nhau không (bằng hai lời gọi `find_set`, mỗi lời gọi mất $O(1)$).
+Cuối cùng, ta cần hợp nhất hai cây (tập) bằng cách gọi hàm `union_sets` của DSU — cũng trong $O(1)$.
 Như vậy ta có tổng độ phức tạp thời gian là $O(M \log N + N + M)$ = $O(M \log N)$.
 
 ## Cài đặt { #implementation }

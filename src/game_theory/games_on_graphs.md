@@ -6,13 +6,13 @@ e_maxx_link: games_on_graphs
 
 # Trò chơi trên đồ thị tùy ý { #games-on-arbitrary-graphs }
 
-Cho một trò chơi được chơi bởi hai người chơi trên một đồ thị tùy ý $G$.
+Xét một trò chơi giữa hai người chơi trên một đồ thị $G$ tùy ý.
 Tức là, trạng thái hiện tại của trò chơi là một đỉnh nào đó.
 Các người chơi thực hiện nước đi luân phiên, và đi từ đỉnh hiện tại đến một đỉnh kề bằng cách dùng một cạnh nối.
 Tùy thuộc vào trò chơi, người không thể đi sẽ hoặc thua hoặc thắng trò chơi.
 
 Ta xét trường hợp tổng quát nhất, trường hợp đồ thị có hướng tùy ý với các chu trình.
-Nhiệm vụ của chúng ta là xác định, cho một trạng thái ban đầu cho trước, ai sẽ thắng trò chơi nếu cả hai người chơi chơi với chiến lược tối ưu hoặc xác định rằng kết quả của trò chơi sẽ là hòa.
+Nhiệm vụ của chúng ta là xác định, với một trạng thái ban đầu cho trước, ai sẽ thắng trò chơi nếu cả hai người chơi chơi với chiến lược tối ưu hoặc xác định rằng kết quả của trò chơi sẽ là hòa.
 
 Ta sẽ giải bài toán này rất hiệu quả.
 Ta sẽ tìm lời giải cho tất cả các đỉnh bắt đầu có thể của đồ thị trong thời gian tuyến tính theo số cạnh: $O(m)$.
@@ -37,14 +37,14 @@ Tuy nhiên, ta có thể tăng tốc thủ tục này, và đưa độ phức t�
 
 Ta sẽ đi qua tất cả các đỉnh, mà ban đầu ta biết chúng là trạng thái thắng hay thua.
 Với mỗi đỉnh trong số đó, ta bắt đầu một [tìm kiếm theo chiều sâu](../graph/depth-first-search.md).
-DFS này sẽ quay ngược qua các cạnh đảo ngược.
+DFS này đi ngược theo các cạnh đảo chiều.
 Trước hết, nó sẽ không vào các đỉnh đã được định nghĩa là đỉnh thắng hay thua.
 Và hơn nữa, nếu phép tìm kiếm đi từ một đỉnh thua đến một đỉnh chưa xác định, thì ta đánh dấu đỉnh này là đỉnh thắng, và tiếp tục DFS dùng đỉnh mới này.
 Nếu ta đi từ một đỉnh thắng đến một đỉnh chưa xác định, thì ta phải kiểm tra xem tất cả các cạnh từ đỉnh này có dẫn đến các đỉnh thắng không.
 Ta có thể thực hiện phép kiểm tra này trong $O(1)$ bằng cách lưu số cạnh dẫn đến đỉnh thắng cho mỗi đỉnh.
 Vậy nếu ta đi từ một đỉnh thắng đến một đỉnh chưa xác định, thì ta tăng bộ đếm, và kiểm tra xem số này có bằng số cạnh đi ra không.
 Nếu đúng như vậy, ta có thể đánh dấu đỉnh này là đỉnh thua, và tiếp tục DFS từ đỉnh này.
-Nếu không, ta chưa biết, đỉnh này là đỉnh thắng hay thua, và do đó không có ý nghĩa khi tiếp tục DFS dùng nó.
+Nếu không, ta chưa biết đỉnh này là đỉnh thắng hay thua, nên chưa có ý nghĩa gì nếu tiếp tục DFS từ nó.
 
 Tổng cộng ta thăm mỗi đỉnh thắng và mỗi đỉnh thua đúng một lần (các đỉnh chưa xác định không được thăm), và ta đi qua mỗi cạnh tối đa một lần.
 Do đó độ phức tạp là $O(m)$.
@@ -53,7 +53,7 @@ Do đó độ phức tạp là $O(m)$.
 
 Dưới đây là cài đặt của một DFS như vậy.
 Ta giả sử biến `adj_rev` lưu danh sách kề của đồ thị ở dạng **đảo ngược**, tức là thay vì lưu cạnh $(i, j)$ của đồ thị, ta lưu $(j, i)$.
-Ngoài ra với mỗi đỉnh ta giả sử bậc đi ra đã được tính.
+Ngoài ra với mỗi đỉnh ta giả sử bậc ra đã được tính.
 
 ```cpp 
 vector<vector<int>> adj_rev;

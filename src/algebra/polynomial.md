@@ -9,7 +9,7 @@ Các bài toán trong lập trình thi đấu, đặc biệt là những bài li
 
 Điều này bao gồm các khái niệm như phép nhân đa thức, nội suy, và những khái niệm phức tạp hơn như logarit và hàm mũ của đa thức. Trong bài viết này, ta trình bày một cái nhìn tổng quan ngắn gọn về các phép toán như vậy và các cách tiếp cận phổ biến đối với chúng.
 
-## Khái niệm và sự kiện cơ bản { #basic-notion-and-facts }
+## Khái niệm và tính chất cơ bản { #basic-notion-and-facts }
 
 Trong phần này, ta tập trung nhiều hơn vào các định nghĩa và tính chất “trực giác” của các phép toán đa thức khác nhau. Các chi tiết kỹ thuật về cách cài đặt và độ phức tạp của chúng sẽ được đề cập trong các phần sau.
 

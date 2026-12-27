@@ -17,9 +17,9 @@ với mỗi cặp đỉnh $(i, j)$ ta phải tìm số đường đi có độ d
 Các đường đi không nhất thiết phải là đường đi đơn, tức là các đỉnh và cạnh có thể được đi qua nhiều lần trong một đường đi.
 
 Ta giả sử đồ thị được biểu diễn bằng ma trận kề, tức là ma trận $G[][]$ có kích thước $n \times n$, trong đó mỗi phần tử $G[i][j]$ bằng $1$ nếu đỉnh $i$ được nối với $j$ bởi một cạnh, và $0$ nếu chúng không được nối bởi cạnh.
-Thuật toán sau cũng hoạt động trong trường hợp có nhiều cạnh:
+Thuật toán sau cũng hoạt động trong trường hợp đồ thị có cạnh song song:
 nếu một cặp đỉnh $(i, j)$ được nối bởi $m$ cạnh, thì ta có thể ghi điều này vào ma trận kề bằng cách đặt $G[i][j] = m$.
-Thuật toán cũng hoạt động nếu đồ thị chứa các vòng lặp (vòng lặp là một cạnh nối một đỉnh với chính nó).
+Thuật toán cũng hoạt động nếu đồ thị chứa khuyên (khuyên là cạnh nối một đỉnh với chính nó).
 
 Rõ ràng ma trận kề được dựng chính là đáp án cho bài toán trong trường hợp $k = 1$.
 Nó chứa số đường đi có độ dài $1$ giữa mỗi cặp đỉnh.

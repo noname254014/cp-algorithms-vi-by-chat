@@ -67,9 +67,9 @@ int mex(vector<int> const& A) {
 
 Cách tiếp cận này nhanh, nhưng chỉ hoạt động tốt nếu bạn chỉ cần tính MEX một lần.
 Nếu bạn cần tính MEX liên tục, ví dụ vì mảng của bạn liên tục thay đổi, thì nó không hiệu quả.
-Cho việc đó, ta cần một cái gì đó tốt hơn.
+Với nhu cầu đó, ta cần một cách tốt hơn.
 
-## MEX với các cập nhật mảng { #mex-with-array-updates }
+## MEX khi mảng có cập nhật { #mex-with-array-updates }
 
 Trong bài toán này bạn cần thay đổi các số riêng lẻ trong mảng, và tính MEX mới của mảng sau mỗi lần cập nhật như vậy.
 

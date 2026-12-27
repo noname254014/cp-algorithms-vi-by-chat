@@ -11,7 +11,7 @@ Với mỗi truy vấn có dạng `[L, R]`, ta muốn tìm giá trị nhỏ nh�
 Ta giả sử mảng `A` không thay đổi trong quá trình xử lý, tức là bài viết này mô tả lời giải cho bài toán RMQ tĩnh.
 
 Sau đây là mô tả một lời giải tối ưu về mặt tiệm cận.
-Nó tách biệt so với các lời giải khác cho bài toán RMQ, vì nó rất khác với chúng:
+Nó khác biệt hẳn so với các lời giải khác cho bài toán RMQ:
 nó quy bài toán RMQ về bài toán LCA, rồi dùng [thuật toán Farach-Colton và Bender](lca_farachcoltonbender.md), vốn quy bài toán LCA trở lại một bài toán RMQ chuyên biệt và giải bài toán đó.
 
 ## Thuật toán { #algorithm }
@@ -45,10 +45,10 @@ Cây như vậy có thể được dựng trong thời gian $O(N)$, và thuật 
 
 Ta sẽ dựng cây Cartesian bằng cách thêm các phần tử lần lượt từng cái một.
 Ở mỗi bước, ta duy trì một cây Cartesian hợp lệ cho tất cả các phần tử đã xử lý.
-Dễ thấy rằng việc thêm phần tử `s[i]` chỉ có thể thay đổi các nút trên đường đi xa nhất về bên phải — bắt đầu từ gốc và liên tục đi theo nút con phải — của cây.
+Dễ thấy rằng việc thêm phần tử `s[i]` chỉ có thể thay đổi các nút trên đường đi ngoài cùng bên phải — bắt đầu từ gốc và liên tục đi theo nút con phải — của cây.
 Cây con của nút có giá trị nhỏ nhất nhưng lớn hơn hoặc bằng `s[i]` trở thành cây con trái của `s[i]`, và cây có gốc `s[i]` sẽ trở thành cây con phải mới của nút có giá trị lớn nhất nhưng nhỏ hơn `s[i]`.
 
-Điều này có thể được cài đặt bằng cách dùng một ngăn xếp để lưu các chỉ số của các nút xa nhất về bên phải.
+Điều này có thể được cài đặt bằng cách dùng một ngăn xếp để lưu các chỉ số của các nút ngoài cùng bên phải.
 
 ```cpp
 vector<int> parent(n, -1);

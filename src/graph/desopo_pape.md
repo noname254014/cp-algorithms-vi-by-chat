@@ -46,7 +46,7 @@ Và tất nhiên, với mỗi lần cập nhật trong mảng $d$ ta cũng phả
 
 ## Cài đặt { #implementation }
 
-Ta sẽ dùng mảng $m$ để lưu đỉnh nào hiện đang thuộc tập nào.
+Ta sẽ dùng mảng $m$ để lưu mỗi đỉnh hiện đang thuộc tập nào.
 
 ```{.cpp file=desopo_pape}
 struct Edge {

@@ -38,14 +38,14 @@ Một bài toán phổ biến mà sắp xếp tô pô xuất hiện là bài to�
 Giả sử đồ thị không chu trình. Tìm kiếm theo chiều sâu làm gì?
 
 Khi bắt đầu từ một đỉnh $v$ nào đó, DFS cố duyệt qua tất cả các cạnh đi ra từ $v$.
-Nó dừng lại ở các cạnh mà hai đầu mút đã được thăm trước đó, và duyệt qua các cạnh còn lại, tiếp tục đệ quy tại các đầu mút của chúng.
+Nó dừng lại ở những cạnh có đỉnh cuối đã được thăm trước đó, còn các cạnh khác thì nó đi theo và tiếp tục đệ quy tại đỉnh cuối của chúng.
 
 Như vậy, tại thời điểm hàm gọi $\text{dfs}(v)$ kết thúc, tất cả các đỉnh có thể đến được từ $v$ đều đã được tìm kiếm thăm, trực tiếp (qua một cạnh) hoặc gián tiếp.
 
-Ta hãy thêm đỉnh $v$ vào một danh sách khi $\text{dfs}(v)$ kết thúc. Vì tất cả các đỉnh có thể đến được đã được thăm, chúng sẽ đã nằm trong danh sách khi ta thêm $v$.
+Ta hãy thêm đỉnh $v$ vào một danh sách khi $\text{dfs}(v)$ kết thúc. Vì tất cả các đỉnh có thể đến được đã được thăm, chúng đã nằm sẵn trong danh sách khi ta thêm $v$.
 Hãy làm điều này cho mọi đỉnh trong đồ thị, với một hoặc nhiều lần chạy tìm kiếm theo chiều sâu.
 Với mọi cạnh có hướng $v \rightarrow u$ trong đồ thị, $u$ sẽ xuất hiện sớm hơn $v$ trong danh sách này, vì $u$ có thể đến được từ $v$.
-Vậy nếu ta chỉ cần đánh nhãn các đỉnh trong danh sách này bằng $n-1, n-2, \dots, 1, 0$, ta đã tìm được thứ tự tô pô của đồ thị.
+Vậy chỉ cần đánh nhãn các đỉnh trong danh sách này bằng $n-1, n-2, \dots, 1, 0$ là ta đã có một thứ tự tô pô của đồ thị.
 Nói cách khác, danh sách biểu diễn thứ tự tô pô ngược.
 
 Các giải thích này cũng có thể được trình bày theo thuật ngữ thời điểm thoát của thuật toán DFS.

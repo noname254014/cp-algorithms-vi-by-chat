@@ -56,7 +56,7 @@ Bằng cách này ta thăm tất cả các đỉnh có thể đạt được t�
 
 ## Phân loại các cạnh của đồ thị { #classification-of-edges-of-a-graph }
 
-Ta có thể phân loại các cạnh của đồ thị, $G$, bằng cách dùng thời điểm vào và ra của các đỉnh cuối $u$ và $v$ của các cạnh $(u,v)$.
+Ta có thể phân loại các cạnh của đồ thị, $G$, bằng cách dùng thời điểm vào và ra của hai đầu mút $u$ và $v$ của mỗi cạnh $(u,v)$.
 Các phân loại này thường được dùng cho các bài toán như [tìm cầu](bridge-searching.md) và [tìm đỉnh khớp](cutpoints.md).
 
 Ta thực hiện một DFS và phân loại các cạnh gặp được bằng các quy tắc sau:
@@ -77,11 +77,11 @@ Nếu $v$ được thăm trước $u$:
 
 Giả sử $(u,v)$ là một cạnh tùy ý của $G$ và không mất tính tổng quát, $u$ được thăm trước $v$, tức là, $\text{entry}[u] < \text{entry}[v]$. Vì DFS chỉ xử lý mỗi cạnh một lần, chỉ có hai cách ta có thể xử lý cạnh $(u,v)$ và do đó phân loại nó:
 
-* Lần đầu ta khám phá cạnh $(u,v)$ là theo hướng từ $u$ đến $v$. Vì $\text{entry}[u] < \text{entry}[v]$, tính chất đệ quy của DFS nghĩa là nút $v$ sẽ được khám phá hoàn toàn và do đó thoát ra trước khi ta có thể “quay lại stack lời gọi” để thoát nút $u$. Vậy, nút $v$ phải chưa được thăm khi DFS lần đầu khám phá cạnh $(u,v)$ từ $u$ đến $v$, vì nếu không phép tìm kiếm sẽ đã khám phá $(u,v)$ từ $v$ đến $u$ trước khi thoát nút $v$, vì các nút $u$ và $v$ là láng giềng. Vì vậy, cạnh $(u,v)$ là cạnh cây.
+* Lần đầu ta khám phá cạnh $(u,v)$ là theo hướng từ $u$ đến $v$. Vì $\text{entry}[u] < \text{entry}[v]$, tính chất đệ quy của DFS nghĩa là nút $v$ sẽ được khám phá hoàn toàn và do đó thoát ra trước khi ta có thể “quay ngược lên ngăn xếp lời gọi” để thoát nút $u$. Vậy, nút $v$ phải chưa được thăm khi DFS lần đầu khám phá cạnh $(u,v)$ từ $u$ đến $v$, vì nếu không, phép tìm kiếm hẳn đã khám phá $(u,v)$ từ $v$ đến $u$ trước khi thoát nút $v$, vì các nút $u$ và $v$ là láng giềng. Vì vậy, cạnh $(u,v)$ là cạnh cây.
 
 * Lần đầu ta khám phá cạnh $(u,v)$ là theo hướng từ $v$ đến $u$. Vì ta phát hiện nút $u$ trước khi phát hiện nút $v$, và ta chỉ xử lý mỗi cạnh một lần, cách duy nhất ta có thể khám phá cạnh $(u,v)$ theo hướng từ $v$ đến $u$ là nếu có một đường đi khác từ $u$ đến $v$ không đi qua cạnh $(u,v)$, do đó biến $u$ thành tổ tiên của $v$. Cạnh $(u,v)$ do đó hoàn thành một chu trình vì nó đi từ hậu duệ, $v$, đến tổ tiên, $u$, mà ta chưa thoát ra. Vì vậy, cạnh $(u,v)$ là cạnh ngược.
 
-Vì chỉ có hai cách xử lý cạnh $(u,v)$, với hai trường hợp và các phân loại kết quả đã nêu ở trên, việc thực hiện một DFS trên $G$ sẽ do đó phân loại mọi cạnh gặp được là cạnh cây hoặc cạnh ngược, tức là, các cạnh xuôi và chéo chỉ tồn tại trong các đồ thị có hướng. Điều này hoàn thành chứng minh.
+Vì chỉ có hai cách xử lý cạnh $(u,v)$, với hai trường hợp và các phân loại kết quả đã nêu ở trên, việc thực hiện một DFS trên $G$ do đó sẽ phân loại mọi cạnh gặp được là cạnh cây hoặc cạnh ngược, tức là, các cạnh xuôi và chéo chỉ tồn tại trong các đồ thị có hướng. Điều này hoàn tất chứng minh.
 
 ## Cài đặt { #implementation }
 

@@ -19,7 +19,7 @@ $$F(\pi) = f_{\pi_1}(0) + f_{\pi_2}(t_{\pi_1}) + f_{\pi_3}(t_{\pi_1} + t_{\pi_2}
 
 Trước hết ta sẽ giải bài toán trong trường hợp tất cả các hàm phạt $f_i(t)$ là tuyến tính, tức là chúng có dạng $f_i(t) = c_i \cdot t$, trong đó $c_i$ là một số không âm.
 Lưu ý rằng các hàm này không có số hạng hằng.
-Nếu không, ta có thể cộng tất cả các số hạng hằng lại và giải bài toán không chứa chúng.
+Nếu có, ta có thể cộng tất cả các số hạng hằng lại và giải bài toán không chứa chúng.
 
 Hãy cố định một hoán vị $\pi$, và lấy một chỉ số $i = 1 \dots n-1$.
 Gọi hoán vị $\pi'$ bằng hoán vị $\pi$ với hai phần tử $i$ và $i+1$ được đổi chỗ cho nhau.
@@ -43,7 +43,7 @@ Và sau khi biến đổi, ta được:
 
 $$\frac{c_{\pi_i}}{t_{\pi_i}} \ge \frac{c_{\pi_{i+1}}}{t_{\pi_{i+1}}} \quad \forall i = 1 \dots n-1$$
 
-Như vậy ta thu được **lịch trình tối ưu** bằng cách đơn giản **sắp xếp** các công việc theo phân số $\frac{c_i}{t_i}$ theo thứ tự không tăng.
+Như vậy ta thu được **lịch trình tối ưu** bằng cách đơn giản **sắp xếp** các công việc theo tỉ số $\frac{c_i}{t_i}$ theo thứ tự không tăng.
 
 Cần lưu ý rằng ta đã dựng thuật toán này bằng cái gọi là **phương pháp hoán vị**:
 ta thử đổi chỗ hai phần tử kề nhau, tính xem khoản phạt thay đổi bao nhiêu, rồi suy ra thuật toán tìm nghiệm tối ưu.
@@ -73,6 +73,10 @@ Rõ ràng trong trường hợp này hoán vị tối ưu là sắp xếp các c
 - Trường hợp tuyến tính: $f_i(t) = c_i(t) + d_i$, trong đó $c_i$ là các hằng số không âm,
 - Trường hợp mũ: $f_i(t) = c_i \cdot e_{\alpha \cdot t} + d_i$, trong đó $c_i$ và $\alpha$ là các hằng số dương,
 - Trường hợp giống nhau: $f_i(t) = \phi(t)$, trong đó $\phi$ là một hàm đơn điệu tăng.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Ở trường hợp mũ, nguồn viết $e_{\alpha \cdot t}$; đúng ra phải là $e^{\alpha \cdot t}$.
+<!-- /vi:them -->
 
 Trong tất cả các trường hợp khác, phương pháp không thể áp dụng.
 

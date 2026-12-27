@@ -34,7 +34,7 @@ Ban đầu tất cả các giá trị luồng bằng 0.
 
 Ta **sửa đổi** mạng như sau:
 với mỗi cạnh $(i, j)$ ta thêm **cạnh ngược** $(j, i)$ vào mạng với sức chứa $U_{j i} = 0$ và chi phí $C_{j i} = -C_{i j}$.
-Vì, theo các ràng buộc của chúng ta, cạnh $(j, i)$ không nằm trong mạng trước đó, ta vẫn có một mạng không phải là đa đồ thị (đồ thị với nhiều cạnh).
+Vì, theo các ràng buộc của chúng ta, cạnh $(j, i)$ không nằm trong mạng trước đó, ta vẫn có một mạng không phải là đa đồ thị (đồ thị có cạnh song song).
 Ngoài ra ta sẽ luôn giữ điều kiện $F_{j i} = -F_{i j}$ đúng trong các bước của thuật toán.
 
 Ta định nghĩa **mạng dư** cho một luồng $F$ cố định nào đó như sau (giống như trong thuật toán Ford-Fulkerson):
@@ -64,7 +64,7 @@ Trước tiên luồng của mỗi cạnh song song phải được giữ riêng
 Thứ hai, khi tìm đường đi ngắn nhất, cần tính đến việc quan trọng là cạnh nào trong các cạnh song song được dùng trong đường đi.
 Vậy thay vì chỉ dùng mảng đỉnh cha thông thường, ta phải lưu thêm chỉ số của cạnh đã đi qua cùng với đỉnh cha.
 Thứ ba, khi luồng tăng dọc theo một cạnh nào đó, cần giảm luồng dọc theo cạnh ngược.
-Vì ta có nhiều cạnh, ta phải lưu, với mỗi cạnh, chỉ số của cạnh ngược tương ứng.
+Vì có các cạnh song song, ta phải lưu, với mỗi cạnh, chỉ số của cạnh ngược tương ứng.
 
 Không có trở ngại nào khác với các đồ thị vô hướng hoặc đa đồ thị.
 

@@ -21,7 +21,7 @@ Lời giải được bàn ở đây được gọi là quy tắc Johnson (đặ
 
 Trước tiên, lưu ý rằng ta có thể giả sử thứ tự các công việc cho máy thứ nhất và máy thứ hai phải trùng nhau.
 Thực tế, vì các công việc cho máy thứ hai trở nên sẵn sàng sau khi chúng được xử lý trên máy thứ nhất, và nếu có nhiều công việc sẵn sàng cho máy thứ hai, thì thời gian xử lý sẽ bằng tổng các $b_i$ của chúng, bất kể thứ tự của chúng.
-Vì vậy chỉ có lợi khi gửi các công việc đến máy thứ hai theo cùng thứ tự như ta đã gửi chúng đến máy thứ nhất.
+Vì vậy, gửi các công việc đến máy thứ hai theo đúng thứ tự đã gửi đến máy thứ nhất là có lợi.
 
 Xét thứ tự các công việc trùng với thứ tự đầu vào $1, 2, \dots, n$.
 
@@ -37,7 +37,7 @@ Nói chung ta có phương trình:
 $$x_k = \max\left(\sum_{i=1}^k a_i - \sum_{i=1}^{k-1} b_i - \sum_{i=1}^{k-1} x_i, 0 \right)$$
 
 Bây giờ ta có thể tính **tổng thời gian nhàn rỗi** $F(x)$.
-Người ta khẳng định nó có dạng
+Ta khẳng định nó có dạng
 
 $$F(x) = \max_{k=1 \dots n} K_i,$$
 
@@ -76,7 +76,7 @@ Nếu ta có bốn thời gian $(a_j, a_{j+1}, b_j, b_{j+1})$, và giá trị nh
 Nếu thời gian nhỏ nhất là thời gian của máy thứ hai, thì nó phải được làm sau.
 Vậy ta có thể sắp xếp các công việc theo $\min(a_i, b_i)$, và nếu thời gian xử lý của công việc hiện tại trên máy thứ nhất nhỏ hơn thời gian xử lý trên máy thứ hai, thì công việc này phải được làm trước tất cả các công việc còn lại, và ngược lại sau tất cả các công việc còn lại.
 
-Dù sao đi nữa, hóa ra theo quy tắc Johnson ta có thể giải bài toán bằng cách sắp xếp các công việc, và như vậy đạt độ phức tạp thời gian $O(n \log n)$.
+Tóm lại, theo quy tắc Johnson ta có thể giải bài toán bằng cách sắp xếp các công việc, và như vậy đạt độ phức tạp thời gian $O(n \log n)$.
 
 ## Cài đặt { #implementation }
 

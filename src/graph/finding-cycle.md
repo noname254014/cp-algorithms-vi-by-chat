@@ -7,7 +7,7 @@ e_maxx_link: finding_cycle
 
 # Kiểm tra đồ thị không chu trình và tìm chu trình trong $O(M)$ { #checking-a-graph-for-acyclicity-and-finding-a-cycle-in-om }
 
-Xét một đồ thị có hướng hoặc vô hướng không có vòng lặp và cạnh song song. Ta phải kiểm tra xem nó có không chu trình không, và nếu không, thì tìm một chu trình bất kỳ.
+Xét một đồ thị có hướng hoặc vô hướng không có khuyên và cạnh song song. Ta phải kiểm tra xem nó có không chu trình không, và nếu không, thì tìm một chu trình bất kỳ.
 
 Ta có thể giải bài toán này bằng [Tìm kiếm theo chiều sâu](depth-first-search.md) trong $O(M)$, trong đó $M$ là số cạnh. Một đỉnh cô lập không bao giờ nằm trên chu trình, nên chỉ cần bắt đầu tìm kiếm từ tối đa $2M$ đỉnh kề một cạnh. Cài đặt dưới đây đơn giản duyệt qua tất cả các đỉnh, điều này thêm một hạng $O(N)$ mà bản thân thuật toán không cần.
 
@@ -74,7 +74,7 @@ void find_cycle() {
 
 Dưới đây là cài đặt cho đồ thị vô hướng.
 Lưu ý rằng trong phiên bản vô hướng, nếu một đỉnh `v` được tô màu đen, nó sẽ không bao giờ được DFS thăm lại.
-Điều này là vì ta đã duyệt qua tất cả các cạnh liên thông của `v` khi ta thăm nó lần đầu.
+Điều này là vì ta đã duyệt qua tất cả các cạnh kề với `v` khi ta thăm nó lần đầu.
 Thành phần liên thông chứa `v` (sau khi xóa cạnh giữa `v` và cha của nó) phải là một cây, nếu DFS đã hoàn thành việc xử lý `v` mà không tìm thấy chu trình.
 Vậy ta thậm chí không cần phân biệt giữa trạng thái xám và đen.
 Do đó ta có thể chuyển vector ký tự `color` thành vector boolean `visited`.

@@ -19,29 +19,29 @@ Cả hai truy vấn này có một cấu trúc đặc biệt, đỉnh thứ nh�
 Trong phần còn lại của bài viết ta sẽ chỉ nói về loại truy vấn đặc biệt này.
 
 Ta sẽ bắt đầu bằng cách mô tả bước **tiền xử lý**.
-Chạy một tìm kiếm theo chiều sâu từ gốc của cây và ghi lại tour Euler của tìm kiếm theo chiều sâu này (mỗi đỉnh được thêm vào danh sách khi tìm kiếm ghé thăm nó lần đầu và mỗi lần ta quay lại từ một trong các đứa con của nó).
+Chạy một tìm kiếm theo chiều sâu từ gốc của cây và ghi lại tour Euler của tìm kiếm theo chiều sâu này (mỗi đỉnh được thêm vào danh sách khi tìm kiếm ghé thăm nó lần đầu và mỗi lần ta quay lại từ một trong các nút con của nó).
 Kỹ thuật tương tự có thể được dùng trong tiền xử lý LCA.
 
-Danh sách này sẽ chứa mỗi cạnh (theo nghĩa rằng nếu $i$ và $j$ là các đầu của cạnh, thì sẽ có một vị trí trong danh sách mà $i$ và $j$ là các phần tử lân cận trong danh sách), và nó xuất hiện đúng hai lần: theo hướng xuôi (từ $i$ đến $j$, trong đó đỉnh $i$ gần gốc hơn đỉnh $j$) và theo hướng ngược lại (từ $j$ đến $i$).
+Danh sách này sẽ chứa mỗi cạnh (theo nghĩa rằng nếu $i$ và $j$ là các đầu của cạnh, thì sẽ có một vị trí trong danh sách mà $i$ và $j$ đứng cạnh nhau), và mỗi cạnh xuất hiện đúng hai lần: theo hướng xuôi (từ $i$ đến $j$, trong đó đỉnh $i$ gần gốc hơn đỉnh $j$) và theo hướng ngược lại (từ $j$ đến $i$).
 
 Ta sẽ xây dựng hai danh sách cho các cạnh này.
 Danh sách thứ nhất sẽ lưu màu của tất cả các cạnh theo hướng xuôi, và danh sách thứ hai lưu màu của tất cả các cạnh theo hướng ngược lại.
 Ta sẽ dùng $1$ nếu cạnh được tô màu, và $0$ nếu không.
-Trên hai danh sách này ta sẽ xây dựng mỗi danh sách một cây đoạn (cho tổng với một phép sửa đổi đơn lẻ), gọi chúng là $T1$ và $T2$.
+Trên hai danh sách này ta sẽ xây dựng mỗi danh sách một cây đoạn (hỗ trợ tính tổng và sửa một phần tử), gọi chúng là $T1$ và $T2$.
 
 Hãy trả lời một truy vấn có dạng $(i,j)$, trong đó $i$ là tổ tiên của $j$.
 Ta cần xác định có bao nhiêu cạnh được tô trên đường đi giữa $i$ và $j$.
-Hãy tìm $i$ và $j$ trong tour Euler lần đầu tiên, gọi chúng là các vị trí $p$ và $q$ (điều này có thể được thực hiện trong $O(1)$ nếu ta tính các vị trí này trước trong quá trình tiền xử lý).
-Sau đó **đáp án** cho truy vấn là tổng $T1[p..q-1]$ trừ đi tổng $T2[p..q-1]$.
+Hãy tìm lần xuất hiện đầu tiên của $i$ và $j$ trong tour Euler, gọi các vị trí đó là $p$ và $q$ (điều này có thể được thực hiện trong $O(1)$ nếu ta tính các vị trí này trước trong quá trình tiền xử lý).
+Khi đó **đáp án** cho truy vấn là tổng $T1[p..q-1]$ trừ đi tổng $T2[p..q-1]$.
 
 **Tại sao?**
 Xét đoạn $[p;q]$ trong tour Euler.
 Nó chứa tất cả các cạnh của đường đi ta cần từ $i$ đến $j$ nhưng cũng chứa một tập hợp các cạnh nằm trên các đường đi khác từ $i$.
 Tuy nhiên có một khác biệt lớn giữa các cạnh ta cần và các cạnh còn lại: các cạnh ta cần sẽ được liệt kê chỉ một lần theo hướng xuôi, và tất cả các cạnh khác xuất hiện hai lần: một lần theo hướng xuôi và một lần theo hướng ngược lại.
-Do đó, hiệu $T1[p..q-1] - T2[p..q-1]$ sẽ cho ta đáp án đúng (trừ một là cần thiết vì nếu không, ta sẽ bắt thêm một cạnh đi ra từ đỉnh $j$).
+Do đó, hiệu $T1[p..q-1] - T2[p..q-1]$ sẽ cho ta đáp án đúng (trừ một là cần thiết vì nếu không, ta sẽ tính thừa một cạnh đi ra từ đỉnh $j$).
 Truy vấn tổng trong cây đoạn được thực hiện trong $O(\log N)$.
 
-Trả lời **truy vấn loại thứ nhất** (tô một cạnh) còn dễ hơn - ta chỉ cần cập nhật $T1$ và $T2$, cụ thể là thực hiện một cập nhật đơn lẻ cho phần tử tương ứng với cạnh của ta (tìm cạnh trong danh sách, lại nữa, là có thể trong $O(1)$, nếu ta thực hiện tìm kiếm này trong quá trình tiền xử lý).
+Trả lời **truy vấn loại thứ nhất** (tô một cạnh) còn dễ hơn - ta chỉ cần cập nhật $T1$ và $T2$, cụ thể là thực hiện một cập nhật đơn lẻ cho phần tử tương ứng với cạnh của ta (việc tìm cạnh trong danh sách cũng làm được trong $O(1)$, nếu ta thực hiện việc tìm này trong quá trình tiền xử lý).
 Một phép sửa đổi đơn lẻ trong cây đoạn được thực hiện trong $O(\log N)$.
 
 ## Cài đặt { #implementation }

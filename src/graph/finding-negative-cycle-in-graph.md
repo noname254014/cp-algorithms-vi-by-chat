@@ -82,8 +82,8 @@ Lại một lần nữa, chi tiết có thể tìm thấy trong bài [Floyd-Wars
 Chạy thuật toán Floyd-Warshall trên đồ thị.
 Ban đầu $d[v][v] = 0$ cho mỗi $v$.
 Nhưng sau khi chạy thuật toán, $d[v][v]$ sẽ nhỏ hơn $0$ nếu tồn tại đường đi có độ dài âm từ $v$ đến $v$.
-Ta có thể dùng điều này để cũng tìm tất cả các cặp đỉnh không có đường đi ngắn nhất giữa chúng.
-Ta duyệt qua tất cả các cặp đỉnh $(i, j)$ và với mỗi cặp ta kiểm tra xem chúng có đường đi ngắn nhất giữa chúng hay không.
+Ta cũng có thể dùng điều này để tìm tất cả các cặp đỉnh không có đường đi ngắn nhất giữa chúng.
+Ta duyệt qua tất cả các cặp đỉnh $(i, j)$ và với mỗi cặp ta kiểm tra xem giữa chúng có đường đi ngắn nhất hay không.
 Để làm điều này, thử tất cả các khả năng cho một đỉnh trung gian $t$.
 $(i, j)$ không có đường đi ngắn nhất nếu một trong các đỉnh trung gian $t$ có $d[t][t] < 0$ (tức là $t$ là một phần của chu trình trọng số âm), $t$ có thể đến được từ $i$ và $j$ có thể đến được từ $t$.
 Khi đó đường đi từ $i$ đến $j$ có thể có trọng số nhỏ tùy ý.

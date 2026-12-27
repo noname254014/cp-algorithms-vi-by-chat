@@ -13,30 +13,30 @@ Thuật toán được mô tả ở đây dựa trên [tìm kiếm theo chiều 
 
 ## Thuật toán { #algorithm }
 
-Chọn một đỉnh bất kỳ của đồ thị $root$ và chạy [tìm kiếm theo chiều sâu](depth-first-search.md) từ nó. Lưu ý sự kiện sau (dễ chứng minh):
+Chọn một đỉnh bất kỳ của đồ thị $root$ và chạy [tìm kiếm theo chiều sâu](depth-first-search.md) từ nó. Lưu ý điều sau (dễ chứng minh):
 
 - Giả sử ta đang trong DFS, duyệt qua các cạnh bắt đầu từ đỉnh $v\ne root$.
-Nếu cạnh hiện tại $(v, to)$ là cạnh mà không đỉnh nào trong số $to$ hoặc các con cháu của nó trong cây duyệt DFS có cạnh quay ngược đến bất kỳ tổ tiên nào của $v$, thì $v$ là một đỉnh khớp. Ngược lại, $v$ không phải đỉnh khớp.
+Nếu cạnh hiện tại $(v, to)$ là cạnh mà không đỉnh nào trong số $to$ hoặc các con cháu của nó trong cây duyệt DFS có cạnh ngược đến bất kỳ tổ tiên nào của $v$, thì $v$ là một đỉnh khớp. Ngược lại, $v$ không phải đỉnh khớp.
 
 - Xét trường hợp còn lại với $v=root$.
 Đỉnh này sẽ là đỉnh khớp khi và chỉ khi nó có nhiều hơn một con trong cây DFS.
 
-Bây giờ ta phải học cách kiểm tra sự kiện này cho mỗi đỉnh một cách hiệu quả. Ta sẽ dùng “thời điểm vào nút” được tính bởi tìm kiếm theo chiều sâu.
+Bây giờ ta phải học cách kiểm tra điều kiện này cho mỗi đỉnh một cách hiệu quả. Ta sẽ dùng “thời điểm vào nút” được tính bởi tìm kiếm theo chiều sâu.
 
-Vậy, gọi $tin[v]$ là thời điểm vào của nút $v$. Ta giới thiệu mảng $low[v]$ cho phép ta kiểm tra sự kiện cho mỗi đỉnh $v$. $low[v]$ là giá trị nhỏ nhất trong số $tin[v]$, các thời điểm vào $tin[p]$ của mỗi nút $p$ được nối với nút $v$ bởi một cạnh quay ngược $(v, p)$, và các giá trị $low[to]$ của mỗi đỉnh $to$ là con cháu trực tiếp của $v$ trong cây DFS:
+Vậy, gọi $tin[v]$ là thời điểm vào của nút $v$. Ta giới thiệu mảng $low[v]$ cho phép ta kiểm tra điều kiện cho mỗi đỉnh $v$. $low[v]$ là giá trị nhỏ nhất trong số $tin[v]$, các thời điểm vào $tin[p]$ của mỗi nút $p$ được nối với nút $v$ bởi một cạnh ngược $(v, p)$, và các giá trị $low[to]$ của mỗi đỉnh $to$ là con cháu trực tiếp của $v$ trong cây DFS:
 
-$$low[v] = \min \begin{cases} tin[v] \\ tin[p] &\text{ với mọi }p\text{ sao cho }(v, p)\text{ là một cạnh quay ngược} \\ low[to]& \text{ với mọi }to\text{ sao cho }(v, to)\text{ là một cạnh cây} \end{cases}$$
+$$low[v] = \min \begin{cases} tin[v] \\ tin[p] &\text{ với mọi }p\text{ sao cho }(v, p)\text{ là một cạnh ngược} \\ low[to]& \text{ với mọi }to\text{ sao cho }(v, to)\text{ là một cạnh cây} \end{cases}$$
 
-Bây giờ, tồn tại một cạnh quay ngược từ đỉnh $v$ hoặc một trong các con cháu của nó đến một trong các tổ tiên của nó khi và chỉ khi đỉnh $v$ có một con $to$ sao cho $low[to] < tin[v]$. Nếu $low[to] = tin[v]$, cạnh quay ngược đi thẳng đến $v$, ngược lại nó đi đến một trong các tổ tiên của $v$.
+Bây giờ, tồn tại một cạnh ngược từ đỉnh $v$ hoặc một trong các con cháu của nó đến một trong các tổ tiên của nó khi và chỉ khi đỉnh $v$ có một con $to$ sao cho $low[to] < tin[v]$. Nếu $low[to] = tin[v]$, cạnh ngược đi thẳng đến $v$, ngược lại nó đi đến một trong các tổ tiên của $v$.
 
 Vì vậy, đỉnh $v$ trong cây DFS là đỉnh khớp khi và chỉ khi $low[to] \geq tin[v]$.
 
 ## Cài đặt { #implementation }
 
-Cài đặt cần phân biệt ba trường hợp: khi ta đi xuống cạnh trong cây DFS, khi ta tìm thấy một cạnh quay ngược đến tổ tiên của đỉnh, và khi ta quay về cha của đỉnh. Đây là các trường hợp:
+Cài đặt cần phân biệt ba trường hợp: khi ta đi xuống cạnh trong cây DFS, khi ta tìm thấy một cạnh ngược đến tổ tiên của đỉnh, và khi ta quay về cha của đỉnh. Đây là các trường hợp:
 
 - $visited[to] = false$ — cạnh là một phần của cây DFS;
-- $visited[to] = true$ && $to \neq parent$ — cạnh là cạnh quay ngược đến một trong các tổ tiên;
+- $visited[to] = true$ && $to \neq parent$ — cạnh là cạnh ngược đến một trong các tổ tiên;
 - $to = parent$ — cạnh quay lại cha trong cây DFS.
 
 Để cài đặt điều này, ta cần một hàm tìm kiếm theo chiều sâu nhận đỉnh cha của nút hiện tại.
@@ -83,7 +83,7 @@ void find_cutpoints() {
 
 Hàm chính là `find_cutpoints`; nó thực hiện khởi tạo cần thiết và bắt đầu tìm kiếm theo chiều sâu trong mỗi thành phần liên thông của đồ thị.
 
-Hàm `IS_CUTPOINT(a)` là một hàm nào đó sẽ xử lý sự kiện đỉnh $a$ là đỉnh khớp, ví dụ, in nó ra (Lưu ý rằng hàm này có thể được gọi nhiều lần cho một đỉnh).
+Hàm `IS_CUTPOINT(a)` là một hàm nào đó sẽ xử lý việc đỉnh $a$ là đỉnh khớp, ví dụ, in nó ra (Lưu ý rằng hàm này có thể được gọi nhiều lần cho một đỉnh).
 
 ## Bài tập { #practice-problems }
 

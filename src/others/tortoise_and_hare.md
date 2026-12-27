@@ -33,7 +33,7 @@ Thuật toán này được gọi là **Thuật toán chu trình Floyd hay thu�
   <img src="tortoise_hare_cycle_found.png" alt=""Đã tìm thấy chu trình"">
 </div>
 
-Bây giờ, sau khi đã xác định được có chu trình trong danh sách liên kết hay không, cho bước tiếp theo ta cần tìm điểm bắt đầu của chu trình, tức là **C**.
+Bây giờ, sau khi đã xác định được có chu trình trong danh sách liên kết hay không, ở bước tiếp theo ta cần tìm điểm bắt đầu của chu trình, tức là **C**.
 ### Bước 2: Điểm bắt đầu của chu trình { #step-2-starting-point-of-the-cycle }
 1. Đặt lại con trỏ $slow$ về **đầu** của danh sách liên kết.
 2. Di chuyển cả hai con trỏ một bước mỗi lần.
@@ -71,7 +71,7 @@ return slow; // the starting point of the cycle.
 ## Tại sao nó hoạt động { #why-does-it-work }
 
 ### Bước 1: Sự tồn tại của chu trình { #step-1-presence-of-the-cycle_1 }
-Vì con trỏ $fast$ di chuyển với tốc độ gấp đôi $slow$, ta có thể nói rằng tại bất kỳ thời điểm nào, $fast$ sẽ đã đi được quãng đường gấp đôi $slow$.
+Vì con trỏ $fast$ di chuyển với tốc độ gấp đôi $slow$, ta có thể nói rằng tại bất kỳ thời điểm nào, quãng đường $fast$ đã đi được luôn gấp đôi của $slow$.
 Ta cũng có thể suy ra rằng hiệu của quãng đường đi được bởi cả hai con trỏ này tăng thêm $1$ mỗi lần.
 ```
 slow: 0 --> 1 --> 2 --> 3 --> 4 (distance covered)
@@ -79,7 +79,7 @@ fast: 0 --> 2 --> 4 --> 6 --> 8 (distance covered)
 diff: 0 --> 1 --> 2 --> 3 --> 4 (difference between distance covered by both pointers)
 ```
 Gọi $L$ là độ dài của chu trình, và $a$ là số bước cần thiết để con trỏ $slow$ đến được lối vào của chu trình. Tồn tại một số nguyên dương $k$ ($k > 0$) sao cho $k \cdot L \geq a$.
-Khi con trỏ $slow$ đã di chuyển $k \cdot L$ bước, và con trỏ $fast$ đã đi được $2 \cdot k \cdot L$ bước, cả hai con trỏ đều nằm trong chu trình. Tại thời điểm này, khoảng cách giữa chúng là $k \cdot L$. Vì độ dài chu trình vẫn là $L$, điều này có nghĩa là chúng gặp nhau tại cùng một điểm trong chu trình, dẫn đến việc chúng gặp nhau.
+Khi con trỏ $slow$ đã di chuyển $k \cdot L$ bước, và con trỏ $fast$ đã đi được $2 \cdot k \cdot L$ bước, cả hai con trỏ đều nằm trong chu trình. Tại thời điểm này, khoảng cách giữa chúng là $k \cdot L$. Vì độ dài chu trình vẫn là $L$, điều này có nghĩa là chúng đang ở cùng một điểm trong chu trình, tức là đã gặp nhau.
 
 ### Bước 2: Điểm bắt đầu của chu trình { #step-2-starting-point-of-the-cycle_1 }
 
@@ -97,8 +97,8 @@ $fastDist = a + yL + b$            , $y\ge0$
 - $fastDist$ là tổng quãng đường đi được bởi con trỏ nhanh.
 - $a$ là số bước mà cả hai con trỏ cần đi để vào chu trình.
 - $b$ là khoảng cách giữa **C** và **G**, tức là khoảng cách giữa điểm bắt đầu của chu trình và điểm gặp nhau của cả hai con trỏ.
-- $x$ là số lần con trỏ chậm đã vòng lặp trong chu trình, bắt đầu và kết thúc tại **C**.
-- $y$ là số lần con trỏ nhanh đã vòng lặp trong chu trình, bắt đầu và kết thúc tại **C**.
+- $x$ là số vòng con trỏ chậm đã đi trong chu trình, mỗi vòng bắt đầu và kết thúc tại **C**.
+- $y$ là số vòng con trỏ nhanh đã đi trong chu trình, mỗi vòng bắt đầu và kết thúc tại **C**.
 
 $fastDist = 2 \cdot (slowDist)$
 
@@ -110,7 +110,7 @@ $a=(y-2x)L-b$
 
 trong đó $y-2x$ là một số nguyên
 
-Về cơ bản điều này nghĩa là $a$ bước tương đương với việc đi một số vòng lặp đầy đủ trong chu trình rồi đi ngược lại $b$ bước.
+Về cơ bản điều này nghĩa là $a$ bước tương đương với việc đi một số vòng trọn vẹn trong chu trình rồi đi ngược lại $b$ bước.
 Vì con trỏ nhanh đã đi trước lối vào chu trình $b$ bước, nếu con trỏ nhanh đi thêm $a$ bước nữa nó sẽ đến đúng lối vào của chu trình.
 Và vì ta cho con trỏ chậm bắt đầu từ đầu của danh sách liên kết, sau $a$ bước nó cũng sẽ đến lối vào của chu trình. Vậy nếu cả hai cùng di chuyển $a$ bước, cả hai sẽ gặp nhau tại lối vào của chu trình.
 

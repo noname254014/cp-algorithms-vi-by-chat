@@ -17,7 +17,7 @@ Ta phải gán hướng cho nó và khi làm vậy, ta khiến cây cầu này c
 Bây giờ hãy xét một [DFS](depth-first-search.md) trên một đồ thị liên thông không có cầu.
 Rõ ràng, ta sẽ thăm mỗi đỉnh.
 Và vì không có cầu, ta có thể xóa bất kỳ cạnh cây DFS nào mà vẫn có thể đi
-từ phía dưới cạnh lên phía trên cạnh bằng một đường đi chứa ít nhất một cạnh quay ngược.
+từ phía dưới cạnh lên phía trên cạnh bằng một đường đi chứa ít nhất một cạnh ngược.
 Từ đây suy ra rằng từ bất kỳ đỉnh nào ta có thể đi đến gốc của cây DFS.
 Ngoài ra, từ gốc của cây DFS ta có thể thăm bất kỳ đỉnh nào ta chọn.
 Ta đã tìm được một định hướng mạnh!
@@ -39,7 +39,7 @@ Ta thu được một số lượng thành phần không có cầu
 và ta biết rằng ta có thể định hướng mạnh từng thành phần trong số đó.
 
 Ta chỉ được phép định hướng các cạnh, không được xóa chúng, nhưng hóa ra ta có thể định hướng các cầu một cách tùy ý.
-Tất nhiên, cách dễ nhất để định hướng chúng là chạy thuật toán mô tả ở trên không thay đổi trên mỗi thành phần liên thông gốc.
+Tất nhiên, cách dễ nhất để định hướng chúng là chạy thuật toán mô tả ở trên không thay đổi trên mỗi thành phần liên thông ban đầu.
 
 ### Cài đặt { #implementation }
 
@@ -52,7 +52,7 @@ hoặc `>` — cho ta biết cạnh tương ứng từ đầu vào
 hoặc `<` — ngược lại.
 
 Đây là thuật toán tìm cầu được sửa đổi để cũng định hướng các cạnh,
-bạn cũng có thể định hướng các cạnh như bước đầu tiên và đếm các SCC trên đồ thị đã định hướng như bước thứ hai.
+bạn cũng có thể định hướng các cạnh ở bước đầu rồi đếm các SCC trên đồ thị đã định hướng ở bước sau.
 
 ```cpp
 vector<vector<pair<int, int>>> adj; // adjacency list - vertex and edge pairs

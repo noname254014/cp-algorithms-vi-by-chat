@@ -17,37 +17,37 @@ Lưu ý rằng cũng có bài viết [Tìm cầu trực tuyến](bridge-searchin
 
 ## Thuật toán { #algorithm }
 
-Chọn một đỉnh bất kỳ của đồ thị $root$ và chạy [tìm kiếm theo chiều sâu](depth-first-search.md) từ nó. Lưu ý sự kiện sau (dễ chứng minh):
+Chọn một đỉnh bất kỳ của đồ thị $root$ và chạy [tìm kiếm theo chiều sâu](depth-first-search.md) từ nó. Lưu ý điều sau (dễ chứng minh):
 
-- Giả sử ta đang trong DFS, duyệt qua các cạnh bắt đầu từ đỉnh $v$. Cạnh hiện tại $(v, to)$ là cầu khi và chỉ khi không đỉnh nào trong số $to$ và các con cháu của nó trong cây duyệt DFS có cạnh quay ngược đến đỉnh $v$ hoặc bất kỳ tổ tiên nào của nó. Thật vậy, điều kiện này nghĩa là không có cách nào khác từ $v$ đến $to$ ngoài cạnh $(v, to)$.
+- Giả sử ta đang trong DFS, duyệt qua các cạnh bắt đầu từ đỉnh $v$. Cạnh hiện tại $(v, to)$ là cầu khi và chỉ khi không đỉnh nào trong số $to$ và các con cháu của nó trong cây duyệt DFS có cạnh ngược đến đỉnh $v$ hoặc bất kỳ tổ tiên nào của nó. Thật vậy, điều kiện này nghĩa là không có cách nào khác từ $v$ đến $to$ ngoài cạnh $(v, to)$.
 
-Bây giờ ta phải học cách kiểm tra sự kiện này cho mỗi đỉnh một cách hiệu quả. Ta sẽ dùng “thời điểm vào nút” được tính bởi tìm kiếm theo chiều sâu.
+Bây giờ ta phải học cách kiểm tra điều kiện này cho mỗi đỉnh một cách hiệu quả. Ta sẽ dùng “thời điểm vào nút” được tính bởi tìm kiếm theo chiều sâu.
 
-Vậy, gọi $\mathtt{tin}[v]$ là thời điểm vào của nút $v$. Ta giới thiệu mảng $\mathtt{low}$ cho phép ta lưu thời điểm vào sớm nhất của nút được tìm thấy trong tìm kiếm DFS mà nút $v$ có thể đến được bằng một cạnh đơn từ chính nó hoặc các con cháu của nó. $\mathtt{low}[v]$ là giá trị nhỏ nhất trong số $\mathtt{tin}[v]$, các thời điểm vào $\mathtt{tin}[p]$ của mỗi nút $p$ được nối với nút $v$ bởi một cạnh quay ngược $(v, p)$ và các giá trị $\mathtt{low}[to]$ của mỗi đỉnh $to$ là con cháu trực tiếp của $v$ trong cây DFS:
+Vậy, gọi $\mathtt{tin}[v]$ là thời điểm vào của nút $v$. Ta giới thiệu mảng $\mathtt{low}$ cho phép ta lưu thời điểm vào sớm nhất của nút được tìm thấy trong tìm kiếm DFS mà nút $v$ có thể đến được bằng một cạnh duy nhất từ chính nó hoặc các con cháu của nó. $\mathtt{low}[v]$ là giá trị nhỏ nhất trong số $\mathtt{tin}[v]$, các thời điểm vào $\mathtt{tin}[p]$ của mỗi nút $p$ được nối với nút $v$ bởi một cạnh ngược $(v, p)$ và các giá trị $\mathtt{low}[to]$ của mỗi đỉnh $to$ là con cháu trực tiếp của $v$ trong cây DFS:
 
 $$\mathtt{low}[v] = \min \left\{ 
     \begin{array}{l}
     \mathtt{tin}[v] \\ 
-    \mathtt{tin}[p]  &\text{ với mọi }p\text{ sao cho }(v, p)\text{ là một cạnh quay ngược} \\ 
+    \mathtt{tin}[p]  &\text{ với mọi }p\text{ sao cho }(v, p)\text{ là một cạnh ngược} \\ 
     \mathtt{low}[to] &\text{ với mọi }to\text{ sao cho }(v, to)\text{ là một cạnh cây} 
     \end{array}
 \right\}$$
 
-Bây giờ, tồn tại một cạnh quay ngược từ đỉnh $v$ hoặc một trong các con cháu của nó đến một trong các tổ tiên của nó khi và chỉ khi đỉnh $v$ có một con $to$ sao cho $\mathtt{low}[to] \leq \mathtt{tin}[v]$. Nếu $\mathtt{low}[to] = \mathtt{tin}[v]$, cạnh quay ngược đi thẳng đến $v$, ngược lại nó đi đến một trong các tổ tiên của $v$.
+Bây giờ, tồn tại một cạnh ngược từ đỉnh $v$ hoặc một trong các con cháu của nó đến một trong các tổ tiên của nó khi và chỉ khi đỉnh $v$ có một con $to$ sao cho $\mathtt{low}[to] \leq \mathtt{tin}[v]$. Nếu $\mathtt{low}[to] = \mathtt{tin}[v]$, cạnh ngược đi thẳng đến $v$, ngược lại nó đi đến một trong các tổ tiên của $v$.
 
 Vì vậy, cạnh hiện tại $(v, to)$ trong cây DFS là cầu khi và chỉ khi $\mathtt{low}[to] > \mathtt{tin}[v]$.
 
 ## Cài đặt { #implementation }
 
-Cài đặt cần phân biệt ba trường hợp: khi ta đi xuống cạnh trong cây DFS, khi ta tìm thấy một cạnh quay ngược đến tổ tiên của đỉnh, và khi ta quay về cha của đỉnh. Đây là các trường hợp:
+Cài đặt cần phân biệt ba trường hợp: khi ta đi xuống cạnh trong cây DFS, khi ta tìm thấy một cạnh ngược đến tổ tiên của đỉnh, và khi ta quay về cha của đỉnh. Đây là các trường hợp:
 
 - $\mathtt{visited}[to] = false$ — cạnh là một phần của cây DFS;
-- $\mathtt{visited}[to] = true$ && $to \neq parent$ — cạnh là cạnh quay ngược đến một trong các tổ tiên;
+- $\mathtt{visited}[to] = true$ && $to \neq parent$ — cạnh là cạnh ngược đến một trong các tổ tiên;
 - $to = parent$ — cạnh quay lại cha trong cây DFS.
 
 Để cài đặt điều này, ta cần một hàm tìm kiếm theo chiều sâu nhận đỉnh cha của nút hiện tại.
 
-Đối với trường hợp nhiều cạnh, ta cần cẩn thận khi bỏ qua cạnh từ cha. Để giải quyết vấn đề này, ta có thể thêm cờ `parent_skipped` đảm bảo ta chỉ bỏ qua cha một lần.
+Đối với trường hợp có cạnh song song, ta cần cẩn thận khi bỏ qua cạnh từ cha. Để giải quyết vấn đề này, ta có thể thêm cờ `parent_skipped` đảm bảo ta chỉ bỏ qua cha một lần.
 
 ```{.cpp file=bridge_searching_offline}
 void IS_BRIDGE(int v,int to); // some function to process the found bridge
@@ -92,9 +92,9 @@ void find_bridges() {
 
 Hàm chính là `find_bridges`; nó thực hiện khởi tạo cần thiết và bắt đầu tìm kiếm theo chiều sâu trong mỗi thành phần liên thông của đồ thị.
 
-Hàm `IS_BRIDGE(a, b)` là một hàm nào đó sẽ xử lý sự kiện cạnh $(a, b)$ là cầu, ví dụ, in nó ra.
+Hàm `IS_BRIDGE(a, b)` là một hàm nào đó sẽ xử lý việc cạnh $(a, b)$ là cầu, ví dụ, in nó ra.
 
-Cờ `parent_skipped` giúp cài đặt này xử lý nhiều cạnh giữa một đỉnh và cha của nó: nó chỉ bỏ qua cạnh cây DFS dùng để vào đỉnh, trong khi một cạnh song song bổ sung được xử lý như một cạnh quay ngược. Ngoài ra, cũng có thể truyền cho `dfs` chỉ số của cạnh dùng để vào đỉnh thay vì đỉnh cha (và lưu chỉ số của tất cả các cạnh).
+Cờ `parent_skipped` giúp cài đặt này xử lý nhiều cạnh giữa một đỉnh và cha của nó: nó chỉ bỏ qua cạnh cây DFS dùng để vào đỉnh, trong khi một cạnh song song bổ sung được xử lý như một cạnh ngược. Ngoài ra, cũng có thể truyền cho `dfs` chỉ số của cạnh dùng để vào đỉnh thay vì đỉnh cha (và lưu chỉ số của tất cả các cạnh).
 
 ## Bài tập { #practice-problems }
 

@@ -4,12 +4,12 @@ tags:
 e_maxx_link: lca_linear
 ---
 
-# Tổ tiên chung thấp nhất - Thuật toán Farach-Colton và Bender { #lowest-common-ancestor-farach-colton-and-bender-algorithm }
+# Tổ tiên chung gần nhất - Thuật toán Farach-Colton và Bender { #lowest-common-ancestor-farach-colton-and-bender-algorithm }
 
 Gọi $G$ là một cây.
-Với mỗi truy vấn có dạng $(u, v)$ ta muốn tìm tổ tiên chung thấp nhất của các nút $u$ và $v$, tức là ta muốn tìm một nút $w$ nằm trên đường đi từ $u$ đến nút gốc, nằm trên đường đi từ $v$ đến nút gốc, và nếu có nhiều nút ta chọn nút ở xa gốc nhất.
+Với mỗi truy vấn có dạng $(u, v)$ ta muốn tìm tổ tiên chung gần nhất của các nút $u$ và $v$, tức là ta muốn tìm một nút $w$ nằm trên đường đi từ $u$ đến nút gốc, nằm trên đường đi từ $v$ đến nút gốc, và nếu có nhiều nút ta chọn nút ở xa gốc nhất.
 Nói cách khác, nút mong muốn $w$ là tổ tiên thấp nhất của $u$ và $v$.
-Đặc biệt nếu $u$ là tổ tiên của $v$, thì $u$ là tổ tiên chung thấp nhất của chúng.
+Đặc biệt nếu $u$ là tổ tiên của $v$, thì $u$ là tổ tiên chung gần nhất của chúng.
 
 Thuật toán sẽ được mô tả trong bài viết này được phát triển bởi Farach-Colton và Bender.
 Nó tối ưu về tiệm cận.
@@ -20,7 +20,7 @@ Ta dùng phép rút gọn cổ điển của bài toán LCA thành bài toán RM
 Ta duyệt tất cả các nút của cây bằng [DFS](depth-first-search.md) và giữ một mảng với tất cả các nút đã ghé thăm và độ cao của các nút này.
 LCA của hai nút $u$ và $v$ là nút nằm giữa các lần xuất hiện của $u$ và $v$ trong tour, có độ cao nhỏ nhất.
 
-Trong hình sau bạn có thể thấy một Euler-Tour có thể của một cây và trong danh sách bên dưới bạn có thể thấy các nút đã ghé thăm và độ cao của chúng.
+Trong hình sau bạn có thể thấy một Euler tour có thể có của một cây và trong danh sách bên dưới bạn có thể thấy các nút đã ghé thăm và độ cao của chúng.
 
 <div style="text-align: center;">
   <img src="LCA_Euler.png" alt="LCA_Euler_Tour">
@@ -32,12 +32,12 @@ $$\begin{array}{|l|c|c|c|c|c|c|c|c|c|c|c|c|c|}
 \text{Heights:} & 1 & 2 & 3 & 2 & 3 & 2 & 1 & 2 & 1 & 2 & 3 & 2 & 1 \\ \hline
 \end{array}$$
 
-Bạn có thể đọc thêm về phép rút gọn này trong bài viết [Tổ tiên chung thấp nhất](lca.md).
+Bạn có thể đọc thêm về phép rút gọn này trong bài viết [Tổ tiên chung gần nhất](lca.md).
 Trong bài viết đó, giá trị tối thiểu của một khoảng được tìm bằng sqrt-decomposition trong $O(\sqrt{N})$ hoặc trong $O(\log N)$ bằng cách dùng Cây đoạn.
 Trong bài viết này ta xem cách giải các truy vấn giá trị nhỏ nhất trên khoảng đã cho trong $O(1)$ thời gian, trong khi vẫn chỉ mất $O(N)$ thời gian cho tiền xử lý.
 
 Lưu ý rằng bài toán RMQ đã rút gọn rất đặc biệt:
-bất kỳ hai phần tử kề nhau trong mảng khác nhau đúng bằng một (vì các phần tử của mảng không gì khác hơn là độ cao của các nút được ghé thăm theo thứ tự duyệt, và ta hoặc đi đến một đứa con, trong trường hợp đó phần tử tiếp theo lớn hơn một, hoặc quay lại tổ tiên, trong trường hợp đó phần tử tiếp theo nhỏ hơn một).
+bất kỳ hai phần tử kề nhau trong mảng khác nhau đúng bằng một (vì các phần tử của mảng không gì khác hơn là độ cao của các nút được ghé thăm theo thứ tự duyệt, và ta hoặc đi đến một nút con, trong trường hợp đó phần tử tiếp theo lớn hơn một, hoặc quay lại tổ tiên, trong trường hợp đó phần tử tiếp theo nhỏ hơn một).
 Thuật toán Farach-Colton và Bender mô tả một lời giải cho đúng bài toán RMQ chuyên biệt này.
 
 Hãy ký hiệu bằng $A$ mảng mà ta muốn thực hiện các truy vấn giá trị nhỏ nhất trên khoảng.
@@ -49,8 +49,8 @@ Hiển nhiên $0 \leq j \leq \lceil \log N \rceil$, và do đó kích thước c
 Bạn có thể xây dựng bảng dễ dàng trong $O(N \log N)$ bằng cách lưu ý rằng $T[i][j] = \min(T[i][j-1], T[i+2^{j-1}][j-1])$.
 
 Làm sao ta có thể trả lời một truy vấn RMQ trong $O(1)$ bằng cấu trúc dữ liệu này?
-Gọi truy vấn nhận được là $[l, r]$, sau đó đáp án là $\min(T[l][\text{sz}], T[r-2^{\text{sz}}+1][\text{sz}])$, trong đó $\text{sz}$ là số mũ lớn nhất sao cho $2^{\text{sz}}$ không lớn hơn độ dài khoảng $r-l+1$.
-Thực tế ta có thể lấy khoảng $[l, r]$ và phủ nó bằng hai đoạn có độ dài $2^{\text{sz}}$ - một bắt đầu tại $l$ và một kết thúc tại $r$.
+Gọi truy vấn nhận được là $[l, r]$, khi đó đáp án là $\min(T[l][\text{sz}], T[r-2^{\text{sz}}+1][\text{sz}])$, trong đó $\text{sz}$ là số mũ lớn nhất sao cho $2^{\text{sz}}$ không lớn hơn độ dài khoảng $r-l+1$.
+Thật vậy, ta có thể lấy khoảng $[l, r]$ và phủ nó bằng hai đoạn có độ dài $2^{\text{sz}}$ - một bắt đầu tại $l$ và một kết thúc tại $r$.
 Các đoạn này chồng lấn, nhưng điều này không cản trở phép tính của ta.
 Để thực sự đạt được độ phức tạp thời gian $O(1)$ cho mỗi truy vấn, ta cần biết các giá trị của $\text{sz}$ cho tất cả các độ dài có thể từ $1$ đến $N$.
 Nhưng điều này có thể được tiền tính dễ dàng.

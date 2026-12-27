@@ -12,7 +12,7 @@ Giả sử ta có một tập hợp các công việc, và ta biết thời hạ
 
 Thuật toán giải bài toán này là **tham lam**. Ta sắp xếp tất cả các công việc theo thời hạn và xét chúng theo thứ tự giảm dần. Đồng thời, ta tạo một hàng đợi $q$, trong đó ta sẽ dần dần đưa các công việc vào và lấy ra công việc có thời gian chạy ngắn nhất (chẳng hạn, có thể dùng `set` hoặc `priority_queue`). Ban đầu, $q$ rỗng.
 
-Giả sử ta đang xét công việc thứ $i$. Trước hết, hãy đưa nó vào $q$. Xét khoảng thời gian giữa thời hạn của công việc thứ $i$ và thời hạn của công việc thứ $i-1$. Đó là một đoạn có độ dài $T$. Ta sẽ lấy các công việc ra khỏi $q$ (theo thứ tự thời lượng tăng dần) và thực hiện chúng cho đến khi toàn bộ đoạn $T$ được lấp đầy. Lưu ý quan trọng: nếu tại một thời điểm nào đó công việc được lấy ra chỉ có thể được thực hiện một phần cho đến khi đoạn $T$ đầy, thì ta thực hiện công việc đó một phần xa nhất có thể, tức là trong suốt thời gian $T$, và đưa phần còn lại của công việc trở lại $q$.
+Giả sử ta đang xét công việc thứ $i$. Trước hết, hãy đưa nó vào $q$. Xét khoảng thời gian giữa thời hạn của công việc thứ $i$ và thời hạn của công việc thứ $i-1$. Đó là một đoạn có độ dài $T$. Ta sẽ lấy các công việc ra khỏi $q$ (theo thứ tự thời lượng còn lại tăng dần) và thực hiện chúng cho đến khi toàn bộ đoạn $T$ được lấp đầy. Lưu ý quan trọng: nếu tại một thời điểm nào đó công việc được lấy ra chỉ có thể được thực hiện một phần cho đến khi đoạn $T$ đầy, thì ta chỉ thực hiện một phần công việc đó, nhiều nhất có thể, tức là trong khoảng thời gian $T$, và đưa phần còn lại của công việc trở lại $q$.
 
 Khi thuật toán kết thúc, ta sẽ chọn được nghiệm tối ưu (hoặc ít nhất là một trong nhiều nghiệm). Thời gian chạy của thuật toán là $O(n \log n)$.
 

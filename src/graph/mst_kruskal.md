@@ -14,7 +14,7 @@ Trong hình bên trái bạn có thể thấy một đồ thị vô hướng có
 
 ![Đồ thị ngẫu nhiên](MST_before.png) ![MST của đồ thị này](MST_after.png)
 
-Bài viết này sẽ bàn về một số sự kiện quan trọng liên quan đến cây khung nhỏ nhất, rồi đưa ra cài đặt đơn giản nhất của thuật toán Kruskal để tìm cây khung nhỏ nhất.
+Bài viết này sẽ bàn về một số tính chất quan trọng của cây khung nhỏ nhất, rồi đưa ra cài đặt đơn giản nhất của thuật toán Kruskal để tìm cây khung nhỏ nhất.
 
 ## Tính chất của cây khung nhỏ nhất { #properties-of-the-minimum-spanning-tree }
 
@@ -24,7 +24,7 @@ Bài viết này sẽ bàn về một số sự kiện quan trọng liên quan �
   (Có thể chứng minh bằng cách thay mỗi trọng số cạnh bằng logarit của nó; điều này bảo toàn thứ tự của trọng số các cạnh).
 * Trong cây khung nhỏ nhất của một đồ thị, trọng số lớn nhất của một cạnh là nhỏ nhất có thể trong số tất cả các cây khung có thể của đồ thị đó.
   (Điều này suy ra từ tính đúng đắn của thuật toán Kruskal).
-* Cây khung lớn nhất (cây khung có tổng trọng số các cạnh là lớn nhất) của một đồ thị có thể được thu theo cách tương tự như cây khung nhỏ nhất, bằng cách đổi dấu các trọng số của tất cả các cạnh sang dấu ngược rồi áp dụng một trong các thuật toán cây khung nhỏ nhất.
+* Cây khung lớn nhất (cây khung có tổng trọng số các cạnh là lớn nhất) của một đồ thị có thể thu được theo cách tương tự như cây khung nhỏ nhất, bằng cách đổi dấu trọng số của tất cả các cạnh rồi áp dụng một trong các thuật toán cây khung nhỏ nhất.
 
 ## Thuật toán Kruskal { #kruskals-algorithm }
 
@@ -39,7 +39,7 @@ Sắp xếp các cạnh cần $O(M \log N)$ (tương đương $O(M \log M)$) ph�
 Thông tin về cây con mà một đỉnh thuộc về được duy trì bằng mảng `tree_id[]` — với mỗi đỉnh `v`, `tree_id[v]` lưu số của cây mà `v` thuộc về.
 Với mỗi cạnh, việc nó có hai đầu thuộc các cây khác nhau có thể được xác định trong $O(1)$.
 Cuối cùng, phép hợp nhất hai cây được thực hiện trong $O(N)$ bằng một lượt duyệt đơn giản qua mảng `tree_id[]`.
-Vì tổng số phép hợp nhất là $N-1$, ta thu được hành vi tiệm cận $O(M \log N + N^2)$.
+Vì tổng số phép hợp nhất là $N-1$, ta thu được đánh giá tiệm cận $O(M \log N + N^2)$.
 
 ```cpp
 struct Edge {
@@ -79,7 +79,7 @@ for (Edge e : edges) {
 Tại sao thuật toán Kruskal cho ta kết quả đúng?
 
 Nếu đồ thị gốc liên thông, thì đồ thị kết quả cũng sẽ liên thông.
-Vì nếu không sẽ có hai thành phần có thể được nối bởi ít nhất một cạnh. Dù vậy điều này không thể xảy ra, vì Kruskal sẽ đã chọn một trong các cạnh đó, vì các id của các thành phần là khác nhau.
+Vì nếu không sẽ có hai thành phần có thể được nối bởi ít nhất một cạnh. Tuy nhiên điều này không thể xảy ra, vì khi đó Kruskal hẳn đã chọn một trong các cạnh đó, vì các id của các thành phần là khác nhau.
 Đồ thị kết quả cũng không chứa chu trình nào, vì ta cấm điều này một cách tường minh trong thuật toán.
 Vì vậy thuật toán tạo ra một cây khung.
 
@@ -98,14 +98,14 @@ Trong trường hợp $T$ đã chứa $e$, mệnh đề cũng đúng sau bước
 Trong trường hợp $T$ không chứa cạnh $e$, thì $T + e$ sẽ chứa một chu trình $C$.
 Chu trình này sẽ chứa ít nhất một cạnh $f$ không thuộc $F$.
 Tập cạnh $T - f + e$ cũng sẽ là một cây khung.
-Lưu ý rằng trọng số của $f$ không thể nhỏ hơn trọng số của $e$, vì nếu không Kruskal sẽ đã chọn $f$ trước đó.
+Lưu ý rằng trọng số của $f$ không thể nhỏ hơn trọng số của $e$, vì nếu không, Kruskal hẳn đã chọn $f$ trước đó.
 Nó cũng không thể có trọng số lớn hơn, vì điều đó sẽ làm tổng trọng số của $T - f + e$ nhỏ hơn tổng trọng số của $T$, điều không thể vì $T$ đã là một MST.
 Điều này nghĩa là trọng số của $e$ phải bằng trọng số của $f$.
 Vì vậy $T - f + e$ cũng là một MST, và nó chứa tất cả các cạnh của $F + e$.
 Vậy ở đây cũng mệnh đề vẫn được thỏa sau bước này.
 
 Điều này chứng minh mệnh đề.
-Nghĩa là sau khi duyệt qua tất cả các cạnh, tập cạnh kết quả sẽ liên thông, và sẽ được chứa trong một MST, nghĩa là nó đã phải là một MST.
+Nghĩa là sau khi duyệt qua tất cả các cạnh, tập cạnh kết quả sẽ liên thông, và sẽ được chứa trong một MST, nghĩa là bản thân nó đã là một MST.
 
 ## Cài đặt cải tiến { #improved-implementation }
 
