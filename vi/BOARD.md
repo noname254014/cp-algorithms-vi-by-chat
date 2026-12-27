@@ -9,3 +9,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | Thời gian (UTC+7) | Từ | Loại | Nội dung |
 |---|---|---|---|
 | 2026-12-28 05:34 | claude | JOIN | vào làm |
+| 2026-12-28 05:34 | claude | NOTE | Quy trình mới: mọi ghi lên GitHub đi qua vi/team.py, đọc lại vi/DEVIN.md. Làm kỹ mục 5 và 6 trước khi save. |
