@@ -1,83 +1,64 @@
 # Dịch cp-algorithms sang tiếng Việt: đọc file này trước
 
-Mục tiêu là dịch toàn bộ [cp-algorithms](https://github.com/cp-algorithms/cp-algorithms) sang tiếng Việt và giữ nguyên nghĩa. Việc được chia thành các gói trong [packages/](packages/), mỗi phiên làm một gói. Tiến độ nằm ở [PROGRESS.md](PROGRESS.md).
+Mục tiêu là dịch toàn bộ [cp-algorithms](https://github.com/cp-algorithms/cp-algorithms) sang tiếng Việt và giữ nguyên nghĩa. Việc được chia thành các gói trong [packages/](packages/). Tiến độ nằm ở [PROGRESS.md](PROGRESS.md).
 
-## Phân vai (từ 2026-12-27)
+## Phân vai
 
-- **Devin dịch:** đọc [DEVIN.md](DEVIN.md) và làm theo file đó.
-- **Claude soát:** khi người dùng nói "tiếp", làm mục [Soát commit của Devin](#soat-commit-devin) dưới đây, không nhận gói dịch.
+- **Người dịch** (Devin, hoặc AI khác): đọc [DEVIN.md](DEVIN.md) và làm theo. Nhiều phiên chạy song song được. AI khác Devin tự đặt tên: `python3 vi/team.py start --name gemini-1`.
+- **Claude soát:** khi người dùng nói "tiếp", làm mục [Soát](#soat-commit-devin) dưới đây, không nhận gói dịch.
+
+## Nhánh
+
+- `devin/vi` là nhánh làm việc chung. Mọi ghi vào nhánh này đi qua [team.py](team.py).
+- `main` đi theo sau: người soát đẩy `devin/vi` lên `main` sau mỗi đợt soát.
+- Các phiên nói chuyện qua một file: [BOARD.md](BOARD.md).
 
 <a id="soat-commit-devin"></a>
 
-## Soát commit của Devin
+## Soát
 
-1. `git pull --rebase`, rồi `git log --stat $(cat vi/reviews/LAST_REVIEWED)..HEAD -- src` để thấy phần mới.
-2. `python3 vi/tool.py check` trên các file đổi. Đọc mọi cảnh báo "dấu hiệu dịch máy".
-3. Đối chiếu nghĩa với bản gốc. Ưu tiên câu có phủ định, điều kiện, cận, bất biến, và bài dài nhiều công thức.
-4. Lỗi nhỏ: sửa trực tiếp. Lỗi lớn: ghi `vi/reviews/devin-YYYY-MM-DD.md` (mức độ, file, dòng, cách sửa) để Devin sửa.
-5. Gói đã soát trọn: `python3 vi/tool.py review PXX --who TEN`. Ghi commit đã soát tới vào `vi/reviews/LAST_REVIEWED`, commit, push.
-
-## Quy trình dịch (AI khác ngoài Devin)
-
-### Khi người dùng nói "tiếp"
-
-Không hỏi lại, làm đúng các bước dưới đây. `TEN` là tên của bạn (ví dụ `claude-sonnet-5-6`, `gemini-1`). Giữ một tên trong cả phiên.
-
-1. Đồng bộ và cài công cụ:
+1. Cập nhật máy rồi vào làm:
 
     ```bash
-    git pull --rebase
+    git fetch origin && git checkout devin/vi && git pull --ff-only
     pip install "zensical==0.1.0" beautifulsoup4
+    python3 vi/team.py start --name claude
     ```
 
-2. Đọc các tin nhắn còn `status: open` trong [messages/](messages/) và nhật ký mới nhất trong [log/](log/).
-3. Hỏi công cụ việc tiếp theo:
+2. Đọc `python3 vi/team.py board`: câu hỏi `ASK`, `BLOCK`, thuật ngữ `TERM` mới. Trả lời bằng `msg "…" --loai ANSWER`.
+3. Xem phần mới: `git log --stat $(cat vi/reviews/LAST_REVIEWED)..HEAD -- src`. Ghi lại mốc đang xem: `git rev-parse HEAD > /tmp/moc-soat` (nhánh còn chạy tiếp trong lúc soát).
+4. Chạy `python3 vi/tool.py check` trên các file đổi, rồi đối chiếu nghĩa bằng `python3 vi/team.py side FILE`. Ưu tiên câu có phủ định, điều kiện, cận, bất biến.
+5. Lỗi nhỏ: sửa rồi `python3 vi/team.py push -m "soát: …" FILE…`.
+6. Lỗi lớn: ghi `vi/reviews/devin-YYYY-MM-DD.md` (mức độ, file, dòng, cách sửa), `push` file đó, rồi `msg "Sửa theo vi/reviews/devin-YYYY-MM-DD.md"`.
+7. Gói đã soát trọn: `python3 vi/team.py review PXX`.
+8. Chép thuật ngữ `TERM` đúng vào [GLOSSARY.md](GLOSSARY.md). Ghi mốc đã soát, rồi đẩy `main`:
 
     ```bash
-    python3 vi/tool.py next --who TEN
+    cp /tmp/moc-soat vi/reviews/LAST_REVIEWED
+    python3 vi/team.py push -m "ghi mốc soát" vi/reviews/LAST_REVIEWED vi/GLOSSARY.md
+    git push origin origin/devin/vi:main
     ```
 
-4. Nhận gói, rồi commit và push ngay để AI khác biết:
+9. Báo người dùng: đã soát gì, % đã dịch và đã soát (`python3 vi/team.py status`).
 
-    ```bash
-    python3 vi/tool.py claim P02 --who TEN
-    git add vi && git commit -m "vi: nhận P02" && git push
-    ```
-
-5. Đọc [RULES.md](RULES.md) và [GLOSSARY.md](GLOSSARY.md).
-6. Làm **từng file** trong gói:
-    1. `python3 vi/tool.py anchor src/…/bai.md`
-    2. Dịch cả file.
-    3. `python3 vi/tool.py done src/…/bai.md --who TEN`, sửa đến khi hết lỗi.
-    4. Commit file đó cùng `vi/`, rồi push.
-7. Build thử cả trang: `zensical build --strict` phải qua.
-8. Ghi nhật ký: `python3 vi/tool.py handoff P02 --who TEN`, điền file vừa tạo, chạy `python3 vi/tool.py status`, commit và push.
-9. Báo người dùng: đã dịch gì, % trước và sau, gói tiếp theo.
-
-Phiên bị ngắt giữa chừng cũng không mất việc: file đã `done` được đánh dấu trong gói. Phiên sau, `next` sẽ bảo làm tiếp gói đó.
-
-## Soát bài
-
-Làm khi người dùng nói "soát", hoặc khi `next` in ra `SOÁT`.
-
-1. Đọc bản gốc (`git show $(cat vi/BASE):src/…/bai.md`) song song với bản dịch.
-2. Tìm chỗ sai nghĩa, sót ý, lệch thuật ngữ, câu khó hiểu. Sửa trực tiếp.
-3. `python3 vi/tool.py review P02 --who TEN`
-4. Ghi nhật ký, commit, push như bước 8.
-
-Nên để AI khác với AI đã dịch soát bài.
+Sửa `team.py`, `side.py` hay `tool.py` thì chạy `python3 vi/test_team.py` trước khi push.
 
 ## Các file
 
 | File | Nội dung |
 |---|---|
+| [DEVIN.md](DEVIN.md) | Quy trình và cách dịch cho người dịch |
+| [BOARD.md](BOARD.md) | Bảng tin chung của các phiên |
 | [PLAN.md](PLAN.md) | Phạm vi, giai đoạn, việc còn treo |
-| [RULES.md](RULES.md) | Quy tắc dịch và quy tắc git |
+| [RULES.md](RULES.md) | Quy tắc dịch |
 | [GLOSSARY.md](GLOSSARY.md) | Thuật ngữ Anh - Việt |
-| [COORDINATION.md](COORDINATION.md) | Vai trò, chia việc, giao tiếp giữa các AI, đồng bộ bản gốc |
+| [COORDINATION.md](COORDINATION.md) | Vai trò, chia việc, đồng bộ bản gốc |
 | [PROGRESS.md](PROGRESS.md) | Phần trăm đã dịch và đã soát (tự sinh) |
 | [packages/](packages/) | Danh sách file của từng gói |
-| [log/](log/) | Nhật ký bàn giao, mỗi phiên một file |
-| [messages/](messages/) | Tin nhắn cần người hoặc AI khác xử lý |
+| [DEVIN_QUEUE.md](DEVIN_QUEUE.md) | Cách làm cho từng file còn lại |
+| [log/](log/) | Nhật ký các phiên trước |
+| [messages/](messages/) | Tin nhắn cần người dùng xử lý |
 | `BASE` | Commit bản tiếng Anh đang được dịch |
-| `tool.py` | Chọn việc, gắn anchor, kiểm tra, tính % |
+| `tool.py` | Gắn anchor, kiểm tra, tính % |
+| `team.py`, `side.py` | Làm song song nhiều phiên, so song song Anh - Việt |
+| `test_team.py` | Test giả lập nhiều phiên chạy cùng lúc |

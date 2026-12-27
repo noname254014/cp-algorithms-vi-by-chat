@@ -353,9 +353,12 @@ def run_check(files):
 # ---------------------------------------------------------------- gói việc
 
 class Package:
-    def __init__(self, path):
+    def __init__(self, path, text=None):
+        """`text` cho phép đọc gói từ một commit thay vì từ file trên máy (vi/team.py)."""
         self.path = path
-        match = re.match(r"---\n(.*?)\n---\n(.*)", path.read_text(encoding="utf-8"), re.S)
+        if text is None:
+            text = path.read_text(encoding="utf-8")
+        match = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
         if not match:
             sys.exit(f"{path}: thiếu front matter")
         self.meta = {}
@@ -388,9 +391,12 @@ class Package:
             return True
         return dt.datetime.now(TZ) - claimed.replace(tzinfo=TZ) > dt.timedelta(hours=STALE_HOURS)
 
-    def save(self):
+    def dumps(self):
         head = "\n".join(f"{k}: {v}".rstrip() for k, v in self.meta.items())
-        self.path.write_text(f"---\n{head}\n---\n{self.body}", encoding="utf-8")
+        return f"---\n{head}\n---\n{self.body}"
+
+    def save(self):
+        self.path.write_text(self.dumps(), encoding="utf-8")
 
 
 def packages():
@@ -471,7 +477,13 @@ def log_pct(value):
     return ("~" if text.startswith("~") else "") + vn_pct(number)
 
 
-def write_progress(pkgs):
+def progress_line(pkgs):
+    total, done, reviewed, files, files_done = totals(pkgs)
+    return (f"Đã dịch {vn_pct(pct(done, total))} ({vn(done)}/{vn(total)} từ, {files_done}/{files} file). "
+            f"Đã soát {vn_pct(pct(reviewed, total))}.")
+
+
+def render_progress(pkgs):
     total, done, reviewed, files, files_done = totals(pkgs)
     percent, percent_reviewed = pct(done, total), pct(reviewed, total)
     bar = "#" * int(percent // 2.5)
@@ -525,9 +537,12 @@ def write_progress(pkgs):
                 f"| {log_pct(row.get('translated', 0))} | {log_pct(row.get('reviewed', 0))} "
                 f"| [{row['file']}](log/{row['file']}) |"
             )
-    (VI / "PROGRESS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"Đã dịch {vn_pct(percent)} ({vn(done)}/{vn(total)} từ, {files_done}/{files} file). "
-          f"Đã soát {vn_pct(percent_reviewed)}.")
+    return "\n".join(out) + "\n"
+
+
+def write_progress(pkgs):
+    (VI / "PROGRESS.md").write_text(render_progress(pkgs), encoding="utf-8")
+    print(progress_line(pkgs))
 
 
 # ---------------------------------------------------------------- lệnh
