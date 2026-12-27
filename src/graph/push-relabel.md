@@ -4,17 +4,17 @@ tags:
 e_maxx_link: preflow_push
 ---
 
-# Dòng chảy cực đại — Thuật toán đẩy-nhãn (push-relabel) { #maximum-flow-push-relabel-algorithm }
+# Luồng cực đại — Thuật toán đẩy-nhãn (push-relabel) { #maximum-flow-push-relabel-algorithm }
 
-Thuật toán đẩy-nhãn (hoặc còn được biết đến là thuật toán tiền dòng chảy-đẩy) là một thuật toán để tính dòng chảy cực đại của một mạng dòng chảy.
-Định nghĩa chính xác của bài toán mà ta muốn giải có thể được tìm trong bài viết [Dòng chảy cực đại — Ford-Fulkerson và Edmonds-Karp](edmonds_karp.md).
+Thuật toán đẩy-nhãn (còn được gọi là thuật toán đẩy tiền luồng, preflow-push) là một thuật toán để tính luồng cực đại của một mạng luồng.
+Định nghĩa chính xác của bài toán mà ta muốn giải có thể được tìm trong bài viết [Luồng cực đại — Ford-Fulkerson và Edmonds-Karp](edmonds_karp.md).
 
-Trong bài viết này ta sẽ xét việc giải bài toán bằng cách đẩy một tiền dòng chảy qua mạng, sẽ chạy trong thời gian $O(V^4)$, hay chính xác hơn là $O(V^2 E)$.
+Trong bài viết này ta sẽ xét việc giải bài toán bằng cách đẩy một tiền luồng qua mạng; cách này chạy trong thời gian $O(V^4)$, hay chính xác hơn là $O(V^2 E)$.
 Thuật toán được Andrew Goldberg và Robert Tarjan thiết kế vào năm 1985.
 
 ## Các định nghĩa { #definitions }
 
-Trong quá trình thuật toán ta sẽ phải xử lý một **tiền dòng chảy** - tức là một hàm $f$ tương tự hàm dòng chảy, nhưng không nhất thiết thỏa mãn ràng buộc bảo toàn dòng chảy.
+Trong quá trình thuật toán ta sẽ phải xử lý một **tiền luồng** - tức là một hàm $f$ tương tự hàm luồng, nhưng không nhất thiết thỏa mãn ràng buộc bảo toàn luồng.
 Đối với nó chỉ các ràng buộc
 
 $$0 \le f(e) \le c(e)$$
@@ -25,62 +25,66 @@ $$\sum_{(v, u) \in E} f((v, u)) \ge \sum_{(u, v) \in E} f((u, v))$$
 
 phải đúng.
 
-Vậy có thể xảy ra một đỉnh nào đó nhận nhiều dòng chảy hơn số nó phân phối.
-Ta nói rằng đỉnh này có một lượng dòng chảy thừa nào đó, và định nghĩa lượng của nó bằng hàm **thừa** $x(u) =\sum_{(v, u) \in E} f((v, u)) - \sum_{(u, v) \in E} f((u, v))$.
+Vậy có thể xảy ra một đỉnh nào đó nhận nhiều luồng hơn số nó phân phối.
+Ta nói rằng đỉnh này có một lượng luồng thừa nào đó, và định nghĩa lượng của nó bằng hàm **thừa** $x(u) =\sum_{(v, u) \in E} f((v, u)) - \sum_{(u, v) \in E} f((u, v))$.
 
-Cũng giống như hàm dòng chảy, ta có thể định nghĩa các sức chứa dư và đồ thị dư với hàm tiền dòng chảy.
+Cũng giống như hàm luồng, ta có thể định nghĩa các sức chứa dư và đồ thị dư với hàm tiền luồng.
 
-Thuật toán sẽ bắt đầu với một tiền dòng chảy ban đầu (một số đỉnh có thừa), và trong quá trình thực thi tiền dòng chảy sẽ được xử lý và sửa đổi.
-Cho trước một số chi tiết, thuật toán sẽ chọn một đỉnh có thừa, và đẩy phần thừa sang các đỉnh kề.
-Nó sẽ lặp lại điều này cho đến khi tất cả các đỉnh, ngoại trừ nguồn và bể, đều không còn thừa.
-Dễ dàng thấy rằng, một tiền dòng chảy không có thừa là một dòng chảy hợp lệ.
-Điều này làm cho thuật toán kết thúc với một dòng chảy thực tế.
+Thuật toán sẽ bắt đầu với một tiền luồng ban đầu (một số đỉnh có thừa), và trong quá trình thực thi tiền luồng sẽ được xử lý và sửa đổi.
+Nói trước một chút: thuật toán sẽ chọn một đỉnh có lượng thừa, rồi đẩy phần thừa đó sang các đỉnh kề.
+Nó sẽ lặp lại điều này cho đến khi tất cả các đỉnh, ngoại trừ nguồn và đích, đều không còn lượng thừa.
+Dễ dàng thấy rằng, một tiền luồng không có lượng thừa là một luồng hợp lệ.
+Nhờ đó thuật toán kết thúc với một luồng thực sự.
 
-Vẫn còn hai vấn đề, ta phải giải quyết.
+Vẫn còn hai vấn đề ta phải giải quyết.
 Thứ nhất, làm sao ta đảm bảo rằng nó thực sự kết thúc?
-Và thứ hai, làm sao ta đảm bảo rằng nó thực sự cho ta một dòng chảy cực đại, chứ không chỉ là một dòng chảy ngẫu nhiên nào đó?
+Và thứ hai, làm sao ta đảm bảo rằng nó thực sự cho ta một luồng cực đại, chứ không chỉ là một luồng ngẫu nhiên nào đó?
 
-Để giải các bài toán này ta cần sự giúp đỡ của một hàm khác, cụ thể là các hàm **nhãn** $h$, thường cũng được gọi là hàm **chiều cao**, gán cho mỗi đỉnh một số nguyên.
-Ta gọi một nhãn là hợp lệ, nếu $h(s) = |V|$, $h(t) = 0$, và $h(u) \le h(v) + 1$ nếu có một cạnh $(u, v)$ trong đồ thị dư - tức là cạnh $(u, v)$ có sức chứa dương trong đồ thị dư.
-Nói cách khác, nếu có thể tăng dòng chảy từ $u$ sang $v$, thì chiều cao của $v$ nhiều nhất nhỏ hơn chiều cao của $u$ một đơn vị, nhưng nó có thể bằng hoặc thậm chí cao hơn.
+Để giải các bài toán này ta cần sự giúp đỡ của một hàm khác, cụ thể là hàm **gán nhãn** (labeling) $h$, cũng thường được gọi là hàm **chiều cao**, gán cho mỗi đỉnh một số nguyên.
+Ta gọi một cách gán nhãn là hợp lệ nếu $h(s) = |V|$, $h(t) = 0$, và $h(u) \le h(v) + 1$ nếu có một cạnh $(u, v)$ trong đồ thị dư - tức là cạnh $(u, v)$ có sức chứa dương trong đồ thị dư.
+Nói cách khác, nếu có thể tăng luồng từ $u$ sang $v$, thì chiều cao của $v$ nhiều nhất nhỏ hơn chiều cao của $u$ một đơn vị, nhưng nó có thể bằng hoặc thậm chí cao hơn.
 
 Điều quan trọng cần lưu ý là, nếu tồn tại một hàm nhãn hợp lệ, thì không tồn tại đường đi tăng cường từ $s$ đến $t$ trong đồ thị dư.
 Vì đường đi như vậy sẽ có độ dài tối đa $|V| - 1$ cạnh, và mỗi cạnh chỉ có thể giảm chiều cao tối đa một đơn vị, điều không thể nếu chiều cao đầu tiên là $h(s) = |V|$ và chiều cao cuối cùng là $h(t) = 0$.
 
 Dùng hàm nhãn này ta có thể phát biểu chiến lược của thuật toán đẩy-nhãn:
-Ta bắt đầu với một tiền dòng chảy hợp lệ và một hàm nhãn hợp lệ.
+Ta bắt đầu với một tiền luồng hợp lệ và một hàm nhãn hợp lệ.
 Ở mỗi bước ta đẩy một lượng thừa giữa các đỉnh, và cập nhật các nhãn của các đỉnh.
-Ta phải đảm bảo rằng sau mỗi bước tiền dòng chảy và nhãn vẫn hợp lệ.
-Sau đó nếu thuật toán xác định, tiền dòng chảy là một dòng chảy hợp lệ.
-Và vì ta cũng có một nhãn hợp lệ, không tồn tại đường đi nào giữa $s$ và $t$ trong đồ thị dư, nghĩa là dòng chảy thực ra là một dòng chảy cực đại.
+Ta phải đảm bảo rằng sau mỗi bước tiền luồng và nhãn vẫn hợp lệ.
+Khi đó, nếu thuật toán kết thúc, tiền luồng là một luồng hợp lệ.
+Và vì ta cũng có một nhãn hợp lệ, không tồn tại đường đi nào giữa $s$ và $t$ trong đồ thị dư, nghĩa là luồng thực ra là một luồng cực đại.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** bản gốc viết "If then the algorithm determines"; theo mạch lập luận, đó là "terminates" (kết thúc).
+<!-- /vi:them -->
 
 Nếu ta so sánh thuật toán Ford-Fulkerson với thuật toán đẩy-nhãn, có vẻ như các thuật toán là đối ngẫu của nhau.
-Thuật toán Ford-Fulkerson luôn giữ một dòng chảy hợp lệ và cải thiện nó cho đến khi không còn tồn tại đường đi tăng cường, trong khi trong thuật toán đẩy-nhãn không tồn tại đường đi tăng cường ở bất kỳ thời điểm nào, và ta sẽ cải thiện tiền dòng chảy cho đến khi nó là một dòng chảy hợp lệ.
+Thuật toán Ford-Fulkerson luôn giữ một luồng hợp lệ và cải thiện nó cho đến khi không còn tồn tại đường đi tăng cường, trong khi trong thuật toán đẩy-nhãn không tồn tại đường đi tăng cường ở bất kỳ thời điểm nào, và ta sẽ cải thiện tiền luồng cho đến khi nó là một luồng hợp lệ.
 
 ## Thuật toán { #algorithm }
 
-Trước tiên ta phải khởi tạo đồ thị với một tiền dòng chảy hợp lệ và hàm nhãn.
+Trước tiên ta phải khởi tạo đồ thị với một tiền luồng hợp lệ và hàm nhãn.
 
-Dùng tiền dòng chảy rỗng - như được làm trong thuật toán Ford-Fulkerson - là không thể, vì khi đó sẽ có một đường đi tăng cường và điều này ngụ ý rằng không tồn tại nhãn hợp lệ.
+Dùng tiền luồng rỗng - như được làm trong thuật toán Ford-Fulkerson - là không thể, vì khi đó sẽ có một đường đi tăng cường và điều này ngụ ý rằng không tồn tại nhãn hợp lệ.
 Vì vậy ta sẽ khởi tạo mỗi cạnh đi ra từ $s$ với sức chứa tối đa của nó: $f((s, u)) = c((s, u))$.
 Và tất cả các cạnh khác với 0.
 Trong trường hợp này tồn tại một nhãn hợp lệ, cụ thể là $h(s) = |V|$ cho đỉnh nguồn và $h(u) = 0$ cho tất cả các đỉnh khác.
 
 Bây giờ hãy mô tả hai phép toán chi tiết hơn.
 
-Với phép toán `push` ta cố đẩy nhiều dòng chảy thừa nhất có thể từ một đỉnh $u$ sang một đỉnh kề $v$.
-Ta có một quy tắc: ta chỉ được phép đẩy dòng chảy từ $u$ sang $v$ nếu $h(u) = h(v) + 1$.
-Nói một cách dễ hiểu, dòng chảy thừa phải chảy xuống dưới, nhưng không quá dốc.
-Tất nhiên ta chỉ có thể đẩy $\min(x(u), c((u, v)) - f((u, v)))$ dòng chảy.
+Với phép toán `push` ta cố đẩy nhiều luồng thừa nhất có thể từ một đỉnh $u$ sang một đỉnh kề $v$.
+Ta có một quy tắc: ta chỉ được phép đẩy luồng từ $u$ sang $v$ nếu $h(u) = h(v) + 1$.
+Nói một cách dễ hiểu, luồng thừa phải chảy xuống dưới, nhưng không quá dốc.
+Tất nhiên ta chỉ có thể đẩy $\min(x(u), c((u, v)) - f((u, v)))$ luồng.
 
 Nếu một đỉnh có thừa, nhưng không thể đẩy phần thừa sang bất kỳ đỉnh kề nào, thì ta cần tăng chiều cao của đỉnh này.
 Ta gọi phép toán này là `relabel`.
 Ta sẽ tăng nó nhiều nhất có thể, trong khi vẫn duy trì tính hợp lệ của nhãn.
 
-Tóm lại, thuật toán trong ngắn gọn là:
-Ta khởi tạo một tiền dòng chảy hợp lệ và một nhãn hợp lệ.
+Tóm lại, thuật toán gói gọn như sau:
+Ta khởi tạo một tiền luồng hợp lệ và một nhãn hợp lệ.
 Trong khi ta có thể thực hiện các phép toán push hoặc relabel, ta thực hiện chúng.
-Sau đó tiền dòng chảy thực ra là một dòng chảy và ta trả về nó.
+Sau đó tiền luồng thực ra là một luồng và ta trả về nó.
 
 ## Độ phức tạp { #complexity }
 
@@ -163,7 +167,7 @@ int max_flow(int s, int t) {
 ```
 
 Ở đây ta dùng hàng đợi `excess_vertices` để lưu tất cả các đỉnh hiện tại có thừa.
-Bằng cách đó ta có thể chọn đỉnh tiếp theo cho một phép toán push hoặc relabel trong thời gian hằng.
+Bằng cách đó ta có thể chọn đỉnh tiếp theo cho một phép toán push hoặc relabel trong thời gian hằng số.
 
 Và để đảm bảo rằng ta không tốn quá nhiều thời gian tìm đỉnh kề mà ta có thể đẩy, ta dùng một cấu trúc dữ liệu gọi là **current-arc**.
 Về cơ bản ta sẽ duyệt qua các cạnh theo thứ tự vòng tròn và luôn lưu cạnh cuối cùng mà ta đã dùng.

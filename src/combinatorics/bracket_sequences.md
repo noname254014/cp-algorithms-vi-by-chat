@@ -75,7 +75,7 @@ Cho một dãy cân bằng, ta phải tìm dãy cân bằng kế tiếp (theo th
 
 Nên rõ ràng rằng ta phải tìm ngoặc mở ngoài cùng bên phải, mà ta có thể thay bằng ngoặc đóng mà không vi phạm điều kiện: số ngoặc đóng không vượt quá số ngoặc mở cho đến vị trí này.
 Sau khi thay vị trí này, ta có thể điền phần còn lại của chuỗi bằng phần tử nhỏ nhất theo thứ tự từ điển: tức là trước hết càng nhiều ngoặc mở càng tốt, rồi điền các vị trí còn lại bằng ngoặc đóng.
-Nói cách khác, ta cố gắng giữ nguyên tiền tố dài nhất có thể, và hậu tố được thay bằng phần tử nhỏ nhất theo thứ tự từ điển.
+Nói cách khác, ta cố gắng giữ nguyên tiền tố dài nhất có thể, và hậu tố được thay bằng hậu tố nhỏ nhất theo thứ tự từ điển.
 
 Để tìm vị trí này, ta có thể duyệt các ký tự từ phải sang trái, và duy trì độ cân bằng $\text{depth}$ của ngoặc mở và đóng.
 Khi gặp ngoặc mở, ta giảm $\text{depth}$, và khi gặp ngoặc đóng, ta tăng nó.

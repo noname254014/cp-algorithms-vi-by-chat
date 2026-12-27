@@ -87,17 +87,17 @@ Có một bàn cờ $m \times n$. Một số ô không thể đi vào.
 Tọa độ ban đầu của cảnh sát và của kẻ trộm được biết.
 Một trong các ô là lối thoát.
 Nếu cảnh sát và kẻ trộm ở cùng một ô tại bất kỳ thời điểm nào, cảnh sát thắng.
-Nếu kẻ trộm ở ô lối thoát (mà cảnh sát không cũng ở ô đó), thì kẻ trộm thắng.
+Nếu kẻ trộm ở ô lối thoát (và cảnh sát không ở cùng ô đó), thì kẻ trộm thắng.
 Cảnh sát có thể đi theo cả 8 hướng, kẻ trộm chỉ theo 4 hướng (dọc theo trục tọa độ).
 Cả cảnh sát và kẻ trộm sẽ luân phiên đi.
 Tuy nhiên họ cũng có thể bỏ qua một lượt nếu họ muốn.
 Nước đi đầu tiên do cảnh sát thực hiện.
 
 Bây giờ ta sẽ **xây dựng đồ thị**.
-Cho việc này ta phải hình thức hóa các quy tắc của trò chơi.
+Để làm điều này, ta phải hình thức hóa các quy tắc của trò chơi.
 Trạng thái hiện tại của trò chơi được xác định bởi tọa độ của cảnh sát $P$, tọa độ của kẻ trộm $T$, và cũng bởi đến lượt ai, gọi biến này là $P_{\text{turn}}$ (đúng khi đến lượt cảnh sát).
 Vậy một đỉnh của đồ thị được xác định bởi bộ ba $(P, T, P_{\text{turn}})$
-Đồ thị sau đó có thể dễ dàng được xây dựng, chỉ bằng cách đi theo các quy tắc của trò chơi.
+Đồ thị sau đó có thể dễ dàng được xây dựng, chỉ cần làm theo các quy tắc của trò chơi.
 
 Tiếp theo ta cần xác định đỉnh nào là thắng và đỉnh nào là thua ban đầu.
 Có một **điểm tinh tế** ở đây.

@@ -4,21 +4,21 @@ tags:
 e_maxx_link: preflow_push_faster
 ---
 
-# Dòng chảy cực đại — Phương pháp push-relabel cải tiến { #maximum-flow-push-relabel-method-improved }
+# Luồng cực đại — Phương pháp push-relabel cải tiến { #maximum-flow-push-relabel-method-improved }
 
 Ta sẽ sửa đổi [phương pháp push-relabel](push-relabel.md) để đạt được thời gian chạy tốt hơn.
 
 ## Mô tả { #description }
 
-Sự sửa đổi cực kỳ đơn giản:
-Trong bài viết trước, ta chọn một đỉnh có độ dư mà không theo quy tắc cụ thể nào.
+Cải tiến này cực kỳ đơn giản:
+Trong bài viết trước, ta chọn một đỉnh có lượng thừa mà không theo quy tắc cụ thể nào.
 Nhưng hóa ra, nếu ta luôn chọn các đỉnh có **chiều cao lớn nhất**, và áp dụng các phép toán push và relabel lên chúng, thì độ phức tạp sẽ tốt hơn.
-Hơn nữa, để chọn các đỉnh có chiều cao lớn nhất, thực ra ta không cần bất kỳ cấu trúc dữ liệu nào, ta chỉ cần lưu các đỉnh có chiều cao lớn nhất trong một danh sách, và tính lại danh sách một khi tất cả chúng được xử lý xong (sau đó các đỉnh có chiều cao đã thấp hơn sẽ được thêm vào danh sách), hoặc bất cứ khi nào một đỉnh mới có độ dư và chiều cao lớn hơn xuất hiện (sau khi relabel một đỉnh).
+Hơn nữa, để chọn các đỉnh có chiều cao lớn nhất, thực ra ta không cần bất kỳ cấu trúc dữ liệu nào, ta chỉ cần lưu các đỉnh có chiều cao lớn nhất trong một danh sách, và tính lại danh sách một khi tất cả chúng được xử lý xong (sau đó các đỉnh có chiều cao đã thấp hơn sẽ được thêm vào danh sách), hoặc bất cứ khi nào một đỉnh mới có lượng thừa với chiều cao lớn hơn xuất hiện (sau khi relabel một đỉnh).
 
-Mặc dù đơn giản, sự sửa đổi này làm giảm độ phức tạp rất nhiều.
+Mặc dù đơn giản, cải tiến này làm giảm độ phức tạp rất nhiều.
 Nói chính xác, độ phức tạp của thuật toán thu được là $O(V E + V^2 \sqrt{E})$, trong trường hợp xấu nhất là $O(V^3)$.
 
-Sự sửa đổi này được Cheriyan và Maheshwari đề xuất vào năm 1989.
+Cải tiến này được Cheriyan và Maheshwari đề xuất vào năm 1989.
 
 ## Cài đặt { #implementation }
 

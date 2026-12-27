@@ -4,50 +4,50 @@ tags:
 e_maxx_link: min_cost_flow
 ---
 
-# Dòng chảy chi phí nhỏ nhất — Thuật toán đường đi ngắn nhất liên tiếp { #minimum-cost-flow-successive-shortest-path-algorithm }
+# Luồng chi phí nhỏ nhất — Thuật toán đường đi ngắn nhất liên tiếp { #minimum-cost-flow-successive-shortest-path-algorithm }
 
 Cho một mạng $G$ gồm $n$ đỉnh và $m$ cạnh.
-Với mỗi cạnh (nói chung, các cạnh có hướng, nhưng xem bên dưới), sức chứa (một số nguyên không âm) và chi phí trên mỗi đơn vị dòng chảy dọc theo cạnh này (một số nguyên nào đó) được cho.
-Ngoài ra đỉnh nguồn $s$ và đỉnh bể $t$ được đánh dấu.
+Với mỗi cạnh (nói chung, các cạnh có hướng, nhưng xem bên dưới), sức chứa (một số nguyên không âm) và chi phí trên mỗi đơn vị luồng dọc theo cạnh này (một số nguyên nào đó) được cho.
+Ngoài ra đỉnh nguồn $s$ và đỉnh đích $t$ được đánh dấu.
 
-Với một giá trị $K$ cho trước, ta phải tìm một dòng chảy có lượng này, và trong tất cả các dòng chảy có lượng này ta phải chọn dòng chảy có chi phí thấp nhất.
-Bài toán này được gọi là **bài toán dòng chảy chi phí nhỏ nhất**.
+Với một giá trị $K$ cho trước, ta phải tìm một luồng có giá trị này, và trong tất cả các luồng có giá trị này ta phải chọn luồng có chi phí thấp nhất.
+Bài toán này được gọi là **bài toán luồng chi phí nhỏ nhất**.
 
 Đôi khi bài toán được cho hơi khác một chút:
-bạn muốn tìm dòng chảy cực đại, và trong tất cả các dòng chảy cực đại bạn muốn tìm cái có chi phí nhỏ nhất.
-Đây được gọi là **bài toán dòng chảy cực đại chi phí nhỏ nhất**.
+bạn muốn tìm luồng cực đại, và trong tất cả các luồng cực đại bạn muốn tìm cái có chi phí nhỏ nhất.
+Đây được gọi là **bài toán luồng cực đại chi phí nhỏ nhất**.
 
 Cả hai bài toán này có thể được giải hiệu quả bằng thuật toán các đường đi ngắn nhất liên tiếp.
 
 ## Thuật toán { #algorithm }
 
-Thuật toán này rất giống với [Edmonds-Karp](edmonds_karp.md) để tính dòng chảy cực đại.
+Thuật toán này rất giống với [Edmonds-Karp](edmonds_karp.md) để tính luồng cực đại.
 
 ### Trường hợp đơn giản nhất { #simplest-case }
 
 Trước tiên ta chỉ xét trường hợp đơn giản nhất, trong đó đồ thị có hướng, và có tối đa một cạnh giữa bất kỳ cặp đỉnh nào (ví dụ, nếu $(i, j)$ là một cạnh trong đồ thị, thì $(j, i)$ không thể cũng là một phần của nó).
 
 Gọi $U_{i j}$ là sức chứa của một cạnh $(i, j)$ nếu cạnh này tồn tại.
-Và gọi $C_{i j}$ là chi phí trên mỗi đơn vị dòng chảy dọc theo cạnh $(i, j)$ này.
-Và cuối cùng gọi $F_{i, j}$ là dòng chảy dọc theo cạnh $(i, j)$.
-Ban đầu tất cả các giá trị dòng chảy bằng 0.
+Và gọi $C_{i j}$ là chi phí trên mỗi đơn vị luồng dọc theo cạnh $(i, j)$ này.
+Và cuối cùng gọi $F_{i, j}$ là luồng dọc theo cạnh $(i, j)$.
+Ban đầu tất cả các giá trị luồng bằng 0.
 
 Ta **sửa đổi** mạng như sau:
 với mỗi cạnh $(i, j)$ ta thêm **cạnh ngược** $(j, i)$ vào mạng với sức chứa $U_{j i} = 0$ và chi phí $C_{j i} = -C_{i j}$.
 Vì, theo các ràng buộc của chúng ta, cạnh $(j, i)$ không nằm trong mạng trước đó, ta vẫn có một mạng không phải là đa đồ thị (đồ thị với nhiều cạnh).
 Ngoài ra ta sẽ luôn giữ điều kiện $F_{j i} = -F_{i j}$ đúng trong các bước của thuật toán.
 
-Ta định nghĩa **mạng dư** cho một dòng chảy $F$ cố định nào đó như sau (giống như trong thuật toán Ford-Fulkerson):
+Ta định nghĩa **mạng dư** cho một luồng $F$ cố định nào đó như sau (giống như trong thuật toán Ford-Fulkerson):
 mạng dư chỉ chứa các cạnh chưa bão hòa (tức là các cạnh mà $F_{i j} < U_{i j}$), và sức chứa dư của mỗi cạnh như vậy là $R_{i j} = U_{i j} - F_{i j}$.
 
-Bây giờ ta có thể nói về **thuật toán** để tính dòng chảy chi phí nhỏ nhất.
+Bây giờ ta có thể nói về **thuật toán** để tính luồng chi phí nhỏ nhất.
 Ở mỗi vòng lặp của thuật toán, ta tìm đường đi ngắn nhất trong đồ thị dư từ $s$ đến $t$.
 Khác với Edmonds-Karp, ta tìm đường đi ngắn nhất theo chi phí của đường đi thay vì số cạnh.
-Nếu không còn đường đi như vậy nữa, thì thuật toán kết thúc. Nếu dòng chảy hiện tại chưa đạt đến $K$, thì không có dòng chảy có giá trị $K$ tồn tại; nếu không thì $F$ là dòng chảy mong muốn.
-Nếu một đường đi được tìm thấy, ta tăng dòng chảy dọc theo nó nhiều nhất có thể (tức là ta tìm sức chứa dư tối thiểu $R$ của đường đi, và tăng dòng chảy thêm bằng nó, và giảm các cạnh ngược đi cùng lượng đó).
-Nếu ở một điểm nào đó dòng chảy đạt đến giá trị $K$, thì ta dừng thuật toán (lưu ý rằng ở vòng lặp cuối cùng của thuật toán, cần tăng dòng chảy chỉ thêm một lượng sao cho giá trị dòng chảy cuối cùng không vượt quá $K$).
+Nếu không còn đường đi như vậy nữa, thì thuật toán kết thúc. Nếu luồng hiện tại chưa đạt đến $K$, thì không có luồng có giá trị $K$ tồn tại; nếu không thì $F$ là luồng mong muốn.
+Nếu một đường đi được tìm thấy, ta tăng luồng dọc theo nó nhiều nhất có thể (tức là ta tìm sức chứa dư tối thiểu $R$ của đường đi, và tăng luồng thêm đúng lượng đó, và giảm luồng trên các cạnh ngược cũng đúng bằng lượng đó).
+Nếu ở một điểm nào đó luồng đạt đến giá trị $K$, thì ta dừng thuật toán (lưu ý rằng ở vòng lặp cuối cùng của thuật toán, cần tăng luồng chỉ thêm một lượng sao cho giá trị luồng cuối cùng không vượt quá $K$).
 
-Không khó để thấy, rằng nếu ta đặt $K$ là vô hạn, thì thuật toán sẽ tìm dòng chảy cực đại chi phí nhỏ nhất.
+Không khó để thấy rằng nếu ta đặt $K$ là vô hạn, thì thuật toán sẽ tìm luồng cực đại chi phí nhỏ nhất.
 Vậy cả hai biến thể của bài toán đều có thể được giải bằng cùng một thuật toán.
 
 ### Đồ thị vô hướng / đa đồ thị { #undirected-graphs-multigraphs }
@@ -57,24 +57,24 @@ Thuật toán cũng sẽ hoạt động trên các đồ thị này.
 Tuy nhiên việc cài đặt nó trở nên khó hơn một chút.
 
 Một **cạnh vô hướng** $(i, j)$ thực chất giống hai cạnh có hướng $(i, j)$ và $(j, i)$ với cùng sức chứa và chi phí.
-Vì thuật toán dòng chảy chi phí nhỏ nhất mô tả ở trên tạo ra một cạnh ngược cho mỗi cạnh có hướng, nên nó tách cạnh vô hướng thành $4$ cạnh có hướng, và ta thực sự thu được một **đa đồ thị**.
+Vì thuật toán luồng chi phí nhỏ nhất mô tả ở trên tạo ra một cạnh ngược cho mỗi cạnh có hướng, nên nó tách cạnh vô hướng thành $4$ cạnh có hướng, và ta thực sự thu được một **đa đồ thị**.
 
 Ta xử lý các **cạnh song song** như thế nào?
-Trước tiên dòng chảy của mỗi cạnh song song phải được giữ riêng biệt.
+Trước tiên luồng của mỗi cạnh song song phải được giữ riêng biệt.
 Thứ hai, khi tìm đường đi ngắn nhất, cần tính đến việc quan trọng là cạnh nào trong các cạnh song song được dùng trong đường đi.
-Vậy thay vì mảng tổ tiên thông thường, ta cần lưu thêm số cạnh mà ta đến từ đó cùng với tổ tiên.
-Thứ ba, khi dòng chảy tăng dọc theo một cạnh nào đó, cần giảm dòng chảy dọc theo cạnh ngược.
-Vì ta có nhiều cạnh, ta phải lưu số cạnh cho cạnh bị đảo ngược cho mỗi cạnh.
+Vậy thay vì chỉ dùng mảng đỉnh cha thông thường, ta phải lưu thêm chỉ số của cạnh đã đi qua cùng với đỉnh cha.
+Thứ ba, khi luồng tăng dọc theo một cạnh nào đó, cần giảm luồng dọc theo cạnh ngược.
+Vì ta có nhiều cạnh, ta phải lưu, với mỗi cạnh, chỉ số của cạnh ngược tương ứng.
 
 Không có trở ngại nào khác với các đồ thị vô hướng hoặc đa đồ thị.
 
 ### Độ phức tạp { #complexity }
 
-Thuật toán ở đây nói chung là hàm mũ theo kích thước đầu vào. Cụ thể hơn, trong trường hợp xấu nhất nó có thể chỉ đẩy được $1$ đơn vị dòng chảy ở mỗi vòng lặp, mất $O(F)$ vòng lặp để tìm một dòng chảy chi phí nhỏ nhất có kích thước $F$, cho tổng thời gian chạy là $O(F \cdot T)$, trong đó $T$ là thời gian cần để tìm đường đi ngắn nhất từ nguồn đến bể.
+Thuật toán ở đây nói chung là hàm mũ theo kích thước đầu vào. Cụ thể hơn, trong trường hợp xấu nhất nó có thể chỉ đẩy được $1$ đơn vị luồng ở mỗi vòng lặp, mất $O(F)$ vòng lặp để tìm một luồng chi phí nhỏ nhất có kích thước $F$, cho tổng thời gian chạy là $O(F \cdot T)$, trong đó $T$ là thời gian cần để tìm đường đi ngắn nhất từ nguồn đến đích.
 
-Nếu thuật toán [Bellman-Ford](bellman_ford.md) được dùng cho việc này, nó làm thời gian chạy là $O(F mn)$. Cũng có thể sửa đổi [thuật toán Dijkstra](dijkstra.md), sao cho nó cần $O(nm)$ tiền xử lý như một bước ban đầu rồi hoạt động trong $O(m \log n)$ mỗi vòng lặp, cho tổng thời gian chạy là $O(mn + F m \log n)$. [Tại đây](http://web.archive.org/web/20211009144446/https://min-25.hatenablog.com/entry/2018/03/19/235802) là một bộ sinh đồ thị, mà trên đó thuật toán như vậy sẽ cần thời gian $O(2^{n/2} n^2 \log n)$.
+Nếu thuật toán [Bellman-Ford](bellman_ford.md) được dùng cho việc này, thì thời gian chạy là $O(F mn)$. Cũng có thể sửa đổi [thuật toán Dijkstra](dijkstra.md), sao cho nó cần $O(nm)$ tiền xử lý như một bước ban đầu rồi hoạt động trong $O(m \log n)$ mỗi vòng lặp, cho tổng thời gian chạy là $O(mn + F m \log n)$. [Tại đây](http://web.archive.org/web/20211009144446/https://min-25.hatenablog.com/entry/2018/03/19/235802) là một bộ sinh đồ thị, mà trên đó thuật toán như vậy sẽ cần thời gian $O(2^{n/2} n^2 \log n)$.
 
-Thuật toán Dijkstra đã sửa đổi dùng các thế năng (potentials) gọi là từ [thuật toán Johnson](https://en.wikipedia.org/wiki/Johnson%27s_algorithm). Có thể kết hợp ý tưởng của thuật toán này và thuật toán Dinic để giảm số vòng lặp từ $F$ xuống $\min(F, nC)$, trong đó $C$ là chi phí lớn nhất tìm được trong các cạnh. Bạn có thể đọc thêm về các thế năng và sự kết hợp của chúng với thuật toán Dinic [tại đây](https://codeforces.com/blog/entry/105658).
+Thuật toán Dijkstra đã sửa đổi dùng cái gọi là các thế năng (potential) từ [thuật toán Johnson](https://en.wikipedia.org/wiki/Johnson%27s_algorithm). Có thể kết hợp ý tưởng của thuật toán này và thuật toán Dinic để giảm số vòng lặp từ $F$ xuống $\min(F, nC)$, trong đó $C$ là chi phí lớn nhất tìm được trong các cạnh. Bạn có thể đọc thêm về các thế năng và sự kết hợp của chúng với thuật toán Dinic [tại đây](https://codeforces.com/blog/entry/105658).
 
 ## Cài đặt { #implementation }
 
@@ -135,7 +135,7 @@ int min_cost_flow(int N, vector<Edge> edges, int K, int s, int t) {
         if (d[t] == INF)
             break;
         
-        // tìm dòng chảy cực đại trên đường đi đó
+        // tìm luồng cực đại trên đường đi đó
         int f = K - flow;
         int cur = t;
         while (cur != s) {
@@ -143,7 +143,7 @@ int min_cost_flow(int N, vector<Edge> edges, int K, int s, int t) {
             cur = p[cur];
         }
 
-        // áp dụng dòng chảy
+        // áp dụng luồng
         flow += f;
         cost += f * d[t];
         cur = t;

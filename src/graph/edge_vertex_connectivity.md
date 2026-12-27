@@ -27,7 +27,7 @@ Rõ ràng, độ liên thông cạnh của một đồ thị bằng kích thư�
 
 **Độ liên thông đỉnh** $\kappa$ của đồ thị $G$ là số đỉnh tối thiểu cần xóa đi để đồ thị $G$ bị mất liên thông.
 
-Ví dụ một đồ thị vốn đã mất liên thông có độ liên thông đỉnh $0$, và một đồ thị liên thông có điểm khớp có độ liên thông đỉnh $1$.
+Ví dụ một đồ thị vốn đã mất liên thông có độ liên thông đỉnh $0$, và một đồ thị liên thông có đỉnh khớp có độ liên thông đỉnh $1$.
 Ta định nghĩa đồ thị đầy đủ có độ liên thông đỉnh $n-1$.
 Với tất cả các đồ thị khác, độ liên thông đỉnh không vượt quá $n-2$, vì bạn có thể tìm một cặp đỉnh không được nối bởi cạnh, và xóa tất cả $n-2$ đỉnh còn lại.
 
@@ -43,7 +43,7 @@ Rõ ràng, độ liên thông đỉnh của một đồ thị bằng kích thư�
 
 $$\kappa \le \lambda \le \delta$$
 
-Trực giác, nếu ta có một tập cạnh có kích thước $\lambda$ làm đồ thị mất liên thông, ta có thể chọn một trong hai đầu mút của mỗi cạnh, và tạo một tập đỉnh cũng làm đồ thị mất liên thông.
+Về trực quan, nếu ta có một tập cạnh có kích thước $\lambda$ làm đồ thị mất liên thông, ta có thể chọn một trong hai đầu mút của mỗi cạnh, và tạo một tập đỉnh cũng làm đồ thị mất liên thông.
 Và tập này có kích thước $\le \lambda$.
 
 Và nếu ta lấy đỉnh có bậc nhỏ nhất $\delta$, và xóa tất cả các cạnh nối với nó, thì ta cũng thu được một đồ thị mất liên thông.
@@ -62,17 +62,17 @@ Ngoài ra ta nối hai clique bằng $\lambda$ cạnh, sao cho nó sử dụng $
 
 ## Tính các giá trị { #computing-the-values }
 
-### Độ liên thông cạnh dùng dòng chảy cực đại { #edge-connectivity-using-maximum-flow }
+### Độ liên thông cạnh dùng luồng cực đại { #edge-connectivity-using-maximum-flow }
 
 Phương pháp này dựa trên định lý Ford-Fulkerson.
 
 Ta duyệt qua tất cả các cặp đỉnh $(s, t)$ và giữa mỗi cặp ta tìm số đường đi không chung lớn nhất giữa chúng.
-Giá trị này có thể được tìm bằng thuật toán dòng chảy cực đại:
-ta dùng $s$ làm nguồn, $t$ làm bể, và gán cho mỗi cạnh sức chứa bằng $1$.
-Khi đó dòng chảy cực đại chính là số đường đi không chung.
+Giá trị này có thể được tìm bằng thuật toán luồng cực đại:
+ta dùng $s$ làm nguồn, $t$ làm đích, và gán cho mỗi cạnh sức chứa bằng $1$.
+Khi đó luồng cực đại chính là số đường đi không chung.
 
 Độ phức tạp của thuật toán dùng [Edmonds-Karp](../graph/edmonds_karp.md) là $O(V^2 V E^2) = O(V^3 E^2)$.
-Nhưng cần lưu ý rằng con số này bao gồm một hệ số ẩn, vì thực tế gần như không thể tạo ra đồ thị sao cho thuật toán dòng chảy cực đại chạy chậm với mọi nguồn và bể.
+Nhưng cần lưu ý rằng con số này bao gồm một hệ số ẩn, vì thực tế gần như không thể tạo ra đồ thị sao cho thuật toán luồng cực đại chạy chậm với mọi nguồn và đích.
 Đặc biệt, thuật toán sẽ chạy khá nhanh đối với đồ thị ngẫu nhiên.
 
 ### Thuật toán đặc biệt cho độ liên thông cạnh { #special-algorithm-for-edge-connectivity }
@@ -86,10 +86,10 @@ Một trong số đó là [thuật toán Stoer-Wagner](stoer_wagner_mincut.md), 
 
 Lại một lần nữa, ta duyệt qua tất cả các cặp đỉnh $s$ và $t$, và với mỗi cặp ta tìm số đỉnh tối thiểu tách $s$ và $t$.
 
-Bằng cách này, ta có thể áp dụng cùng cách tiếp cận dòng chảy cực đại như đã mô tả ở các phần trước.
+Bằng cách này, ta có thể áp dụng cùng cách tiếp cận luồng cực đại như đã mô tả ở các phần trước.
 
 Ta tách mỗi đỉnh $x$ với $x \neq s$ và $x \neq t$ thành hai đỉnh $x_1$ và $x_2$.
 Ta nối hai đỉnh này bằng một cạnh có hướng $(x_1, x_2)$ với sức chứa $1$, và thay mọi cạnh $(u, v)$ bằng hai cạnh có hướng $(u_2, v_1)$ và $(v_2, u_1)$, cả hai đều có sức chứa 1.
-Theo cách dựng, giá trị của dòng chảy cực đại sẽ bằng số đỉnh tối thiểu cần thiết để tách $s$ và $t$.
+Theo cách dựng, giá trị của luồng cực đại sẽ bằng số đỉnh tối thiểu cần thiết để tách $s$ và $t$.
 
-Cách tiếp cận này có cùng độ phức tạp với cách tiếp cận dòng chảy để tìm độ liên thông cạnh.
+Cách tiếp cận này có cùng độ phức tạp với cách tiếp cận luồng để tìm độ liên thông cạnh.

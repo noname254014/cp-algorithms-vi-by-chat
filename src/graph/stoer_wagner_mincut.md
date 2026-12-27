@@ -8,7 +8,7 @@ e_maxx_link: stoer_wagner_mincut
 
 ## Phát biểu bài toán { #problem-statement }
 
-Cho một đồ thị vô hướng có trọng số $G$ với $n$ đỉnh và $m$ cạnh. Một lát cắt $C$ là một tập con không rỗng, không toàn bộ các đỉnh (thực chất, một lát cắt là một phép chia các đỉnh thành hai tập không rỗng: các đỉnh thuộc $C$ và tất cả các đỉnh còn lại). Trọng số của một lát cắt là tổng trọng số của các cạnh băng qua lát cắt, tức là các cạnh có đúng một đầu mút trong $C$:
+Cho một đồ thị vô hướng có trọng số $G$ với $n$ đỉnh và $m$ cạnh. Một lát cắt $C$ là một tập con thực sự khác rỗng của tập đỉnh (thực chất, một lát cắt là một phép chia các đỉnh thành hai tập không rỗng: các đỉnh thuộc $C$ và tất cả các đỉnh còn lại). Trọng số của một lát cắt là tổng trọng số của các cạnh băng qua lát cắt, tức là các cạnh có đúng một đầu mút trong $C$:
 
 $$ w(C) = \sum_{\substack{(v,u) \in E \\ u \in C,\ v \not\in C}} c(v,u), $$
 
@@ -16,17 +16,17 @@ trong đó $E$ ký hiệu tập tất cả các cạnh của đồ thị $G$, v�
 
 Bài toán là tìm một **lát cắt có trọng số nhỏ nhất**.
 
-Đôi khi bài toán này được gọi là “lát cắt nhỏ nhất toàn cục” — trái ngược với bài toán trong đó một đỉnh nguồn và một đỉnh bể được cho trước, và ta phải tìm lát cắt nhỏ nhất $C$ chứa bể nhưng không chứa nguồn. Lát cắt nhỏ nhất toàn cục bằng giá trị nhỏ nhất trong số các lát cắt có chi phí nhỏ nhất trên tất cả các cặp nguồn-bể có thể.
+Đôi khi bài toán này được gọi là “lát cắt nhỏ nhất toàn cục” — trái ngược với bài toán trong đó một đỉnh nguồn và một đỉnh đích được cho trước, và ta phải tìm lát cắt nhỏ nhất $C$ chứa đích nhưng không chứa nguồn. Lát cắt nhỏ nhất toàn cục bằng giá trị nhỏ nhất trong số các lát cắt có chi phí nhỏ nhất trên tất cả các cặp nguồn-đích có thể.
 
-Mặc dù bài toán này có thể được giải bằng thuật toán dòng chảy cực đại (bằng cách chạy nó $O(n^2)$ lần cho tất cả các cặp nguồn và bể có thể), dưới đây ta mô tả một thuật toán đơn giản và nhanh hơn nhiều, được Mechthild Stoer và Frank Wagner đề xuất vào năm 1994.
+Mặc dù bài toán này có thể được giải bằng thuật toán luồng cực đại (bằng cách chạy nó $O(n^2)$ lần cho tất cả các cặp nguồn và đích có thể), dưới đây ta mô tả một thuật toán đơn giản và nhanh hơn nhiều, được Mechthild Stoer và Frank Wagner đề xuất vào năm 1994.
 
-Nói chung, các vòng lặp và cạnh song song được phép, mặc dù các vòng lặp hiển nhiên không ảnh hưởng đến kết quả theo bất kỳ cách nào, và các cạnh song song luôn có thể được thay bằng một cạnh đơn với trọng số kết hợp của chúng. Vì vậy, để đơn giản, ta sẽ giả sử đồ thị đầu vào không chứa vòng lặp hay cạnh song song.
+Nói chung, khuyên và cạnh song song được phép, mặc dù khuyên hiển nhiên không ảnh hưởng đến kết quả theo bất kỳ cách nào, và các cạnh song song luôn có thể được thay bằng một cạnh đơn với trọng số kết hợp của chúng. Vì vậy, để đơn giản, ta sẽ giả sử đồ thị đầu vào không chứa khuyên hay cạnh song song.
 
 ## Mô tả thuật toán { #description-of-the-algorithm }
 
-**Ý tưởng cơ bản** của thuật toán rất đơn giản. Ta lặp lại một cách lặp quy trình sau: tìm lát cắt nhỏ nhất giữa một cặp đỉnh $s$ và $t$ nào đó, rồi hợp nhất hai đỉnh này thành một (nối các danh sách kề của chúng). Cuối cùng, sau $n-1$ vòng lặp, đồ thị sẽ bị nén thành một đỉnh duy nhất và quá trình dừng. Sau đó, đáp án là giá trị nhỏ nhất trong số tất cả $n-1$ lát cắt tìm được. Thật vậy, ở mỗi giai đoạn thứ $i$, lát cắt nhỏ nhất tìm được $C_i$ giữa các đỉnh $s_i$ và $t_i$ hoặc là lát cắt nhỏ nhất toàn cục mong muốn, hoặc ngược lại, việc đặt $s_i$ và $t_i$ vào các tập khác nhau là bất lợi, nên ta không làm xấu đi điều gì bằng cách hợp nhất hai đỉnh này thành một.
+**Ý tưởng cơ bản** của thuật toán rất đơn giản. Ta lặp đi lặp lại quy trình sau: tìm lát cắt nhỏ nhất giữa một cặp đỉnh $s$ và $t$ nào đó, rồi hợp nhất hai đỉnh này thành một (nối các danh sách kề của chúng). Cuối cùng, sau $n-1$ vòng lặp, đồ thị sẽ bị nén thành một đỉnh duy nhất và quá trình dừng. Sau đó, đáp án là giá trị nhỏ nhất trong số tất cả $n-1$ lát cắt tìm được. Thật vậy, ở mỗi giai đoạn thứ $i$, lát cắt nhỏ nhất tìm được $C_i$ giữa các đỉnh $s_i$ và $t_i$ hoặc là lát cắt nhỏ nhất toàn cục mong muốn, hoặc ngược lại, việc đặt $s_i$ và $t_i$ vào các tập khác nhau là bất lợi, nên ta không làm xấu đi điều gì bằng cách hợp nhất hai đỉnh này thành một.
 
-Như vậy ta đã quy bài toán về bài toán sau: cho một đồ thị, tìm **lát cắt nhỏ nhất giữa một cặp đỉnh $s$ và $t$ bất kỳ**. Để giải bài toán này, quy trình sau cũng lặp đã được đề xuất. Ta giới thiệu một tập đỉnh $A$, ban đầu chứa một đỉnh tùy ý. Ở mỗi bước, ta tìm đỉnh **liên kết mạnh nhất** với tập $A$, tức là đỉnh $v \not\in A$ mà đại lượng sau là lớn nhất:
+Như vậy ta đã quy bài toán về bài toán sau: cho một đồ thị, tìm **lát cắt nhỏ nhất giữa một cặp đỉnh $s$ và $t$ bất kỳ**. Để giải bài toán này, người ta đề xuất quy trình sau, cũng mang tính lặp. Ta giới thiệu một tập đỉnh $A$, ban đầu chứa một đỉnh tùy ý. Ở mỗi bước, ta tìm đỉnh **liên kết mạnh nhất** với tập $A$, tức là đỉnh $v \not\in A$ mà đại lượng sau là lớn nhất:
 
 $$ w(v,A) = \sum_{\substack{(v,u) \in E \\ u \in A}} c(v,u) $$
 
@@ -38,7 +38,7 @@ Vậy **sơ đồ tổng thể của thuật toán Stoer-Wagner** như sau. Thu�
 
 Nếu ta không dùng cấu trúc dữ liệu phức tạp nào, phần quan trọng nhất là tìm đỉnh có giá trị $w$ lớn nhất. Nếu ta làm điều này trong $O(n)$, thì, vì có $n-1$ pha với $n-1$ vòng lặp mỗi pha, **độ phức tạp kết quả của thuật toán** là $O(n^3)$.
 
-Nếu ta dùng **heap Fibonacci** để tìm đỉnh có giá trị $w$ lớn nhất (cho phép tăng giá trị khóa trong $O(1)$ trung bình và trích xuất phần tử lớn nhất trong $O(\log n)$ trung bình), thì tất cả các phép toán liên quan đến tập $A$ trong một pha được thực hiện trong $O(m + n \log n)$. Độ phức tạp kết quả của thuật toán trong trường hợp này là $O(n m + n^2 \log n)$.
+Nếu ta dùng **heap Fibonacci** để tìm đỉnh có giá trị $w$ lớn nhất (cho phép tăng giá trị khóa trong $O(1)$ khấu hao và trích xuất phần tử lớn nhất trong $O(\log n)$ khấu hao), thì tất cả các phép toán liên quan đến tập $A$ trong một pha được thực hiện trong $O(m + n \log n)$. Độ phức tạp kết quả của thuật toán trong trường hợp này là $O(n m + n^2 \log n)$.
 
 ## Chứng minh định lý Stoer-Wagner { #proof-of-the-stoer-wagner-theorem }
 
@@ -90,9 +90,9 @@ Ta đã chứng minh quan hệ $w(v,A_v) \le w(C_v)$, và, như đã đề cập
 
 Đối với cài đặt đơn giản và rõ ràng nhất (với độ phức tạp $O(n^3)$), đồ thị được biểu diễn dưới dạng ma trận kề. Đáp án được lưu trong các biến `best_cost` và `best_cut` (chi phí của lát cắt nhỏ nhất và các đỉnh chứa trong nó).
 
-Với mỗi đỉnh, mảng `exist` lưu xem nó còn tồn tại hay không, hay nó đã bị hợp nhất với một đỉnh khác nào đó. Danh sách `v[i]` cho mỗi đỉnh đã nén $i$ lưu số của các đỉnh gốc đã được nén vào đỉnh $i$ này.
+Với mỗi đỉnh, mảng `exist` lưu xem nó còn tồn tại hay không, hay nó đã bị hợp nhất với một đỉnh khác nào đó. Danh sách `v[i]` cho mỗi đỉnh đã nén $i$ lưu chỉ số của các đỉnh gốc đã được nén vào đỉnh $i$ này.
 
-Thuật toán gồm $n-1$ pha (vòng lặp qua biến `ph`). Ở mỗi pha, tất cả các đỉnh ban đầu nằm ngoài tập $A$, nên mảng `in_a` được điền bằng các số 0, và các mức liên kết $w$ của tất cả các đỉnh bằng 0. Trong mỗi $n-\mathrm{ph}$ vòng lặp, đỉnh `sel` có giá trị $w$ lớn nhất được tìm. Nếu đây là vòng lặp cuối, đáp án được cập nhật nếu cần, và hai đỉnh được chọn áp chót `prev` và cuối cùng `sel` được hợp nhất thành một. Nếu vòng lặp không phải là cuối cùng, thì `sel` được thêm vào tập $A$, sau đó các trọng số của tất cả các đỉnh còn lại được tính lại.
+Thuật toán gồm $n-1$ pha (vòng lặp qua biến `ph`). Ở mỗi pha, tất cả các đỉnh ban đầu nằm ngoài tập $A$, nên mảng `in_a` được điền bằng các số 0, và các mức liên kết $w$ của tất cả các đỉnh bằng 0. Trong mỗi vòng lặp (có $n-\mathrm{ph}$ vòng), đỉnh `sel` có giá trị $w$ lớn nhất được tìm. Nếu đây là vòng lặp cuối, đáp án được cập nhật nếu cần, và hai đỉnh được chọn áp chót `prev` và cuối cùng `sel` được hợp nhất thành một. Nếu vòng lặp không phải là cuối cùng, thì `sel` được thêm vào tập $A$, sau đó các trọng số của tất cả các đỉnh còn lại được tính lại.
 
 Lưu ý rằng thuật toán “phá hỏng” đồ thị `g` trong quá trình hoạt động, nên nếu bạn vẫn cần nó sau đó, bạn phải lưu một bản sao của nó trước khi gọi hàm.
 

@@ -19,8 +19,8 @@ Hóa ra tổng của các đa giác lồi $P$ và $Q$ là một đa giác lồi 
 Vì kích thước của tổng là tuyến tính theo kích thước của các đa giác ban đầu, ta nên hướng đến một thuật toán chạy tuyến tính.
 Giả sử cả hai đa giác được sắp xếp theo chiều ngược kim đồng hồ. Xét các dãy cạnh $\{\overrightarrow{P_iP_{i+1}}\}$
 và $\{\overrightarrow{Q_jQ_{j+1}}\}$ được sắp xếp theo góc cực. Ta khẳng định rằng dãy cạnh của $P + Q$ có thể thu được bằng cách trộn
-hai dãy này, giữ nguyên thứ tự góc cực và thay các vectơ đồng hướng liên tiếp bằng tổng của chúng. Việc dùng ý tưởng này một cách trực tiếp cho
-thuật toán tuyến tính, tuy nhiên, việc khôi phục các đỉnh của $P + Q$ từ dãy các cạnh đòi hỏi cộng vectơ lặp lại,
+hai dãy này, giữ nguyên thứ tự góc cực và thay các vectơ đồng hướng liên tiếp bằng tổng của chúng. Áp dụng trực tiếp ý tưởng này
+cho ta một thuật toán tuyến tính; tuy nhiên, việc khôi phục các đỉnh của $P + Q$ từ dãy các cạnh đòi hỏi cộng vectơ lặp lại,
 điều này có thể gây ra các vấn đề độ chính xác không mong muốn nếu ta làm việc với tọa độ dấu phẩy động, nên ta sẽ mô tả một sự
 biến đổi nhẹ của ý tưởng này.
 

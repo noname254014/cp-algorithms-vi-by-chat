@@ -68,7 +68,7 @@ T order_statistics (std::vector<T> a, unsigned n, unsigned k)
 ```
 
 ## Ghi chú { #notes }
-* Thuật toán ngẫu nhiên ở trên được gọi là [quickselect](https://en.wikipedia.org/wiki/Quickselect). Bạn nên xáo trộn ngẫu nhiên $A$ trước khi gọi nó hoặc dùng một phần tử ngẫu nhiên làm rào chắn để nó chạy đúng. Cũng có các thuật toán xác định giải bài toán đã nêu trong thời gian tuyến tính, chẳng hạn [median of medians](https://en.wikipedia.org/wiki/Median_of_medians).
+* Thuật toán ngẫu nhiên ở trên được gọi là [quickselect](https://en.wikipedia.org/wiki/Quickselect). Bạn nên xáo trộn ngẫu nhiên $A$ trước khi gọi nó hoặc dùng một phần tử ngẫu nhiên làm phần tử chốt (pivot) để nó chạy đúng. Cũng có các thuật toán xác định giải bài toán đã nêu trong thời gian tuyến tính, chẳng hạn [median of medians](https://en.wikipedia.org/wiki/Median_of_medians).
 * [std::nth_element](https://en.cppreference.com/w/cpp/algorithm/nth_element) giải bài này trong C++ nhưng cài đặt của gcc chạy trong trường hợp xấu nhất là $O(n \log n )$.
 * Việc tìm $K$ phần tử nhỏ nhất có thể được quy về việc tìm phần tử thứ $K$ với độ phức tạp tuyến tính, vì chúng chính là các phần tử nhỏ hơn phần tử thứ $K$.
 

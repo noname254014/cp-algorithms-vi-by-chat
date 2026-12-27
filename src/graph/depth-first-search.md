@@ -38,17 +38,17 @@ Bằng cách này ta thăm tất cả các đỉnh có thể đạt được t�
 
   * Tìm tổ tiên chung gần nhất (LCA) của hai đỉnh.
 
-  * Sắp xếp topo:
+  * Sắp xếp tô pô:
 
     Chạy một chuỗi tìm kiếm theo chiều sâu sao cho thăm mỗi đỉnh đúng một lần trong thời gian $O(n + m)$.
-    Thứ tự topo mong muốn sẽ là các đỉnh được sắp xếp theo thứ tự giảm dần của thời điểm thoát.
+    Thứ tự tô pô mong muốn sẽ là các đỉnh được sắp xếp theo thứ tự giảm dần của thời điểm thoát.
 
-  * Kiểm tra xem một đồ thị cho trước có không chu trình không và tìm các chu trình trong đồ thị. (Như đã đề cập ở dưới bằng cách đếm các cạnh ngược trong mỗi thành phần liên thông).
+  * Kiểm tra xem một đồ thị cho trước có phải là đồ thị không chu trình hay không, và tìm các chu trình trong đồ thị. (Như nêu ở phần dưới, bằng cách đếm các cạnh ngược trong mỗi thành phần liên thông).
 
   * Tìm các thành phần liên thông mạnh trong một đồ thị có hướng:
 
-    Trước tiên thực hiện sắp xếp topo của đồ thị.
-    Sau đó chuyển vị đồ thị và chạy một chuỗi tìm kiếm theo chiều sâu khác theo thứ tự được định nghĩa bởi sắp xếp topo. Với mỗi lời gọi DFS, thành phần được tạo ra bởi nó là một thành phần liên thông mạnh.
+    Trước tiên thực hiện sắp xếp tô pô của đồ thị.
+    Sau đó chuyển vị đồ thị và chạy một chuỗi tìm kiếm theo chiều sâu khác theo thứ tự được định nghĩa bởi sắp xếp tô pô. Với mỗi lời gọi DFS, thành phần được tạo ra bởi nó là một thành phần liên thông mạnh.
 
   * Tìm các cầu (bridge) trong một đồ thị vô hướng:
 
@@ -57,7 +57,7 @@ Bằng cách này ta thăm tất cả các đỉnh có thể đạt được t�
 ## Phân loại các cạnh của đồ thị { #classification-of-edges-of-a-graph }
 
 Ta có thể phân loại các cạnh của đồ thị, $G$, bằng cách dùng thời điểm vào và ra của các đỉnh cuối $u$ và $v$ của các cạnh $(u,v)$.
-Các phân loại này thường được dùng cho các bài toán như [tìm cầu](bridge-searching.md) và [tìm điểm khớp](cutpoints.md).
+Các phân loại này thường được dùng cho các bài toán như [tìm cầu](bridge-searching.md) và [tìm đỉnh khớp](cutpoints.md).
 
 Ta thực hiện một DFS và phân loại các cạnh gặp được bằng các quy tắc sau:
 

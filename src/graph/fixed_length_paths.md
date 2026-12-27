@@ -80,12 +80,13 @@ Như vậy lời giải này cũng có độ phức tạp $O(n^3 \log k)$.
 
 ## Tổng quát hóa bài toán cho đường đi có độ dài tối đa $k$ { #generalization-of-the-problems-for-paths-with-length-up-to-k data-toc-label="Tổng quát hóa bài toán cho đường đi có độ dài tối đa k" }
 
-Các lời giải trên có thể được thích nghi để giải các bài toán mà đường đi được phép chứa không quá $k$ cạnh.
+Các lời giải trên giải bài toán với một giá trị $k$ cố định.
+Tuy nhiên, ta có thể điều chỉnh chúng để giải các bài toán mà đường đi được phép chứa không quá $k$ cạnh.
 
 Điều này có thể thực hiện bằng cách sửa đổi nhẹ đồ thị đầu vào.
 
 Ta nhân đôi mỗi đỉnh:
-với mỗi đỉnh $v$ ta tạo thêm một đỉnh $v'$ và thêm cạnh $(v, v')$ và vòng lặp $(v', v')$.
+với mỗi đỉnh $v$ ta tạo thêm một đỉnh $v'$ và thêm cạnh $(v, v')$ và khuyên $(v', v')$.
 Số đường đi giữa $i$ và $j$ có tối đa $k$ cạnh bằng đúng số đường đi giữa $i$ và $j'$ có đúng $k + 1$ cạnh, vì tồn tại một song ánh ánh xạ mỗi đường đi $[p_0 = i,~p_1,~\ldots,~p_{m-1},~p_m = j]$ có độ dài $m \le k$ sang đường đi $[p_0 = i,~p_1,~\ldots,~p_{m-1},~p_m = j, j', \ldots, j']$ có độ dài $k + 1$.
 
 Cùng mẹo này có thể được áp dụng để tính các đường đi ngắn nhất có tối đa $k$ cạnh.

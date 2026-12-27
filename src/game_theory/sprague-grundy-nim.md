@@ -22,7 +22,7 @@ Các trò chơi như vậy có thể được mô tả hoàn toàn bằng một 
 Một đỉnh không có cạnh đi ra là một đỉnh thua (người chơi phải đi từ đỉnh này sẽ thua).
 
 Vì không có hòa, ta có thể phân loại tất cả các trạng thái trò chơi là **thắng** hoặc **thua**.
-Các trạng thái thắng là những trạng thái mà từ đó có một nước đi gây ra thất bại không thể tránh khỏi của đối thủ, ngay cả với câu trả lời tốt nhất của họ.
+Các trạng thái thắng là những trạng thái mà từ đó có một nước đi gây ra thất bại không thể tránh khỏi của đối thủ, ngay cả khi đối thủ đáp trả tốt nhất.
 Các trạng thái thua là những trạng thái mà từ đó tất cả các nước đi dẫn đến các trạng thái thắng cho đối thủ.
 Tóm lại, một trạng thái là thắng nếu có ít nhất một chuyển đổi đến một trạng thái thua và là thua nếu không có ít nhất một chuyển đổi đến một trạng thái thua.
 

@@ -1,13 +1,13 @@
 ---
-title: Tìm các điểm khớp trong đồ thị trong $O(N+M)$
+title: Tìm các đỉnh khớp trong đồ thị trong $O(N+M)$
 tags:
   - Translated
 e_maxx_link: cutpoints
 ---
 
-# Tìm các điểm khớp trong đồ thị trong $O(N+M)$ { #finding-articulation-points-in-a-graph-in-onm }
+# Tìm các đỉnh khớp trong đồ thị trong $O(N+M)$ { #finding-articulation-points-in-a-graph-in-onm }
 
-Cho một đồ thị vô hướng. Điểm khớp (articulation point, hay còn gọi là đỉnh cắt) được định nghĩa là một đỉnh mà khi bị xóa cùng với các cạnh liên quan, làm đồ thị bị mất liên thông (hay chính xác hơn, làm tăng số thành phần liên thông của đồ thị). Bài toán là tìm tất cả các điểm khớp trong đồ thị đã cho.
+Cho một đồ thị vô hướng. Đỉnh khớp (articulation point, hay còn gọi là đỉnh cắt) được định nghĩa là một đỉnh mà khi bị xóa cùng với các cạnh liên quan, làm đồ thị bị mất liên thông (hay chính xác hơn, làm tăng số thành phần liên thông của đồ thị). Bài toán là tìm tất cả các đỉnh khớp trong đồ thị đã cho.
 
 Thuật toán được mô tả ở đây dựa trên [tìm kiếm theo chiều sâu](depth-first-search.md) và có độ phức tạp $O(N+M)$, trong đó $N$ là số đỉnh và $M$ là số cạnh của đồ thị.
 
@@ -16,10 +16,10 @@ Thuật toán được mô tả ở đây dựa trên [tìm kiếm theo chiều 
 Chọn một đỉnh bất kỳ của đồ thị $root$ và chạy [tìm kiếm theo chiều sâu](depth-first-search.md) từ nó. Lưu ý sự kiện sau (dễ chứng minh):
 
 - Giả sử ta đang trong DFS, duyệt qua các cạnh bắt đầu từ đỉnh $v\ne root$.
-Nếu cạnh hiện tại $(v, to)$ là cạnh mà không đỉnh nào trong số $to$ hoặc các con cháu của nó trong cây duyệt DFS có cạnh quay ngược đến bất kỳ tổ tiên nào của $v$, thì $v$ là một điểm khớp. Ngược lại, $v$ không phải điểm khớp.
+Nếu cạnh hiện tại $(v, to)$ là cạnh mà không đỉnh nào trong số $to$ hoặc các con cháu của nó trong cây duyệt DFS có cạnh quay ngược đến bất kỳ tổ tiên nào của $v$, thì $v$ là một đỉnh khớp. Ngược lại, $v$ không phải đỉnh khớp.
 
 - Xét trường hợp còn lại với $v=root$.
-Đỉnh này sẽ là điểm khớp khi và chỉ khi nó có nhiều hơn một con trong cây DFS.
+Đỉnh này sẽ là đỉnh khớp khi và chỉ khi nó có nhiều hơn một con trong cây DFS.
 
 Bây giờ ta phải học cách kiểm tra sự kiện này cho mỗi đỉnh một cách hiệu quả. Ta sẽ dùng “thời điểm vào nút” được tính bởi tìm kiếm theo chiều sâu.
 
@@ -29,7 +29,7 @@ $$low[v] = \min \begin{cases} tin[v] \\ tin[p] &\text{ với mọi }p\text{ sao 
 
 Bây giờ, tồn tại một cạnh quay ngược từ đỉnh $v$ hoặc một trong các con cháu của nó đến một trong các tổ tiên của nó khi và chỉ khi đỉnh $v$ có một con $to$ sao cho $low[to] < tin[v]$. Nếu $low[to] = tin[v]$, cạnh quay ngược đi thẳng đến $v$, ngược lại nó đi đến một trong các tổ tiên của $v$.
 
-Vì vậy, đỉnh $v$ trong cây DFS là điểm khớp khi và chỉ khi $low[to] \geq tin[v]$.
+Vì vậy, đỉnh $v$ trong cây DFS là đỉnh khớp khi và chỉ khi $low[to] \geq tin[v]$.
 
 ## Cài đặt { #implementation }
 
@@ -83,7 +83,7 @@ void find_cutpoints() {
 
 Hàm chính là `find_cutpoints`; nó thực hiện khởi tạo cần thiết và bắt đầu tìm kiếm theo chiều sâu trong mỗi thành phần liên thông của đồ thị.
 
-Hàm `IS_CUTPOINT(a)` là một hàm nào đó sẽ xử lý sự kiện đỉnh $a$ là điểm khớp, ví dụ, in nó ra (Lưu ý rằng hàm này có thể được gọi nhiều lần cho một đỉnh).
+Hàm `IS_CUTPOINT(a)` là một hàm nào đó sẽ xử lý sự kiện đỉnh $a$ là đỉnh khớp, ví dụ, in nó ra (Lưu ý rằng hàm này có thể được gọi nhiều lần cho một đỉnh).
 
 ## Bài tập { #practice-problems }
 

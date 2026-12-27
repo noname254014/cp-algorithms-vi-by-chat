@@ -4,9 +4,9 @@ tags:
 e_maxx_link: dinic
 ---
 
-# Dòng chảy cực đại — Thuật toán Dinic { #maximum-flow-dinics-algorithm }
+# Luồng cực đại — Thuật toán Dinic { #maximum-flow-dinics-algorithm }
 
-Thuật toán Dinic giải bài toán dòng chảy cực đại trong $O(V^2E)$. Bài toán dòng chảy cực đại được định nghĩa trong bài viết này [Dòng chảy cực đại — Ford-Fulkerson và Edmonds-Karp](edmonds_karp.md). Thuật toán này được Yefim Dinitz khám phá vào năm 1970.
+Thuật toán Dinic giải bài toán luồng cực đại trong $O(V^2E)$. Bài toán luồng cực đại được định nghĩa trong bài [Luồng cực đại — Ford-Fulkerson và Edmonds-Karp](edmonds_karp.md). Thuật toán này được Yefim Dinitz khám phá vào năm 1970.
 
 ## Các định nghĩa { #definitions }
 
@@ -15,19 +15,19 @@ Một **mạng dư** (residual network) $G^R$ của mạng $G$ là một mạng 
 - $(v, u)$ với sức chứa $c_{vu}^R = c_{vu} - f_{vu}$
 - $(u, v)$ với sức chứa $c_{uv}^R = f_{vu}$
 
-Một **dòng chảy chặn** (blocking flow) của một mạng nào đó là một dòng chảy sao cho mọi đường đi từ $s$ đến $t$ chứa ít nhất một cạnh bị bão hòa bởi dòng chảy này. Lưu ý rằng một dòng chảy chặn không nhất thiết là cực đại.
+Một **luồng chặn** (blocking flow) của một mạng nào đó là một luồng sao cho mọi đường đi từ $s$ đến $t$ chứa ít nhất một cạnh bị bão hòa bởi luồng này. Lưu ý rằng một luồng chặn không nhất thiết là cực đại.
 
 Một **mạng phân tầng** (layered network) của mạng $G$ là một mạng được xây dựng theo cách sau. Trước tiên, với mỗi đỉnh $v$ ta tính $level[v]$ — đường đi ngắn nhất (không trọng số) từ $s$ đến đỉnh này chỉ dùng các cạnh có sức chứa dương. Sau đó ta chỉ giữ lại các cạnh $(v, u)$ mà $level[v] + 1 = level[u]$. Hiển nhiên, mạng này là không chu trình.
 
 ## Thuật toán { #algorithm }
 
-Thuật toán gồm nhiều pha. Ở mỗi pha ta xây dựng mạng phân tầng của mạng dư của $G$. Sau đó ta tìm một dòng chảy chặn tùy ý trong mạng phân tầng và cộng nó vào dòng chảy hiện tại.
+Thuật toán gồm nhiều pha. Ở mỗi pha ta xây dựng mạng phân tầng của mạng dư của $G$. Sau đó ta tìm một luồng chặn tùy ý trong mạng phân tầng và cộng nó vào luồng hiện tại.
 
 ## Chứng minh tính đúng đắn { #proof-of-correctness }
 
-Hãy chỉ ra rằng nếu thuật toán kết thúc, nó tìm dòng chảy cực đại.
+Ta sẽ chỉ ra rằng nếu thuật toán kết thúc thì nó tìm được luồng cực đại.
 
-Nếu thuật toán kết thúc, nó không thể tìm được dòng chảy chặn trong mạng phân tầng. Điều đó nghĩa là mạng phân tầng không có đường đi nào từ $s$ đến $t$. Điều đó nghĩa là mạng dư không có đường đi nào từ $s$ đến $t$. Điều đó nghĩa là dòng chảy là cực đại.
+Nếu thuật toán kết thúc, nó không thể tìm được luồng chặn trong mạng phân tầng. Điều đó nghĩa là mạng phân tầng không có đường đi nào từ $s$ đến $t$. Điều đó nghĩa là mạng dư không có đường đi nào từ $s$ đến $t$. Điều đó nghĩa là luồng là cực đại.
 
 ## Số pha { #number-of-phases }
 
@@ -35,19 +35,19 @@ Thuật toán kết thúc trong ít hơn $V$ pha. Để chứng minh điều nà
 
 **Bổ đề 1.** Các khoảng cách từ $s$ đến mỗi đỉnh không giảm sau mỗi vòng lặp, tức là $level_{i+1}[v] \ge level_i[v]$.
 
-**Chứng minh.** Cố định một pha $i$ và một đỉnh $v$. Xét một đường đi ngắn nhất $P$ bất kỳ từ $s$ đến $v$ trong $G_{i+1}^R$. Độ dài của $P$ bằng $level_{i+1}[v]$. Lưu ý rằng $G_{i+1}^R$ chỉ có thể chứa các cạnh từ $G_i^R$ và các cạnh ngược cho các cạnh từ $G_i^R$. Nếu $P$ không có cạnh ngược nào cho $G_i^R$, thì $level_{i+1}[v] \ge level_i[v]$ vì $P$ cũng là một đường đi trong $G_i^R$. Bây giờ, giả sử $P$ có ít nhất một cạnh ngược. Cho cạnh đầu tiên như vậy là $(u, w)$. Khi đó $level_{i+1}[u] \ge level_i[u]$ (vì trường hợp đầu). Cạnh $(u, w)$ không thuộc $G_i^R$, nên cạnh $(w, u)$ đã bị dòng chảy chặn ảnh hưởng ở vòng lặp trước. Điều đó nghĩa là $level_i[u] = level_i[w] + 1$. Ngoài ra, $level_{i+1}[w] = level_{i+1}[u] + 1$. Từ hai phương trình này và $level_{i+1}[u] \ge level_i[u]$ ta thu được $level_{i+1}[w] \ge level_i[w] + 2$. Bây giờ ta có thể dùng ý tưởng tương tự cho phần còn lại của đường đi.
+**Chứng minh.** Cố định một pha $i$ và một đỉnh $v$. Xét một đường đi ngắn nhất $P$ bất kỳ từ $s$ đến $v$ trong $G_{i+1}^R$. Độ dài của $P$ bằng $level_{i+1}[v]$. Lưu ý rằng $G_{i+1}^R$ chỉ có thể chứa các cạnh từ $G_i^R$ và các cạnh ngược cho các cạnh từ $G_i^R$. Nếu $P$ không có cạnh ngược nào cho $G_i^R$, thì $level_{i+1}[v] \ge level_i[v]$ vì $P$ cũng là một đường đi trong $G_i^R$. Bây giờ, giả sử $P$ có ít nhất một cạnh ngược. Gọi cạnh đầu tiên như vậy là $(u, w)$. Khi đó $level_{i+1}[u] \ge level_i[u]$ (theo trường hợp đầu). Cạnh $(u, w)$ không thuộc $G_i^R$, nên cạnh $(w, u)$ đã bị luồng chặn ảnh hưởng ở vòng lặp trước. Điều đó nghĩa là $level_i[u] = level_i[w] + 1$. Ngoài ra, $level_{i+1}[w] = level_{i+1}[u] + 1$. Từ hai phương trình này và $level_{i+1}[u] \ge level_i[u]$ ta thu được $level_{i+1}[w] \ge level_i[w] + 2$. Bây giờ ta có thể dùng ý tưởng tương tự cho phần còn lại của đường đi.
 
 **Bổ đề 2.** $level_{i+1}[t] > level_i[t]$
 
-**Chứng minh.** Từ bổ đề trước, $level_{i+1}[t] \ge level_i[t]$. Giả sử $level_{i+1}[t] = level_i[t]$. Lưu ý rằng $G_{i+1}^R$ chỉ có thể chứa các cạnh từ $G_i^R$ và các cạnh ngược cho các cạnh từ $G_i^R$. Điều đó nghĩa là tồn tại một đường đi ngắn nhất trong $G_i^R$ không bị dòng chảy chặn chặn lại. Đây là một mâu thuẫn.
+**Chứng minh.** Từ bổ đề trước, $level_{i+1}[t] \ge level_i[t]$. Giả sử $level_{i+1}[t] = level_i[t]$. Lưu ý rằng $G_{i+1}^R$ chỉ có thể chứa các cạnh từ $G_i^R$ và các cạnh ngược cho các cạnh từ $G_i^R$. Điều đó nghĩa là tồn tại một đường đi ngắn nhất trong $G_i^R$ không bị luồng chặn cắt đứt. Điều này mâu thuẫn.
 
 Từ hai bổ đề này ta kết luận rằng có ít hơn $V$ pha vì $level[t]$ tăng, nhưng nó không thể lớn hơn $V - 1$.
 
-## Tìm dòng chảy chặn { #finding-blocking-flow }
+## Tìm luồng chặn { #finding-blocking-flow }
 
-Để tìm dòng chảy chặn ở mỗi vòng lặp, ta có thể đơn giản thử đẩy dòng chảy bằng DFS từ $s$ đến $t$ trong mạng phân tầng trong khi còn có thể đẩy. Để làm điều này nhanh hơn, ta phải xóa các cạnh không thể dùng để đẩy nữa. Để làm điều này ta có thể giữ một con trỏ trong mỗi đỉnh trỏ đến cạnh tiếp theo có thể được dùng.
+Để tìm luồng chặn ở mỗi vòng lặp, ta có thể đơn giản thử đẩy luồng bằng DFS từ $s$ đến $t$ trong mạng phân tầng trong khi còn có thể đẩy. Để làm điều này nhanh hơn, ta phải xóa các cạnh không thể dùng để đẩy nữa. Để làm điều này ta có thể giữ một con trỏ trong mỗi đỉnh trỏ đến cạnh tiếp theo có thể được dùng.
 
-Một lần chạy DFS đơn lẻ mất $O(k+V)$ thời gian, trong đó $k$ là số lần tiến con trỏ trong lần chạy này. Cộng dồn trên tất cả các lần chạy, số lần tiến con trỏ không thể vượt quá $E$. Mặt khác, tổng số lần chạy sẽ không vượt quá $E$, vì mỗi lần chạy bão hòa ít nhất một cạnh. Bằng cách này, tổng thời gian chạy của việc tìm dòng chảy chặn là $O(VE)$.
+Một lần chạy DFS đơn lẻ mất $O(k+V)$ thời gian, trong đó $k$ là số lần tiến con trỏ trong lần chạy này. Cộng dồn trên tất cả các lần chạy, số lần tiến con trỏ không thể vượt quá $E$. Mặt khác, tổng số lần chạy sẽ không vượt quá $E$, vì mỗi lần chạy bão hòa ít nhất một cạnh. Như vậy, tổng thời gian tìm một luồng chặn là $O(VE)$.
 
 ## Độ phức tạp { #complexity }
 
@@ -55,17 +55,17 @@ Có ít hơn $V$ pha, nên độ phức tạp tổng là $O(V^2E)$.
 
 ## Mạng đơn vị { #unit-networks }
 
-Một **mạng đơn vị** là mạng trong đó với mọi đỉnh ngoại trừ $s$ và $t$ **hoặc cạnh vào hoặc cạnh ra là duy nhất và có sức chứa đơn vị**. Đó chính xác là trường hợp với mạng ta xây để giải bài toán ghép cực đại bằng dòng chảy.
+Một **mạng đơn vị** là mạng trong đó với mọi đỉnh ngoại trừ $s$ và $t$ **hoặc cạnh vào hoặc cạnh ra là duy nhất và có sức chứa đơn vị**. Đó chính xác là trường hợp với mạng ta xây để giải bài toán cặp ghép cực đại bằng luồng.
 
 Trên các mạng đơn vị, thuật toán Dinic chạy trong $O(E\sqrt{V})$. Hãy chứng minh điều này.
 
 Thứ nhất, mỗi pha bây giờ chạy trong $O(E)$ vì mỗi cạnh sẽ được xét tối đa một lần.
 
-Thứ hai, giả sử đã có $\sqrt{V}$ pha. Khi đó tất cả các đường đi tăng cường có độ dài $\le\sqrt{V}$ đã được tìm. Gọi $f$ là dòng chảy hiện tại, $f'$ là dòng chảy cực đại. Xét hiệu của chúng $f' - f$. Nó là một dòng chảy trong $G^R$ có giá trị $|f'| - |f|$ và trên mỗi cạnh nó hoặc là $0$ hoặc là $1$. Nó có thể được phân rã thành $|f'| - |f|$ đường đi từ $s$ đến $t$ và có thể có các chu trình. Vì mạng là đơn vị, chúng không thể có các đỉnh chung, nên tổng số đỉnh là $\ge (|f'| - |f|)\sqrt{V}$, nhưng nó cũng $\le V$, nên trong $\sqrt{V}$ vòng lặp nữa ta chắc chắn sẽ tìm được dòng chảy cực đại.
+Thứ hai, giả sử đã có $\sqrt{V}$ pha. Khi đó tất cả các đường đi tăng cường có độ dài $\le\sqrt{V}$ đã được tìm. Gọi $f$ là luồng hiện tại, $f'$ là luồng cực đại. Xét hiệu của chúng $f' - f$. Nó là một luồng trong $G^R$ có giá trị $|f'| - |f|$ và trên mỗi cạnh nó hoặc là $0$ hoặc là $1$. Nó có thể được phân rã thành $|f'| - |f|$ đường đi từ $s$ đến $t$ và có thể có các chu trình. Vì mạng là đơn vị, chúng không thể có các đỉnh chung, nên tổng số đỉnh là $\ge (|f'| - |f|)\sqrt{V}$, nhưng nó cũng $\le V$, nên trong $\sqrt{V}$ vòng lặp nữa ta chắc chắn sẽ tìm được luồng cực đại.
 
 ### Mạng sức chứa đơn vị { #unit-capacities-networks }
 
-Trong một khung tổng quát hơn khi tất cả các cạnh có sức chứa đơn vị, _nhưng số cạnh vào và ra là không bị chặn_, các đường đi không thể có các cạnh chung thay vì các đỉnh chung. Bằng cách tương tự, điều này cho phép chứng minh cận $\sqrt E$ cho số vòng lặp, do đó thời gian chạy của thuật toán Dinic trên các mạng như vậy nhiều nhất là $O(E \sqrt E)$.
+Trong bối cảnh tổng quát hơn, khi tất cả các cạnh có sức chứa đơn vị, _nhưng số cạnh vào và ra là không bị chặn_, các đường đi không thể có cạnh chung (chứ không phải là không có đỉnh chung). Bằng cách tương tự, điều này cho phép chứng minh cận $\sqrt E$ cho số vòng lặp, do đó thời gian chạy của thuật toán Dinic trên các mạng như vậy nhiều nhất là $O(E \sqrt E)$.
 
 Cuối cùng, cũng có thể chứng minh rằng số pha trên các mạng sức chứa đơn vị không vượt quá $O(V^{2/3})$, cung cấp một ước lượng thay thế $O(EV^{2/3})$ trên các mạng có số cạnh đặc biệt lớn.
 

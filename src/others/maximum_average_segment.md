@@ -31,7 +31,7 @@ Ta giới thiệu cho tiện **ký hiệu**: $s[i] = \sum_{j=1}^{i} a[j]$. Tức
 
 Bây giờ ta lặp qua chỉ số $r = 1 \ldots n$, và học cách tìm nhanh chỉ số $l$ tối ưu cho mỗi giá trị $r$ hiện tại, mà tại đó tổng lớn nhất đạt được trên mảng con $[l, r]$.
 
-Về mặt hình thức, điều này nghĩa là với $r$ hiện tại ta cần tìm một $l$ (không vượt quá $r$), sao cho giá trị của $s[r] - s[l-1]$ là lớn nhất. Sau một biến đổi tầm thường, ta có thể thấy rằng ta cần tìm trong mảng $s[]$ giá trị nhỏ nhất trên đoạn $[0, r-1]$.
+Về mặt hình thức, điều này nghĩa là với $r$ hiện tại ta cần tìm một $l$ (không vượt quá $r$), sao cho giá trị của $s[r] - s[l-1]$ là lớn nhất. Sau một biến đổi đơn giản, ta có thể thấy rằng ta cần tìm trong mảng $s[]$ giá trị nhỏ nhất trên đoạn $[0, r-1]$.
 
 Từ đây, ta thu ngay một lời giải: ta đơn giản lưu vị trí của giá trị nhỏ nhất hiện tại trong mảng $s[]$. Dùng giá trị nhỏ nhất này, ta tìm chỉ số tối ưu hiện tại $l$ trong $O(1)$, và khi di chuyển từ chỉ số $r$ hiện tại sang chỉ số tiếp theo, ta đơn giản cập nhật giá trị nhỏ nhất này.
 
@@ -130,7 +130,7 @@ for (int r = 0; r < n; ++r) {
 
 ## Các bài toán liên quan { #related-tasks }
 
-### Tìm mảng con có/không ràng buộc { #finding-the-maximumminimum-subarray-with-constraints }
+### Tìm mảng con cực đại/cực tiểu có ràng buộc { #finding-the-maximumminimum-subarray-with-constraints }
 
 Nếu điều kiện bài toán áp đặt các ràng buộc bổ sung lên đoạn $[l, r]$ mong muốn (ví dụ, rằng độ dài $r-l+1$ của đoạn phải nằm trong các giới hạn chỉ định), thì thuật toán đã mô tả có khả năng dễ dàng tổng quát hóa cho các trường hợp này — dù sao thì bài toán vẫn sẽ là tìm giá trị nhỏ nhất trong mảng $s[]$ với các ràng buộc bổ sung chỉ định.
 
@@ -141,7 +141,7 @@ Bài toán được mô tả trong bài viết này được tổng quát hóa t
 Dùng lời giải cho trường hợp một chiều, dễ dàng thu được lời giải trong $O(n^3)$ cho trường hợp hai chiều:
 ta lặp qua tất cả các giá trị có thể của $l_1$ và $r_1$, và tính các tổng từ $l_1$ đến $r_1$ trong mỗi hàng của ma trận. Bây giờ ta có bài toán một chiều tìm các chỉ số $l_2$ và $r_2$ trong mảng này, đã có thể được giải trong thời gian tuyến tính.
 
-Các thuật toán **nhanh hơn** cho bài toán này đã được biết, nhưng chúng không nhanh hơn nhiều so với $O(n^3)$, và rất phức tạp (phức tạp đến mức nhiều trong số chúng kém hơn thuật toán tầm thường cho tất cả các ràng buộc hợp lý về hằng số ẩn). Hiện tại, thuật toán nhanh nhất đã biết chạy trong thời gian $O\left(n^3 \frac{ \log^3 \log n }{ \log^2 n} \right)$ (T. Chan 2007 "More algorithms for all-pairs shortest paths in weighted graphs")
+Các thuật toán **nhanh hơn** cho bài toán này đã được biết, nhưng chúng không nhanh hơn nhiều so với $O(n^3)$, và rất phức tạp (phức tạp đến mức, do hằng số ẩn, nhiều thuật toán trong số đó còn thua thuật toán đơn giản với mọi ràng buộc hợp lý). Hiện tại, thuật toán nhanh nhất đã biết chạy trong thời gian $O\left(n^3 \frac{ \log^3 \log n }{ \log^2 n} \right)$ (T. Chan 2007 "More algorithms for all-pairs shortest paths in weighted graphs")
 
 Thuật toán của Chan này, cũng như nhiều kết quả khác trong lĩnh vực này, thực chất mô tả **phép nhân ma trận nhanh** (trong đó phép nhân ma trận nghĩa là phép nhân đã sửa đổi: dùng giá trị nhỏ nhất thay cho phép cộng, và dùng phép cộng thay cho phép nhân). Bài toán tìm ma trận con có tổng lớn nhất có thể được quy về bài toán tìm các đường đi ngắn nhất giữa tất cả các cặp đỉnh, và bài toán này, lần lượt, có thể được quy về phép nhân các ma trận như vậy.
 

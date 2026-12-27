@@ -48,7 +48,7 @@ $$
 
 Vậy, ta có thể đi qua tối đa $\log n$ cạnh nhẹ trước khi kích thước cây con giảm xuống một.
 
-Vì ta chỉ có thể di chuyển từ một đường đi nặng sang đường đi nặng khác qua một cạnh nhẹ (mỗi đường đi nặng, ngoại trừ đường bắt đầu tại gốc, có một cạnh nhẹ), ta không thể thay đổi đường đi nặng quá $\log n$ lần dọc theo đường đi từ gốc đến bất kỳ đỉnh nào, như yêu cầu.
+Vì ta chỉ có thể di chuyển từ một đường đi nặng sang đường đi nặng khác qua một cạnh nhẹ (mỗi đường đi nặng, ngoại trừ đường bắt đầu tại gốc, có một cạnh nhẹ), ta không thể chuyển sang đường đi nặng khác quá $\log n$ lần dọc theo đường đi từ gốc đến bất kỳ đỉnh nào, như yêu cầu.
 
 
 Hình ảnh sau minh họa phép phân rã của một cây mẫu. Các cạnh nặng dày hơn các cạnh nhẹ. Các đường đi nặng được đánh dấu bằng ranh giới chấm chấm.
