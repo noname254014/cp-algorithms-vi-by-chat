@@ -67,6 +67,12 @@ Tên của bạn là `devin-1` (phiên chạy song song: `devin-2`, `devin-3`). 
 | sửa code gốc cho "đúng", thêm đoạn tự viết | giữ nguyên; ghi chú trong khối `vi:them` |
 | ghi chú "lỗi bản gốc" suy đoán hoặc dài dòng | chỉ ghi khi đã kiểm chứng, 1–2 câu; đọc lại giả định của bài trước khi kết luận |
 | bàn giao để trống | điền file đã xong, chỗ còn dở |
+| "fact" → "sự kiện" | điều, điều kiện, tính chất |
+| "apparently" → "rõ ràng" | có vẻ |
+| "do not interest us" → "không quan tâm đến chúng ta" | ta không quan tâm (xác định đúng chủ ngữ) |
+| "bit is set" → "bit được đặt" | bit bằng 1 |
+| "stone" → "que"; "loop" trên đồ thị → "vòng lặp" | viên đá; khuyên |
+| "sẽ đã" | "hẳn đã" hoặc bỏ "sẽ" |
 
 `tool.py check` cảnh báo "dấu hiệu dịch máy" thì đọc lại cả đoạn đó, không chỉ thay một từ.
 

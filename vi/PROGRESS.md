@@ -4,7 +4,7 @@
 
 **Đã dịch: 45,6%** (86.689 / 190.068 từ, 94 / 171 file)
 
-**Đã soát: 11,8%** (22.421 từ)
+**Đã soát: 14,9%** (28.360 từ)
 
 `[##################......................]`
 
@@ -65,7 +65,7 @@
 | [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Chưa làm | 2/3 | 3.940 |  |  |
 | [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Chưa làm | 2/3 | 5.740 |  |  |
 | [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Chưa làm | 2/4 | 4.653 |  |  |
-| [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Đã dịch | 7/7 | 5.939 | devin |  |
+| [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Đã soát | 7/7 | 5.939 | devin | claude-sonnet-5-6 |
 | [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Chưa làm | 4/6 | 4.173 |  |  |
 | [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Chưa làm | 0/2 | 846 |  |  |
 

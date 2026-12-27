@@ -155,6 +155,12 @@ Dùng đúng cột "Tiếng Việt" để các bài nhất quán. Thêm dòng m�
 | topological sort | sắp xếp tô pô |
 | bipartite graph / matching | đồ thị hai phía / cặp ghép |
 | maximum flow / minimum cut | luồng cực đại / lát cắt nhỏ nhất |
+| flow / preflow / blocking flow | luồng / tiền luồng / luồng chặn (không dùng "dòng chảy") |
+| source / sink | đỉnh nguồn / đỉnh đích |
+| back edge | cạnh ngược |
+| self-loop | khuyên (không dùng "vòng lặp") |
+| multiple edges | cạnh song song |
+| cofactor / minor | phần bù đại số / định thức con |
 
 ## Hình học
 
