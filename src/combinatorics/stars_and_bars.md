@@ -19,7 +19,7 @@ Ví dụ ta có thể biểu diễn bằng $\bigstar | \bigstar \bigstar |~| \bi
 trong hộp thứ nhất có một vật, trong hộp thứ hai có hai vật, hộp thứ ba rỗng và trong hộp cuối có hai vật.
 Đây là một cách chia 5 vật vào 4 hộp.
 
-Nên khá rõ ràng rằng mỗi cách chia đều có thể biểu diễn bằng $n$ ngôi sao và $k - 1$ vạch, và mỗi hoán vị sao-vạch dùng $n$ ngôi sao và $k - 1$ vạch đều biểu diễn một cách chia.
+Khá rõ ràng rằng mỗi cách chia đều có thể biểu diễn bằng $n$ ngôi sao và $k - 1$ vạch, và mỗi hoán vị sao-vạch dùng $n$ ngôi sao và $k - 1$ vạch đều biểu diễn một cách chia.
 Do đó số cách chia $n$ vật giống nhau vào $k$ hộp có nhãn bằng đúng số hoán vị của $n$ ngôi sao và $k - 1$ vạch.
 [Hệ số nhị thức](binomial-coefficients.md) cho ta công thức mong muốn.
 
@@ -33,7 +33,7 @@ $$x_1 + x_2 + \dots + x_k = n$$
 
 với $x_i \ge 0$.
 
-Lại, ta có thể biểu diễn một nghiệm bằng sao và vạch.
+Một lần nữa, ta có thể biểu diễn một nghiệm bằng sao và vạch.
 Ví dụ nghiệm $1 + 3 + 0 = 4$ cho $n = 4$, $k = 3$ có thể biểu diễn bằng $\bigstar | \bigstar \bigstar \bigstar |$.
 
 Dễ thấy rằng đây chính xác là định lý sao và vạch.

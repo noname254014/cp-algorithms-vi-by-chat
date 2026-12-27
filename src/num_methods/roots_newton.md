@@ -16,7 +16,7 @@ Ta muốn giải phương trình. Chính xác hơn, ta muốn tìm một trong c
 
 ## Thuật toán { #algorithm }
 
-Các tham số đầu vào của thuật toán không chỉ gồm hàm $f(x)$ mà còn gồm xấp xỉ ban đầu — một giá trị $x_0$ nào đó mà thuật toán bắt đầu.
+Các tham số đầu vào của thuật toán không chỉ gồm hàm $f(x)$ mà còn gồm xấp xỉ ban đầu — một giá trị $x_0$ nào đó để thuật toán khởi đầu.
 
 <p align="center">
 	<img src="./roots_newton.png" alt="plot_f(x)">
@@ -32,7 +32,7 @@ Trước tiên, ta tính độ dốc $f'(x)$, đạo hàm của $f(x)$, rồi x�
 
 $$ y - f(x_i) = f'(x_i)(x - x_i) $$ 
 
-Tiếp tuyến cắt trục x tại tọa độ, $y = 0$ và $x = x_{i+1}$,
+Tiếp tuyến cắt trục x tại tọa độ $y = 0$ và $x = x_{i+1}$,
 
 $$ - f(x_i) = f'(x_i)(x_{i+1} - x_i) $$ 
 
@@ -85,7 +85,7 @@ int isqrt_newton(int n) {
 }
 ```
 
-Cuối cùng, ta được cho biến thể thứ ba — cho trường hợp số học bignum. Vì số $n$ có thể đủ lớn, cần chú ý đến xấp xỉ ban đầu. Rõ ràng, xấp xỉ càng gần nghiệm thì kết quả đạt được càng nhanh. Một cách đơn giản và hiệu quả là lấy xấp xỉ ban đầu là số $2^{\textrm{bits}/2}$, trong đó $\textrm{bits}$ là số bit của số $n$. Dưới đây là mã Java minh họa biến thể này:
+Cuối cùng, xét biến thể thứ ba — cho trường hợp số học bignum. Vì số $n$ có thể rất lớn, nên chú ý đến xấp xỉ ban đầu. Rõ ràng, xấp xỉ càng gần nghiệm thì kết quả đạt được càng nhanh. Một cách đơn giản và hiệu quả là lấy xấp xỉ ban đầu là số $2^{\textrm{bits}/2}$, trong đó $\textrm{bits}$ là số bit của số $n$. Dưới đây là mã Java minh họa biến thể này:
 
 ```java
 public static BigInteger isqrtNewton(BigInteger n) {

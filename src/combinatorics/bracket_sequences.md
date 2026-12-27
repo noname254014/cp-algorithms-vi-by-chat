@@ -30,15 +30,15 @@ Gọi $\text{depth}$ là số ngoặc mở hiện tại.
 Ban đầu $\text{depth} = 0$.
 Ta duyệt qua tất cả các ký tự của chuỗi; nếu ký tự ngoặc hiện tại là ngoặc mở, ta tăng $\text{depth}$, ngược lại ta giảm nó.
 Nếu tại bất kỳ thời điểm nào biến $\text{depth}$ trở nên âm, hoặc ở cuối nó khác $0$, thì chuỗi không phải dãy cân bằng.
-Ngược lại thì là.
+Ngược lại, chuỗi cân bằng.
 
 Nếu có nhiều loại ngoặc, thuật toán cần thay đổi.
 Thay vì bộ đếm $\text{depth}$, ta tạo một ngăn xếp, trong đó lưu tất cả các ngoặc mở mà ta gặp.
 Nếu ký tự ngoặc hiện tại là ngoặc mở, ta đẩy nó lên ngăn xếp.
-Nếu nó là ngoặc đóng, ta kiểm tra xem ngăn xếp có rỗng không, và phần tử đỉnh của ngăn xếp có cùng loại với ngoặc đóng hiện tại hay không.
+Nếu nó là ngoặc đóng, ta kiểm tra xem ngăn xếp có khác rỗng không, và phần tử đỉnh của ngăn xếp có cùng loại với ngoặc đóng hiện tại hay không.
 Nếu cả hai điều kiện thỏa mãn, ta xóa ngoặc mở khỏi ngăn xếp.
 Nếu tại bất kỳ thời điểm nào một trong hai điều kiện không thỏa mãn, hoặc ở cuối ngăn xếp không rỗng, thì chuỗi không cân bằng.
-Ngược lại thì là.
+Ngược lại, chuỗi cân bằng.
 
 ## Số lượng dãy cân bằng { #number-of-balanced-sequences }
 
@@ -56,7 +56,7 @@ $$\frac{1}{n+1} \binom{2n}{n} k^n$$
 ### Quy hoạch động { #dynamic-programming }
 
 Mặt khác, các số này có thể tính bằng **quy hoạch động**.
-Gọi $d[n]$ là số dãy ngoặc thường có $n$ cặp ngoặc.
+Gọi $d[n]$ là số dãy ngoặc đúng có $n$ cặp ngoặc.
 Lưu ý rằng ở vị trí đầu tiên luôn là ngoặc mở.
 Và ở một chỗ nào đó phía sau là ngoặc đóng tương ứng của cặp đó.
 Rõ ràng rằng bên trong cặp này là một dãy ngoặc cân bằng, và tương tự sau cặp này cũng là một dãy ngoặc cân bằng.
@@ -73,8 +73,8 @@ Giá trị khởi đầu của công thức truy hồi này là $d[0] = 1$.
 
 Cho một dãy cân bằng, ta phải tìm dãy cân bằng kế tiếp (theo thứ tự từ điển).
 
-Nên rõ ràng rằng ta phải tìm ngoặc mở ngoài cùng bên phải, mà ta có thể thay bằng ngoặc đóng mà không vi phạm điều kiện: số ngoặc đóng không vượt quá số ngoặc mở cho đến vị trí này.
-Sau khi thay vị trí này, ta có thể điền phần còn lại của chuỗi bằng phần tử nhỏ nhất theo thứ tự từ điển: tức là trước hết càng nhiều ngoặc mở càng tốt, rồi điền các vị trí còn lại bằng ngoặc đóng.
+Rõ ràng là ta phải tìm ngoặc mở ngoài cùng bên phải, mà ta có thể thay bằng ngoặc đóng mà không vi phạm điều kiện: số ngoặc đóng không vượt quá số ngoặc mở cho đến vị trí này.
+Sau khi thay vị trí này, ta có thể điền phần còn lại của chuỗi bằng đoạn nhỏ nhất theo thứ tự từ điển: tức là trước hết càng nhiều ngoặc mở càng tốt, rồi điền các vị trí còn lại bằng ngoặc đóng.
 Nói cách khác, ta cố gắng giữ nguyên tiền tố dài nhất có thể, và hậu tố được thay bằng hậu tố nhỏ nhất theo thứ tự từ điển.
 
 Để tìm vị trí này, ta có thể duyệt các ký tự từ phải sang trái, và duy trì độ cân bằng $\text{depth}$ của ngoặc mở và đóng.
@@ -111,7 +111,7 @@ Hàm này tính dãy ngoặc cân bằng kế tiếp trong thời gian $O(n)$, v
 
 ## Tìm tất cả các dãy cân bằng { #finding-all-balanced-sequences }
 
-Đôi khi cần tìm và xuất ra tất cả các dãy ngoặc cân bằng có độ dài $2n$ cụ thể.
+Đôi khi cần tìm và xuất ra tất cả các dãy ngoặc cân bằng có độ dài $n$ cụ thể.
 
 Để sinh chúng, ta có thể bắt đầu với dãy nhỏ nhất theo thứ tự từ điển $((\dots(())\dots))$, rồi tiếp tục tìm các dãy kế tiếp theo thứ tự từ điển bằng thuật toán mô tả ở phần trước.
 

@@ -15,23 +15,23 @@ Vài số Catalan đầu tiên $C_n$ (bắt đầu từ không):
 
 ### Ứng dụng trong một số bài toán tổ hợp { #application-in-some-combinatorial-problems }
 
-Số Catalan $C_n$ là nghiệm cho
+Số Catalan $C_n$ là đáp án cho
 
 - Số dãy ngoặc đúng gồm $n$ ngoặc mở và $n$ ngoặc đóng.
 - Số cây nhị phân đầy đủ có gốc với $n + 1$ lá (các đỉnh không được đánh số). Một cây nhị phân có gốc là đầy đủ nếu mỗi đỉnh có hai con hoặc không có con nào.
 - Số cách đặt ngoặc hoàn toàn cho $n + 1$ thừa số.
 - Số cách tam giác hóa một đa giác lồi có $n + 2$ cạnh (tức số cách chia đa giác thành các tam giác rời nhau bằng các đường chéo).
 - Số cách nối $2n$ điểm trên một đường tròn để tạo thành $n$ dây cung rời nhau.
-- Số cây nhị phân đầy đủ [không đồng cấu](https://en.wikipedia.org/wiki/Graph_isomorphism) với $n$ đỉnh trong (tức các đỉnh có ít nhất một con).
+- Số cây nhị phân đầy đủ [không đẳng cấu](https://en.wikipedia.org/wiki/Graph_isomorphism) với $n$ đỉnh trong (tức các đỉnh có ít nhất một con).
 - Số đường đi đơn điệu trên lưới từ điểm $(0, 0)$ đến điểm $(n, n)$ trong lưới vuông kích thước $n \times n$, không đi phía trên đường chéo chính (tức đường nối $(0, 0)$ với $(n, n)$).
-- Số hoán vị độ dài $n$ có thể được [sắp xếp bằng ngăn xếp](https://en.wikipedia.org/wiki/Stack-sortable_permutation) (tức có thể chứng minh rằng sự sắp xếp lại là sắp xếp bằng ngăn xếp khi và chỉ khi không tồn tại chỉ số $i < j < k$ nào đó sao cho $a_k < a_i < a_j$).
+- Số hoán vị độ dài $n$ có thể được [sắp xếp bằng ngăn xếp](https://en.wikipedia.org/wiki/Stack-sortable_permutation) (có thể chứng minh rằng một hoán vị sắp xếp được bằng ngăn xếp khi và chỉ khi không tồn tại các chỉ số $i < j < k$ sao cho $a_k < a_i < a_j$).
 - Số [phân hoạch không cắt](https://en.wikipedia.org/wiki/Noncrossing_partition) của một tập có $n$ phần tử.
-- Số cách phủ cái thang $1 \ldots n$ bằng $n$ hình chữ nhật (cái thang gồm $n$ cột, trong đó cột thứ $i$ có chiều cao $i$).
+- Số cách phủ hình bậc thang $1 \ldots n$ bằng $n$ hình chữ nhật (hình bậc thang gồm $n$ cột, trong đó cột thứ $i$ có chiều cao $i$).
 
 
 ## Tính toán { #calculations }
 
-Có hai công thức cho số Catalan: **đệ quy và giải tích**. Vì chúng ta cho rằng tất cả các bài toán đã nêu trên là tương đương (có cùng nghiệm), để chứng minh các công thức dưới đây ta sẽ chọn bài toán dễ làm nhất.
+Có hai công thức cho số Catalan: **đệ quy và giải tích**. Vì chúng ta cho rằng tất cả các bài toán đã nêu trên là tương đương (có cùng đáp án), để chứng minh các công thức dưới đây ta sẽ chọn bài toán dễ làm nhất.
 
 ### Công thức đệ quy { #recursive-formula }
  
@@ -73,7 +73,7 @@ $$C_n = \frac{1}{n + 1} {\binom{2n}{n}}$$
 
 Công thức trên có thể dễ dàng suy ra từ bài toán đường đi đơn điệu trên lưới vuông. Tổng số đường đi đơn điệu trên lưới kích thước $n \times n$ là $\binom{2n}{n}$.
 
-Bây giờ ta đếm số đường đi đơn điệu cắt đường chéo chính. Xét các đường đi như vậy cắt đường chéo chính và tìm cạnh đầu tiên trong nó nằm phía trên đường chéo. Phản chiếu đường đi qua đường chéo suốt quãng đường, đi sau cạnh này. Kết quả luôn là một đường đi đơn điệu trên lưới $(n - 1) \times (n + 1)$. Mặt khác, bất kỳ đường đi đơn điệu nào trên lưới $(n - 1) \times (n + 1)$ đều phải cắt đường chéo. Vậy, ta đã liệt kê tất cả các đường đi đơn điệu cắt đường chéo chính trên lưới $n \times n$.
+Bây giờ ta đếm số đường đi đơn điệu cắt đường chéo chính. Xét các đường đi như vậy cắt đường chéo chính và tìm cạnh đầu tiên của nó nằm phía trên đường chéo. Lấy đối xứng qua đường chéo toàn bộ phần đường đi nằm sau cạnh này. Kết quả luôn là một đường đi đơn điệu trên lưới $(n - 1) \times (n + 1)$. Mặt khác, bất kỳ đường đi đơn điệu nào trên lưới $(n - 1) \times (n + 1)$ đều phải cắt đường chéo. Vậy, ta đã đếm được tất cả các đường đi đơn điệu cắt đường chéo chính trên lưới $n \times n$.
 
 Số đường đi đơn điệu trên lưới $(n - 1) \times (n + 1)$ là $\binom{2n}{n-1}$. Gọi các đường đi đó là đường đi "xấu". Kết quả là, để có số đường đi đơn điệu không cắt đường chéo chính, ta trừ các đường đi "xấu" trên, nhận được công thức:
 

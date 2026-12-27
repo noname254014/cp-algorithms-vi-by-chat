@@ -16,18 +16,18 @@ tái dựng phương trình đường thẳng từ các đầu mút của đoạ
 
 Nếu các đường thẳng không song song, ta cần tìm điểm giao của chúng và kiểm tra xem nó có thuộc cả hai đoạn không
 (để làm điều này chỉ cần kiểm tra điểm giao thuộc mỗi đoạn khi chiếu lên các trục X và Y).
-Trong trường hợp này đáp án sẽ là “không giao” hoặc điểm giao đơn của hai đường thẳng.
+Trong trường hợp này đáp án sẽ là “không giao” hoặc giao điểm duy nhất của hai đường thẳng.
 
 Trường hợp các đường thẳng song song phức tạp hơn một chút (trường hợp một hoặc nhiều đoạn là điểm đơn cũng thuộc đây).
 Trong trường hợp này ta cần kiểm tra cả hai đoạn thuộc cùng một đường thẳng.
 Nếu không, đáp án là “không giao”.
-Nếu có, đáp án là giao của các đoạn thuộc cùng một đường thẳng, được thu được bằng cách
-sắp xếp các đầu mút của cả hai đoạn theo thứ tự tăng dần của một tọa độ nào đó và lấy đầu mút trái ngoài cùng bên phải và đầu mút phải trong cùng bên trái.
+Nếu có, đáp án là giao của các đoạn thuộc cùng một đường thẳng, thu được bằng cách
+sắp xếp các đầu mút của cả hai đoạn theo thứ tự tăng dần của một tọa độ nào đó, rồi lấy đầu mút trái nằm xa nhất về bên phải và đầu mút phải nằm xa nhất về bên trái.
 
 Nếu cả hai đoạn đều là điểm đơn, các điểm này phải trùng nhau, và nên thực hiện kiểm tra này riêng.
 
 Ở đầu thuật toán, ta hãy thêm kiểm tra hộp bao — điều này cần thiết cho trường hợp khi các đoạn thuộc cùng một đường thẳng,
-và (là một kiểm tra nhẹ) nó cho phép thuật toán chạy nhanh hơn trung bình trên các bài kiểm tra ngẫu nhiên.
+và (vì đây là một phép kiểm tra rất nhẹ) nó giúp thuật toán chạy nhanh hơn trung bình trên các bài kiểm tra ngẫu nhiên.
 
 
 ## Cài đặt { #implementation }

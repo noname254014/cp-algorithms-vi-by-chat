@@ -24,7 +24,7 @@ Bây giờ ta tính riêng tích phân trên mỗi đoạn $[x_ {2i-2}, x_ {2i}]
 
 Vậy, giả sử ta xét đoạn tiếp theo $[x_ {2i-2}, x_ {2i}],  i = 1 \ldots n$. Thay hàm $f(x)$ trên đoạn đó bằng một parabol $P(x)$ đi qua ba điểm của đồ thị $(x_{2i-2}, f(x_{2i-2}))$, $(x_{2i-1}, f(x_{2i-1}))$ và $(x_{2i}, f(x_{2i}))$. Parabol như vậy luôn tồn tại và duy nhất; nó có thể được tìm một cách giải tích.
 Chẳng hạn ta có thể dựng nó bằng nội suy đa thức Lagrange.
-Việc duy nhất còn lại là tích phân hóa đa thức này.
+Việc duy nhất còn lại là lấy tích phân đa thức này.
 Nếu bạn làm điều này cho một hàm tổng quát $f$, bạn sẽ nhận được một biểu thức đơn giản đáng ngạc nhiên:
 
 $$\int_{x_ {2i-2}} ^ {x_ {2i}} f (x) ~dx \approx \int_{x_ {2i-2}} ^ {x_ {2i}} P (x) ~dx = \left(f(x_{2i-2}) + 4f(x_{2i-1}) + f(x_{2i})\right)\frac {h} {3} $$
@@ -35,13 +35,13 @@ $$\int_a ^ b f (x) dx \approx \left(f (x_0) + 4 f (x_1) + 2 f (x_2) + 4f(x_3) + 
 
 ## Sai số { #error }
 
-Đối với một bảng Simpson trải trên khoảng $[a,b]$, sai số là
+Với một đoạn Simpson đơn lẻ trên khoảng $[a,b]$, sai số là
 
 $$ -\tfrac{1}{90} \left(\tfrac{b-a}{2}\right)^5 f^{(4)}(\xi)$$
 
 trong đó $\xi$ là một số nào đó giữa $a$ và $b$.
 
-Vậy sai số của một bảng là bậc năm theo độ rộng của bảng. Trong quy tắc tổ hợp ở trên, khoảng được chia thành các bảng có độ rộng $2h$. Giả sử đạo hàm bậc bốn vẫn bị chặn, việc cộng các sai số của các bảng cho ta sai số toàn cục có bậc $O((b-a)h^4)$. Quy tắc Simpson đạt thêm một bậc so với ước lượng sai số nội suy ngây thơ vì các điểm mà hàm dưới tích phân được đánh giá phân bố đối xứng trong mỗi bảng.
+Vậy sai số trên một đoạn đơn tỷ lệ với lũy thừa bậc năm của độ rộng đoạn đó. Trong công thức ghép ở trên, khoảng tích phân được chia thành các đoạn con có độ rộng $2h$. Giả sử đạo hàm bậc bốn vẫn bị chặn, cộng sai số của các đoạn con lại cho ta sai số toàn cục bậc $O((b-a)h^4)$. Quy tắc Simpson đạt thêm một bậc so với ước lượng sai số nội suy đơn giản vì các điểm tại đó hàm dưới dấu tích phân được tính giá trị phân bố đối xứng trong mỗi đoạn con.
 
 ## Cài đặt { #implementation }
 

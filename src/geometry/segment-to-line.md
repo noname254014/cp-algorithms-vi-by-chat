@@ -36,13 +36,13 @@ Một ưu điểm quan trọng của phương pháp dựng đường thẳng nà
 
 Tuy nhiên, có một nhược điểm nhỏ: với cùng một đường thẳng, các bộ ba hệ số khác nhau có thể thu được.
 Để tránh điều này trong khi vẫn giữ hệ số nguyên, chuẩn hóa các hệ số như sau. Tìm [ước chung lớn nhất](../algebra/euclid-algorithm.md) của các số $| A | , | B | , | C |$, chia cả ba hệ số cho nó, rồi chuẩn hóa dấu: nếu $A <0$ hoặc $A = 0, B <0$ thì nhân cả ba hệ số với $-1$.
-Kết quả là các đường thẳng giống nhau sẽ cho ra các bộ ba hệ số giống nhau, giúp việc so sánh hai đường thẳng có dễ dàng.
+Kết quả là các đường thẳng giống nhau sẽ cho ra các bộ ba hệ số giống nhau, giúp việc kiểm tra hai đường thẳng có trùng nhau hay không trở nên dễ dàng.
 
 ### Trường hợp số thực { #real-case }
 
 Khi làm việc với số thực, bạn nên luôn ý thức đến sai số.
 
-Các hệ số $A$ và $B$ sẽ có bậc của tọa độ ban đầu, hệ số $C$ có bậc bình phương của chúng. Đây có thể đã là các số khá lớn, và chẳng hạn khi ta [giao hai đường thẳng](lines-intersection.md), chúng sẽ trở nên lớn hơn nữa, có thể dẫn đến sai số làm tròn lớn ngay cả khi tọa độ các điểm đầu mút chỉ có bậc $10^3$.
+Các hệ số $A$ và $B$ sẽ có độ lớn cùng cỡ với tọa độ ban đầu, còn hệ số $C$ có độ lớn cỡ bình phương của chúng. Đây có thể đã là các số khá lớn, và chẳng hạn khi ta [giao hai đường thẳng](lines-intersection.md), chúng sẽ trở nên lớn hơn nữa, có thể dẫn đến sai số làm tròn lớn ngay cả khi tọa độ các điểm đầu mút chỉ cỡ $10^3$.
 
 Vì vậy, khi làm việc với số thực, nên thực hiện **chuẩn hóa**, điều này khá đơn giản: cụ thể là chọn các hệ số sao cho $A ^ 2 + B ^ 2 = 1$. Để làm điều đó, tính số $Z$:
 
@@ -50,7 +50,7 @@ $$Z = \sqrt{A ^ 2 + B ^ 2},$$
 
 rồi chia cả ba hệ số $A , B , C$ cho nó.
 
-Như vậy, bậc của các hệ số $A$ và $B$ sẽ không phụ thuộc vào bậc của tọa độ đầu vào, và hệ số $C$ sẽ có cùng bậc với tọa độ đầu vào. Trong thực tế, điều này dẫn đến cải thiện đáng kể độ chính xác của tính toán.
+Như vậy, độ lớn của các hệ số $A$ và $B$ sẽ không phụ thuộc vào độ lớn của tọa độ đầu vào, còn hệ số $C$ sẽ có độ lớn cùng cỡ với tọa độ đầu vào. Trong thực tế, điều này dẫn đến cải thiện đáng kể độ chính xác của tính toán.
 
 Cuối cùng, ta đề cập đến **so sánh** các đường thẳng — thực ra, sau chuẩn hóa như vậy, với cùng một đường thẳng chỉ có thể thu được hai bộ ba hệ số: sai khác nhau ở phép nhân với $-1$.
 Tương ứng, nếu ta chuẩn hóa thêm có xét dấu (nếu $A < -\varepsilon$ hoặc $| A | < \varepsilon$, $B <- \varepsilon$ thì nhân với $-1$), các hệ số thu được sẽ là duy nhất.
@@ -65,4 +65,4 @@ $$p + v t, ~~~ t \in \mathbb{R}.$$
 
 Tức là, đường thẳng là tập hợp tất cả các điểm có thể thu được từ một điểm $p$ bằng cách cộng vectơ $v$ nhân với một hệ số bất kỳ.
 
-**Dựng** đường thẳng theo dạng tham số từ tọa độ các đầu mút của đoạn thẳng là tầm thường, ta chỉ cần lấy một đầu mút của đoạn làm điểm $p$, và vectơ từ đầu mút thứ nhất đến đầu mút thứ hai làm vectơ $v$.
+**Dựng** đường thẳng theo dạng tham số từ tọa độ các đầu mút của đoạn thẳng rất đơn giản, ta chỉ cần lấy một đầu mút của đoạn làm điểm $p$, và vectơ từ đầu mút thứ nhất đến đầu mút thứ hai làm vectơ $v$.

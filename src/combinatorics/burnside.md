@@ -89,7 +89,7 @@ Ta cần chứng minh phát biểu sau:
 
 $$|\text{Classes}| \cdot |G| = \sum_{\pi \in G} I(\pi)$$
 
-Giá trị vế phải chẳng qua là số các "cặp bất động" $(f, \pi)$, tức các cặp sao cho $f \pi \equiv f$.
+Giá trị vế phải chẳng qua là số các "cặp bất biến" $(f, \pi)$, tức các cặp sao cho $f \pi \equiv f$.
 Rõ ràng ta có thể đổi thứ tự cộng.
 Ta để tổng chạy qua tất cả các phần tử $f$ và cộng các giá trị $J(f)$ — số hoán vị mà với chúng $f$ là điểm bất động.
 
@@ -143,7 +143,7 @@ Vậy ta xét một hoán vị $\pi$ và một phần tử $f$ nào đó.
 Trong quá trình áp dụng $\pi$, các phần tử trong $f$ di chuyển theo các chu trình của hoán vị.
 Vì kết quả phải thỏa $f \equiv f \pi$, các phần tử bị một chu trình chạm tới phải bằng nhau.
 Đồng thời các chu trình khác nhau là độc lập.
-Vậy với mỗi chu trình hoán vị $\pi$ ta có thể chọn một giá trị (trong $k$ giá trị có thể) và như vậy ta nhận được số điểm bất động:
+Vậy với mỗi chu trình của hoán vị $\pi$ ta có thể chọn một giá trị (trong $k$ giá trị có thể) và như vậy ta nhận được số điểm bất động:
 
 $$I(\pi) = k^{C(\pi)}$$
 
@@ -164,8 +164,8 @@ $$\begin{align}
 
 Hãy tìm công thức tường minh để tính $C(\pi_i)$.
 Trước tiên lưu ý rằng hoán vị $\pi_i$ có ở vị trí thứ $j$ giá trị $i + j$ (lấy modulo $n$).
-Nếu ta kiểm tra cấu trúc chu trình của $\pi_i$.
-Ta thấy $1$ đi đến $1 + i$, $1 + i$ đi đến $1 + 2i$, đi đến $1 + 3i$, v.v., cho đến khi đến một số có dạng $1 + k n$.
+Nếu ta kiểm tra cấu trúc chu trình của $\pi_i$,
+ta thấy $1$ đi đến $1 + i$, $1 + i$ đi đến $1 + 2i$, đi đến $1 + 3i$, v.v., cho đến khi đến một số có dạng $1 + k n$.
 Các phát biểu tương tự có thể đưa ra cho các phần tử còn lại.
 Vậy ta thấy tất cả các chu trình có cùng độ dài, cụ thể là $\frac{\text{lcm}(i, n)}{i} = \frac{n}{\gcd(i, n)}$.
 Do đó số chu trình trong $\pi_i$ sẽ bằng $\gcd(i, n)$.

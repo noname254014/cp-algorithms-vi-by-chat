@@ -13,7 +13,7 @@ Sử dụng diện tích có dấu này, ta có thể vừa lấy được diệ
 
 ## Cách tính { #calculation }
 Ta có thể dùng tính chất rằng định thức của ma trận $2\times 2$ bằng diện tích có dấu của hình bình hành được căng bởi các vectơ cột (hoặc vectơ hàng) của ma trận.
-Điều này tương tự định nghĩa của tích vectơ trong 2D (xem [Hình học cơ bản](basic-geometry.md)).
+Điều này tương tự định nghĩa của tích có hướng trong 2D (xem [Hình học cơ bản](basic-geometry.md)).
 Chia diện tích này cho hai, ta được diện tích tam giác mà ta quan tâm.
 Ta sẽ dùng $\vec{p_1p_2}$ và $\vec{p_2p_3}$ làm các vectơ cột và tính định thức $2\times 2$:
 

@@ -8,26 +8,26 @@ tags:
 ## Định nghĩa { #definition }
 Xét hai tập điểm $A$ và $B$ trên mặt phẳng. Tổng Minkowski $A + B$ được định nghĩa là $\{a + b| a \in A, b \in B\}$.
 Ở đây ta sẽ xét trường hợp khi $A$ và $B$ gồm các đa giác lồi $P$ và $Q$ cùng phần trong của chúng.
-Trong suốt bài viết này, ta sẽ đồng nhất đa giác với các dãy đỉnh có thứ tự của nó, sao cho ký hiệu như $|P|$ hay
+Trong suốt bài viết này, ta sẽ đồng nhất đa giác với các dãy đỉnh có thứ tự của chúng, sao cho ký hiệu như $|P|$ hay
 $P_i$ có nghĩa.
 Hóa ra tổng của các đa giác lồi $P$ và $Q$ là một đa giác lồi có tối đa $|P| + |Q|$ đỉnh.
 
 ## Thuật toán { #algorithm }
 
-Ở đây ta coi các đa giác được liệt kê theo vòng, tức là $P_{|P|} = P_0,\ Q_{|Q|} = Q_0$ và cứ thế.
+Ở đây ta coi các đa giác được đánh số theo vòng, tức là $P_{|P|} = P_0,\ Q_{|Q|} = Q_0$ và cứ thế.
 
 Vì kích thước của tổng là tuyến tính theo kích thước của các đa giác ban đầu, ta nên hướng đến một thuật toán chạy tuyến tính.
 Giả sử cả hai đa giác được sắp xếp theo chiều ngược kim đồng hồ. Xét các dãy cạnh $\{\overrightarrow{P_iP_{i+1}}\}$
 và $\{\overrightarrow{Q_jQ_{j+1}}\}$ được sắp xếp theo góc cực. Ta khẳng định rằng dãy cạnh của $P + Q$ có thể thu được bằng cách trộn
 hai dãy này, giữ nguyên thứ tự góc cực và thay các vectơ đồng hướng liên tiếp bằng tổng của chúng. Áp dụng trực tiếp ý tưởng này
 cho ta một thuật toán tuyến tính; tuy nhiên, việc khôi phục các đỉnh của $P + Q$ từ dãy các cạnh đòi hỏi cộng vectơ lặp lại,
-điều này có thể gây ra các vấn đề độ chính xác không mong muốn nếu ta làm việc với tọa độ dấu phẩy động, nên ta sẽ mô tả một sự
-biến đổi nhẹ của ý tưởng này.
+điều này có thể gây ra các vấn đề độ chính xác không mong muốn nếu ta làm việc với tọa độ dấu phẩy động, nên ta sẽ mô tả một biến thể
+nhỏ của ý tưởng này.
 
 
 Trước tiên ta nên sắp xếp lại các đỉnh sao cho đỉnh đầu tiên
 của mỗi đa giác có tọa độ y nhỏ nhất (trong trường hợp có nhiều đỉnh như vậy, chọn đỉnh có tọa độ x nhỏ nhất). Sau đó các cạnh của cả hai đa giác
-sẽ trở nên được sắp xếp theo góc cực, nên không cần sắp xếp chúng thủ công.
+sẽ tự động được sắp xếp theo góc cực, nên không cần sắp xếp chúng thủ công.
 Bây giờ ta tạo hai con trỏ $i$ (trỏ đến một đỉnh của $P$) và $j$ (trỏ đến một đỉnh của $Q$), cả hai ban đầu đều đặt bằng 0.
 Ta lặp lại các bước sau trong khi $i < |P|$ hoặc $j < |Q|$.
 
@@ -51,7 +51,7 @@ Khoảng cách giữa hai đa giác lồi $P$ và $Q$ được định nghĩa l�
 Ngược lại, khoảng cách nhỏ nhất đạt được giữa hai đỉnh hoặc giữa một đỉnh và một cạnh, nên việc kiểm tra từng cặp một cách trực tiếp mất thời gian $O(|P||Q|)$. Tuy nhiên,
 bằng cách sử dụng tổng Minkowski một cách khéo léo, ta có thể giảm độ phức tạp xuống $O(|P| + |Q|)$.
 
-Nếu ta phản chiếu $Q$ qua điểm $(0, 0)$ thu được đa giác $-Q$, bài toán quy về việc tìm khoảng cách nhỏ nhất giữa một điểm trong
+Nếu ta lấy đối xứng $Q$ qua điểm $(0, 0)$ để được đa giác $-Q$, bài toán quy về việc tìm khoảng cách nhỏ nhất giữa một điểm trong
 $P + (-Q)$ và $(0, 0)$. Ta có thể tìm khoảng cách đó trong thời gian tuyến tính bằng ý tưởng sau.
 Nếu $(0, 0)$ nằm trong hoặc trên biên của đa giác, khoảng cách là $0$, ngược lại khoảng cách đạt được giữa $(0, 0)$ và một đỉnh hoặc cạnh nào đó của đa giác.
 Vì tổng Minkowski có thể được tính
@@ -59,7 +59,7 @@ trong thời gian tuyến tính, ta thu được một thuật toán tuyến tí
 
 ## Cài đặt { #implementation }
 Dưới đây là cài đặt tổng Minkowski cho các đa giác có điểm nguyên. Lưu ý rằng trong trường hợp này mọi tính toán có thể được thực hiện bằng số nguyên vì
-thay vì tính các góc cực và so sánh trực tiếp chúng, ta có thể nhìn dấu của tích vect có hướng của hai vectơ.
+thay vì tính các góc cực và so sánh trực tiếp chúng, ta có thể nhìn dấu của tích có hướng của hai vectơ.
 
 ```{.cpp file=minkowski}
 struct pt{

@@ -36,9 +36,9 @@ Chứng minh được thực hiện qua nhiều giai đoạn: từ đa giác đ�
 
 - Một đa giác tùy ý: Để chứng minh, tam giác hóa nó, tức là chia nó thành các tam giác có đỉnh tọa độ nguyên. Tiếp theo, có thể chứng minh định lý Pick vẫn giữ nguyên tính đúng khi một tam giác được ghép vào đa giác dọc theo một cạnh chung. Như vậy, ta đã chứng minh công thức Pick cho đa giác tùy ý.
 
-## Tổng quát hóa lên chiều cao hơn { #generalization-to-higher-dimensions }
+## Tổng quát hóa lên không gian nhiều chiều hơn { #generalization-to-higher-dimensions }
 
-Đáng tiếc, công thức đơn giản và đẹp này không thể tổng quát hóa lên chiều cao hơn.
+Đáng tiếc, công thức đơn giản và đẹp này không thể tổng quát hóa lên không gian nhiều chiều hơn.
 
 John Reeve đã chỉ ra điều này bằng cách đề xuất một tứ diện (**tứ diện Reeve**) với các đỉnh sau vào năm 1957:
 
@@ -49,7 +49,7 @@ D=(1,1,k),$$
 
 trong đó $k$ có thể là bất kỳ số tự nhiên nào. Khi đó với mọi $k$, tứ diện $ABCD$ không chứa điểm nguyên nào bên trong và chỉ có $4$ điểm trên biên, $A, B, C, D$. Vì vậy thể tích và diện tích bề mặt có thể thay đổi mặc dù số điểm bên trong và trên biên không đổi. Do đó, định lý Pick không cho phép kiểu tổng quát hóa trực tiếp này.
 
-Tuy nhiên, có một tổng quát hóa lên chiều cao hơn sử dụng **đa thức Ehrhart**, nhưng nó phức tạp hơn và phụ thuộc không chỉ vào các điểm bên trong mà còn vào biên của đa diện.
+Tuy nhiên, có một cách tổng quát hóa lên không gian nhiều chiều hơn bằng **đa thức Ehrhart**, nhưng nó phức tạp hơn và phụ thuộc không chỉ vào các điểm bên trong mà còn vào biên của đa diện.
 
 ## Tài nguyên bổ sung { #extra-resources }
 Một số ví dụ đơn giản và một chứng minh ngắn gọn về định lý Pick có thể tìm thấy [ở đây](http://www.geometer.org/mathcircles/pick.pdf).

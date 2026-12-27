@@ -32,18 +32,18 @@ Quay lại thuật toán:
 Xét một điểm truy vấn $p$.
 Trước tiên, ta phải kiểm tra xem điểm có nằm giữa $p_1$ và $p_n$ không.
 Nếu không, ta đã biết nó không thể là một phần của đa giác.
-Điều này có thể thực hiện bằng cách kiểm tra xem tích vect có hướng $(p_1 - p_0)\times(p - p_0)$ có bằng 0 hoặc có cùng dấu với $(p_1 - p_0)\times(p_n - p_0)$, và $(p_n - p_0)\times(p - p_0)$ có bằng 0 hoặc có cùng dấu với $(p_n - p_0)\times(p_1 - p_0)$.
+Điều này có thể thực hiện bằng cách kiểm tra xem tích có hướng $(p_1 - p_0)\times(p - p_0)$ có bằng 0 hoặc có cùng dấu với $(p_1 - p_0)\times(p_n - p_0)$, và $(p_n - p_0)\times(p - p_0)$ có bằng 0 hoặc có cùng dấu với $(p_n - p_0)\times(p_1 - p_0)$.
 Sau đó ta xử lý trường hợp đặc biệt khi $p$ là một phần của đường thẳng $(p_0, p_1)$.
 Và sau đó ta có thể tìm kiếm nhị phân điểm cuối cùng trong $p_1,\dots p_n$ không nằm theo chiều ngược kim đồng hồ tính từ $p$ với tâm $p_0$.
-Với một điểm đơn $p_i$, điều kiện này có thể kiểm tra bằng cách kiểm tra $(p_i - p_0)\times(p - p_0) \le 0$. Sau khi tìm được điểm $p_i$ như vậy, ta phải kiểm tra xem $p$ có nằm trong tam giác $p_0, p_i, p_{i + 1}$ không.
+Với mỗi điểm $p_i$ cụ thể, điều kiện này có thể kiểm tra bằng cách kiểm tra $(p_i - p_0)\times(p - p_0) \le 0$. Sau khi tìm được điểm $p_i$ như vậy, ta phải kiểm tra xem $p$ có nằm trong tam giác $p_0, p_i, p_{i + 1}$ không.
 Để kiểm tra xem nó có thuộc tam giác không, ta có thể đơn giản kiểm tra $|(p_i - p_0)\times(p_{i + 1} - p_0)| = |(p_0 - p)\times(p_i - p)| + |(p_i - p)\times(p_{i + 1} - p)| + |(p_{i + 1} - p)\times(p_0 - p)|$.
 Điều này kiểm tra xem diện tích của tam giác $p_0, p_i, p_{i+1}$ có đúng bằng tổng các diện tích của tam giác $p_0, p_i, p$, tam giác $p_0, p, p_{i+1}$ và tam giác $p_i, p_{i+1}, p$ hay không.
-Nếu $p$ nằm ngoài, thì tổng của ba tam giác đó sẽ lớn hơn diện tích của tam giác.
+Nếu $p$ nằm ngoài, thì tổng diện tích của ba tam giác đó sẽ lớn hơn diện tích của tam giác.
 Nếu nó nằm trong, thì sẽ bằng nhau.
 
 ## Cài đặt { #implementation }
 
-Hàm `prepare` sẽ đảm bảo điểm nhỏ nhất theo thứ tự từ điển (giá trị x nhỏ nhất, và khi hòa thì giá trị y nhỏ nhất) sẽ là $p_0$, và tính các vectơ $p_i - p_0$.
+Hàm `prepare` sẽ đảm bảo điểm nhỏ nhất theo thứ tự từ điển (giá trị x nhỏ nhất, nếu bằng nhau thì lấy giá trị y nhỏ nhất) sẽ là $p_0$, và tính các vectơ $p_i - p_0$.
 Sau đó hàm `pointInConvexPolygon` tính kết quả của một truy vấn.
 Ta lưu thêm điểm $p_0$ và tịnh tiến tất cả các điểm được truy vấn tương đối so với nó để tính khoảng cách đúng, vì vectơ không có điểm đầu.
 Bằng cách tịnh tiến các điểm truy vấn, ta có thể giả sử tất cả các vectơ bắt đầu tại gốc $(0, 0)$, và đơn giản hóa các tính toán về khoảng cách và độ dài.
