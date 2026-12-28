@@ -3,63 +3,40 @@ tags:
   - Original
 ---
 
-# Divide and Conquer DP
+# Quy hoạch động chia để trị { #divide-and-conquer-dp }
 
-Divide and Conquer is a dynamic programming optimization.
+Chia để trị là một kỹ thuật tối ưu trong quy hoạch động.
 
-### Preconditions
-Some dynamic programming problems have a recurrence of this form: 
+### Điều kiện áp dụng { #preconditions }
+Một số bài toán quy hoạch động có công thức truy hồi dạng:
 
 $$
 dp(i, j) = \min_{0 \leq k \leq j} \\{ dp(i - 1, k - 1) + C(k, j) \\}
 $$
 
-where $C(k, j)$ is a cost function and $dp(i, j) = 0$ when $j \lt 0$. 
+trong đó $C(k, j)$ là hàm chi phí, và $dp(i, j) = 0$ khi $j \lt 0$.
 
-Say $0 \leq i \lt m$ and $0 \leq j \lt n$, and evaluating $C$ takes $O(1)$
-time. Then the straightforward evaluation of the above recurrence is $O(m n^2)$. There
-are $m \times n$ states, and $n$ transitions for each state.
+Giả sử $0 \leq i \lt m$ và $0 \leq j \lt n$, và mỗi lần tính $C$ tốn $O(1)$ thời gian. Khi đó tính trực tiếp công thức truy hồi trên mất $O(m n^2)$. Có $m \times n$ trạng thái, và mỗi trạng thái có $n$ phép chuyển.
 
-Let $opt(i, j)$ be the value of $k$ that minimizes the above expression. Assuming that the 
-cost function satisfies the quadrangle inequality, we can show that 
-$opt(i, j) \leq opt(i, j + 1)$ for all $i, j$. This is known as the _monotonicity condition_. 
-Then, we can apply divide and conquer DP. The optimal
-"splitting point" for a fixed $i$ increases as $j$ increases.
+Gọi $opt(i, j)$ là giá trị $k$ làm biểu thức trên đạt nhỏ nhất. Giả sử hàm chi phí thỏa bất đẳng thức tứ giác, ta chứng minh được $opt(i, j) \leq opt(i, j + 1)$ với mọi $i, j$. Đây gọi là _điều kiện đơn điệu_. Khi đó ta áp dụng được quy hoạch động chia để trị. Với $i$ cố định, "điểm chia" tối ưu không giảm khi $j$ tăng.
 
-This lets us solve for all states more efficiently. Say we compute $opt(i, j)$
-for some fixed $i$ and $j$. Then for any $j' < j$ we know that $opt(i, j') \leq opt(i, j)$.
-This means when computing $opt(i, j')$, we don't have to consider as many
-splitting points!
+Nhờ đó ta giải mọi trạng thái hiệu quả hơn. Giả sử ta đã tính $opt(i, j)$ với $i$ và $j$ cố định nào đó. Khi đó với mọi $j' < j$, ta biết $opt(i, j') \leq opt(i, j)$. Tức là khi tính $opt(i, j')$, ta không phải xét nhiều điểm chia đến thế!
 
-To minimize the runtime, we apply the idea behind divide and conquer. First,
-compute $opt(i, n / 2)$. Then, compute $opt(i, n / 4)$, knowing that it is less
-than or equal to $opt(i, n / 2)$ and $opt(i, 3 n / 4)$ knowing that it is
-greater than or equal to $opt(i, n / 2)$. By recursively keeping track of the
-lower and upper bounds on $opt$, we reach a $O(m n \log n)$ runtime. 
-Refer to the code below for implementation details.
+Để giảm thời gian chạy, ta áp dụng ý tưởng của chia để trị. Trước tiên, tính $opt(i, n / 2)$. Sau đó, tính $opt(i, n / 4)$ khi đã biết nó nhỏ hơn hoặc bằng $opt(i, n / 2)$, và tính $opt(i, 3 n / 4)$ khi đã biết nó lớn hơn hoặc bằng $opt(i, n / 2)$. Bằng cách đệ quy, đồng thời theo dõi cận dưới và cận trên của $opt$, ta đạt thời gian chạy $O(m n \log n)$. Chi tiết cài đặt xem đoạn mã bên dưới.
 
-To prove the complexity of the divide and conquer, first note that there 
-are $O(\log{n})$ levels in the recursion. We claim that $O(n)$ steps are being 
-done at each level. Let the total length of the $\text{opt}$ intervals (denoted by 
-$optl$ and $optr$ in the code) in the $k$th level be $S_k$, and observe that any 
-time an interval from level $k$ of length $x$ is split, the resulting interval(s) 
-have total length at most $x + 1$. Furthermore, at level $k$, at most $2^k$ splits
-are performed, so we have that $S_{k + 1} \leq S_k + 2^k$. Applying the bound 
-inductively with $S_0 = n$ gives that for each level $k$,
+Để chứng minh độ phức tạp của phần chia để trị, trước hết lưu ý rằng đệ quy có $O(\log{n})$ tầng. Ta khẳng định mỗi tầng thực hiện $O(n)$ bước. Gọi tổng độ dài các đoạn $\text{opt}$ (ký hiệu là $optl$ và $optr$ trong mã) ở tầng thứ $k$ là $S_k$, và để ý rằng mỗi khi một đoạn ở tầng $k$ có độ dài $x$ bị chia, (các) đoạn thu được có tổng độ dài không quá $x + 1$. Hơn nữa, ở tầng $k$ có nhiều nhất $2^k$ lần chia, nên $S_{k + 1} \leq S_k + 2^k$. Áp dụng cận này theo quy nạp với $S_0 = n$, ta được với mỗi tầng $k$,
 
 $$
 S_k < n + 2^k \in O(n).
 $$
 
-Thus, the complexity of each divide and conquer is $O(n\log{n})$, and the complexity
-of the entire DP computation is $O(mn\log{n})$.
+Vậy mỗi lần chia để trị có độ phức tạp $O(n\log{n})$, và toàn bộ phần tính DP có độ phức tạp $O(mn\log{n})$.
 
-## Generic implementation
+## Cài đặt tổng quát { #generic-implementation }
 
-Even though implementation varies based on problem, here's a fairly generic
-template.
-The function `compute` computes one row $i$ of states `dp_cur`, given the previous row $i-1$ of states `dp_before`.
-It has to be called with `compute(0, n-1, 0, n-1)`. The function `solve` computes `m` rows and returns the result.
+Tuy cài đặt thay đổi tùy bài toán, dưới đây là một khung mẫu khá tổng quát.
+Hàm `compute` tính một hàng $i$ các trạng thái `dp_cur`, khi đã có hàng $i-1$ trước đó là `dp_before`.
+Nó phải được gọi bằng `compute(0, n-1, 0, n-1)`. Hàm `solve` tính `m` hàng rồi trả về kết quả.
 
 ```{.cpp file=divide_and_conquer_dp}
 int m, n;
@@ -102,22 +79,19 @@ long long solve() {
 }
 ```
 
-### Things to look out for
+### Những điều cần lưu ý { #things-to-look-out-for }
 
-The greatest difficulty with Divide and Conquer DP problems is proving the
-monotonicity of $opt$. One special case where this is true is when the cost function satisfies the quadrangle inequality, i.e., $C(a, c) + C(b, d) \leq C(a, d) + C(b, c)$ for all $a \leq b \leq c \leq d$. 
-Many Divide and Conquer DP problems can also be solved with the Convex Hull trick or vice-versa. It is useful to know and understand
-both! 
+Khó khăn lớn nhất với các bài quy hoạch động chia để trị là chứng minh tính đơn điệu của $opt$. Một trường hợp đặc biệt mà tính chất này đúng là khi hàm chi phí thỏa bất đẳng thức tứ giác, tức $C(a, c) + C(b, d) \leq C(a, d) + C(b, c)$ với mọi $a \leq b \leq c \leq d$. Nhiều bài quy hoạch động chia để trị cũng giải được bằng kỹ thuật bao lồi (Convex Hull trick) và ngược lại. Nên biết và hiểu cả hai!
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 - [AtCoder - Yakiniku Restaurants](https://atcoder.jp/contests/arc067/tasks/arc067_d)
-- [CodeForces - Ciel and Gondolas](https://codeforces.com/contest/321/problem/E) (Be careful with I/O!)
+- [CodeForces - Ciel and Gondolas](https://codeforces.com/contest/321/problem/E) (Cẩn thận với I/O!)
 - [CodeForces - Levels And Regions](https://codeforces.com/problemset/problem/673/E)
 - [CodeForces - Partition Game](https://codeforces.com/contest/1527/problem/E)
 - [CodeForces - The Bakery](https://codeforces.com/problemset/problem/834/D)
 - [CodeForces - Yet Another Minimization Problem](https://codeforces.com/contest/868/problem/F)
 - [Codechef - CHEFAOR](https://www.codechef.com/problems/CHEFAOR)
-- [CodeForces - GUARDS](https://codeforces.com/gym/103536/problem/A) (This is the exact problem in this article.)
+- [CodeForces - GUARDS](https://codeforces.com/gym/103536/problem/A) (Đây đúng là bài toán trong bài viết này.)
 - [Hackerrank - Guardians of the Lunatics](https://www.hackerrank.com/contests/ioi-2014-practice-contest-2/challenges/guardians-lunatics-ioi14)
 - [Hackerrank - Mining](https://www.hackerrank.com/contests/world-codesprint-5/challenges/mining)
 - [Kattis - Money (ACM ICPC World Finals 2017)](https://open.kattis.com/problems/money)
@@ -131,6 +105,6 @@ both!
 
 
 
-## References
+## Tài liệu tham khảo { #references }
 - [Quora Answer by Michael Levin](https://www.quora.com/What-is-divide-and-conquer-optimization-in-dynamic-programming)
 - [Video Tutorial by "Sothe" the Algorithm Wolf](https://www.youtube.com/watch?v=wLXEWuDWnzI)
