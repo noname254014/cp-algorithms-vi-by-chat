@@ -4,29 +4,29 @@ tags:
 e_maxx_link: longest_increasing_subseq_log
 ---
 
-# Longest increasing subsequence
+# Dãy con tăng dài nhất { #longest-increasing-subsequence }
 
-We are given an array with $n$ numbers: $a[0 \dots n-1]$.
-The task is to find the longest, strictly increasing, subsequence in $a$.
+Cho một mảng gồm $n$ số: $a[0 \dots n-1]$.
+Yêu cầu tìm dãy con tăng ngặt dài nhất của $a$.
 
-Formally we look for the longest sequence of indices $i_1, \dots i_k$ such that
+Nói một cách hình thức, ta tìm dãy chỉ số dài nhất $i_1, \dots i_k$ sao cho
 
 $$i_1 < i_2 < \dots < i_k,\quad
 a[i_1] < a[i_2] < \dots < a[i_k]$$
 
-In this article we discuss multiple algorithms for solving this task.
-Also we will discuss some other problems, that can be reduced to this problem.
+Bài viết này trình bày nhiều thuật toán để giải bài toán trên.
+Ta cũng sẽ bàn về một số bài toán khác có thể quy về bài toán này.
 
-## Solution in $O(n^2)$ with dynamic programming {data-toc-label="Solution in O(n^2) with dynamic programming"}
+## Lời giải $O(n^2)$ bằng quy hoạch động { #solution-in-on2-with-dynamic-programming data-toc-label="Lời giải O(n^2) bằng quy hoạch động" }
 
-Dynamic programming is a very general technique that allows to solve a huge class of problems.
-Here we apply the technique for our specific task.
+Quy hoạch động là một kỹ thuật rất tổng quát, cho phép giải một lớp bài toán rất rộng.
+Ở đây ta áp dụng kỹ thuật này cho bài toán cụ thể của mình.
 
-First we will search only for the **length** of the longest increasing subsequence, and only later learn how to restore the subsequence itself.
+Trước tiên ta chỉ tìm **độ dài** của dãy con tăng dài nhất, sau đó mới học cách khôi phục chính dãy con đó.
 
-### Finding the length
+### Tìm độ dài { #finding-the-length }
 
-To accomplish this task, we define an array $d[0 \dots n-1]$, where $d[i]$ is the length of the longest increasing subsequence that ends in the element at index $i$.
+Để làm việc này, ta định nghĩa mảng $d[0 \dots n-1]$, trong đó $d[i]$ là độ dài của dãy con tăng dài nhất kết thúc tại phần tử có chỉ số $i$.
 
 !!! example
 
@@ -35,34 +35,34 @@ To accomplish this task, we define an array $d[0 \dots n-1]$, where $d[i]$ is th
     d &= \{1, 1, 2, 3, 3, 1, 1, 4, 5, 2\}
     \end{array}$$
 
-    The longest increasing subsequence that ends at index 4 is $\{3, 4, 5\}$ with a length of 3, the longest ending at index 8 is either $\{3, 4, 5, 7, 9\}$ or $\{3, 4, 6, 7, 9\}$, both having length 5, and the longest ending at index 9 is $\{0, 1\}$ having length 2.
+    Dãy con tăng dài nhất kết thúc tại chỉ số 4 là $\{3, 4, 5\}$ với độ dài 3; dãy dài nhất kết thúc tại chỉ số 8 là $\{3, 4, 5, 7, 9\}$ hoặc $\{3, 4, 6, 7, 9\}$, đều có độ dài 5; còn dãy dài nhất kết thúc tại chỉ số 9 là $\{0, 1\}$ với độ dài 2.
 
-We will compute this array gradually: first $d[0]$, then $d[1]$, and so on.
-After this array is computed, the answer to the problem will be the maximum value in the array $d[]$.
+Ta sẽ tính mảng này lần lượt: trước tiên là $d[0]$, rồi $d[1]$, và cứ thế.
+Sau khi tính xong mảng này, đáp án của bài toán là giá trị lớn nhất trong mảng $d[]$.
 
-So let the current index be $i$.
-I.e. we want to compute the value $d[i]$ and all previous values $d[0], \dots, d[i-1]$ are already known.
-Then there are two options:
+Giả sử chỉ số đang xét là $i$.
+Tức là ta muốn tính giá trị $d[i]$, còn mọi giá trị trước đó $d[0], \dots, d[i-1]$ đã biết.
+Khi đó có hai khả năng:
 
--   $d[i] = 1$: the required subsequence consists only of the element $a[i]$.
+-   $d[i] = 1$: dãy con cần tìm chỉ gồm phần tử $a[i]$.
 
--   $d[i] > 1$: The subsequence will end at $a[i]$, and right before it will be some number $a[j]$ with $j < i$ and $a[j] < a[i]$.
+-   $d[i] > 1$: dãy con kết thúc tại $a[i]$, và ngay trước nó là một số $a[j]$ nào đó với $j < i$ và $a[j] < a[i]$.
 
-    It's easy to see, that the subsequence ending in $a[j]$ will itself be one of the longest increasing subsequences that ends in $a[j]$.
-    The number $a[i]$ just extends that longest increasing subsequence by one number.
+    Dễ thấy rằng dãy con kết thúc tại $a[j]$ đó cũng chính là một trong các dãy con tăng dài nhất kết thúc tại $a[j]$.
+    Số $a[i]$ chỉ nối dài dãy con tăng dài nhất đó thêm đúng một số.
 
-    Therefore, we can just iterate over all $j < i$ with $a[j] < a[i]$, and take the longest sequence that we get by appending $a[i]$ to the longest increasing subsequence ending in $a[j]$.
-    The longest increasing subsequence ending in $a[j]$ has length $d[j]$, extending it by one gives the length $d[j] + 1$.
+    Vì vậy, ta chỉ cần duyệt mọi $j < i$ có $a[j] < a[i]$, rồi lấy dãy dài nhất thu được khi nối $a[i]$ vào dãy con tăng dài nhất kết thúc tại $a[j]$.
+    Dãy con tăng dài nhất kết thúc tại $a[j]$ có độ dài $d[j]$, nối thêm một phần tử thì được độ dài $d[j] + 1$.
   
     $$d[i] = \max_{\substack{j < i \\\\ a[j] < a[i]}} \left(d[j] + 1\right)$$
 
-If we combine these two cases we get the final answer for $d[i]$:
+Kết hợp hai trường hợp này, ta được công thức cuối cùng cho $d[i]$:
 
 $$d[i] = \max\left(1, \max_{\substack{j < i \\\\ a[j] < a[i]}} \left(d[j] + 1\right)\right)$$
 
-### Implementation
+### Cài đặt { #implementation }
 
-Here is an implementation of the algorithm described above, which computes the length of the longest increasing subsequence.
+Dưới đây là cài đặt của thuật toán vừa mô tả, tính độ dài của dãy con tăng dài nhất.
 
 ```{.cpp file=lis_n2}
 int lis(vector<int> const& a) {
@@ -83,24 +83,24 @@ int lis(vector<int> const& a) {
 }
 ```
 
-### Restoring the subsequence
+### Khôi phục dãy con { #restoring-the-subsequence }
 
-So far we only learned how to find the length of the subsequence, but not how to find the subsequence itself.
+Đến giờ ta mới biết cách tìm độ dài của dãy con, chưa biết cách tìm chính dãy con đó.
 
-To be able to restore the subsequence we generate an additional auxiliary array $p[0 \dots n-1]$ that we will compute alongside the array $d[]$.
-$p[i]$ will be the index $j$ of the second last element in the longest increasing subsequence ending in $i$.
-In other words the index $p[i]$ is the same index $j$ at which the highest value $d[i]$ was obtained.
-This auxiliary array $p[]$ points in some sense to the ancestors.
+Để khôi phục được dãy con, ta tạo thêm một mảng phụ $p[0 \dots n-1]$, được tính song song với mảng $d[]$.
+$p[i]$ là chỉ số $j$ của phần tử áp chót trong dãy con tăng dài nhất kết thúc tại $i$.
+Nói cách khác, chỉ số $p[i]$ chính là chỉ số $j$ mà tại đó ta thu được giá trị $d[i]$ lớn nhất.
+Theo một nghĩa nào đó, mảng phụ $p[]$ này trỏ đến các phần tử đứng trước.
 
-Then to derive the subsequence, we just start at the index $i$ with the maximal $d[i]$, and follow the ancestors until we deduced the entire subsequence, i.e. until we reach the element with $d[i] = 1$.
+Sau đó, để dựng lại dãy con, ta chỉ cần bắt đầu từ chỉ số $i$ có $d[i]$ lớn nhất, rồi lần theo các phần tử đứng trước cho đến khi suy ra toàn bộ dãy con, tức là đến khi gặp phần tử có $d[i] = 1$.
 
-### Implementation of restoring
+### Cài đặt phần khôi phục { #implementation-of-restoring }
 
-We will change the code from the previous sections a little bit.
-We will compute the array $p[]$ alongside $d[]$, and afterwards compute the subsequence.
+Ta sửa đoạn mã ở các phần trước một chút.
+Ta tính mảng $p[]$ song song với $d[]$, sau đó dựng lại dãy con.
 
-For convenience we originally assign the ancestors with $p[i] = -1$.
-For elements with $d[i] = 1$, the ancestors value will remain $-1$, which will be slightly more convenient for restoring the subsequence.
+Để tiện, ban đầu ta gán phần tử đứng trước là $p[i] = -1$.
+Với các phần tử có $d[i] = 1$, giá trị này vẫn là $-1$, giúp việc khôi phục dãy con thuận tiện hơn đôi chút.
 
 ```{.cpp file=lis_n2_restore}
 vector<int> lis(vector<int> const& a) {
@@ -133,29 +133,29 @@ vector<int> lis(vector<int> const& a) {
 }
 ```
 
-### Alternative way of restoring the subsequence
+### Một cách khôi phục dãy con khác { #alternative-way-of-restoring-the-subsequence }
 
-It is also possible to restore the subsequence without the auxiliary array $p[]$.
-We can simply recalculate the current value of $d[i]$ and also see how the maximum was reached.
+Cũng có thể khôi phục dãy con mà không cần mảng phụ $p[]$.
+Ta chỉ cần tính lại giá trị hiện tại của $d[i]$ và xem giá trị lớn nhất đạt được từ đâu.
 
-This method leads to a slightly longer code, but in return we save some memory.
+Cách này làm mã dài hơn một chút, nhưng đổi lại ta tiết kiệm được bộ nhớ.
 
-## Solution in $O(n \log n)$ with dynamic programming and binary search {data-toc-label="Solution in O(n log n) with dynamic programming and binary search"}
+## Lời giải $O(n \log n)$ bằng quy hoạch động và tìm kiếm nhị phân { #solution-in-on-log-n-with-dynamic-programming-and-binary-search data-toc-label="Lời giải O(n log n) bằng quy hoạch động và tìm kiếm nhị phân" }
 
-In order to obtain a faster solution for the problem, we construct a different dynamic programming solution that runs in $O(n^2)$, and then later improve it to $O(n \log n)$.
+Để có lời giải nhanh hơn, ta xây dựng một lời giải quy hoạch động khác chạy trong $O(n^2)$, sau đó cải tiến nó thành $O(n \log n)$.
 
-We will use the dynamic programming array $d[0 \dots n]$.
-This time $d[l]$ doesn't correspond to the element $a[i]$ or to a prefix of the array. 
-$d[l]$ will be the smallest element at which an increasing subsequence of length $l$ ends.
+Ta dùng mảng quy hoạch động $d[0 \dots n]$.
+Lần này $d[l]$ không ứng với phần tử $a[i]$ hay một tiền tố của mảng.
+$d[l]$ là phần tử nhỏ nhất mà một dãy con tăng độ dài $l$ kết thúc tại đó.
 
-Initially we assume $d[0] = -\infty$ and for all other lengths $d[l] = \infty$.
+Ban đầu ta đặt $d[0] = -\infty$, còn với mọi độ dài khác $d[l] = \infty$.
 
-We will again gradually process the numbers, first $a[0]$, then $a[1]$, etc, and in each step maintain the array $d[]$ so that it is up to date.
+Ta lại xử lý lần lượt các số, trước tiên là $a[0]$, rồi $a[1]$, v.v., và ở mỗi bước duy trì mảng $d[]$ sao cho nó luôn được cập nhật.
 
 !!! example
 
-    Given the array $a = \{8, 3, 4, 6, 5, 2, 0, 7, 9, 1\}$, here are all their prefixes and their dynamic programming array.
-    Notice, that the values of the array don't always change at the end.
+    Với mảng $a = \{8, 3, 4, 6, 5, 2, 0, 7, 9, 1\}$, dưới đây là mọi tiền tố của nó cùng mảng quy hoạch động tương ứng.
+    Lưu ý rằng các giá trị của mảng không phải lúc nào cũng thay đổi ở cuối.
 
     $$
     \begin{array}{ll}
@@ -173,24 +173,24 @@ We will again gradually process the numbers, first $a[0]$, then $a[1]$, etc, and
     \end{array}
     $$
 
-When we process $a[i]$, we can ask ourselves.
-What have the conditions to be, that we write the current number $a[i]$ into the $d[0 \dots n]$ array?
+Khi xử lý $a[i]$, ta có thể tự hỏi:
+Phải thỏa điều kiện gì thì ta mới ghi số $a[i]$ đang xét vào mảng $d[0 \dots n]$?
 
-We set $d[l] = a[i]$, if there is a longest increasing sequence of length $l$ that ends in $a[i]$, and there is no longest increasing sequence of length $l$ that ends in a smaller number.
-Similar to the previous approach, if we remove the number $a[i]$ from the longest increasing sequence of length $l$, we get another longest increasing sequence of length $l -1$.
-So we want to extend a longest increasing sequence of length $l - 1$ by the number $a[i]$, and obviously the longest increasing sequence of length $l - 1$ that ends with the smallest element will work the best, in other words the sequence of length $l-1$ that ends in element $d[l-1]$.
+Ta đặt $d[l] = a[i]$ nếu có một dãy tăng dài nhất độ dài $l$ kết thúc tại $a[i]$, và không có dãy tăng dài nhất độ dài $l$ nào kết thúc tại một số nhỏ hơn.
+Tương tự cách làm trước, nếu bỏ số $a[i]$ khỏi dãy tăng dài nhất độ dài $l$, ta được một dãy tăng dài nhất khác có độ dài $l -1$.
+Vậy ta muốn lấy một dãy tăng dài nhất độ dài $l - 1$ rồi nối thêm số $a[i]$, và hiển nhiên dãy tăng dài nhất độ dài $l - 1$ kết thúc bằng phần tử nhỏ nhất sẽ là tốt nhất, nói cách khác là dãy độ dài $l-1$ kết thúc tại phần tử $d[l-1]$.
 
-There is a longest increasing sequence of length $l - 1$ that we can extend with the number $a[i]$, exactly if $d[l-1] < a[i]$.
-So we can just iterate over each length $l$, and check if we can extend a longest increasing sequence of length $l - 1$ by checking the criteria.
+Tồn tại một dãy tăng dài nhất độ dài $l - 1$ mà ta nối thêm được số $a[i]$ khi và chỉ khi $d[l-1] < a[i]$.
+Vậy ta chỉ cần duyệt từng độ dài $l$ và xét điều kiện này để biết có nối dài được dãy tăng dài nhất độ dài $l - 1$ hay không.
 
-Additionally we also need to check, if we maybe have already found a longest increasing sequence of length $l$ with a smaller number at the end.
-So we only update if $a[i] < d[l]$.
+Ngoài ra, ta cũng cần kiểm tra xem có lẽ mình đã tìm được một dãy tăng dài nhất độ dài $l$ với số cuối nhỏ hơn hay chưa.
+Do đó ta chỉ cập nhật khi $a[i] < d[l]$.
 
-After processing all the elements of $a[]$ the length of the desired subsequence is the largest $l$ with $d[l] < \infty$.
+Sau khi xử lý hết các phần tử của $a[]$, độ dài của dãy con cần tìm là $l$ lớn nhất thỏa $d[l] < \infty$.
 
-The $\pm\infty$ padding is only a convenience for stating the recurrence; it never has to be stored.
-In the implementations below we keep just the entries for lengths that have actually been achieved.
-Then $d[]$ grows by at most one element per step, reaching a position past its end is what $d[l] = \infty$ stood for, and the answer is simply its size.
+Phần đệm $\pm\infty$ chỉ để phát biểu công thức truy hồi cho tiện; ta không bao giờ phải lưu nó.
+Trong các cài đặt dưới đây, ta chỉ giữ những phần tử ứng với các độ dài đã thực sự đạt được.
+Khi đó mỗi bước $d[]$ dài thêm nhiều nhất một phần tử, việc chạm tới một vị trí vượt quá cuối mảng chính là điều mà $d[l] = \infty$ biểu diễn, và đáp án đơn giản là kích thước của mảng.
 
 ```{.cpp file=lis_method2_n2}
 int lis(vector<int> const& a) {
@@ -208,24 +208,24 @@ int lis(vector<int> const& a) {
 }
 ```
 
-We now make two important observations.
+Bây giờ ta rút ra hai nhận xét quan trọng.
 
-1.  The array $d$ will always be sorted: 
-    $d[l-1] < d[l]$ for all $l = 1 \dots n$.
+1.  Mảng $d$ luôn được sắp xếp:
+    $d[l-1] < d[l]$ với mọi $l = 1 \dots n$.
 
-    This is trivial, as you can just remove the last element from the increasing subsequence of length $l$, and you get a increasing subsequence of length $l-1$ with a smaller ending number.
+    Điều này hiển nhiên, vì chỉ cần bỏ phần tử cuối khỏi dãy con tăng độ dài $l$, ta được một dãy con tăng độ dài $l-1$ có số cuối nhỏ hơn.
 
-2.  The element $a[i]$ will only update at most one value $d[l]$.
+2.  Phần tử $a[i]$ chỉ cập nhật nhiều nhất một giá trị $d[l]$.
 
-    This follows immediately from the above implementation.
-    There can only be one place in the array with $d[l-1] < a[i] < d[l]$.
+    Điều này suy ra ngay từ cài đặt ở trên.
+    Trong mảng chỉ có thể có nhiều nhất một vị trí thỏa $d[l-1] < a[i] < d[l]$.
 
-Thus we can find this element in the array $d[]$ using [binary search](../num_methods/binary_search.md) in $O(\log n)$.
-In fact we can simply look in the array $d[]$ for the first number that is strictly greater than $a[i]$, and we try to update this element in the same way as the above implementation.
+Vì vậy ta có thể tìm phần tử này trong mảng $d[]$ bằng [tìm kiếm nhị phân](../num_methods/binary_search.md) trong $O(\log n)$.
+Thực ra, ta chỉ cần tìm trong mảng $d[]$ số đầu tiên lớn hơn hẳn $a[i]$, rồi thử cập nhật phần tử đó giống như cài đặt ở trên.
 
-### Implementation
+### Cài đặt { #implementation_1 }
 
-This gives us the improved $O(n \log n)$ implementation, which differs from the one above only in how the position is found:
+Nhờ đó ta có cài đặt cải tiến $O(n \log n)$, chỉ khác cài đặt ở trên ở cách tìm vị trí:
 
 ```{.cpp file=lis_method2_nlogn}
 int lis(vector<int> const& a) {
@@ -241,21 +241,21 @@ int lis(vector<int> const& a) {
 }
 ```
 
-### Restoring the subsequence
+### Khôi phục dãy con { #restoring-the-subsequence_1 }
 
-It is also possible to restore the subsequence using this approach.
-A straightforward way is to maintain two auxiliary arrays: one mapping each position of $d[]$ back to its index in $a[]$, and an array of "ancestors" $p[i]$ holding the index of the previous element of the optimal subsequence ending in $a[i]$.
+Với cách tiếp cận này cũng có thể khôi phục dãy con.
+Cách đơn giản là duy trì hai mảng phụ: một mảng ánh xạ mỗi vị trí của $d[]$ về chỉ số tương ứng trong $a[]$, và một mảng "phần tử đứng trước" $p[i]$ lưu chỉ số của phần tử liền trước trong dãy con tối ưu kết thúc tại $a[i]$.
 
-However, we can restore the subsequence in a more memory-efficient way, using only a single auxiliary array $p[0 \dots n-1]$, recorded as a by-product of the binary search that the algorithm already performs.
-We let $p[i]$ be the position in $d[]$ at which $a[i]$ ends up, so that the longest increasing subsequence ending in $a[i]$ has length $p[i] + 1$.
+Tuy nhiên, ta có thể khôi phục dãy con theo cách tiết kiệm bộ nhớ hơn, chỉ dùng một mảng phụ $p[0 \dots n-1]$, được ghi lại như sản phẩm phụ của phép tìm kiếm nhị phân mà thuật toán vốn đã thực hiện.
+Ta đặt $p[i]$ là vị trí trong $d[]$ mà $a[i]$ được đặt vào, như vậy dãy con tăng dài nhất kết thúc tại $a[i]$ có độ dài $p[i] + 1$.
 
-Now suppose the length of the LIS is $L$, and let us iterate over $a[]$ backwards, picking the last element with $p[i] = L - 1$, then the last element before it with $p[i] = L - 2$, and so on down to $p[i] = 0$.
-Every element picked this way is a valid predecessor of the previously picked one.
-Indeed, suppose we have already picked $a[j]$ with $p[j] = l + 1$, and let $a[i]$ be the last element before it with $p[i] = l$.
-Since $d[l]$ always holds the most recent element placed at position $l$, it was equal to $a[i]$ at the moment $a[j]$ was processed.
-And the binary search placed $a[j]$ at position $l + 1$ exactly because $d[l] < a[j]$, therefore $a[i] < a[j]$.
+Bây giờ giả sử độ dài LIS là $L$, ta duyệt $a[]$ từ cuối về đầu, chọn phần tử cuối cùng có $p[i] = L - 1$, rồi phần tử cuối cùng đứng trước nó có $p[i] = L - 2$, và cứ thế cho đến $p[i] = 0$.
+Mỗi phần tử được chọn theo cách này đều có thể đứng ngay trước phần tử đã chọn trước đó.
+Thật vậy, giả sử ta đã chọn $a[j]$ với $p[j] = l + 1$, và gọi $a[i]$ là phần tử cuối cùng đứng trước nó có $p[i] = l$.
+Vì $d[l]$ luôn giữ phần tử mới nhất được đặt vào vị trí $l$, nên nó bằng $a[i]$ vào thời điểm $a[j]$ được xử lý.
+Mà tìm kiếm nhị phân đặt $a[j]$ vào vị trí $l + 1$ chính là vì $d[l] < a[j]$, do đó $a[i] < a[j]$.
 
-Collecting the elements this way and reversing them at the end gives us a longest increasing subsequence.
+Gom các phần tử theo cách này rồi đảo ngược ở cuối, ta được một dãy con tăng dài nhất.
 
 ```{.cpp file=lis_method2_nlogn_restore}
 vector<int> lis(vector<int> const& a) {
@@ -284,87 +284,91 @@ vector<int> lis(vector<int> const& a) {
 }
 ```
 
-## Solution in $O(n \log n)$ with data structures {data-toc-label="Solution in O(n log n) with data structures"}
+## Lời giải $O(n \log n)$ bằng cấu trúc dữ liệu { #solution-in-on-log-n-with-data-structures data-toc-label="Lời giải O(n log n) bằng cấu trúc dữ liệu" }
 
-Instead of the above method for computing the longest increasing subsequence in $O(n \log n)$ we can also solve the problem in a different way: using some simple data structures.
+Thay cho phương pháp tính dãy con tăng dài nhất trong $O(n \log n)$ ở trên, ta cũng có thể giải bài toán theo cách khác: dùng một số cấu trúc dữ liệu đơn giản.
 
-Let's go back to the first method.
-Remember that $d[i]$ is the value $d[j] + 1$ with $j < i$ and $a[j] < a[i]$.
+Hãy quay lại phương pháp đầu tiên.
+Nhắc lại rằng $d[i]$ là giá trị $d[j] + 1$ với $j < i$ và $a[j] < a[i]$.
 
-Thus if we define an additional array $t[]$ such that
+Do đó, nếu ta định nghĩa thêm một mảng $t[]$ sao cho
 
 $$t[a[i]] = d[i],$$
 
-then the problem of computing the value $d[i]$ is equivalent to finding the **maximum value in a prefix** of the array $t[]$:
+thì việc tính giá trị $d[i]$ tương đương với việc tìm **giá trị lớn nhất trên một tiền tố** của mảng $t[]$:
 
 $$d[i] = \max\left(t[0 \dots a[i] - 1] + 1\right)$$
 
-The problem of finding the maximum of a prefix of an array (which changes) is a standard problem that can be solved by many different data structures. 
-For instance we can use a [Segment tree](../data_structures/segment_tree.md) or a [Fenwick tree](../data_structures/fenwick.md).
+Tìm giá trị lớn nhất trên một tiền tố của một mảng (có thay đổi) là bài toán chuẩn, giải được bằng nhiều cấu trúc dữ liệu khác nhau.
+Chẳng hạn, ta có thể dùng [cây phân đoạn (Segment Tree)](../data_structures/segment_tree.md) hoặc [cây Fenwick](../data_structures/fenwick.md).
 
-This method has obviously some **shortcomings**:
-in terms of length and complexity of the implementation this approach will be worse than the method using binary search.
-In addition if the input numbers $a[i]$ are especially large, then we would have to use some tricks, like compressing the numbers (i.e. renumber them from $0$ to $n-1$), or use a dynamic segment tree (only generate the branches of the tree that are important).
-Otherwise the memory consumption will be too high.
+Rõ ràng phương pháp này có một số **nhược điểm**:
+xét về độ dài và độ phức tạp của cài đặt, cách này kém hơn phương pháp dùng tìm kiếm nhị phân.
+Ngoài ra, nếu các số đầu vào $a[i]$ đặc biệt lớn, ta sẽ phải dùng vài mẹo, như nén số (tức là đánh số lại chúng từ $0$ đến $n-1$), hoặc dùng cây phân đoạn động (chỉ sinh ra những nhánh cần thiết của cây).
+Nếu không, lượng bộ nhớ tiêu tốn sẽ quá lớn.
 
-On the other hand this method has also some **advantages**:
-with this method you don't have to think about any tricky properties in the dynamic programming solution.
-And this approach allows us to generalize the problem very easily (see below).
+Mặt khác, phương pháp này cũng có một số **ưu điểm**:
+với phương pháp này, ta không phải nghĩ đến tính chất tinh tế nào trong lời giải quy hoạch động.
+Và cách tiếp cận này cho phép tổng quát hóa bài toán rất dễ dàng (xem bên dưới).
 
-## Related tasks
+## Các bài toán liên quan { #related-tasks }
 
-Here are several problems that are closely related to the problem of finding the longest increasing subsequence.
+Dưới đây là một số bài toán liên quan mật thiết đến bài toán tìm dãy con tăng dài nhất.
 
-### Longest non-decreasing subsequence
+### Dãy con không giảm dài nhất { #longest-non-decreasing-subsequence }
 
-This is in fact nearly the same problem.
-Only now it is allowed to use identical numbers in the subsequence.
+Thực ra đây gần như là cùng một bài toán.
+Chỉ khác là giờ được phép dùng các số bằng nhau trong dãy con.
 
-The solution is essentially also nearly the same.
-We just have to change the inequality signs, and make a slight modification to the binary search.
+Lời giải về cơ bản cũng gần như giống hệt.
+Ta chỉ cần đổi dấu bất đẳng thức và sửa nhẹ phần tìm kiếm nhị phân.
 
-### Number of longest increasing subsequences
+### Số lượng dãy con tăng dài nhất { #number-of-longest-increasing-subsequences }
 
-We can use the first discussed method, either the $O(n^2)$ version or the version using data structures.
-We only have to additionally store in how many ways we can obtain longest increasing subsequences ending in the values $d[i]$.
+Ta có thể dùng phương pháp đầu tiên đã bàn, phiên bản $O(n^2)$ hoặc phiên bản dùng cấu trúc dữ liệu.
+Ta chỉ cần lưu thêm số cách thu được các dãy con tăng dài nhất ứng với các giá trị $d[i]$.
 
-The number of ways to form a longest increasing subsequences ending in $a[i]$ is the sum of all ways for all longest increasing subsequences ending in $j$ where $d[j]$ is maximal.
-There can be multiple such $j$, so we need to sum all of them.
+Số cách tạo dãy con tăng dài nhất kết thúc tại $a[i]$ bằng tổng số cách của mọi dãy con tăng dài nhất kết thúc tại $j$ mà $d[j]$ lớn nhất.
+Có thể có nhiều $j$ như vậy, nên ta phải cộng tất cả lại.
 
-Using a Segment tree this approach can also be implemented in $O(n \log n)$.
+Dùng cây phân đoạn, cách này cũng có thể cài đặt trong $O(n \log n)$.
 
-It is not possible to use the binary search approach for this task.
+Không thể dùng cách tìm kiếm nhị phân cho bài toán này.
 
-### Smallest number of non-increasing subsequences covering a sequence
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Câu trên theo đúng bản gốc, nhưng chưa chính xác. Vẫn đếm được trong O(n log n) bằng cách tìm kiếm nhị phân nếu với mỗi độ dài, ta lưu thêm các phần tử cuối đã gặp cùng tổng tiền tố số cách của chúng.
+<!-- /vi:them -->
 
-For a given array with $n$ numbers $a[0 \dots n - 1]$ we have to colorize the numbers in the smallest number of colors, so that each color forms a non-increasing subsequence.
+### Số dãy con không tăng ít nhất để phủ một dãy { #smallest-number-of-non-increasing-subsequences-covering-a-sequence }
 
-To solve this, we notice that the minimum number of required colors is equal to the length of the longest increasing subsequence.
+Cho mảng gồm $n$ số $a[0 \dots n - 1]$, ta phải tô các số bằng ít màu nhất, sao cho mỗi màu tạo thành một dãy con không tăng.
 
-**Proof**:
-We need to prove the **duality** of these two problems.
+Để giải bài này, ta nhận thấy số màu ít nhất cần dùng bằng độ dài của dãy con tăng dài nhất.
 
-Let's denote by $x$ the length of the longest increasing subsequence and by $y$ the least number of non-increasing subsequences that form a cover.
-We need to prove that $x = y$.
+**Chứng minh**:
+Ta cần chứng minh tính **đối ngẫu** của hai bài toán này.
 
-It is clear that $y < x$ is not possible, because if we have $x$ strictly increasing elements, than no two can be part of the same non-increasing subsequence.
-Therefore we have $y \ge x$.
+Gọi $x$ là độ dài của dãy con tăng dài nhất và $y$ là số ít nhất các dãy con không tăng tạo thành một phủ.
+Ta cần chứng minh $x = y$.
 
-We now show that $y > x$ is not possible by contradiction.
-Suppose that $y > x$.
-Then we consider any optimal set of $y$ non-increasing subsequences.
-We transform this in set in the following way:
-as long as there are two such subsequences such that the first begins before the second subsequence, and the first sequence start with a number greater than or equal to the second, then we unhook this starting number and attach it to the beginning of second.
-After a finite number of steps we have $y$ subsequences, and their starting numbers will form an increasing subsequence of length $y$.
-Since we assumed that $y > x$ we reached a contradiction.
+Rõ ràng không thể có $y < x$, vì nếu có $x$ phần tử tăng ngặt thì không có hai phần tử nào cùng thuộc một dãy con không tăng.
+Do đó $y \ge x$.
 
-Thus it follows that $y = x$.
+Bây giờ ta chứng minh bằng phản chứng rằng không thể có $y > x$.
+Giả sử $y > x$.
+Khi đó ta xét một tập tối ưu bất kỳ gồm $y$ dãy con không tăng.
+Ta biến đổi tập này như sau:
+chừng nào còn hai dãy con mà dãy thứ nhất bắt đầu trước dãy thứ hai, và số đầu của dãy thứ nhất lớn hơn hoặc bằng số đầu của dãy thứ hai, ta tách số đầu đó ra và gắn vào đầu dãy thứ hai.
+Sau hữu hạn bước, ta vẫn có $y$ dãy con, và các số đầu của chúng tạo thành một dãy con tăng độ dài $y$.
+Vì đã giả sử $y > x$ nên ta gặp mâu thuẫn.
 
-**Restoring the sequences**:
-The desired partition of the sequence into subsequences can be done greedily.
-I.e. go from left to right and assign the current number or that subsequence ending with the minimal number which is greater than or equal to the current one.
+Từ đó suy ra $y = x$.
 
-## Practice Problems
+**Khôi phục các dãy**:
+Việc phân hoạch dãy thành các dãy con như yêu cầu có thể làm bằng tham lam.
+Cụ thể, duyệt từ trái sang phải và gán số đang xét vào dãy con có số cuối nhỏ nhất trong số những số cuối lớn hơn hoặc bằng nó.
+
+## Bài tập luyện tập { #practice-problems }
 
 - [ACMSGURU - "North-East"](http://codeforces.com/problemsets/acmsguru/problem/99999/521)
 - [Codeforces - LCIS](http://codeforces.com/problemset/problem/10/D)
