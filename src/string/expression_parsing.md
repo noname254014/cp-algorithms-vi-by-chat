@@ -4,54 +4,54 @@ tags:
 e_maxx_link: expressions_parsing
 ---
 
-# Expression parsing
+# Phân tích biểu thức { #expression-parsing }
 
-A string containing a mathematical expression containing numbers and various operators is given.
-We have to compute the value of it in $O(n)$, where $n$ is the length of the string.
+Cho một xâu chứa một biểu thức toán học gồm các số và nhiều toán tử khác nhau.
+Ta phải tính giá trị của nó trong $O(n)$, trong đó $n$ là độ dài xâu.
 
-The algorithm discussed here translates an expression into the so-called **reverse Polish notation** (explicitly or implicitly), and evaluates this expression.
+Thuật toán trình bày ở đây chuyển biểu thức sang cái gọi là **ký pháp Ba Lan ngược** (một cách tường minh hoặc ngầm định), rồi tính giá trị biểu thức đó.
 
-## Reverse Polish notation
+## Ký pháp Ba Lan ngược { #reverse-polish-notation }
 
-The reverse Polish notation is a form of writing mathematical expressions, in which the operators are located after their operands.
-For example the following expression
+Ký pháp Ba Lan ngược là một cách viết biểu thức toán học, trong đó các toán tử đứng sau các toán hạng của chúng.
+Ví dụ, biểu thức sau
 
 $$a + b * c * d + (e - f) * (g * h + i)$$
 
-can be written in reverse Polish notation in the following way:
+có thể viết theo ký pháp Ba Lan ngược như sau:
 
 $$a b c * d * + e f - g h * i + * +$$
 
-The reverse Polish notation was developed by the Australian philosopher and computer science specialist Charles Hamblin in the mid 1950s on the basis of the Polish notation, which was proposed in 1920 by the Polish mathematician Jan Łukasiewicz.
+Ký pháp Ba Lan ngược được nhà triết học kiêm chuyên gia khoa học máy tính người Úc Charles Hamblin phát triển vào giữa thập niên 1950 dựa trên ký pháp Ba Lan, do nhà toán học người Ba Lan Jan Łukasiewicz đề xuất năm 1920.
 
-The convenience of the reverse Polish notation is, that expressions in this form are very **easy to evaluate** in linear time.
-We use a stack, which is initially empty.
-We will iterate over the operands and operators of the expression in reverse Polish notation.
-If the current element is a number, then we put the value on top of the stack, if the current element is an operator, then we get the top two elements from the stack, perform the operation, and put the result back on top of the stack.
-In the end there will be exactly one element left in the stack, which will be the value of the expression.
+Cái tiện của ký pháp Ba Lan ngược là biểu thức ở dạng này rất **dễ tính giá trị** trong thời gian tuyến tính.
+Ta dùng một ngăn xếp, ban đầu rỗng.
+Ta duyệt qua các toán hạng và toán tử của biểu thức ở dạng ký pháp Ba Lan ngược.
+Nếu phần tử hiện tại là một số thì ta đẩy giá trị đó lên đỉnh ngăn xếp; nếu phần tử hiện tại là một toán tử thì ta lấy hai phần tử trên cùng ra khỏi ngăn xếp, thực hiện phép toán, rồi đẩy kết quả trở lại đỉnh ngăn xếp.
+Cuối cùng trong ngăn xếp còn đúng một phần tử, đó là giá trị của biểu thức.
 
-Obviously this simple evaluation runs in $O(n)$ time.
+Hiển nhiên cách tính đơn giản này chạy trong $O(n)$ thời gian.
 
-## Parsing of simple expressions
+## Phân tích biểu thức đơn giản { #parsing-of-simple-expressions }
 
-For the time being we only consider a simplified problem:
-we assume that all operators are **binary** (i.e. they take two arguments), and all are **left-associative** (if the priorities are equal, they get executed from left to right).
-Parentheses are allowed.
+Tạm thời ta chỉ xét một bài toán rút gọn:
+ta giả sử mọi toán tử đều là **hai ngôi** (tức là nhận hai đối số) và đều **kết hợp trái** (nếu độ ưu tiên bằng nhau thì thực hiện từ trái sang phải).
+Được phép dùng dấu ngoặc.
 
-We will set up two stacks: one for numbers, and one for operators and parentheses.
-Initially both stacks are empty.
-For the second stack we will maintain the condition that all operations are ordered by strict descending priority.
-If there are parenthesis on the stack, than each block of operators (corresponding to one pair of parenthesis) is ordered, and the entire stack is not necessarily ordered.
+Ta lập hai ngăn xếp: một cho các số, và một cho các toán tử và dấu ngoặc.
+Ban đầu cả hai ngăn xếp đều rỗng.
+Với ngăn xếp thứ hai, ta duy trì điều kiện là mọi phép toán được sắp theo độ ưu tiên giảm dần ngặt.
+Nếu trên ngăn xếp có dấu ngoặc thì từng khối toán tử (ứng với một cặp ngoặc) được sắp thứ tự, còn toàn bộ ngăn xếp không nhất thiết có thứ tự.
 
-We will iterate over the characters of the expression from left to right.
-If the current character is a digit, then we put the value of this number on the stack.
-If the current character is an opening parenthesis, then we put it on the stack.
-If the current character is a closing parenthesis, the we execute all operators on the stack until we reach the opening bracket (in other words we perform all operations inside the parenthesis).
-Finally if the current character is an operator, then while the top of the stack has an operator with the same or higher priority, we will execute this operation, and put the new operation on the stack.
+Ta duyệt qua các ký tự của biểu thức từ trái sang phải.
+Nếu ký tự hiện tại là một chữ số thì ta đẩy giá trị của số này lên ngăn xếp.
+Nếu ký tự hiện tại là dấu mở ngoặc thì ta đẩy nó lên ngăn xếp.
+Nếu ký tự hiện tại là dấu đóng ngoặc thì ta thực hiện mọi toán tử trên ngăn xếp cho đến khi gặp dấu mở ngoặc (nói cách khác, ta thực hiện mọi phép toán bên trong cặp ngoặc).
+Cuối cùng, nếu ký tự hiện tại là một toán tử thì chừng nào đỉnh ngăn xếp còn toán tử có độ ưu tiên bằng hoặc cao hơn, ta thực hiện phép toán đó, rồi đẩy phép toán mới lên ngăn xếp.
 
-After we processed the entire string, some operators might still be in the stack, so we execute them.
+Sau khi xử lý hết xâu, có thể vẫn còn một số toán tử trong ngăn xếp, nên ta thực hiện chúng.
 
-Here is the implementation of this method for the four operators $+$ $-$ $*$ $/$:
+Đây là cài đặt phương pháp này cho bốn toán tử $+$ $-$ $*$ $/$:
 
 ```{.cpp file=expression_parsing_simple}
 bool delim(char c) {
@@ -120,50 +120,50 @@ int evaluate(string& s) {
 }
 ```
 
-Thus we learned how to calculate the value of an expression in $O(n)$, at the same time we implicitly used the reverse Polish notation.
-By slightly modifying the above implementation it is also possible to obtain the expression in reverse Polish notation in an explicit form.
+Như vậy ta đã biết cách tính giá trị biểu thức trong $O(n)$, đồng thời đã ngầm dùng ký pháp Ba Lan ngược.
+Chỉ cần sửa đôi chút cài đặt trên là cũng có thể thu được biểu thức ở dạng ký pháp Ba Lan ngược một cách tường minh.
 
-## Unary operators
+## Toán tử một ngôi { #unary-operators }
 
-Now suppose that the expression also contains **unary** operators (operators that take one argument).
-The unary plus and unary minus are common examples of such operators.
+Bây giờ giả sử biểu thức còn chứa các toán tử **một ngôi** (toán tử nhận một đối số).
+Dấu cộng một ngôi và dấu trừ một ngôi là các ví dụ phổ biến của loại toán tử này.
 
-One of the differences in this case, is that we need to determine whether the current operator is a unary or a binary one.
+Một điểm khác biệt trong trường hợp này là ta cần xác định toán tử hiện tại là một ngôi hay hai ngôi.
 
-You can notice, that before an unary operator, there always is another operator or an opening parenthesis, or nothing at all (if it is at the very beginning of the expression).
-On the contrary before a binary operator there will always be an operand (number) or a closing parenthesis.
-Thus it is easy to flag whether the next operator can be unary or not. 
+Có thể để ý rằng trước một toán tử một ngôi luôn là một toán tử khác, hoặc một dấu mở ngoặc, hoặc không có gì cả (nếu nó nằm ở ngay đầu biểu thức).
+Ngược lại, trước một toán tử hai ngôi luôn là một toán hạng (số) hoặc một dấu đóng ngoặc.
+Do đó rất dễ đánh dấu xem toán tử tiếp theo có thể là một ngôi hay không.
 
-Additionally we need to execute a unary and a binary operator differently.
-And we need to chose the priority of a unary operator higher than all of the binary operators.
+Ngoài ra, ta cần thực hiện toán tử một ngôi và toán tử hai ngôi theo cách khác nhau.
+Và ta cần chọn độ ưu tiên của toán tử một ngôi cao hơn mọi toán tử hai ngôi.
 
-In addition it should be noted, that some unary operators (e.g. unary plus and unary minus) are actually **right-associative**.
+Thêm vào đó cần lưu ý rằng một số toán tử một ngôi (ví dụ dấu cộng và dấu trừ một ngôi) thực ra là **kết hợp phải**.
 
-## Right-associativity
+## Tính kết hợp phải { #right-associativity }
 
-Right-associative means, that whenever the priorities are equal, the operators must be evaluated from right to left.
+Kết hợp phải nghĩa là khi độ ưu tiên bằng nhau, các toán tử phải được thực hiện từ phải sang trái.
 
-As noted above, unary operators are usually right-associative.
-Another example for an right-associative operator is the exponentiation operator ($a \wedge b \wedge c$ is usually perceived as $a^{b^c}$ and not as $(a^b)^c$).
+Như đã nói ở trên, các toán tử một ngôi thường kết hợp phải.
+Một ví dụ khác về toán tử kết hợp phải là toán tử lũy thừa ($a \wedge b \wedge c$ thường được hiểu là $a^{b^c}$ chứ không phải $(a^b)^c$).
 
-What difference do we need to make in order to correctly handle right-associative operators?
-It turns out that the changes are very minimal.
-The only difference will be, if the priorities are equal we will postpone the execution of the right-associative operation.
+Ta cần thay đổi gì để xử lý đúng các toán tử kết hợp phải?
+Hóa ra thay đổi rất nhỏ.
+Điểm khác duy nhất là nếu độ ưu tiên bằng nhau thì ta hoãn việc thực hiện phép toán kết hợp phải.
 
-The only line that needs to be replaced is
+Dòng duy nhất cần thay là
 ```cpp
 while (!op.empty() && priority(op.top()) >= priority(cur_op))
 ```
-with
+bằng
 ```cpp
 while (!op.empty() && (
         (left_assoc(cur_op) && priority(op.top()) >= priority(cur_op)) ||
         (!left_assoc(cur_op) && priority(op.top()) > priority(cur_op))
     ))
 ```
-where `left_assoc` is a function that decides if an operator is left_associative or not.
+trong đó `left_assoc` là hàm quyết định một toán tử có kết hợp trái hay không.
 
-Here is an implementation for the binary operators $+$ $-$ $*$ $/$ and the unary  operators $+$ and $-$.
+Đây là cài đặt cho các toán tử hai ngôi $+$ $-$ $*$ $/$ và các toán tử một ngôi $+$ và $-$.
 
 ```{.cpp file=expression_parsing_unary}
 bool delim(char c) {

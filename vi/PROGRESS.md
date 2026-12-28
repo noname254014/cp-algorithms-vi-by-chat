@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 58,2%** (110.609 / 190.068 từ, 109 / 171 file)
+**Đã dịch: 59,0%** (112.212 / 190.068 từ, 111 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -16,7 +16,7 @@
 | Đại số | 100,0% | 29/29 |
 | Cấu trúc dữ liệu | 65,4% | 9/10 |
 | Quy hoạch động | 100,0% | 7/7 |
-| Xử lý xâu | 80,1% | 8/12 |
+| Xử lý xâu | 87,7% | 10/12 |
 | Đại số tuyến tính | 0,0% | 0/4 |
 | Tổ hợp | 41,2% | 4/10 |
 | Phương pháp số | 14,9% | 2/5 |
@@ -45,7 +45,7 @@
 | [P13](packages/P13.md) | Xử lý xâu | Nền tảng | Đã dịch | 3/3 | 4.708 | claude |  |
 | [P14](packages/P14.md) | Xử lý xâu | Nền tảng, Nâng cao | Đã dịch | 4/4 | 5.816 | claude |  |
 | [P15](packages/P15.md) | Xử lý xâu | Nâng cao | Đã dịch | 1/1 | 6.548 | claude |  |
-| [P16](packages/P16.md) | Xử lý xâu | Nâng cao, Bài toán | Đang làm | 0/4 | 4.230 |  |  |
+| [P16](packages/P16.md) | Xử lý xâu | Nâng cao, Bài toán | Đang làm | 2/4 | 4.230 |  |  |
 | [P17](packages/P17.md) | Đại số tuyến tính | Ma trận | Chưa làm | 0/4 | 2.261 |  |  |
 | [P18](packages/P18.md) | Tổ hợp | Nền tảng | Chưa làm | 1/3 | 2.396 |  |  |
 | [P19](packages/P19.md) | Tổ hợp | Kỹ thuật | Chưa làm | 1/2 | 5.732 |  |  |
