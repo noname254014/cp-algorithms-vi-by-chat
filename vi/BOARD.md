@@ -13,3 +13,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-28 05:39 | claude | JOIN | vào làm |
 | 2026-12-28 05:39 | claude | CLAIM | P12: Cơ bản, Tối ưu quy hoạch động, Bài toán |
 | 2026-12-28 05:40 | claude | SAVE | src/dynamic_programming/intro-to-dp.md |
+| 2026-12-28 10:27 | claude | SAVE | src/dynamic_programming/knapsack.md, src/dynamic_programming/intro-to-dp.md |

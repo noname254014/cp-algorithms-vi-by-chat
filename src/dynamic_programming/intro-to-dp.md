@@ -5,7 +5,7 @@ tags:
 
 # Nhập môn quy hoạch động { #introduction-to-dynamic-programming }
 
-Bản chất của quy hoạch động là tránh tính toán lặp lại. Nhiều bài toán quy hoạch động giải được một cách tự nhiên bằng đệ quy. Khi đó, dễ nhất là viết lời giải đệ quy, rồi lưu các trạng thái lặp lại vào một bảng tra cứu. Cách làm này gọi là quy hoạch động từ trên xuống (top-down) có ghi nhớ. Thuật ngữ là "memoization" (như ghi vào sổ ghi nhớ, memo pad), không phải "memorization" (học thuộc lòng).
+Bản chất của quy hoạch động là tránh tính toán lặp lại. Nhiều bài toán quy hoạch động giải được một cách tự nhiên bằng đệ quy. Khi đó, dễ nhất là viết lời giải đệ quy, rồi lưu các trạng thái lặp lại vào một bảng tra cứu. Cách làm này gọi là quy hoạch động từ trên xuống (top-down) có nhớ. Thuật ngữ là "memoization" (như ghi vào sổ ghi nhớ, memo pad), không phải "memorization" (học thuộc lòng).
 
 Một trong những ví dụ cơ bản và kinh điển nhất của cách làm này là dãy Fibonacci. Công thức đệ quy của nó là $f(n) = f(n-1) + f(n-2)$ với $n \ge 2$, còn $f(0)=0$ và $f(1)=1$. Trong C++, ta viết như sau:
 
@@ -19,7 +19,7 @@ int f(int n) {
 
 Thời gian chạy của hàm đệ quy này là hàm mũ, xấp xỉ $O(2^n)$, vì một lời gọi ( $f(n)$ ) sinh ra 2 lời gọi có kích thước tương đương ($f(n-1)$ và $f(n-2)$ ).
 
-## Tăng tốc Fibonacci bằng quy hoạch động (ghi nhớ) { #speeding-up-fibonacci-with-dynamic-programming-memoization }
+## Tăng tốc Fibonacci bằng quy hoạch động (đệ quy có nhớ) { #speeding-up-fibonacci-with-dynamic-programming-memoization }
 
 Hàm đệ quy hiện tại giải Fibonacci trong thời gian mũ. Nghĩa là ta chỉ xử lý được các đầu vào nhỏ, lớn hơn một chút là bài toán đã quá khó. Chẳng hạn, $f(29)$ kéo theo *hơn 1 triệu* lời gọi hàm!
 
@@ -42,7 +42,7 @@ int f(int n) {
 }
 ```
 
-Với hàm đệ quy có ghi nhớ mới, $f(29)$, vốn cần *hơn 1 triệu lời gọi*, giờ *chỉ cần 57* lời gọi, ít hơn gần *20.000 lần*! Trớ trêu là giờ đây ta lại bị giới hạn bởi kiểu dữ liệu. $f(46)$ là số Fibonacci cuối cùng còn chứa vừa trong số nguyên 32 bit có dấu.
+Với hàm đệ quy có nhớ mới, $f(29)$, vốn cần *hơn 1 triệu lời gọi*, giờ *chỉ cần 57* lời gọi, ít hơn gần *20.000 lần*! Trớ trêu là giờ đây ta lại bị giới hạn bởi kiểu dữ liệu. $f(46)$ là số Fibonacci cuối cùng còn chứa vừa trong số nguyên 32 bit có dấu.
 
 Thông thường, ta cố lưu trạng thái trong mảng nếu được, vì thời gian tra cứu là $O(1)$ với chi phí phụ rất nhỏ. Tuy nhiên, tổng quát hơn, ta có thể lưu trạng thái theo bất kỳ cách nào. Chẳng hạn cây tìm kiếm nhị phân (`map` trong C++) hoặc bảng băm (`unordered_map` trong C++).
 
@@ -72,10 +72,10 @@ int f(int n) {
 }
 ```
 
-Với một hàm đệ quy có ghi nhớ tổng quát, cả hai cách này gần như luôn chậm hơn phiên bản dùng mảng.
+Với một hàm đệ quy có nhớ tổng quát, cả hai cách này gần như luôn chậm hơn phiên bản dùng mảng.
 Các cách lưu trạng thái này chủ yếu hữu ích khi vector hoặc xâu là một phần của không gian trạng thái.
 
-Cách đơn giản nhất để phân tích thời gian chạy của một hàm đệ quy có ghi nhớ là:
+Cách đơn giản nhất để phân tích thời gian chạy của một hàm đệ quy có nhớ là:
 
 $$\text{công việc cho mỗi bài toán con} * \text{số bài toán con}$$
 
@@ -85,7 +85,7 @@ Cách tiếp cận này gọi là từ trên xuống (top-down): ta gọi hàm v
 
 ## Quy hoạch động từ dưới lên (bottom-up) { #bottom-up-dynamic-programming }
 
-Đến giờ bạn mới chỉ thấy quy hoạch động từ trên xuống có ghi nhớ. Tuy nhiên, ta cũng có thể giải bài toán bằng quy hoạch động từ dưới lên.
+Đến giờ bạn mới chỉ thấy quy hoạch động từ trên xuống có nhớ. Tuy nhiên, ta cũng có thể giải bài toán bằng quy hoạch động từ dưới lên.
 Từ dưới lên ngược hẳn với từ trên xuống: bạn bắt đầu ở đáy (các trường hợp cơ sở của đệ quy), rồi mở rộng dần ra ngày càng nhiều giá trị.
 
 Để tính số Fibonacci từ dưới lên, ta khởi tạo các trường hợp cơ sở trong một mảng. Sau đó, chỉ cần áp dụng định nghĩa đệ quy trên mảng:
