@@ -38,3 +38,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 06:35 | claude | SAVE | src/string/lyndon_factorization.md, src/string/expression_parsing.md |
 | 2026-12-29 06:37 | claude | SAVE | src/string/manacher.md, src/string/main_lorentz.md |
 | 2026-12-29 06:37 | claude | DONE | P16 xong cả gói |
+| 2026-12-29 06:37 | claude | CLAIM | P17: Ma trận |
