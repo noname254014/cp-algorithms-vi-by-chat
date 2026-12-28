@@ -4,38 +4,38 @@ tags:
 e_maxx_link: aho_corasick
 ---
 
-# Aho-Corasick algorithm
+# Thuật toán Aho-Corasick { #aho-corasick-algorithm }
 
-The Aho-Corasick algorithm allows us to quickly search for multiple patterns in a text.
-The set of pattern strings is also called a _dictionary_.
-We will denote the total length of its constituent strings by $m$ and the size of the alphabet by $k$.
-The algorithm constructs a finite state automaton based on a trie in $O(m k)$ time and then uses it to process the text.
+Thuật toán Aho-Corasick cho phép tìm nhanh nhiều mẫu cùng lúc trong một văn bản.
+Tập các xâu mẫu còn được gọi là _từ điển_.
+Ta ký hiệu tổng độ dài các xâu trong đó là $m$ và kích thước bảng chữ cái là $k$.
+Thuật toán dựng một automat hữu hạn trạng thái dựa trên trie trong $O(m k)$ thời gian, rồi dùng nó để xử lý văn bản.
 
-The algorithm was proposed by Alfred Aho and Margaret Corasick in 1975.
+Thuật toán do Alfred Aho và Margaret Corasick đề xuất năm 1975.
 
-## Construction of the trie
+## Xây dựng trie { #construction-of-the-trie }
 
 <center>
 <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Trie.svg" width="400px">
 <br>
-<i>A trie based on words "Java", "Rad", "Rand", "Rau", "Raum" and "Rose".</i>
+<i>Trie dựng từ các từ "Java", "Rad", "Rand", "Rau", "Raum" và "Rose".</i>
 <br>
-<i>The <a href="https://commons.wikimedia.org/wiki/File:Trie.svg">image</a> by [nd](https://de.wikipedia.org/wiki/Benutzer:Nd) is distributed under <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a> license.</i>
+<i><a href="https://commons.wikimedia.org/wiki/File:Trie.svg">Hình</a> của [nd](https://de.wikipedia.org/wiki/Benutzer:Nd) được phát hành theo giấy phép <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a>.</i>
 </center>
 
-Formally, a trie is a rooted tree, where each edge of the tree is labeled with some letter
-and outgoing edges of a vertex have distinct labels.
+Một cách hình thức, trie là một cây có gốc, trong đó mỗi cạnh của cây được gán một chữ cái
+và các cạnh đi ra từ một đỉnh có nhãn đôi một khác nhau.
 
-We will identify each vertex in the trie with the string formed by the labels on the path from the root to that vertex.
+Ta đồng nhất mỗi đỉnh của trie với xâu tạo bởi các nhãn trên đường đi từ gốc đến đỉnh đó.
 
-Each vertex will also have a flag $\text{output}$ which will be set
-if the vertex corresponds to a pattern in the dictionary.
+Mỗi đỉnh còn có thêm một cờ $\text{output}$, cờ này được bật
+nếu đỉnh ứng với một mẫu trong từ điển.
 
-Accordingly, a trie for a set of strings is a trie such that each $\text{output}$ vertex corresponds to one string from the set, and conversely, each string of the set corresponds to one $\text{output}$ vertex.
+Theo đó, trie của một tập xâu là một trie sao cho mỗi đỉnh $\text{output}$ ứng với đúng một xâu của tập, và ngược lại, mỗi xâu của tập ứng với một đỉnh $\text{output}$.
 
-We now describe how to construct a trie for a given set of strings in linear time with respect to their total length.
+Bây giờ ta mô tả cách dựng trie cho một tập xâu cho trước trong thời gian tuyến tính theo tổng độ dài của chúng.
 
-We introduce a structure for the vertices of the tree:
+Ta đưa vào một cấu trúc cho các đỉnh của cây:
 ```{.cpp file=aho_corasick_trie_definition}
 const int K = 26;
 
@@ -51,15 +51,15 @@ struct Vertex {
 vector<Vertex> trie(1);
 ```
 
-Here, we store the trie as an array of $\text{Vertex}$.
-Each $\text{Vertex}$ contains the flag $\text{output}$ and the edges in the form of an array $\text{next}[]$, where $\text{next}[i]$ is the index of the vertex that we reach by following the character $i$, or $-1$ if there is no such edge.
-Initially, the trie consists of only one vertex - the root - with the index $0$.
+Ở đây ta lưu trie dưới dạng một mảng các $\text{Vertex}$.
+Mỗi $\text{Vertex}$ chứa cờ $\text{output}$ và các cạnh dưới dạng mảng $\text{next}[]$, trong đó $\text{next}[i]$ là chỉ số của đỉnh mà ta đến được khi đi theo ký tự $i$, hoặc $-1$ nếu không có cạnh như vậy.
+Ban đầu, trie chỉ gồm một đỉnh - gốc - có chỉ số $0$.
 
-Now we implement a function that will add a string $s$ to the trie.
-The implementation is simple:
-we start at the root node, and as long as there are edges corresponding to the characters of $s$ we follow them.
-If there is no edge for one character, we generate a new vertex and connect it with an edge.
-At the end of the process we mark the last vertex with the flag $\text{output}$.
+Bây giờ ta cài đặt một hàm thêm xâu $s$ vào trie.
+Cài đặt rất đơn giản:
+ta bắt đầu từ nút gốc, và chừng nào còn có cạnh ứng với các ký tự của $s$ thì đi theo chúng.
+Nếu không có cạnh cho một ký tự, ta tạo đỉnh mới và nối nó bằng một cạnh.
+Cuối quá trình, ta đánh dấu đỉnh cuối cùng bằng cờ $\text{output}$.
 
 ```{.cpp file=aho_corasick_trie_add}
 void add_string(string const& s) {
@@ -76,62 +76,66 @@ void add_string(string const& s) {
 }
 ```
 
-This implementation obviously runs in linear time,
-and since every vertex stores $k$ links, it will use $O(m k)$ memory.
+Cài đặt này hiển nhiên chạy trong thời gian tuyến tính,
+và vì mỗi đỉnh lưu $k$ liên kết, nó dùng $O(m k)$ bộ nhớ.
 
-It is possible to decrease the memory consumption to $O(m)$ by using a map instead of an array in each vertex.
-However, this will increase the time complexity to $O(m \log k)$.
+Có thể giảm bộ nhớ tiêu tốn xuống $O(m)$ bằng cách dùng map thay cho mảng ở mỗi đỉnh.
+Tuy nhiên, khi đó độ phức tạp thời gian tăng lên $O(m \log k)$.
 
-## Construction of an automaton
+## Xây dựng automat { #construction-of-an-automaton }
 
-Suppose we have built a trie for the given set of strings.
-Now let's look at it from a different side.
-If we look at any vertex,
-the string that corresponds to it is a prefix of one or more strings in the set, thus each vertex of the trie can be interpreted as a position in one or more strings from the set.
+Giả sử ta đã dựng trie cho tập xâu đã cho.
+Bây giờ hãy nhìn nó từ một góc độ khác.
+Nếu xét một đỉnh bất kỳ,
+thì xâu ứng với nó là tiền tố của một hay nhiều xâu trong tập, do đó mỗi đỉnh của trie có thể hiểu là một vị trí trong một hay nhiều xâu của tập.
 
-In fact, the trie vertices can be interpreted as states in a **finite deterministic automaton**.
-From any state we can transition - using some input letter - to other states, i.e., to another position in the set of strings.
-For example, if there is only one string $abc$ in the dictionary, and we are standing at vertex $ab$, then using the letter $c$ we can go to the vertex $abc$.
+Thực chất, các đỉnh của trie có thể hiểu là các trạng thái của một **automat hữu hạn đơn định**.
+Từ một trạng thái bất kỳ, ta có thể chuyển - bằng một chữ cái đầu vào nào đó - sang trạng thái khác, tức là sang một vị trí khác trong tập xâu.
+Ví dụ, nếu trong từ điển chỉ có một xâu $abc$ và ta đang đứng ở đỉnh $ab$, thì dùng chữ cái $c$ ta có thể đi đến đỉnh $abc$.
 
-Thus we can understand the edges of the trie as transitions in an automaton according to the corresponding letter.
-However, in an automaton we need to have transitions for each combination of a state and a letter.
-If we try to perform a transition using a letter, and there is no corresponding edge in the trie, then we nevertheless must go into some state.
+Vì vậy ta có thể hiểu các cạnh của trie là các phép chuyển trong automat theo chữ cái tương ứng.
+Tuy nhiên, trong một automat ta cần có phép chuyển cho mọi tổ hợp trạng thái và chữ cái.
+Nếu ta thử chuyển bằng một chữ cái mà trong trie không có cạnh tương ứng, thì dù vậy ta vẫn phải đi đến một trạng thái nào đó.
 
-More precisely, suppose we are in a state corresponding to a string $t$, and we want to transition to a different state using the character $c$.
-If there is an edge labeled with this letter $c$, then we can simply go over this edge, and get the vertex corresponding to $t + c$.
-If there is no such edge, since we want to maintain the invariant that the current state is the longest partial match in the processed string, we must find the longest string in the trie that's a proper suffix of the string $t$, and try to perform a transition from there.
+Cụ thể hơn, giả sử ta đang ở trạng thái ứng với xâu $t$ và muốn chuyển sang trạng thái khác bằng ký tự $c$.
+Nếu có cạnh mang nhãn $c$ này, ta chỉ việc đi qua cạnh đó và đến đỉnh ứng với $t + c$.
+Nếu không có cạnh như vậy, vì muốn duy trì bất biến rằng trạng thái hiện tại là đoạn khớp một phần dài nhất trong xâu đã xử lý, ta phải tìm xâu dài nhất trong trie là hậu tố thực sự của xâu $t$, rồi thử chuyển từ đó.
 
-For example, let the trie be constructed by the strings $ab$ and $bc$, and we are currently at the vertex corresponding to $ab$, which is also an $\text{output}$ vertex.
-To transition with the letter $c$, we are forced to go to the state corresponding to the string $b$, and from there follow the edge with the letter $c$.
+Ví dụ, giả sử trie được dựng từ các xâu $ab$ và $bc$, và ta đang ở đỉnh ứng với $ab$, đỉnh này cũng là một đỉnh $\text{output}$.
+Để chuyển bằng chữ cái $c$, ta buộc phải đi đến trạng thái ứng với xâu $b$, rồi từ đó đi theo cạnh mang chữ cái $c$.
 
 <center>
 <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/A_diagram_of_the_Aho-Corasick_string_search_algorithm.svg" width="300px">
 <br>
-<i>An Aho-Corasick automaton based on words "a", "ab", "bc", "bca", "c" and "caa".</i>
+<i>Automat Aho-Corasick dựng từ các từ "a", "ab", "bc", "bca", "c" và "caa".</i>
 <br>
-<i>Blue arrows are suffix links, green arrows are terminal links.</i>
+<i>Mũi tên xanh dương là liên kết hậu tố, mũi tên xanh lá là liên kết kết thúc.</i>
 </center>
 
-A **suffix link** for a vertex $p$ is an edge that points to the longest proper suffix of the string corresponding to the vertex $p$.
-The only special case is the root of the trie, whose suffix link will point to itself.
-Now we can reformulate the statement about the transitions in the automaton like this:
-while there is no transition from the current vertex of the trie using the current letter (or until we reach the root), we follow the suffix link.
+**Liên kết hậu tố** (suffix link) của đỉnh $p$ là một cạnh trỏ đến hậu tố thực sự dài nhất của xâu ứng với đỉnh $p$.
+Trường hợp đặc biệt duy nhất là gốc của trie, liên kết hậu tố của nó trỏ về chính nó.
+Bây giờ ta có thể phát biểu lại khẳng định về các phép chuyển trong automat như sau:
+chừng nào chưa có phép chuyển từ đỉnh hiện tại của trie bằng chữ cái hiện tại (hoặc cho đến khi về đến gốc), ta đi theo liên kết hậu tố.
 
-Thus we reduced the problem of constructing an automaton to the problem of finding suffix links for all vertices of the trie.
-However, we will build these suffix links, oddly enough, using the transitions constructed in the automaton.
+Như vậy ta đã quy bài toán dựng automat về bài toán tìm liên kết hậu tố cho mọi đỉnh của trie.
+Tuy nhiên, kỳ lạ thay, ta sẽ dựng các liên kết hậu tố này bằng chính các phép chuyển đã dựng trong automat.
 
-The suffix links of the root vertex and all its immediate children point to the root vertex.
-For any vertex $v$ deeper in the tree, we can calculate the suffix link as follows:
-if $p$ is the ancestor of $v$ with $c$ being the letter labeling the edge from $p$ to $v$,
-go to $p$,
-then follow its suffix link, and perform the transition with the letter $c$ from there.
+Liên kết hậu tố của đỉnh gốc và mọi con trực tiếp của nó đều trỏ về đỉnh gốc.
+Với một đỉnh $v$ bất kỳ nằm sâu hơn trong cây, ta tính liên kết hậu tố như sau:
+nếu $p$ là đỉnh cha của $v$, với $c$ là chữ cái gán trên cạnh từ $p$ đến $v$,
+thì đi đến $p$,
+rồi đi theo liên kết hậu tố của nó, và từ đó thực hiện phép chuyển bằng chữ cái $c$.
 
-Thus, the problem of finding the transitions has been reduced to the problem of finding suffix links, and the problem of finding suffix links has been reduced to the problem of finding a suffix link and a transition, except for vertices closer to the root.
-So we have a recursive dependence that we can resolve in linear time.
+Như vậy, bài toán tìm phép chuyển đã được quy về bài toán tìm liên kết hậu tố, và bài toán tìm liên kết hậu tố được quy về bài toán tìm một liên kết hậu tố và một phép chuyển, nhưng là của các đỉnh gần gốc hơn.
+Vậy ta có một sự phụ thuộc đệ quy giải được trong thời gian tuyến tính.
 
-Let's move to the implementation.
-Note that we now will store the ancestor $p$ and the character $pch$ of the edge from $p$ to $v$ for each vertex $v$.
-Also, at each vertex we will store the suffix link $\text{link}$ (or $-1$ if it hasn't been calculated yet), and in the array $\text{go}[k]$ the transitions in the machine for each symbol (again $-1$ if it hasn't been calculated yet).
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Bản gốc viết "except for vertices closer to the root"; ý đúng là các bài toán con ứng với những đỉnh gần gốc hơn, nhờ đó đệ quy dừng lại.
+<!-- /vi:them -->
+
+Hãy chuyển sang phần cài đặt.
+Lưu ý rằng bây giờ với mỗi đỉnh $v$ ta sẽ lưu đỉnh cha $p$ và ký tự $pch$ trên cạnh từ $p$ đến $v$.
+Ngoài ra, tại mỗi đỉnh ta lưu liên kết hậu tố $\text{link}$ (hoặc $-1$ nếu chưa được tính), và trong mảng $\text{go}[k]$ là các phép chuyển của automat ứng với từng ký hiệu (cũng là $-1$ nếu chưa được tính).
 
 ```{.cpp file=aho_corasick_automaton}
 const int K = 26;
@@ -189,85 +193,93 @@ int go(int v, char ch) {
 } 
 ```
 
-It is easy to see that thanks to memoization of the suffix links and transitions,
-the total time for finding all suffix links and transitions will be linear.
+Dễ thấy rằng nhờ lưu nhớ (memoization) các liên kết hậu tố và phép chuyển,
+tổng thời gian để tìm mọi liên kết hậu tố và phép chuyển là tuyến tính.
 
-For an illustration of the concept refer to slide number 103 of the [Stanford slides](http://web.stanford.edu/class/archive/cs/cs166/cs166.1166/lectures/02/Slides02.pdf).
+Để xem hình minh họa cho khái niệm này, hãy xem slide số 103 trong [bộ slide của Stanford](http://web.stanford.edu/class/archive/cs/cs166/cs166.1166/lectures/02/Slides02.pdf).
 
-### BFS-based construction
+### Xây dựng dựa trên BFS { #bfs-based-construction }
 
-Instead of computing transitions and suffix links with recursive calls to `go` and `get_link`, it is possible to compute them bottom-up starting from the root.
-(In fact, when the dictionary consists of only one string, we obtain the familiar Knuth-Morris-Pratt algorithm.)
+Thay vì tính các phép chuyển và liên kết hậu tố bằng các lời gọi đệ quy `go` và `get_link`, ta có thể tính chúng từ dưới lên, bắt đầu từ gốc.
+(Thực tế, khi từ điển chỉ gồm một xâu, ta thu được thuật toán Knuth-Morris-Pratt quen thuộc.)
 
-This approach will have some advantages over the one described above as, instead of the total length $m$, its running time depends only on the number of vertices $n$ in the trie. Moreover, it is possible to adapt it for large alphabets using a persistent array data structure, thus making the construction time $O(n \log k)$ instead of $O(mk)$, which is a significant improvement granted that $m$ may go up to $n^2$.
+Cách này có một số ưu điểm so với cách đã mô tả ở trên: thời gian chạy của nó không phụ thuộc vào tổng độ dài $m$ mà chỉ phụ thuộc vào số đỉnh $n$ của trie. Hơn nữa, có thể điều chỉnh nó cho bảng chữ cái lớn bằng cấu trúc dữ liệu mảng bền vững (persistent array), nhờ đó thời gian dựng là $O(n \log k)$ thay vì $O(mk)$, một cải thiện đáng kể vì $m$ có thể lên đến $n^2$.
 
-We can reason inductively using the fact that BFS from the root traverses vertices in order of increasing length.
-We may assume that when we're in a vertex $v$, its suffix link $u = link[v]$ is already successfully computed, and for all vertices with shorter length transitions from them are also fully computed.
+Ta có thể lập luận quy nạp dựa trên việc BFS từ gốc duyệt các đỉnh theo thứ tự độ dài tăng dần.
+Ta có thể giả sử rằng khi đang ở đỉnh $v$, liên kết hậu tố $u = link[v]$ của nó đã được tính xong, và với mọi đỉnh có độ dài ngắn hơn, các phép chuyển từ chúng cũng đã được tính đầy đủ.
 
-Assume that at the moment we stand in a vertex $v$ and consider a character $c$. We essentially have two cases:
+Giả sử lúc này ta đang đứng ở đỉnh $v$ và xét ký tự $c$. Về cơ bản có hai trường hợp:
 
-1. $go[v][c] = -1$. In this case, we may assign $go[v][c] = go[u][c]$, which is already known by the induction hypothesis;
-2. $go[v][c] = w \neq -1$. In this case, we may assign $link[w] = go[u][c]$.
+1. $go[v][c] = -1$. Khi đó, ta có thể gán $go[v][c] = go[u][c]$, giá trị này đã biết theo giả thiết quy nạp;
+2. $go[v][c] = w \neq -1$. Khi đó, ta có thể gán $link[w] = go[u][c]$.
 
-In this way, we spend $O(1)$ time per each pair of a vertex and a character, making the running time $O(nk)$. The major overhead here is that we copy a lot of transitions from $u$ in the first case, while the transitions of the second case form the trie and sum up to $n$ over all vertices. To avoid the copying of $go[u][c]$, we may use a persistent array data structure, using which we initially copy $go[u]$ into $go[v]$ and then only update values for characters in which the transition would differ. This leads to the $O(n \log k)$ algorithm.
+Bằng cách này, ta tốn $O(1)$ thời gian cho mỗi cặp đỉnh và ký tự, nên thời gian chạy là $O(nk)$. Phần chi phí lớn ở đây là ta phải sao chép rất nhiều phép chuyển từ $u$ trong trường hợp thứ nhất, trong khi các phép chuyển của trường hợp thứ hai tạo thành trie và tổng cộng trên mọi đỉnh là $n$. Để tránh việc sao chép $go[u][c]$, ta có thể dùng cấu trúc dữ liệu mảng bền vững: ban đầu sao chép $go[u]$ vào $go[v]$, rồi chỉ cập nhật giá trị ở những ký tự mà phép chuyển khác đi. Điều này dẫn đến thuật toán $O(n \log k)$.
 
-## Applications
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Gốc là trường hợp đặc biệt (khi đó $u$ chính là gốc): phép chuyển còn thiếu từ gốc quay về gốc, và mọi con trực tiếp của gốc có liên kết hậu tố trỏ về gốc. Hai phép gán ở trên chỉ áp dụng cho các đỉnh khác gốc.
+<!-- /vi:them -->
 
-### Find all strings from a given set in a text
+## Ứng dụng { #applications }
 
-We are given a set of strings and a text.
-We have to print all occurrences of all strings from the set in the given text in $O(\text{len} + \text{ans})$, where $\text{len}$ is the length of the text and $\text{ans}$ is the size of the answer.
+### Tìm mọi xâu của một tập cho trước trong văn bản { #find-all-strings-from-a-given-set-in-a-text }
 
-We construct an automaton for this set of strings.
-We will now process the text letter by letter using the automaton,
-starting at the root of the trie.
-If we are at any time at state $v$, and the next letter is $c$, then we transition to the next state with $\text{go}(v, c)$, thereby either increasing the length of the current match substring by $1$, or decreasing it by following a suffix link.
+Cho một tập xâu và một văn bản.
+Ta phải in ra mọi lần xuất hiện của mọi xâu trong tập bên trong văn bản đã cho trong $O(\text{len} + \text{ans})$, trong đó $\text{len}$ là độ dài văn bản và $\text{ans}$ là kích thước đáp án.
 
-How can we find out for a state $v$, if there are any matches with strings for the set?
-First, it is clear that if we stand on a $\text{output}$ vertex, then the string corresponding to the vertex ends at this position in the text.
-However this is by no means the only possible case of achieving a match:
-if we can reach one or more  $\text{output}$ vertices by moving along the suffix links, then there will be also a match corresponding to each found $\text{output}$ vertex.
-A simple example demonstrating this situation can be created using the set of strings $\{dabce, abc, bc\}$ and the text $dabc$.
+Ta dựng một automat cho tập xâu này.
+Bây giờ ta xử lý văn bản từng chữ cái một bằng automat,
+bắt đầu từ gốc của trie.
+Nếu tại một thời điểm nào đó ta đang ở trạng thái $v$ và chữ cái tiếp theo là $c$, ta chuyển sang trạng thái kế tiếp bằng $\text{go}(v, c)$, qua đó hoặc tăng độ dài đoạn đang khớp thêm $1$, hoặc giảm nó bằng cách đi theo một liên kết hậu tố.
 
-Thus if we store in each $\text{output}$ vertex the index of the string corresponding to it (or the list of indices if duplicate strings appear in the set), then we can find in $O(n)$ time the indices of all strings which match the current state, by simply following the suffix links from the current vertex to the root.
-This is not the most efficient solution, since this results in $O(n ~ \text{len})$ complexity overall.
-However, this can be optimized by computing and storing the nearest $\text{output}$ vertex that is reachable using suffix links (this is sometimes called the **exit link**).
-This value we can compute lazily in linear time.
-Thus for each vertex we can advance in $O(1)$ time to the next marked vertex in the suffix link path, i.e. to the next match.
-Thus for each match we spend $O(1)$ time, and therefore we reach the complexity $O(\text{len} + \text{ans})$.
+Làm sao biết được ở một trạng thái $v$ có khớp nào với các xâu của tập hay không?
+Trước hết, rõ ràng nếu ta đứng ở một đỉnh $\text{output}$ thì xâu ứng với đỉnh đó kết thúc tại vị trí này trong văn bản.
+Tuy nhiên đây hoàn toàn không phải trường hợp duy nhất có khớp:
+nếu đi dọc theo các liên kết hậu tố mà đến được một hay nhiều đỉnh $\text{output}$, thì cũng có một khớp ứng với mỗi đỉnh $\text{output}$ tìm được.
+Một ví dụ đơn giản minh họa tình huống này có thể tạo bằng tập xâu $\{dabce, abc, bc\}$ và văn bản $dabc$.
 
-If you only want to count the occurrences and not find the indices themselves, you can calculate the number of marked vertices in the suffix link path for each vertex $v$.
-This can be calculated in $O(n)$ time in total.
-Thus we can sum up all matches in $O(\text{len})$.
+Vì vậy, nếu ở mỗi đỉnh $\text{output}$ ta lưu chỉ số của xâu ứng với nó (hoặc danh sách chỉ số nếu trong tập có các xâu trùng nhau), thì ta có thể tìm trong $O(n)$ thời gian chỉ số của mọi xâu khớp với trạng thái hiện tại, bằng cách đơn giản là đi theo các liên kết hậu tố từ đỉnh hiện tại về gốc.
+Đây chưa phải lời giải hiệu quả nhất, vì tổng độ phức tạp là $O(n ~ \text{len})$.
+Tuy nhiên, có thể tối ưu bằng cách tính và lưu đỉnh $\text{output}$ gần nhất đến được bằng các liên kết hậu tố (đôi khi gọi là **liên kết kết thúc**, exit link).
+Giá trị này có thể tính lười (lazy) trong thời gian tuyến tính.
+Nhờ đó, từ mỗi đỉnh ta có thể nhảy trong $O(1)$ thời gian đến đỉnh được đánh dấu tiếp theo trên đường liên kết hậu tố, tức là đến khớp tiếp theo.
+Như vậy mỗi khớp tốn $O(1)$ thời gian, do đó ta đạt độ phức tạp $O(\text{len} + \text{ans})$.
 
-### Finding the lexicographically smallest string of a given length that doesn't match any given strings
+Nếu chỉ muốn đếm số lần xuất hiện mà không cần tìm chính các chỉ số, ta có thể tính số đỉnh được đánh dấu trên đường liên kết hậu tố của mỗi đỉnh $v$.
+Tất cả có thể tính trong tổng cộng $O(n)$ thời gian.
+Nhờ đó ta cộng dồn được mọi khớp trong $O(\text{len})$.
 
-A set of strings and a length $L$ is given.
-We have to find a string of length $L$, which does not contain any of the strings, and derive the lexicographically smallest of such strings.
+### Tìm xâu nhỏ nhất theo thứ tự từ điển có độ dài cho trước không chứa xâu nào đã cho { #finding-the-lexicographically-smallest-string-of-a-given-length-that-doesnt-match-any-given-strings }
 
-We can construct the automaton for the set of strings.
-Recall that $\text{output}$ vertices are the states where we have a match with a string from the set.
-Since in this task we have to avoid matches, we are not allowed to enter such states.
-On the other hand we can enter all other vertices.
-Thus we delete all "bad" vertices from the machine, and in the remaining graph of the automaton we find the lexicographically smallest path of length $L$.
-This task can be solved in $O(L)$ for example by [depth first search](../graph/depth-first-search.md).
+Cho một tập xâu và một độ dài $L$.
+Ta phải tìm một xâu độ dài $L$ không chứa xâu nào trong số đó, và đưa ra xâu nhỏ nhất theo thứ tự từ điển trong các xâu như vậy.
 
-### Finding the shortest string containing all given strings
+Ta có thể dựng automat cho tập xâu.
+Nhắc lại rằng các đỉnh $\text{output}$ là những trạng thái ở đó ta có khớp với một xâu của tập.
+Vì trong bài này phải tránh mọi khớp, ta không được phép đi vào các trạng thái đó.
+Ngược lại, ta được đi vào mọi đỉnh khác.
+Do đó ta xóa mọi đỉnh "xấu" khỏi automat, và trong đồ thị còn lại của automat, ta tìm đường đi độ dài $L$ nhỏ nhất theo thứ tự từ điển.
+Bài toán này giải được trong $O(L)$, chẳng hạn bằng [tìm kiếm theo chiều sâu](../graph/depth-first-search.md).
 
-Here we use the same ideas.
-For each vertex we store a mask that denotes the strings which match at this state.
-Then the problem can be reformulated as follows:
-initially being in the state $(v = \text{root},~ \text{mask} = 0)$, we want to reach the state $(v,~ \text{mask} = 2^n - 1)$, where $n$ is the number of strings in the set.
-When we transition from one state to another using a letter, we update the mask accordingly.
-By running a [breadth first search](../graph/breadth-first-search.md) we can find a path to the state $(v,~ \text{mask} = 2^n - 1)$ with the smallest length.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Đỉnh "xấu" không chỉ gồm các đỉnh $\text{output}$ mà cả những đỉnh đi theo liên kết hậu tố thì đến được một đỉnh $\text{output}$, vì ở đó cũng đã có khớp.
+<!-- /vi:them -->
 
-### Finding the lexicographically smallest string of length $L$ containing $k$ strings {data-toc-label="Finding the lexicographically smallest string of length L containing k strings"}
+### Tìm xâu ngắn nhất chứa mọi xâu đã cho { #finding-the-shortest-string-containing-all-given-strings }
 
-As in the previous problem, we calculate for each vertex the number of matches that correspond to it (that is the number of marked vertices reachable using suffix links).
-We reformulate the problem: the current state is determined by a triple of numbers $(v,~ \text{len},~ \text{cnt})$, and we want to reach from the state $(\text{root},~ 0,~ 0)$ the state $(v,~ L,~ k)$, where $v$ can be any vertex.
-Thus we can find such a path  using depth first search (and if the search looks at the edges in their natural order, then the found path will automatically be the lexicographically smallest).
+Ở đây ta dùng cùng những ý tưởng đó.
+Với mỗi đỉnh, ta lưu một mặt nạ bit (mask) cho biết những xâu nào khớp tại trạng thái này.
+Khi đó bài toán có thể phát biểu lại như sau:
+ban đầu ở trạng thái $(v = \text{root},~ \text{mask} = 0)$, ta muốn đến được trạng thái $(v,~ \text{mask} = 2^n - 1)$, trong đó $n$ là số xâu trong tập.
+Khi chuyển từ trạng thái này sang trạng thái khác bằng một chữ cái, ta cập nhật mask tương ứng.
+Bằng [tìm kiếm theo chiều rộng](../graph/breadth-first-search.md), ta tìm được đường đi ngắn nhất đến trạng thái $(v,~ \text{mask} = 2^n - 1)$.
 
-## Problems
+### Tìm xâu nhỏ nhất theo thứ tự từ điển có độ dài $L$ chứa $k$ xâu { #finding-the-lexicographically-smallest-string-of-length-l-containing-k-strings data-toc-label="Tìm xâu nhỏ nhất theo thứ tự từ điển độ dài L chứa k xâu" }
+
+Như ở bài trước, với mỗi đỉnh ta tính số khớp ứng với nó (tức là số đỉnh được đánh dấu đến được bằng các liên kết hậu tố).
+Ta phát biểu lại bài toán: trạng thái hiện tại được xác định bởi bộ ba số $(v,~ \text{len},~ \text{cnt})$, và từ trạng thái $(\text{root},~ 0,~ 0)$ ta muốn đến trạng thái $(v,~ L,~ k)$, trong đó $v$ là đỉnh bất kỳ.
+Như vậy ta có thể tìm đường đi đó bằng tìm kiếm theo chiều sâu (và nếu phép tìm kiếm xét các cạnh theo thứ tự tự nhiên của chúng, thì đường đi tìm được sẽ tự động là nhỏ nhất theo thứ tự từ điển).
+
+## Bài tập { #problems }
 
 - [UVA #11590 - Prefix Lookup](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2637)
 - [UVA #11171 - SMS](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2112)
@@ -276,5 +288,5 @@ Thus we can find such a path  using depth first search (and if the search looks 
 - [Codeforces - Frequency of String](http://codeforces.com/problemset/problem/963/D)
 - [CodeChef - TWOSTRS](https://www.codechef.com/MAY20A/problems/TWOSTRS)
 
-## References
-- [Stanford's CS166 - Aho-Corasick Automata](http://web.stanford.edu/class/archive/cs/cs166/cs166.1166/lectures/02/Slides02.pdf) ([Condensed](http://web.stanford.edu/class/archive/cs/cs166/cs166.1166/lectures/02/Small02.pdf))
+## Tài liệu tham khảo { #references }
+- [Stanford's CS166 - Aho-Corasick Automata](http://web.stanford.edu/class/archive/cs/cs166/cs166.1166/lectures/02/Slides02.pdf) ([Bản rút gọn](http://web.stanford.edu/class/archive/cs/cs166/cs166.1166/lectures/02/Small02.pdf))

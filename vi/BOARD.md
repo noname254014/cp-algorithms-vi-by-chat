@@ -28,3 +28,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-28 19:00 | claude | SAVE | src/string/z-function.md |
 | 2026-12-28 19:01 | claude | SAVE | src/string/suffix-array.md |
 | 2026-12-28 19:02 | claude | SAVE | src/string/suffix-tree-ukkonen.md |
+| 2026-12-29 00:15 | claude | SAVE | src/string/aho_corasick.md |
+| 2026-12-29 00:15 | claude | DONE | P14 xong cả gói |
