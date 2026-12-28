@@ -4,18 +4,22 @@ tags:
 e_maxx_link: maximum_zero_submatrix
 ---
 
-# Finding the largest zero submatrix
+# Tìm ma trận con toàn số 0 lớn nhất { #finding-the-largest-zero-submatrix }
 
-You are given a matrix with `n` rows and `m` columns. Find the largest submatrix consisting of only zeros (a submatrix is a rectangular area of the matrix).
+Cho một ma trận gồm `n` hàng và `m` cột. Hãy tìm ma trận con lớn nhất chỉ gồm các số 0 (ma trận con là một vùng hình chữ nhật của ma trận).
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-Elements of the matrix will be `a[i][j]`, where `i = 0...n - 1`, `j = 0... m - 1`. For simplicity, we will consider all non-zero elements equal to 1.
+Gọi các phần tử của ma trận là `a[i][j]`, với `i = 0...n - 1`, `j = 0... m - 1`. Để đơn giản, ta coi mọi phần tử khác 0 đều bằng 1.
 
-### Step 1: Auxiliary dynamic
+### Bước 1: Quy hoạch động phụ { #step-1-auxiliary-dynamic }
 
-First, we calculate the following auxiliary matrix: `d[i][j]`, nearest row that has a 1 above `a[i][j]`. Formally speaking, `d[i][j]` is the largest row number (from `0` to `i - 1`), in which there is a element equal to `1` in the `j`-th column. 
-While iterating from top-left to bottom-right, when we stand in row `i`, we know the values from the previous row, so, it is enough to update just the elements with value `1`. We can save the values in a simple array `d[i]`, `i = 1...m - 1`, because in the further algorithm we will process the matrix one row at a time and only need the values of the current row.
+Trước tiên, ta tính ma trận phụ sau: `d[i][j]` là hàng gần nhất có số 1 nằm phía trên `a[i][j]`. Nói một cách hình thức, `d[i][j]` là số thứ tự hàng lớn nhất (từ `0` đến `i - 1`) mà tại đó có phần tử bằng `1` ở cột `j`.
+Khi duyệt từ góc trên trái xuống góc dưới phải, lúc đang ở hàng `i` ta đã biết các giá trị của hàng trước, nên chỉ cần cập nhật những phần tử có giá trị `1`. Ta có thể lưu các giá trị này trong một mảng đơn `d[i]`, `i = 1...m - 1`, vì ở phần sau của thuật toán ta xử lý ma trận từng hàng một và chỉ cần các giá trị của hàng hiện tại.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Chỉ số của mảng này đúng ra chạy từ `0` đến `m - 1`. Ngoài ra, trong cài đặt bên dưới, `d[j]` tính cả hàng `i` (nếu `a[i][j]` bằng `1` thì `d[j] = i`), và bằng `-1` khi cột `j` chưa có số `1` nào.
+<!-- /vi:them -->
 
 ```cpp
 vector<int> d(m, -1);
@@ -28,31 +32,31 @@ for (int i = 0; i < n; ++i) {
 }
 ```
 
-### Step 2: Problem solving
+### Bước 2: Giải bài toán { #step-2-problem-solving }
 
-We can solve the problem in $O(n m^2)$ iterating through rows, considering every possible left and right columns for a submatrix. The bottom of the rectangle will be the current row, and using `d[i][j]` we can find the top row. However, it is possible to go further and significantly improve the complexity of the solution.
+Ta có thể giải bài toán trong $O(n m^2)$ bằng cách duyệt từng hàng, xét mọi cặp cột trái và cột phải có thể của ma trận con. Cạnh dưới của hình chữ nhật là hàng hiện tại, và nhờ `d[i][j]` ta tìm được hàng trên cùng. Tuy nhiên, ta có thể đi xa hơn và cải thiện đáng kể độ phức tạp của lời giải.
 
-It is clear that the desired zero submatrix is bounded on all four sides by some ones, which prevent it from increasing in size and improving the answer. Therefore,  we will not miss the answer if we act as follows: for every cell `j` in row `i` (the bottom row of a potential zero submatrix) we will have `d[i][j]` as the top row of the current zero submatrix. It now remains to determine the optimal left and right boundaries of the zero submatrix, i.e. maximally push this submatrix to the left and right of the `j`-th column. 
+Rõ ràng ma trận con toàn 0 cần tìm bị chặn ở cả bốn phía bởi các số 1, khiến nó không thể lớn thêm để cải thiện đáp án. Do đó, ta sẽ không bỏ sót đáp án nếu làm như sau: với mỗi ô `j` ở hàng `i` (hàng dưới cùng của một ma trận con toàn 0 tiềm năng), ta lấy `d[i][j]` làm hàng trên của ma trận con toàn 0 đang xét. Việc còn lại là xác định biên trái và biên phải tối ưu của ma trận con, tức là đẩy nó rộng tối đa sang trái và sang phải của cột `j`.
 
-What does it mean to push the maximum to the left? It means to find an index `k1` for which `d[i][k1] > d[i][j]`, and at the same time `k1` - the closest one to the left of the index `j`. It is clear that then `k1 + 1` gives the number of the left column of the required zero submatrix. If there is no such index at all, then put `k1` = `-1`(this means that we were able to extend the current zero submatrix to the left all the way to the border of matrix `a`).
+Đẩy tối đa sang trái nghĩa là gì? Nghĩa là tìm một chỉ số `k1` sao cho `d[i][k1] > d[i][j]`, đồng thời `k1` là chỉ số gần `j` nhất về bên trái. Rõ ràng khi đó `k1 + 1` là số thứ tự cột trái của ma trận con toàn 0 cần tìm. Nếu hoàn toàn không có chỉ số nào như vậy thì đặt `k1` = `-1` (tức là ta đã mở rộng được ma trận con toàn 0 hiện tại sang trái đến tận biên của ma trận `a`).
 
-Symmetrically, you can define an index `k2` for the right border: this is the closest index to the right of `j` such that `d[i][k2] > d[i][j]` (or `m`, if there is no such index).
+Tương tự, ta định nghĩa chỉ số `k2` cho biên phải: đó là chỉ số gần `j` nhất về bên phải sao cho `d[i][k2] > d[i][j]` (hoặc `m`, nếu không có chỉ số nào như vậy).
 
-So, the indices `k1` and `k2`, if we learn to search for them effectively, will give us all the necessary information about the current zero submatrix. In particular, its area will be equal to `(i - d[i][j]) * (k2 - k1 - 1)`.
+Vậy các chỉ số `k1` và `k2`, nếu ta biết cách tìm chúng hiệu quả, sẽ cho ta mọi thông tin cần thiết về ma trận con toàn 0 hiện tại. Cụ thể, diện tích của nó bằng `(i - d[i][j]) * (k2 - k1 - 1)`.
 
-How to look for these indexes `k1` and `k2` effectively with fixed `i` and `j`? We can do that in $O(1)$ on average.
+Làm thế nào để tìm hiệu quả các chỉ số `k1` và `k2` này với `i` và `j` cố định? Ta làm được việc đó trong $O(1)$ tính trung bình.
 
-To achieve such complexity, you can use the stack as follows. Let's first learn how to search for an index `k1`, and save its value for each index `j` within the current row `i` in matrix `d1[i][j]`. To do this, we will look through all the columns `j` from left to right, and we will store in the stack only those columns that have `d[][]` strictly greater than `d[i][j]`. It is clear that when moving from a column `j` to the next column, it is necessary to update the content of the stack. When there is an inappropriate element at the top of the stack (i.e. `d[][] <= d[i][j]`) pop it. It is easy to understand that it is enough to remove from the stack only from its top, and from none of its other places (because the stack will contain an increasing `d` sequence of columns).
+Để đạt độ phức tạp đó, ta có thể dùng ngăn xếp (stack) như sau. Trước hết hãy học cách tìm chỉ số `k1`, và lưu giá trị của nó cho mỗi chỉ số `j` trong hàng hiện tại `i` vào ma trận `d1[i][j]`. Để làm vậy, ta duyệt mọi cột `j` từ trái sang phải, và chỉ lưu trong stack những cột có `d[][]` lớn hơn hẳn `d[i][j]`. Rõ ràng khi chuyển từ cột `j` sang cột tiếp theo, ta cần cập nhật nội dung stack. Khi trên đỉnh stack có phần tử không phù hợp (tức là `d[][] <= d[i][j]`) thì lấy nó ra. Dễ hiểu rằng chỉ cần xóa phần tử ở đỉnh stack, không cần xóa ở bất kỳ vị trí nào khác (vì stack chứa một dãy cột có `d` tăng dần).
 
-The value `d1[i][j]` for each `j` will be equal to the value lying at that moment on top of the stack.
+Giá trị `d1[i][j]` với mỗi `j` bằng giá trị đang nằm trên đỉnh stack tại thời điểm đó.
 
-The dynamics `d2[i][j]` for finding the indices `k2` is considered similar, only you need to view the columns from right to left.
+Quy hoạch động `d2[i][j]` để tìm các chỉ số `k2` được làm tương tự, chỉ khác là phải duyệt các cột từ phải sang trái.
 
-It is clear that since there are exactly `m` pieces added to the stack on each line, there could not be more deletions either, the sum of complexities will be linear, so the final complexity of the algorithm is $O(nm)$.
+Rõ ràng vì trên mỗi hàng có đúng `m` phần tử được thêm vào stack, số lần xóa cũng không thể nhiều hơn, nên tổng độ phức tạp là tuyến tính, và độ phức tạp cuối cùng của thuật toán là $O(nm)$.
 
-It should also be noted that this algorithm consumes $O(m)$ memory (not counting the input data - the matrix `a[][]`).
+Cũng cần lưu ý rằng thuật toán này dùng $O(m)$ bộ nhớ (không tính dữ liệu vào, tức ma trận `a[][]`).
 
-### Implementation
+### Cài đặt { #implementation }
 
 ```cpp
 int zero_matrix(vector<vector<int>> a) {

@@ -16,3 +16,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-28 10:27 | claude | SAVE | src/dynamic_programming/knapsack.md, src/dynamic_programming/intro-to-dp.md |
 | 2026-12-28 10:29 | claude | SAVE | src/dynamic_programming/longest_increasing_subsequence.md |
 | 2026-12-28 10:33 | claude | SAVE | src/dynamic_programming/divide-and-conquer-dp.md, src/dynamic_programming/knuth-optimization.md, src/dynamic_programming/profile-dynamics.md |
+| 2026-12-28 10:33 | claude | SAVE | src/dynamic_programming/zero_matrix.md |
+| 2026-12-28 10:33 | claude | DONE | P12 xong cả gói |
