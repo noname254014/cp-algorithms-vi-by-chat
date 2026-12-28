@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 53,4%** (101.547 / 190.068 từ, 106 / 171 file)
+**Đã dịch: 53,5%** (101.773 / 190.068 từ, 107 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -16,7 +16,7 @@
 | Đại số | 100,0% | 29/29 |
 | Cấu trúc dữ liệu | 65,4% | 9/10 |
 | Quy hoạch động | 100,0% | 7/7 |
-| Xử lý xâu | 37,6% | 5/12 |
+| Xử lý xâu | 38,7% | 6/12 |
 | Đại số tuyến tính | 0,0% | 0/4 |
 | Tổ hợp | 41,2% | 4/10 |
 | Phương pháp số | 14,9% | 2/5 |
@@ -43,7 +43,7 @@
 | [P11](packages/P11.md) | Cấu trúc dữ liệu | Cây, Nâng cao | Đã dịch | 4/4 | 6.573 | grok-4.7 |  |
 | [P12](packages/P12.md) | Quy hoạch động | Cơ bản, Tối ưu quy hoạch động, Bài toán | Đã dịch | 7/7 | 6.848 | claude |  |
 | [P13](packages/P13.md) | Xử lý xâu | Nền tảng | Đã dịch | 3/3 | 4.708 | claude |  |
-| [P14](packages/P14.md) | Xử lý xâu | Nền tảng, Nâng cao | Đang làm | 2/4 | 5.816 |  |  |
+| [P14](packages/P14.md) | Xử lý xâu | Nền tảng, Nâng cao | Đang làm | 3/4 | 5.816 |  |  |
 | [P15](packages/P15.md) | Xử lý xâu | Nâng cao | Chưa làm | 0/1 | 6.548 |  |  |
 | [P16](packages/P16.md) | Xử lý xâu | Nâng cao, Bài toán | Chưa làm | 0/4 | 4.230 |  |  |
 | [P17](packages/P17.md) | Đại số tuyến tính | Ma trận | Chưa làm | 0/4 | 2.261 |  |  |

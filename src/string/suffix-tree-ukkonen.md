@@ -4,22 +4,22 @@ tags:
 e_maxx_link: ukkonen
 ---
 
-# Suffix Tree. Ukkonen's Algorithm
+# Cây hậu tố. Thuật toán Ukkonen { #suffix-tree-ukkonens-algorithm }
 
-*This article is a stub and doesn't contain any descriptions. For a description of the algorithm, refer to other sources, such as [Algorithms on Strings, Trees, and Sequences](https://www.cs.cmu.edu/afs/cs/project/pscico-guyb/realworld/www/slidesF06/cmuonly/gusfield.pdf) by Dan Gusfield.*
+*Bài này mới ở dạng sơ khai (stub) và chưa có phần mô tả nào. Để xem mô tả thuật toán, hãy tham khảo các nguồn khác, chẳng hạn [Algorithms on Strings, Trees, and Sequences](https://www.cs.cmu.edu/afs/cs/project/pscico-guyb/realworld/www/slidesF06/cmuonly/gusfield.pdf) của Dan Gusfield.*
 
-This algorithm builds a suffix tree for a given string $s$ of length $n$ in $O(n\log(k))$) time, where $k$ is the size of the alphabet (if $k$ is considered to be a constant, the asymptotic behavior is linear).
+Thuật toán này dựng cây hậu tố cho một xâu $s$ độ dài $n$ cho trước trong $O(n\log(k))$ thời gian, trong đó $k$ là kích thước bảng chữ cái (nếu coi $k$ là hằng số thì dáng điệu tiệm cận là tuyến tính).
 
-The input to the algorithm are the string $s$ and its length $n$, which are passed as global variables.
+Đầu vào của thuật toán là xâu $s$ và độ dài $n$ của nó, được truyền qua các biến toàn cục.
 
-The main function `build_tree` builds a suffix tree. It is stored as an array of structures `node`, where `node[0]` is the root of the tree.
+Hàm chính `build_tree` dựng cây hậu tố. Cây được lưu dưới dạng một mảng các cấu trúc `node`, trong đó `node[0]` là gốc của cây.
 
-In order to simplify the code, the edges are stored in the same structures: for each vertex its structure `node` stores the information about the edge between it and its parent. Overall each `node` stores the following information: 
+Để mã đơn giản hơn, các cạnh được lưu trong chính những cấu trúc này: với mỗi đỉnh, cấu trúc `node` của nó lưu thông tin về cạnh nối nó với cha. Tổng cộng mỗi `node` lưu các thông tin sau:
 
-* `(l, r)` - left and right boundaries of the substring `s[l..r-1]` which correspond to the edge to this node,
-* `par` - the parent node,
-* `link` - the suffix link,
-* `next` - the list of edges going out from this node.
+* `(l, r)` - biên trái và biên phải của xâu con `s[l..r-1]` ứng với cạnh đi vào đỉnh này,
+* `par` - đỉnh cha,
+* `link` - liên kết hậu tố (suffix link),
+* `next` - danh sách các cạnh đi ra từ đỉnh này.
 
 ```cpp
 string s;
@@ -111,9 +111,9 @@ void build_tree() {
 }
 ```
 
-## Compressed Implementation
+## Cài đặt rút gọn { #compressed-implementation }
 
-This compressed implementation was proposed by [freopen](http://codeforces.com/profile/freopen).
+Cài đặt rút gọn này do [freopen](http://codeforces.com/profile/freopen) đề xuất.
 
 ```cpp
 const int N=1000000,INF=1000000000;
@@ -155,7 +155,7 @@ void build() {
 }
 ```
 
-Same code with comments:
+Cùng đoạn mã đó, có chú thích:
 
 ```cpp
 const int N=1000000,    // maximum possible number of nodes in suffix tree
@@ -219,6 +219,6 @@ void build() {
 }
 ```
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
 * [UVA 10679 - I Love Strings!!!](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1620)
