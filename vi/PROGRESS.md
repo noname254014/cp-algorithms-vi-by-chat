@@ -44,7 +44,7 @@
 | [P12](packages/P12.md) | Quy hoạch động | Cơ bản, Tối ưu quy hoạch động, Bài toán | Đã dịch | 7/7 | 6.848 | claude |  |
 | [P13](packages/P13.md) | Xử lý xâu | Nền tảng | Đã dịch | 3/3 | 4.708 | claude |  |
 | [P14](packages/P14.md) | Xử lý xâu | Nền tảng, Nâng cao | Đã dịch | 4/4 | 5.816 | claude |  |
-| [P15](packages/P15.md) | Xử lý xâu | Nâng cao | Chưa làm | 0/1 | 6.548 |  |  |
+| [P15](packages/P15.md) | Xử lý xâu | Nâng cao | Đang làm | 0/1 | 6.548 |  |  |
 | [P16](packages/P16.md) | Xử lý xâu | Nâng cao, Bài toán | Chưa làm | 0/4 | 4.230 |  |  |
 | [P17](packages/P17.md) | Đại số tuyến tính | Ma trận | Chưa làm | 0/4 | 2.261 |  |  |
 | [P18](packages/P18.md) | Tổ hợp | Nền tảng | Chưa làm | 1/3 | 2.396 |  |  |
