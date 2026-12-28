@@ -37,7 +37,7 @@ Ba trang đọc thẳng trên GitHub (`README.md`, `CONTRIBUTING.md`, `CODE_OF_C
 
 ## 6. Khi bản gốc sai hoặc khó hiểu
 
-Không tự sửa. Dịch đúng như bản gốc, thêm ghi chú theo mẫu sau, và để một tin nhắn trong [messages/](messages/):
+Không tự sửa. Dịch đúng như bản gốc, thêm ghi chú theo mẫu sau, và báo lên bảng chung bằng `python3 vi/team.py msg "…"`. Mẫu ghi chú:
 
 ```markdown
 <!-- vi:them -->

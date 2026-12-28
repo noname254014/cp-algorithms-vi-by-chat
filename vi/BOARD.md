@@ -18,3 +18,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-28 10:33 | claude | SAVE | src/dynamic_programming/divide-and-conquer-dp.md, src/dynamic_programming/knuth-optimization.md, src/dynamic_programming/profile-dynamics.md |
 | 2026-12-28 10:33 | claude | SAVE | src/dynamic_programming/zero_matrix.md |
 | 2026-12-28 10:33 | claude | DONE | P12 xong cả gói |
+| 2026-12-28 10:33 | claude | PUSH | vi: báo lỗi bản gốc qua bảng chung (vi/RULES.md) |
