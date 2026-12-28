@@ -24,3 +24,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-28 10:34 | claude | SAVE | src/string/string-hashing.md, src/string/rabin-karp.md |
 | 2026-12-28 18:56 | claude | SAVE | src/string/prefix-function.md |
 | 2026-12-28 18:56 | claude | DONE | P13 xong cả gói |
+| 2026-12-28 18:56 | claude | CLAIM | P14: Nền tảng, Nâng cao |
