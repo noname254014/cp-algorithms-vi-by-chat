@@ -4,29 +4,29 @@ tags:
 e_maxx_link: z_function
 ---
 
-# Z-function and its calculation
+# Hàm Z và cách tính { #z-function-and-its-calculation }
 
-Suppose we are given a string $s$ of length $n$. The **Z-function** for this string is an array of length $n$ where the $i$-th element is equal to the greatest number of characters starting from the position $i$ that coincide with the first characters of $s$.
+Cho một xâu $s$ độ dài $n$. **Hàm Z** của xâu này là một mảng độ dài $n$, trong đó phần tử thứ $i$ bằng số ký tự nhiều nhất, tính từ vị trí $i$, trùng với các ký tự đầu tiên của $s$.
 
-In other words, $z[i]$ is the length of the longest string that is, at the same time, a prefix of $s$ and a prefix of the suffix of $s$ starting at $i$.
+Nói cách khác, $z[i]$ là độ dài của xâu dài nhất vừa là tiền tố của $s$, vừa là tiền tố của hậu tố của $s$ bắt đầu tại $i$.
 
-**Note.** In this article, to avoid ambiguity, we assume $0$-based indexes; that is: the first character of $s$ has index $0$ and the last one has index $n-1$.
+**Lưu ý.** Trong bài này, để tránh nhập nhằng, ta dùng chỉ số tính từ $0$; tức là ký tự đầu tiên của $s$ có chỉ số $0$ và ký tự cuối cùng có chỉ số $n-1$.
 
-The first element of Z-function, $z[0]$, is generally not well defined. In this article we will assume it is zero (although it doesn't change anything in the algorithm implementation).
+Phần tử đầu tiên của hàm Z, $z[0]$, nhìn chung không được định nghĩa rõ ràng. Trong bài này ta coi nó bằng không (tuy điều đó không làm thay đổi gì trong cài đặt thuật toán).
 
-This article presents an algorithm for calculating the Z-function in $O(n)$ time, as well as various of its applications.
+Bài này trình bày một thuật toán tính hàm Z trong $O(n)$ thời gian, cùng nhiều ứng dụng của nó.
 
-## Examples
+## Ví dụ { #examples }
 
-For example, here are the values of the Z-function computed for different strings:
+Chẳng hạn, đây là giá trị hàm Z tính cho một vài xâu:
 
 * "aaaaa" - $[0, 4, 3, 2, 1]$
 * "aaabaab" - $[0, 2, 1, 0, 2, 1, 0]$
 * "abacaba" - $[0, 0, 1, 0, 3, 0, 1]$
 
-## Trivial algorithm
+## Thuật toán trực tiếp { #trivial-algorithm }
 
-Formal definition can be represented in the following elementary $O(n^2)$ implementation.
+Định nghĩa hình thức có thể được thể hiện bằng cài đặt $O(n^2)$ đơn giản sau.
 
 ```cpp
 vector<int> z_function_trivial(string s) {
@@ -41,51 +41,51 @@ vector<int> z_function_trivial(string s) {
 }
 ```
 
-We just iterate through every position $i$ and update $z[i]$ for each one of them, starting from $z[i] = 0$ and incrementing it as long as we don't find a mismatch (and as long as we don't reach the end of the line).
+Ta chỉ việc duyệt qua mọi vị trí $i$ và cập nhật $z[i]$ cho từng vị trí, bắt đầu từ $z[i] = 0$ và tăng dần chừng nào chưa gặp ký tự không khớp (và chưa đến cuối xâu).
 
-Of course, this is not an efficient implementation. We will now show the construction of an efficient implementation.
+Dĩ nhiên đây không phải là một cài đặt hiệu quả. Bây giờ ta sẽ xây dựng một cài đặt hiệu quả.
 
-## Efficient algorithm to compute the Z-function
+## Thuật toán hiệu quả tính hàm Z { #efficient-algorithm-to-compute-the-z-function }
 
-To obtain an efficient algorithm we will compute the values of $z[i]$ in turn from $i = 1$ to $n - 1$ but at the same time, when computing a new value, we'll try to make the best use possible of the previously computed values.
+Để có thuật toán hiệu quả, ta tính lần lượt các giá trị $z[i]$ từ $i = 1$ đến $n - 1$, đồng thời khi tính một giá trị mới, ta cố gắng tận dụng tối đa các giá trị đã tính trước đó.
 
-For the sake of brevity, let's call **segment matches** those substrings that coincide with a prefix of $s$. For example, the value of the desired Z-function $z[i]$ is the length of the segment match starting at position $i$ (and that ends at position $i + z[i] - 1$).
+Để cho gọn, ta gọi những xâu con trùng với một tiền tố của $s$ là các **đoạn khớp**. Ví dụ, giá trị hàm Z cần tìm $z[i]$ là độ dài của đoạn khớp bắt đầu tại vị trí $i$ (và đoạn này kết thúc tại vị trí $i + z[i] - 1$).
 
-To do this, we will keep **the $[l, r)$ indices of the rightmost segment match**. That is, among all detected segments we will keep the one that ends rightmost. In a way, the index $r$ can be seen as the "boundary" to which our string $s$ has been scanned by the algorithm; everything beyond that point is not yet known.
+Để làm vậy, ta lưu **các chỉ số $[l, r)$ của đoạn khớp nằm lệch về bên phải nhất**. Tức là, trong mọi đoạn đã phát hiện, ta giữ đoạn kết thúc xa nhất về bên phải. Theo một nghĩa nào đó, chỉ số $r$ có thể xem là "ranh giới" mà thuật toán đã quét xâu $s$ đến đó; mọi thứ vượt quá điểm đó thì chưa biết.
 
-Then, if the current index (for which we have to compute the next value of the Z-function) is $i$, we have one of two options:
+Khi đó, nếu chỉ số hiện tại (chỉ số mà ta phải tính giá trị tiếp theo của hàm Z) là $i$, ta có một trong hai trường hợp:
 
-*   $i \geq r$ -- the current position is **outside** of what we have already processed.
+*   $i \geq r$ -- vị trí hiện tại nằm **ngoài** phần ta đã xử lý.
 
-    We will then compute $z[i]$ with the **trivial algorithm** (that is, just comparing values one by one). Note that in the end, if $z[i] > 0$, we'll have to update the indices of the rightmost segment, because it's guaranteed that the new $r = i + z[i]$ is better than the previous $r$.
+    Khi đó ta tính $z[i]$ bằng **thuật toán trực tiếp** (tức là so sánh từng ký tự một). Lưu ý rằng cuối cùng, nếu $z[i] > 0$, ta sẽ phải cập nhật chỉ số của đoạn bên phải nhất, vì chắc chắn $r = i + z[i]$ mới tốt hơn $r$ cũ.
 
-*   $i < r$ -- the current position is inside the current segment match $[l, r)$.
+*   $i < r$ -- vị trí hiện tại nằm bên trong đoạn khớp hiện tại $[l, r)$.
 
-    Then we can use the already calculated Z-values to "initialize" the value of $z[i]$ to something (it sure is better than "starting from zero"), maybe even some big number.
+    Khi đó ta có thể dùng các giá trị Z đã tính để "khởi tạo" giá trị $z[i]$ bằng một số nào đó (chắc chắn tốt hơn là "bắt đầu từ không"), thậm chí có thể là một số lớn.
 
-    For this, we observe that the substrings $s[l \dots r)$ and $s[0 \dots r-l)$ **match**. This means that as an initial approximation for $z[i]$ we can take the value already computed for the corresponding segment $s[0 \dots r-l)$, and that is $z[i-l]$.
+    Để làm vậy, ta nhận thấy rằng các xâu con $s[l \dots r)$ và $s[0 \dots r-l)$ **trùng nhau**. Nghĩa là, để làm xấp xỉ ban đầu cho $z[i]$, ta có thể lấy giá trị đã tính cho đoạn tương ứng $s[0 \dots r-l)$, tức là $z[i-l]$.
 
-    However, the value $z[i-l]$ could be too large: when applied to position $i$ it could exceed the index $r$. This is not allowed because we know nothing about the characters to the right of $r$: they may differ from those required.
+    Tuy nhiên, giá trị $z[i-l]$ có thể quá lớn: khi áp dụng cho vị trí $i$, nó có thể vượt quá chỉ số $r$. Điều này không được phép vì ta không biết gì về các ký tự bên phải $r$: chúng có thể khác với các ký tự cần có.
 
-    Here is **an example** of a similar scenario:
+    Đây là **một ví dụ** về tình huống như vậy:
 
     $$ s = "aaaabaa" $$
 
-    When we get to the last position ($i = 6$), the current match segment will be $[5, 7)$. Position $6$ will then match position $6 - 5 = 1$, for which the value of the Z-function is $z[1] = 3$. Obviously, we cannot initialize $z[6]$ to $3$, it would be completely incorrect. The maximum value we could initialize it to is $1$ -- because it's the largest value that doesn't bring us beyond the index $r$ of the match segment $[l, r)$.
+    Khi đến vị trí cuối cùng ($i = 6$), đoạn khớp hiện tại là $[5, 7)$. Khi đó vị trí $6$ tương ứng với vị trí $6 - 5 = 1$, tại đó giá trị hàm Z là $z[1] = 3$. Rõ ràng ta không thể khởi tạo $z[6]$ bằng $3$, như thế là hoàn toàn sai. Giá trị lớn nhất mà ta có thể khởi tạo cho nó là $1$ -- vì đó là giá trị lớn nhất không đưa ta vượt quá chỉ số $r$ của đoạn khớp $[l, r)$.
 
-    Thus, as an **initial approximation** for $z[i]$ we can safely take:
+    Vì vậy, để làm **xấp xỉ ban đầu** cho $z[i]$, ta có thể lấy một cách an toàn:
 
     $$ z_0[i] = \min(r - i,\; z[i-l]) $$
 
-    After having $z[i]$ initialized to $z_0[i]$, we try to increment $z[i]$ by running the **trivial algorithm** -- because in general, after the border $r$, we cannot know if the segment will continue to match or not.
+    Sau khi khởi tạo $z[i]$ bằng $z_0[i]$, ta thử tăng $z[i]$ bằng cách chạy **thuật toán trực tiếp** -- vì nói chung, sau ranh giới $r$, ta không thể biết đoạn có còn khớp tiếp hay không.
 
-Thus, the whole algorithm is split in two cases, which differ only in **the initial value** of $z[i]$: in the first case it's assumed to be zero, in the second case it is determined by the previously computed values (using the above formula). After that, both branches of this algorithm can be reduced to the implementation of **the trivial algorithm**, which starts immediately after we specify the initial value.
+Như vậy, toàn bộ thuật toán được chia thành hai trường hợp, chỉ khác nhau ở **giá trị khởi tạo** của $z[i]$: trường hợp đầu coi nó bằng không, trường hợp sau xác định nó từ các giá trị đã tính (theo công thức trên). Sau đó, cả hai nhánh của thuật toán đều quy về cài đặt của **thuật toán trực tiếp**, bắt đầu ngay sau khi ta chỉ định giá trị khởi tạo.
 
-The algorithm turns out to be very simple. Despite the fact that on each iteration the trivial algorithm is run, we have made significant progress, having an algorithm that runs in linear time. Later on we will prove that the running time is linear.
+Thuật toán hóa ra rất đơn giản. Mặc dù ở mỗi lần lặp đều chạy thuật toán trực tiếp, ta đã tiến được một bước đáng kể khi có một thuật toán chạy trong thời gian tuyến tính. Sau đây ta sẽ chứng minh thời gian chạy là tuyến tính.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Implementation turns out to be rather concise:
+Cài đặt hóa ra khá ngắn gọn:
 
 ```cpp
 vector<int> z_function(string s) {
@@ -108,107 +108,111 @@ vector<int> z_function(string s) {
 }
 ```
 
-### Comments on this implementation
+### Nhận xét về cài đặt này { #comments-on-this-implementation }
 
-The whole solution is given as a function which returns an array of length $n$ -- the Z-function of $s$.
+Toàn bộ lời giải được viết thành một hàm trả về một mảng độ dài $n$ -- hàm Z của $s$.
 
-Array $z$ is initially filled with zeros. The current rightmost match segment is assumed to be $[0; 0)$ (that is, a deliberately small segment which doesn't contain any $i$).
+Mảng $z$ ban đầu được điền toàn số không. Đoạn khớp bên phải nhất hiện tại được coi là $[0; 0)$ (tức là một đoạn cố ý nhỏ, không chứa $i$ nào).
 
-Inside the loop for $i = 1 \dots n - 1$ we first determine the initial value $z[i]$ -- it will either remain zero or be computed using the above formula.
+Bên trong vòng lặp với $i = 1 \dots n - 1$, trước tiên ta xác định giá trị khởi tạo $z[i]$ -- nó hoặc vẫn bằng không, hoặc được tính theo công thức trên.
 
-Thereafter, the trivial algorithm attempts to increase the value of $z[i]$ as much as possible.
+Sau đó, thuật toán trực tiếp cố tăng giá trị $z[i]$ nhiều nhất có thể.
 
-In the end, if it's required (that is, if $i + z[i] > r$), we update the rightmost match segment $[l, r)$.
+Cuối cùng, nếu cần (tức là nếu $i + z[i] > r$), ta cập nhật đoạn khớp bên phải nhất $[l, r)$.
 
-## Asymptotic behavior of the algorithm
+## Dáng điệu tiệm cận của thuật toán { #asymptotic-behavior-of-the-algorithm }
 
-We will prove that the above algorithm has a running time that is linear in the length of the string -- thus, it's $O(n)$.
+Ta sẽ chứng minh thuật toán trên có thời gian chạy tuyến tính theo độ dài xâu -- tức là $O(n)$.
 
-The proof is very simple.
+Chứng minh rất đơn giản.
 
-We are interested in the nested `while` loop, since everything else is just a bunch of constant operations which sums up to $O(n)$.
+Ta quan tâm đến vòng `while` lồng bên trong, vì mọi phần còn lại chỉ là một số thao tác hằng số, tổng cộng $O(n)$.
 
-We will show that **each iteration** of the `while` loop will increase the right border $r$ of the match segment.
+Ta sẽ chỉ ra rằng **mỗi lần lặp** của vòng `while` đều làm tăng biên phải $r$ của đoạn khớp.
 
-To do that, we will consider both branches of the algorithm:
+Để làm vậy, ta xét cả hai nhánh của thuật toán:
 
 *   $i \geq r$
 
-    In this case, either the `while` loop won't make any iteration (if $s[0] \ne s[i]$), or it will take a few iterations, starting at position $i$, each time moving one character to the right. After that, the right border $r$ will necessarily be updated.
+    Trong trường hợp này, hoặc vòng `while` không lặp lần nào (nếu $s[0] \ne s[i]$), hoặc nó lặp vài lần, bắt đầu tại vị trí $i$, mỗi lần dịch sang phải một ký tự. Sau đó, biên phải $r$ chắc chắn được cập nhật.
 
-    So we have found that, when $i \geq r$, each iteration of the `while` loop increases the value of the new $r$ index.
+    Như vậy ta thấy rằng khi $i \geq r$, mỗi lần lặp của vòng `while` đều làm tăng giá trị của chỉ số $r$ mới.
 
 *   $i < r$
 
-    In this case, we initialize $z[i]$ to a certain value $z_0$ given by the above formula. Let's compare this initial value $z_0$ to the value $r - i$. We will have three cases:
+    Trong trường hợp này, ta khởi tạo $z[i]$ bằng một giá trị $z_0$ cho bởi công thức trên. Hãy so sánh giá trị khởi tạo $z_0$ này với giá trị $r - i$. Ta có ba trường hợp:
 
       *   $z_0 < r - i$
 
-          We prove that in this case no iteration of the `while` loop will take place.
+          Ta chứng minh rằng trong trường hợp này vòng `while` sẽ không lặp lần nào.
 
-          It's easy to prove, for example, by contradiction: if the `while` loop made at least one iteration, it would mean that initial approximation $z[i] = z_0$ was inaccurate (less than the match's actual length). But since $s[l \dots r)$ and $s[0 \dots r-l)$ are the same, this would imply that $z[i-l]$ holds the wrong value (less than it should be).
+          Dễ chứng minh điều này, chẳng hạn bằng phản chứng: nếu vòng `while` lặp ít nhất một lần, thì nghĩa là xấp xỉ ban đầu $z[i] = z_0$ không chính xác (nhỏ hơn độ dài khớp thực sự). Nhưng vì $s[l \dots r)$ và $s[0 \dots r-l)$ giống nhau, điều này kéo theo $z[i-l]$ đang giữ giá trị sai (nhỏ hơn đúng ra phải có).
 
-          Thus, since $z[i-l]$ is correct and it is less than $r - i$, it follows that this value coincides with the required value $z[i]$.
+          Vì vậy, do $z[i-l]$ đúng và nhỏ hơn $r - i$, suy ra giá trị này trùng với giá trị cần tìm $z[i]$.
 
       *   $z_0 = r - i$
 
-          In this case, the `while` loop can make a few iterations, but each of them will lead to an increase in the value of the $r$ index because we will start comparing from $s[r]$, which will climb beyond the $[l, r)$ interval.
+          Trong trường hợp này, vòng `while` có thể lặp vài lần, nhưng mỗi lần đều làm tăng giá trị của chỉ số $r$, vì ta bắt đầu so sánh từ $s[r]$, vị trí đi ra ngoài đoạn $[l, r)$.
 
       *   $z_0 > r - i$
 
-          This option is impossible, by definition of $z_0$.
+          Trường hợp này không thể xảy ra, theo định nghĩa của $z_0$.
 
-So, we have proved that each iteration of the inner loop make the $r$ pointer advance to the right. Since $r$ can't be more than $n-1$, this means that the inner loop won't make more than $n-1$ iterations.
+Vậy ta đã chứng minh mỗi lần lặp của vòng trong đều đẩy con trỏ $r$ sang phải. Vì $r$ không thể lớn hơn $n-1$, nên vòng trong sẽ không lặp quá $n-1$ lần.
 
-As the rest of the algorithm obviously works in $O(n)$, we have proved that the whole algorithm for computing Z-functions runs in linear time.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Vì $[l, r)$ là nửa khoảng nên $r$ có thể bằng $n$ (chẳng hạn với xâu "aaaa"). Kết luận rằng vòng trong lặp $O(n)$ lần vẫn đúng.
+<!-- /vi:them -->
 
-## Applications
+Do phần còn lại của thuật toán hiển nhiên chạy trong $O(n)$, ta đã chứng minh toàn bộ thuật toán tính hàm Z chạy trong thời gian tuyến tính.
 
-We will now consider some uses of Z-functions for specific tasks.
+## Ứng dụng { #applications }
 
-These applications will be largely similar to applications of [prefix function](prefix-function.md).
+Bây giờ ta xét một số cách dùng hàm Z cho các bài toán cụ thể.
 
-### Search the substring
+Các ứng dụng này phần lớn tương tự các ứng dụng của [hàm tiền tố](prefix-function.md).
 
-To avoid confusion, we call $t$ the **string of text**, and $p$ the **pattern**. The problem is: find all occurrences of the pattern $p$ inside the text $t$.
+### Tìm xâu con { #search-the-substring }
 
-To solve this problem, we create a new string $s = p + \diamond + t$, that is, we apply string concatenation to $p$ and $t$ but we also put a separator character $\diamond$ in the middle (we'll choose $\diamond$ so that it will certainly not be present anywhere in the strings $p$ or $t$).
+Để tránh nhầm lẫn, ta gọi $t$ là **xâu văn bản**, còn $p$ là **mẫu**. Bài toán là: tìm mọi lần xuất hiện của mẫu $p$ bên trong văn bản $t$.
 
-Compute the Z-function for $s$. Then, for any $i$ in the interval $[0; \; \operatorname{length}(t) - 1]$, we will consider the corresponding value $k = z[i + \operatorname{length}(p) + 1]$. If $k$ is equal to $\operatorname{length}(p)$ then we know there is one occurrence of $p$ in the $i$-th position of $t$, otherwise there is no occurrence of $p$ in the $i$-th position of $t$.
+Để giải bài này, ta tạo xâu mới $s = p + \diamond + t$, tức là ghép xâu $p$ với $t$ nhưng đặt thêm một ký tự phân cách $\diamond$ ở giữa (ta chọn $\diamond$ sao cho chắc chắn nó không xuất hiện ở bất kỳ đâu trong xâu $p$ hay $t$).
 
-The running time (and memory consumption) is $O(\operatorname{length}(t) + \operatorname{length}(p))$.
+Tính hàm Z cho $s$. Sau đó, với mỗi $i$ trong đoạn $[0; \; \operatorname{length}(t) - 1]$, ta xét giá trị tương ứng $k = z[i + \operatorname{length}(p) + 1]$. Nếu $k$ bằng $\operatorname{length}(p)$ thì ta biết có một lần xuất hiện của $p$ tại vị trí thứ $i$ của $t$, ngược lại không có lần xuất hiện nào của $p$ tại vị trí thứ $i$ của $t$.
 
-### Number of distinct substrings in a string
+Thời gian chạy (và bộ nhớ tiêu tốn) là $O(\operatorname{length}(t) + \operatorname{length}(p))$.
 
-Given a string $s$ of length $n$, count the number of distinct substrings of $s$.
+### Số xâu con phân biệt trong một xâu { #number-of-distinct-substrings-in-a-string }
 
-We'll solve this problem iteratively. That is: knowing the current number of different substrings, recalculate this amount after adding to the end of $s$ one character.
+Cho một xâu $s$ độ dài $n$, hãy đếm số xâu con phân biệt của $s$.
 
-So, let $k$ be the current number of distinct substrings of $s$. We append a new character $c$ to $s$. Obviously, there can be some new substrings ending in this new character $c$ (namely, all those strings that end with this symbol and that we haven't encountered yet).
+Ta sẽ giải bài toán này bằng cách lặp. Tức là: khi đã biết số xâu con khác nhau hiện tại, tính lại số này sau khi thêm vào cuối $s$ một ký tự.
 
-Take a string $t = s + c$ and invert it (write its characters in reverse order). Our task is now to count how many prefixes of $t$ are not found anywhere else in $t$. Let's compute the Z-function of $t$ and find its maximum value $z_{max}$. Obviously, $t$'s prefix of length $z_{max}$ occurs also somewhere in the middle of $t$. Clearly, shorter prefixes also occur.
+Gọi $k$ là số xâu con phân biệt hiện tại của $s$. Ta thêm một ký tự mới $c$ vào $s$. Hiển nhiên có thể có một số xâu con mới kết thúc bằng ký tự mới $c$ này (cụ thể là mọi xâu kết thúc bằng ký hiệu đó mà ta chưa từng gặp).
 
-So, we have found that the number of new substrings that appear when symbol $c$ is appended to $s$ is equal to $\operatorname{length}(t) - z_{max}$.
+Lấy xâu $t = s + c$ rồi đảo ngược nó (viết các ký tự theo thứ tự ngược lại). Nhiệm vụ bây giờ là đếm xem có bao nhiêu tiền tố của $t$ không xuất hiện ở chỗ nào khác trong $t$. Hãy tính hàm Z của $t$ và tìm giá trị lớn nhất $z_{max}$ của nó. Rõ ràng tiền tố độ dài $z_{max}$ của $t$ cũng xuất hiện ở đâu đó giữa $t$. Hiển nhiên các tiền tố ngắn hơn cũng xuất hiện.
 
-Consequently, the running time of this solution is $O(n^2)$ for a string of length $n$.
+Vậy ta đã thấy rằng số xâu con mới xuất hiện khi ký hiệu $c$ được thêm vào $s$ bằng $\operatorname{length}(t) - z_{max}$.
 
-It's worth noting that in exactly the same way we can recalculate, still in $O(n)$ time, the number of distinct substrings when appending a character in the beginning of the string, as well as when removing it (from the end or the beginning).
+Do đó, thời gian chạy của lời giải này là $O(n^2)$ với xâu độ dài $n$.
 
-### String compression
+Đáng chú ý là hoàn toàn tương tự, ta cũng có thể tính lại, vẫn trong $O(n)$ thời gian, số xâu con phân biệt khi thêm một ký tự vào đầu xâu, cũng như khi xóa ký tự (ở cuối hoặc ở đầu).
 
-Given a string $s$ of length $n$. Find its shortest "compressed" representation, that is: find a string $t$ of shortest length such that $s$ can be represented as a concatenation of one or more copies of $t$.
+### Nén xâu { #string-compression }
 
-A solution is: compute the Z-function of $s$, loop through all $i$ such that $i$ divides $n$. Stop at the first $i$ such that $i + z[i] = n$. Then, the string $s$ can be compressed to the length $i$.
+Cho một xâu $s$ độ dài $n$. Hãy tìm biểu diễn "nén" ngắn nhất của nó, tức là: tìm một xâu $t$ ngắn nhất sao cho $s$ biểu diễn được bằng cách ghép một hoặc nhiều bản sao của $t$.
 
-The proof for this fact is the same as the solution which uses the [prefix function](prefix-function.md).
+Một lời giải là: tính hàm Z của $s$, duyệt qua mọi $i$ sao cho $i$ là ước của $n$. Dừng ở $i$ đầu tiên thỏa $i + z[i] = n$. Khi đó, xâu $s$ có thể được nén xuống độ dài $i$.
 
-## Practice Problems
+Chứng minh điều này giống như lời giải dùng [hàm tiền tố](prefix-function.md).
+
+## Bài tập luyện tập { #practice-problems }
 
 * [CSES - Finding Borders](https://cses.fi/problemset/task/1732)
 * [eolymp - Blocks of string](https://www.eolymp.com/en/problems/1309)
-* [Codeforces - Password [Difficulty: Easy]](http://codeforces.com/problemset/problem/126/B)
-* [UVA # 455 "Periodic Strings" [Difficulty: Medium]](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=396)
-* [UVA # 11022 "String Factoring" [Difficulty: Medium]](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1963)
+* [Codeforces - Password [Độ khó: Dễ]](http://codeforces.com/problemset/problem/126/B)
+* [UVA # 455 "Periodic Strings" [Độ khó: Trung bình]](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=396)
+* [UVA # 11022 "String Factoring" [Độ khó: Trung bình]](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1963)
 * [UVa 11475 - Extend to Palindrome](http://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=24&page=show_problem&problem=2470)
 * [LA 6439 - Pasti Pas!](https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&category=588&page=show_problem&problem=4450)
 * [Codechef - Chef and Strings](https://www.codechef.com/problems/CHSTR)
