@@ -22,3 +22,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-28 10:33 | claude | NOTE | Lỗi bản gốc P12 đã ghi chú vi:them: LIS (vẫn đếm được bằng tìm kiếm nhị phân); knuth-optimization (z, y gán ngược ở trường hợp b<c); profile-dynamics (quy ước bit ngược với code); zero_matrix (chỉ số 0..m-1, d[j] tính cả hàng i). |
 | 2026-12-28 10:33 | claude | CLAIM | P13: Nền tảng |
 | 2026-12-28 10:34 | claude | SAVE | src/string/string-hashing.md, src/string/rabin-karp.md |
+| 2026-12-28 18:56 | claude | SAVE | src/string/prefix-function.md |
+| 2026-12-28 18:56 | claude | DONE | P13 xong cả gói |
