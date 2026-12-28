@@ -4,49 +4,49 @@ tags:
   - Translated
 e_maxx_link: palindromes_count
 ---
-# Manacher's Algorithm - Finding all sub-palindromes in $O(N)$
+# Thuật toán Manacher - Tìm mọi xâu con đối xứng trong $O(N)$ { #manachers-algorithm-finding-all-sub-palindromes-in-on }
 
-## Statement
+## Phát biểu bài toán { #statement }
 
-Given string $s$ with length $n$. Find all the pairs $(i, j)$ such that substring $s[i\dots j]$ is a palindrome. String $t$ is a palindrome when $t = t_{rev}$ ($t_{rev}$ is a reversed string for $t$).
+Cho xâu $s$ độ dài $n$. Hãy tìm mọi cặp $(i, j)$ sao cho xâu con $s[i\dots j]$ là xâu đối xứng (palindrome). Xâu $t$ là đối xứng khi $t = t_{rev}$ ($t_{rev}$ là xâu đảo ngược của $t$).
 
-## More precise statement
+## Phát biểu chính xác hơn { #more-precise-statement }
 
-In the worst case string might have up to $O(n^2)$ palindromic substrings, and at the first glance it seems that there is no linear algorithm for this problem.
+Trong trường hợp xấu nhất, một xâu có thể có đến $O(n^2)$ xâu con đối xứng, và thoạt nhìn có vẻ không tồn tại thuật toán tuyến tính cho bài toán này.
 
-But the information about the palindromes can be kept **in a compact way**: for each position $i$ we will find the number of non-empty palindromes centered at this position.
+Tuy nhiên thông tin về các xâu đối xứng có thể được lưu **một cách gọn**: với mỗi vị trí $i$, ta tìm số xâu đối xứng không rỗng có tâm tại vị trí đó.
 
-Palindromes with a common center form a contiguous chain, that is if we have a palindrome of length $l$ centered in $i$, we also have palindromes of lengths $l-2$, $l-4$ and so on also centered in $i$. Therefore, we will collect the information about all palindromic substrings in this way.
+Các xâu đối xứng có cùng tâm tạo thành một chuỗi liên tục, tức là nếu có một xâu đối xứng độ dài $l$ tâm tại $i$ thì cũng có các xâu đối xứng độ dài $l-2$, $l-4$, v.v. cùng tâm tại $i$. Vì vậy, theo cách này ta thu thập được thông tin về mọi xâu con đối xứng.
 
-Palindromes of odd and even lengths are accounted for separately as $d_{odd}[i]$ and $d_{even}[i]$. For the palindromes of even length we assume that they're centered in the position $i$ if their two central characters are $s[i]$ and $s[i-1]$.
+Xâu đối xứng độ dài lẻ và độ dài chẵn được tính riêng qua $d_{odd}[i]$ và $d_{even}[i]$. Với xâu đối xứng độ dài chẵn, ta quy ước tâm của nó ở vị trí $i$ nếu hai ký tự ở giữa là $s[i]$ và $s[i-1]$.
 
-For instance, string $s = abababc$ has three palindromes with odd length with centers in the position $s[3] = b$, i. e. $d_{odd}[3] = 3$:
+Ví dụ, xâu $s = abababc$ có ba xâu đối xứng độ dài lẻ với tâm tại vị trí $s[3] = b$, tức là $d_{odd}[3] = 3$:
 
 $$a\ \overbrace{b\ a\ \underbrace{b}_{s_3}\ a\ b}^{d_{odd}[3]=3} c$$
 
-And string $s = cbaabd$ has two palindromes with even length with centers in the position $s[3] = a$, i. e. $d_{even}[3] = 2$:
+Còn xâu $s = cbaabd$ có hai xâu đối xứng độ dài chẵn với tâm tại vị trí $s[3] = a$, tức là $d_{even}[3] = 2$:
 
 $$c\ \overbrace{b\ a\ \underbrace{a}_{s_3}\ b}^{d_{even}[3]=2} d$$
 
-It's a surprising fact that there is an algorithm, which is simple enough, that calculates these "palindromity arrays" $d_{odd}[]$ and $d_{even}[]$ in linear time. The algorithm is described in this article.
+Điều đáng ngạc nhiên là có một thuật toán đủ đơn giản tính được các "mảng tính đối xứng" $d_{odd}[]$ và $d_{even}[]$ này trong thời gian tuyến tính. Bài này mô tả thuật toán đó.
 
-## Solution
+## Lời giải { #solution }
 
-In general, this problem has many solutions: with [String Hashing](string-hashing.md) it can be solved in $O(n\cdot \log n)$, and with [Suffix Trees](suffix-tree-ukkonen.md) and fast LCA this problem can be solved in $O(n)$.
+Nhìn chung bài toán này có nhiều lời giải: với [băm xâu](string-hashing.md) giải được trong $O(n\cdot \log n)$, còn với [cây hậu tố](suffix-tree-ukkonen.md) và LCA nhanh thì giải được trong $O(n)$.
 
-But the method described here is **sufficiently** simpler and has less hidden constant in time and memory complexity. This algorithm was discovered by **Glenn K. Manacher** in 1975.
+Nhưng phương pháp mô tả ở đây đơn giản hơn **nhiều** và có hằng số ẩn nhỏ hơn cả về thời gian lẫn bộ nhớ. Thuật toán này do **Glenn K. Manacher** phát hiện năm 1975.
 
-Another modern way to solve this problem and to deal with palindromes in general is through the so-called palindromic tree, or eertree.
+Một cách hiện đại khác để giải bài này, và để xử lý xâu đối xứng nói chung, là dùng cái gọi là cây palindrome, hay eertree.
 
-## Trivial algorithm
+## Thuật toán trực tiếp { #trivial-algorithm }
 
-To avoid ambiguities in the further description we denote what "trivial algorithm" is.
+Để tránh nhập nhằng trong phần mô tả sau, ta nói rõ thế nào là "thuật toán trực tiếp".
 
-It's the algorithm that does the following. For each center position $i$ it tries to increase the answer by one as long as it's possible, comparing a pair of corresponding characters each time.
+Đó là thuật toán làm như sau. Với mỗi vị trí tâm $i$, nó thử tăng đáp án lên một chừng nào còn có thể, mỗi lần so sánh một cặp ký tự tương ứng.
 
-Such an algorithm is slow, it can calculate the answer only in $O(n^2)$.
+Thuật toán như vậy chậm, nó chỉ tính được đáp án trong $O(n^2)$.
 
-The implementation of the trivial algorithm is:
+Cài đặt của thuật toán trực tiếp là:
 
 ```cpp
 vector<int> manacher_odd_trivial(string s) {
@@ -62,21 +62,21 @@ vector<int> manacher_odd_trivial(string s) {
 }
 ```
 
-Terminal characters `$` and `^` were used to avoid dealing with ends of the string separately.
+Các ký tự chặn `$` và `^` được dùng để khỏi phải xử lý riêng hai đầu xâu.
 
-## Manacher's algorithm
+## Thuật toán Manacher { #manachers-algorithm }
 
-We describe the algorithm to find all the sub-palindromes with odd length, i. e. to calculate $d_{odd}[]$.
+Ta mô tả thuật toán tìm mọi xâu con đối xứng độ dài lẻ, tức là tính $d_{odd}[]$.
 
-For fast calculation we'll maintain the **exclusive borders $(l, r)$** of the rightmost found (sub-)palindrome (i. e. the current rightmost (sub-)palindrome is $s[l+1] s[l+2] \dots s[r-1]$). Initially we set $l = 0, r = 1$, which corresponds to the empty string.
+Để tính nhanh, ta duy trì **các biên mở $(l, r)$** (không tính hai đầu) của xâu (con) đối xứng nằm lệch về bên phải nhất đã tìm được (tức là xâu đối xứng bên phải nhất hiện tại là $s[l+1] s[l+2] \dots s[r-1]$). Ban đầu ta đặt $l = 0, r = 1$, ứng với xâu rỗng.
 
-So, we want to calculate $d_{odd}[i]$ for the next $i$, and all the previous values in $d_{odd}[]$ have been already calculated. We do the following:
+Bây giờ ta muốn tính $d_{odd}[i]$ cho $i$ tiếp theo, và mọi giá trị trước đó trong $d_{odd}[]$ đã được tính. Ta làm như sau:
 
-* If $i$ is outside the current sub-palindrome, i. e. $i \geq r$, we'll just launch the trivial algorithm.
+* Nếu $i$ nằm ngoài xâu con đối xứng hiện tại, tức là $i \geq r$, ta chỉ việc chạy thuật toán trực tiếp.
     
-    So we'll increase $d_{odd}[i]$ consecutively and check each time if the current rightmost substring $[i - d_{odd}[i]\dots i + d_{odd}[i]]$ is a palindrome. When we find the first mismatch or meet the boundaries of $s$, we'll stop. In this case we've finally calculated $d_{odd}[i]$. After this, we must not forget to update $(l, r)$. $r$ should be updated so that it represents the exclusive right border of the current rightmost sub-palindrome (therefore its last index is $r - 1$).
+    Như vậy ta tăng dần $d_{odd}[i]$ và mỗi lần kiểm tra xem xâu con đang xét $[i - d_{odd}[i]\dots i + d_{odd}[i]]$ có đối xứng không. Khi gặp ký tự không khớp đầu tiên hoặc chạm biên của $s$ thì dừng. Lúc này ta đã tính xong $d_{odd}[i]$. Sau đó, đừng quên cập nhật $(l, r)$. $r$ phải được cập nhật sao cho nó là biên phải mở của xâu con đối xứng bên phải nhất hiện tại (do đó chỉ số cuối của xâu này là $r - 1$).
 
-* Now consider the case when $i \le r$. We'll try to extract some information from the already calculated values in $d_{odd}[]$. So, let's find the "mirror" position of $i$ in the sub-palindrome $(l, r)$, i.e. we'll get the position $j = l + (r - i)$, and we check the value of $d_{odd}[j]$. Because $j$ is the position symmetrical to $i$ with respect to $(l+r)/2$, we can **almost always** assign $d_{odd}[i] = d_{odd}[j]$. Illustration of this (palindrome around $j$ is actually "copied" into the palindrome around $i$):
+* Bây giờ xét trường hợp $i \le r$. Ta sẽ thử khai thác thông tin từ các giá trị đã tính trong $d_{odd}[]$. Cụ thể, hãy tìm vị trí "đối xứng" của $i$ trong xâu con đối xứng $(l, r)$, tức là vị trí $j = l + (r - i)$, rồi xem giá trị $d_{odd}[j]$. Vì $j$ là vị trí đối xứng với $i$ qua $(l+r)/2$, ta **hầu như luôn** có thể gán $d_{odd}[i] = d_{odd}[j]$. Hình minh họa (xâu đối xứng quanh $j$ thực chất được "sao chép" sang xâu đối xứng quanh $i$):
     
     $$
     \ldots\ 
@@ -84,61 +84,65 @@ So, we want to calculate $d_{odd}[i]$ for the next $i$, and all the previous val
         s_{l+1}\ \ldots\ 
         \underbrace{
             s_{j-d_{odd}[j]+1}\ \ldots\ s_j\ \ldots\ s_{j+d_{odd}[j]-1}\ 
-        }_\text{palindrome}\ 
+        }_\text{đối xứng}\ 
         \ldots\ 
         \underbrace{
             s_{i-d_{odd}[j]+1}\ \ldots\ s_i\ \ldots\ s_{i+d_{odd}[j]-1}\ 
-        }_\text{palindrome}\ 
+        }_\text{đối xứng}\ 
         \ldots\ s_{r-1}\ 
-    }^\text{palindrome}\ 
+    }^\text{đối xứng}\ 
     \ldots
     $$
     
-    But there is a **tricky case** to be handled correctly: when the "inner" palindrome reaches the borders of the "outer" one, i. e. $j - d_{odd}[j] \le l$ (or, which is the same, $i + d_{odd}[j] \ge r$). Because the symmetry outside the "outer" palindrome is not guaranteed, just assigning $d_{odd}[i] = d_{odd}[j]$ will be incorrect: we do not have enough data to state that the palindrome in the position $i$ has the same length.
+    Nhưng có một **trường hợp rắc rối** phải xử lý đúng: khi xâu đối xứng "bên trong" chạm đến biên của xâu "bên ngoài", tức là $j - d_{odd}[j] \le l$ (hay tương đương, $i + d_{odd}[j] \ge r$). Vì tính đối xứng bên ngoài xâu "bên ngoài" không được bảo đảm, chỉ gán $d_{odd}[i] = d_{odd}[j]$ sẽ sai: ta không có đủ dữ kiện để khẳng định xâu đối xứng tại vị trí $i$ có cùng độ dài.
     
-    Actually, we should restrict the length of our palindrome for now, i. e. assign $d_{odd}[i] = r - i$, to handle such situations correctly. After this we'll run the trivial algorithm which will try to increase $d_{odd}[i]$ while it's possible.
+    Thực ra, để xử lý đúng những tình huống này, trước mắt ta phải giới hạn độ dài xâu đối xứng, tức là gán $d_{odd}[i] = r - i$. Sau đó ta chạy thuật toán trực tiếp, nó sẽ thử tăng $d_{odd}[i]$ chừng nào còn có thể.
     
-    Illustration of this case (the palindrome with center $j$ is restricted to fit the "outer" palindrome):
+    Minh họa trường hợp này (xâu đối xứng tâm $j$ bị giới hạn để nằm trong xâu "bên ngoài"):
     
     $$
     \ldots\ 
     \overbrace{
         \underbrace{
             s_{l+1}\ \ldots\ s_j\ \ldots\ s_{j+(j-l)-1}\ 
-        }_\text{palindrome}\ 
+        }_\text{đối xứng}\ 
         \ldots\ 
         \underbrace{
             s_{i-(r-i)+1}\ \ldots\ s_i\ \ldots\ s_{r-1}
-        }_\text{palindrome}\ 
-    }^\text{palindrome}\ 
+        }_\text{đối xứng}\ 
+    }^\text{đối xứng}\ 
     \underbrace{
         \ldots \ldots \ldots \ldots \ldots
-    }_\text{try moving here}
+    }_\text{thử mở rộng đến đây}
     $$
     
-    It is shown in the illustration that the palindrome with center $j$ could be larger and go outside the "outer" palindrome, but, with $i$ as the center, we can only use the part that entirely fits into the "outer" palindrome. But the answer for the position $i$ ($d_{odd}[i]$) can be much bigger than this part, so next we'll run our trivial algorithm that will try to grow it outside our "outer" palindrome, i. e. to the region "try moving here".
+    Hình minh họa cho thấy xâu đối xứng tâm $j$ có thể lớn hơn và vượt ra ngoài xâu "bên ngoài", nhưng với $i$ làm tâm, ta chỉ dùng được phần nằm trọn trong xâu "bên ngoài". Tuy vậy đáp án cho vị trí $i$ ($d_{odd}[i]$) có thể lớn hơn phần này nhiều, nên tiếp theo ta chạy thuật toán trực tiếp để thử mở rộng nó ra ngoài xâu "bên ngoài", tức là sang vùng "thử mở rộng đến đây".
 
-Again, we should not forget to update the values $(l, r)$ after calculating each $d_{odd}[i]$.
+Một lần nữa, đừng quên cập nhật giá trị $(l, r)$ sau khi tính mỗi $d_{odd}[i]$.
 
-## Complexity of Manacher's algorithm
+## Độ phức tạp của thuật toán Manacher { #complexity-of-manachers-algorithm }
 
-At the first glance it's not obvious that this algorithm has linear time complexity, because we often run the naive algorithm while searching the answer for a particular position.
+Thoạt nhìn không hiển nhiên là thuật toán này có độ phức tạp thời gian tuyến tính, vì ta thường chạy thuật toán ngây thơ khi tìm đáp án cho một vị trí.
 
-However, a more careful analysis shows that the algorithm is linear. In fact, [Z-function building algorithm](z-function.md), which looks similar to this algorithm, also works in linear time.
+Tuy nhiên, phân tích kỹ hơn cho thấy thuật toán là tuyến tính. Thực ra, [thuật toán xây dựng hàm Z](z-function.md), trông giống thuật toán này, cũng chạy trong thời gian tuyến tính.
 
-We can notice that every iteration of trivial algorithm increases $r$ by one. Also $r$ cannot be decreased during the algorithm. So, trivial algorithm will make $O(n)$ iterations in total.
+Có thể thấy mỗi lần lặp của thuật toán trực tiếp làm $r$ tăng thêm một. Ngoài ra $r$ không thể giảm trong suốt thuật toán. Vì vậy thuật toán trực tiếp sẽ lặp tổng cộng $O(n)$ lần.
 
-Other parts of Manacher's algorithm work obviously in linear time. Thus, we get $O(n)$ time complexity.
+Các phần còn lại của thuật toán Manacher hiển nhiên chạy trong thời gian tuyến tính. Do đó ta được độ phức tạp thời gian $O(n)$.
 
-## Implementation of Manacher's algorithm
+## Cài đặt thuật toán Manacher { #implementation-of-manachers-algorithm }
 
-For calculating $d_{odd}[]$, we get the following code. Things to note:
+Để tính $d_{odd}[]$, ta có đoạn mã sau. Một số điểm cần lưu ý:
 
- - $i$ is the index of the center letter of the current palindrome.
- - If $i$ exceeds $r$, $d_{odd}[i]$ is initialized to 0.
- - If $i$ does not exceed $r$, $d_{odd}[i]$ is either initialized to the $d_{odd}[j]$, where $j$ is the mirror position of $i$ in $(l,r)$, or $d_{odd}[i]$ is restricted to the size of the "outer" palindrome.
- - The while loop denotes the trivial algorithm. We launch it irrespective of the value of $k$.
- - If the size of palindrome centered at $i$ is $x$, then $d_{odd}[i]$ stores $\frac{x+1}{2}$.
+ - $i$ là chỉ số của ký tự ở tâm xâu đối xứng hiện tại.
+ - Nếu $i$ vượt quá $r$, $d_{odd}[i]$ được khởi tạo bằng 0.
+ - Nếu $i$ không vượt quá $r$, $d_{odd}[i]$ được khởi tạo hoặc bằng $d_{odd}[j]$, trong đó $j$ là vị trí đối xứng của $i$ trong $(l,r)$, hoặc $d_{odd}[i]$ bị giới hạn theo kích thước của xâu đối xứng "bên ngoài".
+ - Vòng while thể hiện thuật toán trực tiếp. Ta chạy nó bất kể giá trị của $k$.
+ - Nếu kích thước xâu đối xứng tâm tại $i$ là $x$, thì $d_{odd}[i]$ lưu $\frac{x+1}{2}$.
+
+ <!-- vi:them -->
+ > **Ghi chú của người dịch:** Cài đặt hiện tại không có biến $k$; ý là vòng lặp while luôn được chạy sau bước khởi tạo.
+ <!-- /vi:them -->
 
 ```{.cpp file=manacher_odd}
 vector<int> manacher_odd(string s) {
@@ -161,23 +165,27 @@ vector<int> manacher_odd(string s) {
 }
 ```
 
-## Working with parities
+## Làm việc với tính chẵn lẻ { #working-with-parities }
 
-Although it is possible to implement Manacher's algorithm for odd and even lengths separately, the implementation of the version for even lengths is often deemed more difficult, as it is less natural and easily leads to off-by-one errors.
+Mặc dù có thể cài đặt thuật toán Manacher riêng cho độ dài lẻ và độ dài chẵn, cài đặt cho độ dài chẵn thường được xem là khó hơn, vì nó kém tự nhiên và dễ dẫn đến lỗi lệch một đơn vị.
 
-To mitigate this, it is possible to reduce the whole problem to the case when we only deal with the palindromes of odd length. To do this, we can put an additional `#` character between each letter in the string and also in the beginning and the end of the string:
+Để khắc phục, có thể quy toàn bộ bài toán về trường hợp chỉ xử lý xâu đối xứng độ dài lẻ. Muốn vậy, ta chèn thêm ký tự `#` vào giữa các chữ cái của xâu, cũng như ở đầu và cuối xâu:
 
 $$abcbcba \to \#a\#b\#c\#b\#c\#b\#a\#,$$
 
 $$d = [1,2,1,2,1,4,1,8,1,4,1,2,1,2,1].$$
 
-As you can see, $d[2i]=2 d_{even}[i]+1$ and $d[2i+1]=2 d_{odd}[i]$ where $d$ denotes the Manacher array for odd-length palindromes in `#`-joined string, while $d_{odd}$ and $d_{even}$ correspond to the arrays defined above in the initial string.
+Như bạn thấy, $d[2i]=2 d_{even}[i]+1$ và $d[2i+1]=2 d_{odd}[i]$, trong đó $d$ là mảng Manacher cho xâu đối xứng độ dài lẻ trên xâu đã chèn `#`, còn $d_{odd}$ và $d_{even}$ ứng với các mảng định nghĩa ở trên cho xâu ban đầu.
 
-Indeed, `#` characters do not affect the odd-length palindromes, which are still centered in the initial string's characters, but now even-length palindromes of the initial string are odd-length palindromes of the new string centered in `#` characters.
+Thật vậy, các ký tự `#` không ảnh hưởng đến các xâu đối xứng độ dài lẻ, tâm của chúng vẫn ở các ký tự của xâu ban đầu, còn các xâu đối xứng độ dài chẵn của xâu ban đầu giờ trở thành xâu đối xứng độ dài lẻ của xâu mới với tâm ở các ký tự `#`.
 
-Note that $d[2i]$ and $d[2i+1]$ are essentially the increased by $1$ lengths of the largest odd- and even-length palindromes centered in $i$ correspondingly.
+Lưu ý rằng $d[2i]$ và $d[2i+1]$ về bản chất là độ dài, cộng thêm $1$, của xâu đối xứng lẻ và chẵn lớn nhất có tâm tại $i$ tương ứng.
 
-The reduction is implemented in the following way:
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Thứ tự đúng phải ngược lại: $d[2i]$ ứng với xâu đối xứng độ dài chẵn, còn $d[2i+1]$ ứng với độ dài lẻ.
+<!-- /vi:them -->
+
+Phép quy về này được cài đặt như sau:
 
 ```cpp
 vector<int> manacher(string s) {
@@ -190,9 +198,9 @@ vector<int> manacher(string s) {
 }
 ```
 
-For simplicity, splitting the array into $d_{odd}$ and $d_{even}$ as well as their explicit calculation is omitted.
+Để đơn giản, việc tách mảng thành $d_{odd}$ và $d_{even}$ cũng như tính tường minh chúng được bỏ qua.
 
-## Problems
+## Bài tập { #problems }
 
 - [Library Checker - Enumerate Palindromes](https://judge.yosupo.jp/problem/enumerate_palindromes)
 - [Longest Palindrome](https://cses.fi/problemset/task/1111)

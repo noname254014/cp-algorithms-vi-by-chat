@@ -4,139 +4,143 @@ tags:
 e_maxx_link: string_tandems
 ---
 
-# Finding repetitions
+# Tìm các đoạn lặp { #finding-repetitions }
 
-Given a string $s$ of length $n$.
+Cho một xâu $s$ độ dài $n$.
 
-A **repetition** is two occurrences of a string in a row.
-In other words a repetition can be described by a pair of indices $i < j$ such that the substring $s[i \dots j]$ consists of two identical strings written after each other.
+Một **đoạn lặp** (repetition) là hai lần xuất hiện liên tiếp của một xâu.
+Nói cách khác, một đoạn lặp được mô tả bằng một cặp chỉ số $i < j$ sao cho xâu con $s[i \dots j]$ gồm hai xâu giống hệt nhau viết liền nhau.
 
-The challenge is to **find all repetitions** in a given string $s$.
-Or a simplified task: find **any** repetition or find the **longest** repetition.
+Bài toán đặt ra là **tìm mọi đoạn lặp** trong một xâu $s$ cho trước.
+Hoặc bài toán đơn giản hơn: tìm **một** đoạn lặp **bất kỳ**, hay tìm đoạn lặp **dài nhất**.
 
-The algorithm described here was published in 1982 by Main and Lorentz.
+Thuật toán mô tả ở đây được Main và Lorentz công bố năm 1982.
 
-## Example
+## Ví dụ { #example }
 
-Consider the repetitions in the following example string:
+Xét các đoạn lặp trong xâu ví dụ sau:
 
 $$acababaee$$
 
-The string contains the following three repetitions:
+Xâu này chứa ba đoạn lặp sau:
 
 - $s[2 \dots 5] = abab$
 - $s[3 \dots 6] = baba$
 - $s[7 \dots 8] = ee$
 
-Another example:
+Một ví dụ khác:
 
 $$abaaba$$
 
-Here there are only two repetitions
+Ở đây chỉ có hai đoạn lặp
 
 - $s[0 \dots 5] = abaaba$
 - $s[2 \dots 3] = aa$
 
-## Number of repetitions
+## Số lượng đoạn lặp { #number-of-repetitions }
 
-In general there can be up to $O(n^2)$ repetitions in a string of length $n$.
-An obvious example is a string consisting of $n$ times the same letter, in this case any substring of even length is a repetition.
-In general any periodic string with a short period will contain a lot of repetitions.
+Nói chung, một xâu độ dài $n$ có thể có đến $O(n^2)$ đoạn lặp.
+Một ví dụ hiển nhiên là xâu gồm $n$ lần cùng một chữ cái, khi đó mọi xâu con độ dài chẵn đều là đoạn lặp.
+Nói chung, mọi xâu tuần hoàn có chu kỳ ngắn đều chứa rất nhiều đoạn lặp.
 
-On the other hand this fact does not prevent computing the number of repetitions in $O(n \log n)$ time, because the algorithm can give the repetitions in compressed form, in groups of several pieces at once.
+Mặt khác, điều này không ngăn được việc tính số đoạn lặp trong $O(n \log n)$ thời gian, vì thuật toán có thể đưa ra các đoạn lặp ở dạng nén, mỗi lần một nhóm gồm nhiều đoạn.
 
-There is even the concept, that describes groups of periodic substrings with tuples of size four.
-It has been proven that we the number of such groups is at most linear with respect to the string length.
+Thậm chí có khái niệm mô tả các nhóm xâu con tuần hoàn bằng các bộ bốn.
+Người ta đã chứng minh rằng số nhóm như vậy nhiều nhất là tuyến tính theo độ dài xâu.
 
-Also, here are some more interesting results related to the number of repetitions:
+Ngoài ra, đây là một số kết quả thú vị khác liên quan đến số đoạn lặp:
 
-  - The number of primitive repetitions (those whose halves are not repetitions) is at most $O(n \log n)$.
-  - If we encode repetitions with tuples of numbers (called Crochemore triples) $(i,~ p,~ r)$ (where $i$ is the position of the beginning, $p$ the length of the repeating substring, and $r$ the number of repetitions), then all repetitions can be described with $O(n \log n)$ such triples.
-  - Fibonacci strings, defined as 
+  - Số đoạn lặp nguyên thủy (những đoạn lặp mà mỗi nửa không phải là đoạn lặp) nhiều nhất là $O(n \log n)$.
+  - Nếu mã hóa các đoạn lặp bằng các bộ số (gọi là bộ ba Crochemore) $(i,~ p,~ r)$ (trong đó $i$ là vị trí bắt đầu, $p$ là độ dài xâu con lặp lại, và $r$ là số lần lặp), thì mọi đoạn lặp có thể mô tả bằng $O(n \log n)$ bộ ba như vậy.
+  - Các xâu Fibonacci, định nghĩa bởi
     
-    \[\begin{align}
-    t_0 &= a, \\\\
-    t_1 &= b, \\\\
-    t_i &= t_{i-1} + t_{i-2},
-    \end{align}\]
+        \[\begin{align}
+        t_0 &= a, \\\\
+        t_1 &= b, \\\\
+        t_i &= t_{i-1} + t_{i-2},
+        \end{align}\]
     
-    are "strongly" periodic.
-    The number of repetitions in the Fibonacci string $f_i$, even in the compressed with Crochemore triples, is $O(f_n \log f_n)$.
-    The number of primitive repetitions is also $O(f_n \log f_n)$.
+    là các xâu tuần hoàn "mạnh".
+    Số đoạn lặp trong xâu Fibonacci $f_i$, kể cả khi đã nén bằng bộ ba Crochemore, là $O(f_n \log f_n)$.
+    Số đoạn lặp nguyên thủy cũng là $O(f_n \log f_n)$.
 
-## Main-Lorentz algorithm
+    <!-- vi:them -->
+    > **Ghi chú của người dịch:** Ký hiệu trong bản gốc không thống nhất: ở đây $f_n$ nên hiểu là độ dài của xâu Fibonacci thứ $n$.
+    <!-- /vi:them -->
 
-The idea behind the Main-Lorentz algorithm is **divide-and-conquer**.
+## Thuật toán Main-Lorentz { #main-lorentz-algorithm }
 
-It splits the initial string into halves, and computes the number of repetitions that lie completely in each halve by two recursive calls.
-Then comes the difficult part.
-The algorithm finds all repetitions starting in the first half and ending in the second half (which we will call **crossing repetitions**).
-This is the essential part of the Main-Lorentz algorithm, and we will discuss it in detail here.
+Ý tưởng của thuật toán Main-Lorentz là **chia để trị**.
 
-The complexity of divide-and-conquer algorithms is well researched.
-The [master theorem](https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)) says, that we will end up with an $O(n \log n)$ algorithm, if we can compute the crossing repetitions in $O(n)$ time.
+Nó chia xâu ban đầu thành hai nửa, rồi bằng hai lời gọi đệ quy tính số đoạn lặp nằm trọn trong mỗi nửa.
+Sau đó đến phần khó.
+Thuật toán tìm mọi đoạn lặp bắt đầu ở nửa đầu và kết thúc ở nửa sau (ta gọi chúng là các **đoạn lặp vắt ngang**, crossing repetitions).
+Đây là phần cốt lõi của thuật toán Main-Lorentz, và ta sẽ bàn chi tiết ở đây.
 
-### Search for crossing repetitions
+Độ phức tạp của các thuật toán chia để trị đã được nghiên cứu kỹ.
+[Định lý thợ](https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)) (master theorem) cho biết ta sẽ được thuật toán $O(n \log n)$ nếu tính được các đoạn lặp vắt ngang trong $O(n)$ thời gian.
 
-So we want to find all such repetitions that start in the first half of the string, let's call it $u$, and end in the second half, let's call it $v$:
+### Tìm các đoạn lặp vắt ngang { #search-for-crossing-repetitions }
+
+Vậy ta muốn tìm mọi đoạn lặp bắt đầu ở nửa đầu của xâu, gọi nửa này là $u$, và kết thúc ở nửa sau, gọi là $v$:
 
 $$s = u + v$$
 
-Their lengths are approximately equal to the length of $s$ divided by two.
+Độ dài của chúng xấp xỉ bằng độ dài của $s$ chia đôi.
 
-Consider an arbitrary repetition and look at the middle character (more precisely the first character of the second half of the repetition).
-I.e. if the repetition is a substring $s[i \dots j]$, then the middle character is $(i + j + 1) / 2$.
+Xét một đoạn lặp bất kỳ và nhìn vào ký tự ở giữa (chính xác hơn là ký tự đầu tiên của nửa thứ hai của đoạn lặp).
+Tức là nếu đoạn lặp là xâu con $s[i \dots j]$ thì ký tự giữa là $(i + j + 1) / 2$.
 
-We call a repetition **left** or **right** depending on which string this character is located - in the string $u$ or in the string $v$.
-In other words a string is called left, if the majority of it lies in $u$, otherwise we call it right.
+Ta gọi một đoạn lặp là **trái** hay **phải** tùy theo ký tự này nằm trong xâu nào - trong xâu $u$ hay trong xâu $v$.
+Nói cách khác, một đoạn lặp được gọi là trái nếu phần lớn của nó nằm trong $u$, ngược lại ta gọi nó là phải.
 
-We will now discuss how to find **all left repetitions**.
-Finding all right repetitions can be done in the same way.
+Bây giờ ta bàn cách tìm **mọi đoạn lặp trái**.
+Việc tìm mọi đoạn lặp phải làm tương tự.
 
-Let us denote the length of the left repetition by $2l$ (i.e. each half of the repetition has length $l$).
-Consider the first character of the repetition falling into the string $v$ (it is at position $|u|$ in the string $s$).
-It coincides with the character $l$ positions before it, let's denote this position $cntr$.
+Ta ký hiệu độ dài của đoạn lặp trái là $2l$ (tức là mỗi nửa của đoạn lặp có độ dài $l$).
+Xét ký tự đầu tiên của đoạn lặp rơi vào xâu $v$ (nó ở vị trí $|u|$ trong xâu $s$).
+Ký tự này trùng với ký tự đứng trước nó $l$ vị trí, ta ký hiệu vị trí đó là $cntr$.
 
-We will fixate this position $cntr$, and **look for all repetitions at this position** $cntr$.
+Ta sẽ cố định vị trí $cntr$ này, và **tìm mọi đoạn lặp tại vị trí** $cntr$ này.
 
-For example:
+Ví dụ:
 
 $$c ~ \underset{cntr}{a} ~ c ~ | ~ a ~ d ~ a$$
 
-The vertical lines divides the two halves.
-Here we fixated the position $cntr = 1$, and at this position we find the repetition $caca$.
+Vạch thẳng đứng chia hai nửa.
+Ở đây ta cố định vị trí $cntr = 1$, và tại vị trí này ta tìm được đoạn lặp $caca$.
 
-It is clear, that if we fixate the position $cntr$, we simultaneously fixate the length of the possible repetitions: $l = |u| - cntr$.
-Once we know how to find these repetitions, we will iterate over all possible values for $cntr$ from $0$ to $|u|-1$, and find all left crossover repetitions of length $l = |u|,~ |u|-1,~ \dots, 1$.
+Rõ ràng nếu cố định vị trí $cntr$ thì ta đồng thời cố định độ dài của các đoạn lặp có thể: $l = |u| - cntr$.
+Một khi biết cách tìm các đoạn lặp này, ta sẽ duyệt mọi giá trị có thể của $cntr$ từ $0$ đến $|u|-1$, và tìm mọi đoạn lặp vắt ngang trái có độ dài $l = |u|,~ |u|-1,~ \dots, 1$.
 
-### Criterion for left crossing repetitions
+### Tiêu chuẩn cho các đoạn lặp vắt ngang trái { #criterion-for-left-crossing-repetitions }
 
-Now, how can we find all such repetitions for a fixated $cntr$?
-Keep in mind that there still can be multiple such repetitions.
+Bây giờ, làm sao tìm được mọi đoạn lặp như vậy với một $cntr$ đã cố định?
+Lưu ý rằng vẫn có thể có nhiều đoạn lặp như thế.
 
-Let's again look at a visualization, this time for the repetition $abcabc$:
+Ta lại xem một hình minh họa, lần này cho đoạn lặp $abcabc$:
 
 $$\overbrace{a}^{l_1} ~ \overbrace{\underset{cntr}{b} ~ c}^{l_2} ~ \overbrace{a}^{l_1} ~ | ~ \overbrace{b ~ c}^{l_2}$$
 
-Here we denoted the lengths of the two pieces of the repetition with $l_1$ and $l_2$:
-$l_1$ is the length of the repetition up to the position $cntr-1$, and $l_2$ is the length of the repetition from $cntr$ to the end of the half of the repetition.
-We have $2l = l_1 + l_2 + l_1 + l_2$ as the total length of the repetition.
+Ở đây ta ký hiệu độ dài hai phần của đoạn lặp là $l_1$ và $l_2$:
+$l_1$ là độ dài của đoạn lặp tính đến vị trí $cntr-1$, còn $l_2$ là độ dài của đoạn lặp từ $cntr$ đến hết nửa của đoạn lặp.
+Ta có $2l = l_1 + l_2 + l_1 + l_2$ là tổng độ dài của đoạn lặp.
 
-Let us generate **necessary and sufficient** conditions for such a repetition at position $cntr$ of length $2l = 2(l_1 + l_2) = 2(|u| - cntr)$:
+Ta thiết lập các điều kiện **cần và đủ** cho một đoạn lặp như vậy tại vị trí $cntr$ có độ dài $2l = 2(l_1 + l_2) = 2(|u| - cntr)$:
 
-- Let $k_1$ be the largest number such that the first $k_1$ characters before the position $cntr$ coincide with the last $k_1$ characters in the string $u$:
+- Gọi $k_1$ là số lớn nhất sao cho $k_1$ ký tự đầu tiên trước vị trí $cntr$ trùng với $k_1$ ký tự cuối của xâu $u$:
   
 $$
 u[cntr - k_1 \dots cntr - 1] = u[|u| - k_1 \dots |u| - 1]
 $$
   
-- Let $k_2$ be the largest number such that the $k_2$ characters starting at position $cntr$ coincide with the first $k_2$ characters in the string $v$:
+- Gọi $k_2$ là số lớn nhất sao cho $k_2$ ký tự bắt đầu tại vị trí $cntr$ trùng với $k_2$ ký tự đầu của xâu $v$:
 
 $$  
   u[cntr \dots cntr + k_2 - 1] = v[0 \dots k_2 - 1]
 $$
   
-- Then we have a repetition exactly for any pair $(l_1,~ l_2)$ with
+- Khi đó ta có một đoạn lặp đúng với mọi cặp $(l_1,~ l_2)$ thỏa
 
 $$
   \begin{align}
@@ -145,13 +149,13 @@ $$
   \end{align}
 $$
 
-To summarize:
+Tóm lại:
 
-- We fixate a specific position $cntr$.
-- All repetition which we will find now have length $2l = 2(|u| - cntr)$.
-  There might be multiple such repetitions, they depend on the lengths $l_1$ and $l_2 = l - l_1$.
-- We find $k_1$ and $k_2$ as described above.
-- Then all suitable repetitions are the ones for which the lengths of the pieces $l_1$ and $l_2$ satisfy the conditions:
+- Ta cố định một vị trí $cntr$ cụ thể.
+- Mọi đoạn lặp mà ta sẽ tìm bây giờ đều có độ dài $2l = 2(|u| - cntr)$.
+  Có thể có nhiều đoạn lặp như vậy, chúng phụ thuộc vào các độ dài $l_1$ và $l_2 = l - l_1$.
+- Ta tìm $k_1$ và $k_2$ như mô tả ở trên.
+- Khi đó các đoạn lặp phù hợp là những đoạn mà độ dài hai phần $l_1$ và $l_2$ thỏa các điều kiện:
 
 $$
   \begin{align}
@@ -161,35 +165,39 @@ $$
   \end{align}
 $$
 
-Therefore the only remaining part is how we can compute the values $k_1$ and $k_2$ quickly for every position $cntr$.
-Luckily we can compute them in $O(1)$ using the [Z-function](../string/z-function.md):
+Vì vậy phần còn lại duy nhất là làm sao tính nhanh các giá trị $k_1$ và $k_2$ cho mọi vị trí $cntr$.
+May mắn là ta tính được chúng trong $O(1)$ bằng [hàm Z](../string/z-function.md):
 
-- To can find the value $k_1$ for each position by calculating the Z-function for the string $\overline{u}$ (i.e. the reversed string $u$).
-  Then the value $k_1$ for a particular $cntr$ will be equal to the corresponding value of the array of the Z-function.
-- To precompute all values $k_2$, we calculate the Z-function for the string $v + \# + u$ (i.e. the string $u$ concatenated with the separator character $\#$ and the string $v$).
-  Again we just need to look up the corresponding value in the Z-function to get the $k_2$ value.
+- Ta có thể tìm giá trị $k_1$ cho mỗi vị trí bằng cách tính hàm Z của xâu $\overline{u}$ (tức là xâu $u$ đảo ngược).
+  Khi đó giá trị $k_1$ ứng với một $cntr$ cụ thể bằng giá trị tương ứng trong mảng hàm Z.
+- Để tính trước mọi giá trị $k_2$, ta tính hàm Z của xâu $v + \# + u$ (tức là xâu $u$ được nối với ký tự phân cách $\#$ và xâu $v$).
+  Một lần nữa ta chỉ cần tra giá trị tương ứng trong hàm Z để được giá trị $k_2$.
 
-So this is enough to find all left crossing repetitions.
+  <!-- vi:them -->
+  > **Ghi chú của người dịch:** Phần trong ngoặc ghi ngược thứ tự: đúng là ghép xâu $v$, ký tự $\#$, rồi đến xâu $u$.
+  <!-- /vi:them -->
 
-### Right crossing repetitions
+Như vậy là đủ để tìm mọi đoạn lặp vắt ngang trái.
 
-For computing the right crossing repetitions we act similarly:
-we define the center $cntr$ as the character corresponding to the last character in the string $u$.
+### Các đoạn lặp vắt ngang phải { #right-crossing-repetitions }
 
-Then the length $k_1$ will be defined as the largest number of characters before the position $cntr$ (inclusive) that coincide with the last characters of the string $u$.
-And the length $k_2$ will be defined as the largest number of characters starting at $cntr + 1$ that coincide with the characters of the string $v$.
+Để tính các đoạn lặp vắt ngang phải ta làm tương tự:
+ta định nghĩa tâm $cntr$ là ký tự tương ứng với ký tự cuối cùng của xâu $u$.
 
-Thus we can find the values $k_1$ and $k_2$ by computing the Z-function for the strings $\overline{u} + \# + \overline{v}$ and $v$.
+Khi đó độ dài $k_1$ được định nghĩa là số ký tự nhiều nhất trước vị trí $cntr$ (tính cả nó) trùng với các ký tự cuối của xâu $u$.
+Và độ dài $k_2$ được định nghĩa là số ký tự nhiều nhất bắt đầu từ $cntr + 1$ trùng với các ký tự của xâu $v$.
 
-After that we can find the repetitions by looking at all positions $cntr$, and use the same criterion as we had for left crossing repetitions.
+Như vậy ta tìm được các giá trị $k_1$ và $k_2$ bằng cách tính hàm Z của các xâu $\overline{u} + \# + \overline{v}$ và $v$.
 
-### Implementation
+Sau đó ta tìm các đoạn lặp bằng cách xét mọi vị trí $cntr$, dùng cùng tiêu chuẩn như với các đoạn lặp vắt ngang trái.
 
-The implementation of the Main-Lorentz algorithm finds all repetitions in form of peculiar tuples of size four: $(cntr,~ l,~ k_1,~ k_2)$ in $O(n \log n)$ time.
-If you only want to find the number of repetitions in a string, or only want to find the longest repetition in a string, this information is enough and the runtime will still be $O(n \log n)$.
+### Cài đặt { #implementation }
 
-Notice that if you want to expand these tuples to get the starting and end position of each repetition, then the runtime will be the runtime will be $O(n^2)$ (remember that there can be $O(n^2)$ repetitions).
-In this implementation we will do so, and store all found repetition in a vector of pairs of start and end indices.
+Cài đặt thuật toán Main-Lorentz tìm mọi đoạn lặp dưới dạng các bộ bốn đặc biệt: $(cntr,~ l,~ k_1,~ k_2)$ trong $O(n \log n)$ thời gian.
+Nếu chỉ muốn tìm số đoạn lặp trong một xâu, hoặc chỉ muốn tìm đoạn lặp dài nhất trong xâu, thì thông tin này là đủ và thời gian chạy vẫn là $O(n \log n)$.
+
+Lưu ý rằng nếu muốn khai triển các bộ này để lấy vị trí bắt đầu và kết thúc của từng đoạn lặp thì thời gian chạy sẽ là $O(n^2)$ (hãy nhớ rằng có thể có $O(n^2)$ đoạn lặp).
+Trong cài đặt này ta sẽ làm như vậy, và lưu mọi đoạn lặp tìm được vào một vector các cặp chỉ số đầu và cuối.
 
 ```{.cpp file=main_lorentz}
 vector<int> z_function(string const& s) {
