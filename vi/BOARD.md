@@ -32,3 +32,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 00:15 | claude | DONE | P14 xong cả gói |
 | 2026-12-29 00:15 | claude | NOTE | Lỗi/chỗ hở của bản gốc (đã ghi chú trong bản dịch): prefix-function (bài đếm thứ hai không cần +1; chứng minh phần nén chỉ suy ra chu kỳ gcd(k,p); 'bảng phép chuyển' ở đó là hàm tiền tố); z-function (r có thể bằng n); suffix-array (p[i] là vị trí bắt đầu của xâu đứng thứ i); aho_corasick (mục BFS thiếu trường hợp gốc; đỉnh cấm phải gồm cả đỉnh tới được output qua liên kết hậu tố). |
 | 2026-12-29 00:15 | claude | CLAIM | P15: Nâng cao |
+| 2026-12-29 06:34 | claude | SAVE | src/string/suffix-automaton.md |
+| 2026-12-29 06:34 | claude | DONE | P15 xong cả gói |

@@ -4,344 +4,356 @@ tags:
 e_maxx_link: suffix_automata
 ---
 
-# Suffix Automaton
+# Automat hậu tố (Suffix Automaton) { #suffix-automaton }
 
-A **suffix automaton** is a powerful data structure that allows solving many string-related problems. 
+**Automat hậu tố** (suffix automaton) là một cấu trúc dữ liệu mạnh, cho phép giải nhiều bài toán liên quan đến xâu.
 
-For example, you can search for all occurrences of one string in another, or count the amount of different substrings of a given string.
-Both tasks can be solved in linear time with the help of a suffix automaton.
+Chẳng hạn, ta có thể tìm mọi lần xuất hiện của một xâu trong một xâu khác, hay đếm số xâu con khác nhau của một xâu cho trước.
+Cả hai bài toán đều giải được trong thời gian tuyến tính nhờ automat hậu tố.
 
-Intuitively a suffix automaton can be understood as a compressed form of **all substrings** of a given string.
-An impressive fact is, that the suffix automaton contains all this information in a highly compressed form.
-For a string of length $n$ it only requires $O(n)$ memory.
-Moreover, it can also be built in $O(n)$ time (if we consider the size $k$ of the alphabet as a constant), otherwise both the memory and the time complexity will be $O(n \log k)$.
+Một cách trực giác, có thể hiểu automat hậu tố là dạng nén của **mọi xâu con** của một xâu cho trước.
+Điều đáng kinh ngạc là automat hậu tố chứa toàn bộ thông tin này dưới một dạng nén rất cao.
+Với một xâu độ dài $n$, nó chỉ cần $O(n)$ bộ nhớ.
+Hơn nữa, nó còn có thể được xây dựng trong $O(n)$ thời gian (nếu coi kích thước $k$ của bảng chữ cái là hằng số), ngược lại thì cả độ phức tạp bộ nhớ lẫn thời gian sẽ là $O(n \log k)$.
 
-The linearity of the size of the suffix automaton was first discovered in 1983 by Blumer et al., and in 1985 the first linear algorithms for the construction was presented by Crochemore and Blumer.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Chính xác hơn (xem mục Cài đặt): nếu lưu phép chuyển bằng map thì bộ nhớ là $O(n)$ và thời gian là $O(n \log k)$; nếu dùng mảng thì thời gian $O(n)$ nhưng bộ nhớ $O(nk)$.
+<!-- /vi:them -->
 
-## Definition of a suffix automaton
+Tính tuyến tính của kích thước automat hậu tố được Blumer và các cộng sự phát hiện lần đầu năm 1983, và năm 1985 các thuật toán tuyến tính đầu tiên để xây dựng nó được Crochemore và Blumer trình bày.
 
-A suffix automaton for a given string $s$ is a minimal **DFA** (deterministic finite automaton / deterministic finite state machine) that accepts all the suffixes of the string $s$.
+## Định nghĩa automat hậu tố { #definition-of-a-suffix-automaton }
 
-In other words:
+Automat hậu tố của một xâu $s$ cho trước là một **DFA** (deterministic finite automaton / deterministic finite state machine, tức automat hữu hạn đơn định) tối tiểu chấp nhận mọi hậu tố của xâu $s$.
 
- -  A suffix automaton is an oriented acyclic graph.
-    The vertices are called **states**, and the edges are called **transitions** between states.
- -  One of the states $t_0$ is the **initial state**, and it must be the source of the graph (all other states are reachable from $t_0$).
- -  Each **transition** is labeled with some character.
-    All transitions originating from a state must have **different** labels.
- -  One or multiple states are marked as **terminal states**.
-    If we start from the initial state $t_0$ and move along transitions to a terminal state, then the labels of the passed transitions must spell one of the suffixes of the string $s$.
-    Each of the suffixes of $s$ must be spellable using a path from $t_0$ to a terminal state.
- -  The suffix automaton contains the minimum number of vertices among all automata satisfying the conditions described above.
+Nói cách khác:
 
-### Substring property
+ -  Automat hậu tố là một đồ thị có hướng không chu trình.
+    Các đỉnh được gọi là **trạng thái**, còn các cạnh được gọi là **phép chuyển** giữa các trạng thái.
+ -  Một trong các trạng thái, $t_0$, là **trạng thái đầu**, và nó phải là nguồn của đồ thị (mọi trạng thái khác đều đến được từ $t_0$).
+ -  Mỗi **phép chuyển** được gán nhãn là một ký tự.
+    Mọi phép chuyển xuất phát từ cùng một trạng thái phải có nhãn **khác nhau**.
+ -  Một hay nhiều trạng thái được đánh dấu là **trạng thái kết thúc**.
+    Nếu xuất phát từ trạng thái đầu $t_0$ và đi theo các phép chuyển đến một trạng thái kết thúc, thì các nhãn của những phép chuyển đã đi qua phải ghép thành một trong các hậu tố của xâu $s$.
+    Mỗi hậu tố của $s$ phải đọc ra được bằng một đường đi từ $t_0$ đến một trạng thái kết thúc.
+ -  Automat hậu tố có số đỉnh ít nhất trong mọi automat thỏa các điều kiện trên.
 
-The simplest and most important property of a suffix automaton is, that it contains information about all substrings of the string $s$.
-Any path starting at the initial state $t_0$, if we write down the labels of the transitions, forms a **substring** of $s$.
-And conversely every substring of $s$ corresponds to a certain path starting at $t_0$.
+### Tính chất xâu con { #substring-property }
 
-In order to simplify the explanations, we will say that the substring **corresponds** to that path (starting at $t_0$ and the labels spell the substring).
-And conversely we say that any path **corresponds** to the string spelled by its labels.
+Tính chất đơn giản nhất và quan trọng nhất của automat hậu tố là nó chứa thông tin về mọi xâu con của xâu $s$.
+Mọi đường đi bắt đầu tại trạng thái đầu $t_0$, nếu ta viết ra các nhãn của các phép chuyển, đều tạo thành một **xâu con** của $s$.
+Ngược lại, mỗi xâu con của $s$ ứng với một đường đi nào đó bắt đầu tại $t_0$.
 
-One or multiple paths can lead to a state.
-Thus, we will say that a state **corresponds** to the set of strings, which correspond to these paths.
+Để diễn đạt cho gọn, ta nói xâu con **ứng với** đường đi đó (đường đi bắt đầu tại $t_0$ và các nhãn đọc ra xâu con đó).
+Ngược lại, ta nói một đường đi bất kỳ **ứng với** xâu được đọc ra từ các nhãn của nó.
 
-### Examples of constructed suffix automata
+Có thể có một hay nhiều đường đi dẫn đến một trạng thái.
+Do đó, ta nói một trạng thái **ứng với** tập các xâu ứng với những đường đi này.
 
-Here we will show some examples of suffix automata for several simple strings.
+### Ví dụ về các automat hậu tố đã dựng { #examples-of-constructed-suffix-automata }
 
-We will denote the initial state with blue and the terminal states with green.
+Dưới đây là vài ví dụ về automat hậu tố của một số xâu đơn giản.
 
-For the string $s =~ \text{""}$:
+Ta tô màu xanh dương cho trạng thái đầu và màu xanh lá cho các trạng thái kết thúc.
 
-![Suffix automaton for ""](SA.png)
+Với xâu $s =~ \text{""}$:
 
-For the string $s =~ \text{"a"}$:
+![Automat hậu tố của ""](SA.png)
 
-![Suffix automaton for "a"](SAa.png)
+Với xâu $s =~ \text{"a"}$:
 
-For the string $s =~ \text{"aa"}$:
+![Automat hậu tố của "a"](SAa.png)
 
-![Suffix automaton for "aa"](SAaa.png)
+Với xâu $s =~ \text{"aa"}$:
 
-For the string $s =~ \text{"ab"}$:
+![Automat hậu tố của "aa"](SAaa.png)
 
-![Suffix automaton for "ab"](SAab.png)
+Với xâu $s =~ \text{"ab"}$:
 
-For the string $s =~ \text{"aba"}$:
+![Automat hậu tố của "ab"](SAab.png)
 
-![Suffix automaton for "aba"](SAaba.png)
+Với xâu $s =~ \text{"aba"}$:
 
-For the string $s =~ \text{"abb"}$:
+![Automat hậu tố của "aba"](SAaba.png)
 
-![Suffix automaton for "abb"](SAabb.png)
+Với xâu $s =~ \text{"abb"}$:
 
-For the string $s =~ \text{"abbb"}$:
+![Automat hậu tố của "abb"](SAabb.png)
 
-![Suffix automaton for "abbb"](SAabbb.png)
+Với xâu $s =~ \text{"abbb"}$:
 
-## Construction in linear time
+![Automat hậu tố của "abbb"](SAabbb.png)
 
-Before we describe the algorithm to construct a suffix automaton in linear time, we need to introduce several new concepts and simple proofs, which will be very important in understanding the construction.
+## Xây dựng trong thời gian tuyến tính { #construction-in-linear-time }
 
-### End positions $endpos$ {data-toc-label="End positions"}
+Trước khi mô tả thuật toán xây dựng automat hậu tố trong thời gian tuyến tính, ta cần đưa vào vài khái niệm mới cùng một số chứng minh đơn giản, chúng rất quan trọng để hiểu cách xây dựng.
 
-Consider any non-empty substring $t$ of the string $s$.
-We will denote with $endpos(t)$ the set of all positions in the string $s$, in which the occurrences of $t$ end. For instance, we have $endpos(\text{"bc"}) = \{2, 4\}$ for the string $\text{"abcbc"}$.
+### Tập vị trí kết thúc $endpos$ { #end-positions-endpos data-toc-label="Vị trí kết thúc" }
 
-We will call two substrings $t_1$ and $t_2$ $endpos$-equivalent, if their ending sets coincide: $endpos(t_1) = endpos(t_2)$.
-Thus all non-empty substrings of the string $s$ can be decomposed into several **equivalence classes** according to their sets $endpos$.
+Xét một xâu con không rỗng $t$ bất kỳ của xâu $s$.
+Ta ký hiệu $endpos(t)$ là tập mọi vị trí trong xâu $s$ mà tại đó các lần xuất hiện của $t$ kết thúc. Ví dụ, ta có $endpos(\text{"bc"}) = \{2, 4\}$ với xâu $\text{"abcbc"}$.
 
-It turns out, that in a suffix machine $endpos$-equivalent substrings **correspond to the same state**.
-In other words the number of states in a suffix automaton is equal to the number of equivalence classes among all substrings, plus the initial state.
-Each state of a suffix automaton corresponds to one or more substrings having the same value $endpos$.
+Ta gọi hai xâu con $t_1$ và $t_2$ là $endpos$-tương đương nếu tập vị trí kết thúc của chúng trùng nhau: $endpos(t_1) = endpos(t_2)$.
+Như vậy mọi xâu con không rỗng của xâu $s$ có thể được chia thành một số **lớp tương đương** theo tập $endpos$ của chúng.
 
-We will later describe the construction algorithm using this assumption.
-We will then see, that all the required properties of a suffix automaton, except for the minimality, are fulfilled.
-And the minimality follows from Nerode's theorem (which will not be proven in this article).
+Hóa ra trong automat hậu tố, các xâu con $endpos$-tương đương **ứng với cùng một trạng thái**.
+Nói cách khác, số trạng thái của automat hậu tố bằng số lớp tương đương trong mọi xâu con, cộng thêm trạng thái đầu.
+Mỗi trạng thái của automat hậu tố ứng với một hay nhiều xâu con có cùng giá trị $endpos$.
 
-We can make some important observations concerning the values $endpos$:
+Ở phần sau ta sẽ mô tả thuật toán xây dựng dựa trên giả thiết này.
+Khi đó ta sẽ thấy mọi tính chất cần có của automat hậu tố, trừ tính tối tiểu, đều được thỏa mãn.
+Còn tính tối tiểu suy ra từ định lý Nerode (bài này không chứng minh định lý đó).
 
-**Lemma 1**:
-Two non-empty substrings $u$ and $w$ (with $length(u) \le length(w)$) are $endpos$-equivalent, if and only if the string $u$ occurs in $s$ only in the form of a suffix of $w$.
+Ta có thể rút ra một vài nhận xét quan trọng về các giá trị $endpos$:
 
-The proof is obvious.
-If $u$ and $w$ have the same $endpos$ values, then $u$ is a suffix of $w$ and appears only in the form of a suffix of $w$ in $s$.
-And if $u$ is a suffix of $w$ and appears only in the form as a suffix in $s$, then the values $endpos$ are equal by definition.
+**Bổ đề 1**:
+Hai xâu con không rỗng $u$ và $w$ (với $length(u) \le length(w)$) là $endpos$-tương đương khi và chỉ khi xâu $u$ chỉ xuất hiện trong $s$ dưới dạng một hậu tố của $w$.
 
-**Lemma 2**:
-Consider two non-empty substrings $u$ and $w$ (with $length(u) \le length(w)$).
-Then their sets $endpos$ either don't intersect at all, or $endpos(w)$ is a subset of $endpos(u)$.
-And it depends on if $u$ is a suffix of $w$ or not.
+Chứng minh là hiển nhiên.
+Nếu $u$ và $w$ có cùng giá trị $endpos$ thì $u$ là hậu tố của $w$ và trong $s$ nó chỉ xuất hiện dưới dạng một hậu tố của $w$.
+Còn nếu $u$ là hậu tố của $w$ và trong $s$ chỉ xuất hiện dưới dạng hậu tố đó, thì theo định nghĩa các giá trị $endpos$ bằng nhau.
+
+**Bổ đề 2**:
+Xét hai xâu con không rỗng $u$ và $w$ (với $length(u) \le length(w)$).
+Khi đó hai tập $endpos$ của chúng hoặc hoàn toàn không giao nhau, hoặc $endpos(w)$ là tập con của $endpos(u)$.
+Và điều đó phụ thuộc vào việc $u$ có phải hậu tố của $w$ hay không.
 
 $$\begin{cases}
-endpos(w) \subseteq endpos(u) & \text{if } u \text{ is a suffix of } w \\\\
-endpos(w) \cap endpos(u) = \emptyset & \text{otherwise}
+endpos(w) \subseteq endpos(u) & \text{nếu } u \text{ là hậu tố của } w \\\\
+endpos(w) \cap endpos(u) = \emptyset & \text{ngược lại}
 \end{cases}$$
 
-Proof:
-If the sets $endpos(u)$ and $endpos(w)$ have at least one common element, then the strings $u$ and $w$ both end in that position, i.e. $u$ is a suffix of $w$.
-But then at every occurrence of $w$ also appears the substring $u$, which means that $endpos(w)$ is a subset of $endpos(u)$.
+Chứng minh:
+Nếu hai tập $endpos(u)$ và $endpos(w)$ có ít nhất một phần tử chung thì các xâu $u$ và $w$ cùng kết thúc tại vị trí đó, tức là $u$ là hậu tố của $w$.
+Nhưng khi đó tại mỗi lần xuất hiện của $w$ cũng xuất hiện xâu con $u$, nghĩa là $endpos(w)$ là tập con của $endpos(u)$.
 
-**Lemma 3**:
-Consider an $endpos$-equivalence class.
-Sort all the substrings in this class by decreasing length.
-Then in the resulting sequence each substring will be one shorter than the previous one, and at the same time will be a suffix of the previous one.
-In other words, in a same equivalence class, the shorter substrings are actually suffixes of the longer substrings, and they take all possible lengths in a certain interval $[x; y]$.
+**Bổ đề 3**:
+Xét một lớp $endpos$-tương đương.
+Sắp xếp mọi xâu con trong lớp này theo độ dài giảm dần.
+Khi đó trong dãy thu được, mỗi xâu con ngắn hơn xâu đứng trước nó đúng một ký tự, đồng thời là hậu tố của xâu đứng trước.
+Nói cách khác, trong cùng một lớp tương đương, các xâu con ngắn hơn thực ra là hậu tố của các xâu con dài hơn, và chúng nhận mọi độ dài có thể trong một đoạn $[x; y]$ nào đó.
 
-Proof:
-Fix some $endpos$-equivalence class.
-If it only contains one string, then the lemma is obviously true.
-Now let's say that the number of strings in the class is greater than one.
+Chứng minh:
+Cố định một lớp $endpos$-tương đương nào đó.
+Nếu lớp chỉ chứa một xâu thì bổ đề hiển nhiên đúng.
+Bây giờ giả sử số xâu trong lớp lớn hơn một.
 
-According to Lemma 1, two different $endpos$-equivalent strings are always in such a way, that the shorter one is a proper suffix of the longer one.
-Consequently, there cannot be two strings of the same length in the equivalence class.
+Theo Bổ đề 1, với hai xâu $endpos$-tương đương khác nhau, xâu ngắn hơn luôn là hậu tố thực sự của xâu dài hơn.
+Do đó, trong lớp tương đương không thể có hai xâu cùng độ dài.
 
-Let's denote by $w$ the longest, and through $u$ the shortest string in the equivalence class.
-According to Lemma 1, the string $u$ is a proper suffix of the string $w$.
-Consider now any suffix of $w$ with a length in the interval $[length(u); length(w)]$.
-It is easy to see, that this suffix is also contained in the same equivalence class.
-Because this suffix can only appear in the form of a suffix of $w$ in the string $s$ (since also the shorter suffix $u$ occurs in $s$ only in the form of a suffix of $w$).
-Consequently, according to Lemma 1, this suffix is $endpos$-equivalent to the string $w$.
+Gọi $w$ là xâu dài nhất và $u$ là xâu ngắn nhất trong lớp tương đương.
+Theo Bổ đề 1, xâu $u$ là hậu tố thực sự của xâu $w$.
+Bây giờ xét một hậu tố bất kỳ của $w$ có độ dài nằm trong đoạn $[length(u); length(w)]$.
+Dễ thấy hậu tố này cũng thuộc cùng lớp tương đương.
+Vì hậu tố này chỉ có thể xuất hiện trong xâu $s$ dưới dạng một hậu tố của $w$ (do hậu tố ngắn hơn $u$ cũng chỉ xuất hiện trong $s$ dưới dạng hậu tố của $w$).
+Vậy theo Bổ đề 1, hậu tố này $endpos$-tương đương với xâu $w$.
 
-### Suffix links $link$ {data-toc-label="Suffix links"}
+### Liên kết hậu tố $link$ { #suffix-links-link data-toc-label="Liên kết hậu tố" }
 
-Consider some state $v \ne t_0$ in the automaton.
-As we know, the state $v$ corresponds to the class of strings with the same $endpos$ values.
-And if we denote by $w$ the longest of these strings, then all the other strings are suffixes of $w$.
+Xét một trạng thái $v \ne t_0$ nào đó của automat.
+Như đã biết, trạng thái $v$ ứng với lớp các xâu có cùng giá trị $endpos$.
+Nếu gọi $w$ là xâu dài nhất trong số đó thì mọi xâu còn lại đều là hậu tố của $w$.
 
-We also know the first few suffixes of a string $w$ (if we consider suffixes in descending order of their length) are all contained in this equivalence class, and all other suffixes (at least one other - the empty suffix) are in some other classes.
-We denote by $t$ the biggest such suffix, and make a suffix link to it.
+Ta cũng biết rằng vài hậu tố đầu tiên của xâu $w$ (nếu xét các hậu tố theo thứ tự độ dài giảm dần) đều nằm trong lớp tương đương này, còn mọi hậu tố khác (ít nhất có một - hậu tố rỗng) nằm trong các lớp khác.
+Ta ký hiệu $t$ là hậu tố lớn nhất như vậy, và tạo một liên kết hậu tố đến nó.
 
-In other words, a **suffix link** $link(v)$ leads to the state that corresponds to the **longest suffix** of $w$ that is in another $endpos$-equivalence class.
+Nói cách khác, **liên kết hậu tố** $link(v)$ dẫn đến trạng thái ứng với **hậu tố dài nhất** của $w$ mà thuộc một lớp $endpos$-tương đương khác.
 
-Here we assume that the initial state $t_0$ corresponds to its own equivalence class (containing only the empty string), and for convenience we set $endpos(t_0) = \{-1, 0, \dots, length(s)-1\}$.
+Ở đây ta giả sử trạng thái đầu $t_0$ ứng với một lớp tương đương riêng (chỉ chứa xâu rỗng), và để tiện, ta đặt $endpos(t_0) = \{-1, 0, \dots, length(s)-1\}$.
 
-**Lemma 4**:
-Suffix links form a **tree** with the root $t_0$.
+**Bổ đề 4**:
+Các liên kết hậu tố tạo thành một **cây** có gốc $t_0$.
 
-Proof:
-Consider an arbitrary state $v \ne t_0$.
-A suffix link $link(v)$ leads to a state corresponding to strings with strictly smaller length (this follows from the definition of the suffix links and from Lemma 3).
-Therefore, by moving along the suffix links, we will sooner or later come to the initial state $t_0$, which corresponds to the empty string.
+Chứng minh:
+Xét một trạng thái $v \ne t_0$ bất kỳ.
+Liên kết hậu tố $link(v)$ dẫn đến trạng thái ứng với các xâu có độ dài nhỏ hơn hẳn (điều này suy ra từ định nghĩa liên kết hậu tố và từ Bổ đề 3).
+Do đó, đi theo các liên kết hậu tố, sớm muộn ta cũng đến trạng thái đầu $t_0$, trạng thái ứng với xâu rỗng.
 
-**Lemma 5**:
-If we construct a tree using the sets $endpos$ (by the rule that the set of a parent node contains the sets of all children as subsets), then the structure will coincide with the tree of suffix links.
+**Bổ đề 5**:
+Nếu ta dựng một cây từ các tập $endpos$ (theo quy tắc tập của nút cha chứa tập của mọi con như tập con), thì cấu trúc thu được sẽ trùng với cây liên kết hậu tố.
 
-Proof:
-The fact that we can construct a tree using the sets $endpos$ follows directly from Lemma 2 (that any two sets either do not intersect or one is contained in the other).
+Chứng minh:
+Việc dựng được một cây từ các tập $endpos$ suy ra trực tiếp từ Bổ đề 2 (hai tập bất kỳ hoặc không giao nhau, hoặc tập này chứa trong tập kia).
 
-Let us now consider an arbitrary state $v \ne t_0$, and its suffix link $link(v)$.
-From the definition of the suffix link and from Lemma 2 it follows that
+Bây giờ ta xét một trạng thái $v \ne t_0$ bất kỳ và liên kết hậu tố $link(v)$ của nó.
+Từ định nghĩa liên kết hậu tố và Bổ đề 2 suy ra
 
 $$endpos(v) \subseteq endpos(link(v)),$$
 
-which together with the previous lemma proves the assertion:
-the tree of suffix links is essentially a tree of sets $endpos$.
+cùng với bổ đề trước, điều này chứng minh khẳng định:
+cây liên kết hậu tố về bản chất là cây của các tập $endpos$.
 
-Here is an **example** of a tree of suffix links in the suffix automaton build for the string $\text{"abcbc"}$.
-The nodes are labeled with the longest substring from the corresponding equivalence class.
+Dưới đây là một **ví dụ** về cây liên kết hậu tố trong automat hậu tố dựng cho xâu $\text{"abcbc"}$.
+Các nút được gán nhãn là xâu con dài nhất trong lớp tương đương tương ứng.
 
-![Suffix automaton for "abcbc" with suffix links](SA_suffix_links.png)
+![Automat hậu tố của "abcbc" kèm các liên kết hậu tố](SA_suffix_links.png)
 
-### Recap
+### Tóm tắt lại { #recap }
 
-Before proceeding to the algorithm itself, we recap the accumulated knowledge, and introduce a few auxiliary notations.
+Trước khi đi vào thuật toán, ta tóm tắt những kiến thức đã tích lũy và đưa vào vài ký hiệu phụ.
 
-- The substrings of the string $s$ can be decomposed into equivalence classes according to their end positions $endpos$.
-- The suffix automaton consists of the initial state $t_0$, as well as of one state for each $endpos$-equivalence class.
-- For each state $v$ one or multiple substrings match.
-  We denote by $longest(v)$ the longest such string, and through $len(v)$ its length.
-  We denote by $shortest(v)$ the shortest such substring, and its length with $minlen(v)$.
-  Then all the strings corresponding to this state are different suffixes of the string $longest(v)$ and have all possible lengths in the interval $[minlen(v); len(v)]$.
-- For each state $v \ne t_0$ a suffix link is defined as a link, that leads to a state that corresponds to the suffix of the string $longest(v)$ of length $minlen(v) - 1$.
-  The suffix links form a tree with the root in $t_0$, and at the same time this tree forms an inclusion relationship between the sets $endpos$.
-- We can express $minlen(v)$ for $v \ne t_0$ using the suffix link $link(v)$ as:
+- Các xâu con của xâu $s$ có thể được chia thành các lớp tương đương theo vị trí kết thúc $endpos$.
+- Automat hậu tố gồm trạng thái đầu $t_0$, cùng với một trạng thái cho mỗi lớp $endpos$-tương đương.
+- Mỗi trạng thái $v$ khớp với một hay nhiều xâu con.
+  Ta ký hiệu $longest(v)$ là xâu dài nhất trong số đó, và $len(v)$ là độ dài của nó.
+  Ta ký hiệu $shortest(v)$ là xâu con ngắn nhất trong số đó, và $minlen(v)$ là độ dài của nó.
+  Khi đó mọi xâu ứng với trạng thái này là các hậu tố khác nhau của xâu $longest(v)$ và có mọi độ dài có thể trong đoạn $[minlen(v); len(v)]$.
+- Với mỗi trạng thái $v \ne t_0$, liên kết hậu tố được định nghĩa là liên kết dẫn đến trạng thái ứng với hậu tố độ dài $minlen(v) - 1$ của xâu $longest(v)$.
+  Các liên kết hậu tố tạo thành một cây có gốc tại $t_0$, đồng thời cây này thể hiện quan hệ bao hàm giữa các tập $endpos$.
+- Ta có thể biểu diễn $minlen(v)$ với $v \ne t_0$ qua liên kết hậu tố $link(v)$ như sau:
   
 $$minlen(v) = len(link(v)) + 1$$
 
-- If we start from an arbitrary state $v_0$ and follow the suffix links, then sooner or later we will reach the initial state $t_0$.
-  In this case we obtain a sequence of disjoint intervals $[minlen(v_i); len(v_i)]$, which in union forms the continuous interval $[0; len(v_0)]$.
+- Nếu xuất phát từ một trạng thái $v_0$ bất kỳ và đi theo các liên kết hậu tố, thì sớm muộn ta sẽ đến trạng thái đầu $t_0$.
+  Khi đó ta thu được một dãy các đoạn rời nhau $[minlen(v_i); len(v_i)]$, hợp của chúng tạo thành đoạn liên tục $[0; len(v_0)]$.
 
-### Algorithm
+### Thuật toán { #algorithm }
 
-Now we can proceed to the algorithm itself.
-The algorithm will be **online**, i.e. we will add the characters of the string one by one, and modify the automaton accordingly in each step.
+Bây giờ ta có thể đi vào chính thuật toán.
+Thuật toán là **trực tuyến** (online), tức là ta thêm lần lượt từng ký tự của xâu, và ở mỗi bước sửa automat cho phù hợp.
 
-To achieve linear memory consumption, we will only store the values $len$, $link$ and a list of transitions in each state.
-We will not label terminal states (but we will later show how to arrange these labels after constructing the suffix automaton).
+Để bộ nhớ tiêu tốn là tuyến tính, ở mỗi trạng thái ta chỉ lưu các giá trị $len$, $link$ và danh sách các phép chuyển.
+Ta sẽ không đánh dấu các trạng thái kết thúc (nhưng sau này sẽ chỉ ra cách gán các dấu này sau khi dựng xong automat hậu tố).
 
-Initially the automaton consists of a single state $t_0$, which will be the index $0$ (the remaining states will receive the indices $1, 2, \dots$).
-We assign it $len = 0$ and $link = -1$ for convenience ($-1$ will be a fictional, non-existing state).
+Ban đầu automat chỉ gồm một trạng thái $t_0$, có chỉ số $0$ (các trạng thái còn lại sẽ nhận các chỉ số $1, 2, \dots$).
+Để tiện, ta gán cho nó $len = 0$ và $link = -1$ ($-1$ là một trạng thái giả, không tồn tại).
 
-Now the whole task boils down to implementing the process of **adding one character** $c$ to the end of the current string.
-Let us describe this process:
+Giờ toàn bộ nhiệm vụ quy về việc cài đặt thao tác **thêm một ký tự** $c$ vào cuối xâu hiện tại.
+Ta mô tả thao tác này:
 
-  - Let $last$ be the state corresponding to the entire string before adding the character $c$.
-    (Initially we set $last = 0$, and we will change $last$ in the last step of the algorithm accordingly.)
-  - Create a new state $cur$, and assign it with $len(cur) = len(last) + 1$.
-    The value $link(cur)$ is not known at the time.
-  - Now we do the following procedure:
-    We start at the state $last$.
-    While there isn't a transition through the letter $c$, we will add a transition to the state $cur$, and follow the suffix link.
-    If at some point there already exists a transition through the letter $c$, then we will stop and denote this state with $p$.
-  - If we haven't found such a state $p$, then we reached the fictitious state $-1$, then we can just assign $link(cur) = 0$ and leave.
-  - Suppose now that we have found a state $p$, from which there exists a transition through the letter $c$.
-    We will denote the state, to which the transition leads,  with $q$.
-  - Now we have two cases. Either $len(p) + 1 = len(q)$, or not.
-  - If $len(p) + 1 = len(q)$, then we can simply assign $link(cur) = q$ and leave.
-  - Otherwise it is a bit more complicated.
-    It is necessary to **clone** the state $q$:
-    we create a new state $clone$, copy all the data from $q$ (suffix link and transition) except the value $len$.
-    We will assign $len(clone) = len(p) + 1$.
+  - Gọi $last$ là trạng thái ứng với toàn bộ xâu trước khi thêm ký tự $c$.
+    (Ban đầu ta đặt $last = 0$, và ở bước cuối của thuật toán sẽ thay đổi $last$ cho phù hợp.)
+  - Tạo một trạng thái mới $cur$ và gán $len(cur) = len(last) + 1$.
+    Lúc này giá trị $link(cur)$ chưa biết.
+  - Bây giờ ta làm thủ tục sau:
+    Ta bắt đầu từ trạng thái $last$.
+    Chừng nào chưa có phép chuyển theo chữ cái $c$, ta thêm một phép chuyển đến trạng thái $cur$, rồi đi theo liên kết hậu tố.
+    Nếu đến một lúc nào đó đã có sẵn phép chuyển theo chữ cái $c$ thì ta dừng và gọi trạng thái đó là $p$.
+  - Nếu không tìm được trạng thái $p$ như vậy, tức là ta đã đến trạng thái giả $-1$, thì chỉ việc gán $link(cur) = 0$ rồi kết thúc.
+  - Bây giờ giả sử ta đã tìm được một trạng thái $p$ có phép chuyển theo chữ cái $c$.
+    Ta gọi trạng thái mà phép chuyển đó dẫn đến là $q$.
+  - Khi đó có hai trường hợp: hoặc $len(p) + 1 = len(q)$, hoặc không.
+  - Nếu $len(p) + 1 = len(q)$ thì ta chỉ việc gán $link(cur) = q$ rồi kết thúc.
+  - Ngược lại thì phức tạp hơn một chút.
+    Cần phải **nhân bản** (clone) trạng thái $q$:
+    ta tạo trạng thái mới $clone$, sao chép mọi dữ liệu của $q$ (liên kết hậu tố và các phép chuyển), trừ giá trị $len$.
+    Ta gán $len(clone) = len(p) + 1$.
 
-    After cloning we direct the suffix link from $cur$ to $clone$, and also from $q$ to clone.
+    Sau khi nhân bản, ta trỏ liên kết hậu tố của $cur$ đến $clone$, và của $q$ cũng đến clone.
 
-    Finally we need to walk from the state $p$ back using suffix links as long as there is a transition through $c$ to the state $q$, and redirect all those to the state $clone$.
+    Cuối cùng, ta cần đi ngược từ trạng thái $p$ theo các liên kết hậu tố chừng nào còn có phép chuyển theo $c$ đến trạng thái $q$, và chuyển hướng tất cả các phép chuyển đó sang trạng thái $clone$.
 
-  - In any of the three cases, after completing the procedure, we update the value $last$ with the state $cur$.
+  - Trong cả ba trường hợp, sau khi hoàn tất thủ tục, ta cập nhật giá trị $last$ thành trạng thái $cur$.
 
-If we also want to know which states are **terminal** and which are not, we can find all terminal states after constructing the complete suffix automaton for the entire string $s$.
-To do this, we take the state corresponding to the entire string (stored in the variable $last$), and follow its suffix links until we reach the initial state.
-We will mark all visited states as terminal.
-It is easy to understand that by doing so we will mark exactly the states corresponding to all the suffixes of the string $s$, which are exactly the terminal states.
+Nếu còn muốn biết trạng thái nào là **kết thúc** và trạng thái nào không, ta có thể tìm mọi trạng thái kết thúc sau khi dựng xong automat hậu tố cho toàn bộ xâu $s$.
+Để làm vậy, ta lấy trạng thái ứng với toàn bộ xâu (được lưu trong biến $last$) và đi theo các liên kết hậu tố của nó cho đến khi về trạng thái đầu.
+Ta đánh dấu mọi trạng thái đã đi qua là trạng thái kết thúc.
+Dễ hiểu rằng làm như vậy ta đánh dấu đúng những trạng thái ứng với mọi hậu tố của xâu $s$, tức là đúng các trạng thái kết thúc.
 
-In the next section we will look in detail at each step and show its **correctness**.
+Ở mục tiếp theo ta sẽ xem xét chi tiết từng bước và chỉ ra **tính đúng đắn** của nó.
 
-Here we only note that, since we only create one or two new states for each character of $s$, the suffix automaton contains a **linear number of states**.
+Ở đây ta chỉ lưu ý rằng, vì với mỗi ký tự của $s$ ta chỉ tạo một hoặc hai trạng thái mới, automat hậu tố chứa **số trạng thái tuyến tính**.
 
-The linearity of the number of transitions, and in general the linearity of the runtime of the algorithm is less clear, and they will be proven after we proved the correctness.
+Tính tuyến tính của số phép chuyển, và nói chung là tính tuyến tính của thời gian chạy, thì khó thấy hơn, và chúng sẽ được chứng minh sau khi ta chứng minh tính đúng đắn.
 
-### Correctness
+### Tính đúng đắn { #correctness }
 
-  - We will call a transition $(p, q)$ **continuous** if $len(p) + 1 = len(q)$.
-    Otherwise, i.e. when $len(p) + 1 < len(q)$, the transition will be called **non-continuous**.
+  - Ta gọi một phép chuyển $(p, q)$ là **liên tục** nếu $len(p) + 1 = len(q)$.
+    Ngược lại, tức là khi $len(p) + 1 < len(q)$, phép chuyển được gọi là **không liên tục**.
 
-    As we can see from the description of the algorithm, continuous and non-continuous transitions will lead to different cases of the algorithm.
-    Continuous transitions are fixed, and will never change again.
-    In contrast non-continuous transition may change, when new letters are added to the string (the end of the transition edge may change).
+    Như có thể thấy từ mô tả thuật toán, phép chuyển liên tục và không liên tục dẫn đến những trường hợp khác nhau của thuật toán.
+    Các phép chuyển liên tục là cố định và sẽ không bao giờ thay đổi nữa.
+    Ngược lại, phép chuyển không liên tục có thể thay đổi khi các chữ cái mới được thêm vào xâu (đầu cuối của cạnh chuyển có thể thay đổi).
 
-  - To avoid ambiguity we will denote the string, for which the suffix automaton was built before adding the current character $c$, with $s$.
+  - Để tránh nhập nhằng, ta ký hiệu $s$ là xâu mà automat hậu tố đã được dựng cho nó trước khi thêm ký tự $c$ hiện tại.
 
-  - The algorithm begins with creating a new state $cur$, which will correspond to the entire string $s + c$.
-    It is clear why we have to create a new state.
-    Together with the new character a new equivalence class is created.
+  - Thuật toán bắt đầu bằng việc tạo trạng thái mới $cur$, trạng thái này sẽ ứng với toàn bộ xâu $s + c$.
+    Lý do phải tạo trạng thái mới là rõ ràng.
+    Cùng với ký tự mới, một lớp tương đương mới được tạo ra.
 
-  - After creating a new state we traverse by suffix links starting from the state corresponding to the entire string $s$.
-    For each state we try to add a transition with the character $c$ to the new state $cur$.
-    Thus we append to each suffix of $s$ the character $c$.
-    However we can only add these new transitions, if they don't conflict with an already existing one.
-    Therefore as soon as we find an already existing transition with $c$ we have to stop.
+  - Sau khi tạo trạng thái mới, ta duyệt theo các liên kết hậu tố, bắt đầu từ trạng thái ứng với toàn bộ xâu $s$.
+    Với mỗi trạng thái, ta thử thêm một phép chuyển theo ký tự $c$ đến trạng thái mới $cur$.
+    Như vậy ta nối ký tự $c$ vào mỗi hậu tố của $s$.
+    Tuy nhiên ta chỉ có thể thêm các phép chuyển mới này nếu chúng không xung đột với một phép chuyển đã có.
+    Vì thế, ngay khi gặp một phép chuyển theo $c$ đã có sẵn thì ta phải dừng.
 
-  - In the simplest case we reached the fictitious state $-1$.
-    This means we added the transition with $c$ to all suffixes of $s$.
-    This also means, that the character $c$ hasn't been part of the string $s$ before.
-    Therefore the suffix link of $cur$ has to lead to the state $0$.
+  - Trong trường hợp đơn giản nhất, ta đến được trạng thái giả $-1$.
+    Điều này nghĩa là ta đã thêm phép chuyển theo $c$ cho mọi hậu tố của $s$.
+    Nó cũng có nghĩa là ký tự $c$ trước đó chưa từng có trong xâu $s$.
+    Do đó liên kết hậu tố của $cur$ phải dẫn về trạng thái $0$.
 
-  - In the second case we came across an existing transition $(p, q)$.
-    This means that we tried to add a string $x + c$ (where $x$ is a suffix of $s$) to the machine that **already exists** in the machine (the string $x + c$ already appears as a substring of $s$).
-    Since we assume that the automaton for the string $s$ is built correctly, we should not add a new transition here.
+  - Trong trường hợp thứ hai, ta gặp một phép chuyển $(p, q)$ đã có.
+    Điều này nghĩa là ta đã thử thêm vào automat một xâu $x + c$ (trong đó $x$ là một hậu tố của $s$) mà xâu đó **đã tồn tại** trong automat (xâu $x + c$ đã xuất hiện như một xâu con của $s$).
+    Vì ta giả sử automat của xâu $s$ đã được dựng đúng, ở đây ta không được thêm phép chuyển mới.
 
-    However there is a difficulty.
-    To which state should the suffix link from the state $cur$ lead?
-    We have to make a suffix link to a state, in which the longest string is exactly $x + c$, i.e. the $len$ of this state should be $len(p) + 1$.
-    However it is possible, that such a state doesn't yet exists, i.e. $len(q) > len(p) + 1$.
-    In this case we have to create such a state, by **splitting** the state $q$.
+    Tuy nhiên có một khó khăn.
+    Liên kết hậu tố của trạng thái $cur$ phải dẫn đến trạng thái nào?
+    Ta phải tạo liên kết hậu tố đến một trạng thái mà xâu dài nhất trong đó đúng là $x + c$, tức là $len$ của trạng thái đó phải bằng $len(p) + 1$.
+    Tuy nhiên có thể trạng thái như vậy chưa tồn tại, tức là $len(q) > len(p) + 1$.
+    Trong trường hợp này ta phải tạo ra một trạng thái như thế, bằng cách **tách** trạng thái $q$.
 
-  - If the transition $(p, q)$ turns out to be continuous, then $len(q) = len(p) + 1$.
-    In this case everything is simple.
-    We direct the suffix link from $cur$ to the state $q$.
+  - Nếu phép chuyển $(p, q)$ là liên tục thì $len(q) = len(p) + 1$.
+    Trường hợp này mọi thứ đều đơn giản.
+    Ta trỏ liên kết hậu tố của $cur$ đến trạng thái $q$.
 
-  - Otherwise the transition is non-continuous, i.e. $len(q) > len(p) + 1$.
-    This means that the state $q$ corresponds to not only the suffix of $s + c$ with length $len(p) + 1$, but also to longer substrings of $s$.
-    We can do nothing other than **splitting** the state $q$ into two sub-states, so that the first one has length $len(p) + 1$.
+  - Ngược lại, phép chuyển là không liên tục, tức là $len(q) > len(p) + 1$.
+    Điều này nghĩa là trạng thái $q$ không chỉ ứng với hậu tố độ dài $len(p) + 1$ của $s + c$, mà còn ứng với cả những xâu con dài hơn của $s$.
+    Ta không có cách nào khác ngoài **tách** trạng thái $q$ thành hai trạng thái con, sao cho trạng thái thứ nhất có độ dài $len(p) + 1$.
 
-    How can we split a state?
-    We **clone** the state $q$, which gives us the state $clone$, and we set $len(clone) = len(p) + 1$.
-    We copy all the transitions from $q$ to $clone$, because we don't want to change the paths that traverse through $q$.
-    Also we set the suffix link from $clone$ to the target of the suffix link of $q$, and set the suffix link of $q$ to $clone$.
+    Làm sao để tách một trạng thái?
+    Ta **nhân bản** trạng thái $q$, được trạng thái $clone$, và đặt $len(clone) = len(p) + 1$.
+    Ta sao chép mọi phép chuyển từ $q$ sang $clone$, vì không muốn làm thay đổi các đường đi qua $q$.
+    Ngoài ra, ta đặt liên kết hậu tố của $clone$ trỏ đến đích của liên kết hậu tố của $q$, rồi đặt liên kết hậu tố của $q$ trỏ đến $clone$.
 
-    And after splitting the state, we set the suffix link from $cur$ to $clone$.
+    Và sau khi tách trạng thái, ta đặt liên kết hậu tố của $cur$ trỏ đến $clone$.
 
-    In the last step we change some of the transitions to $q$, we redirect them to $clone$.
-    Which transitions do we have to change?
-    It is enough to redirect only the transitions corresponding to all the suffixes of the string $w + c$ (where $w$ is the longest string of $p$), i.e. we need to continue to move along the suffix links, starting from the vertex $p$ until we reach the fictitious state $-1$ or a transition that leads to a different state than $q$.
+    Ở bước cuối, ta thay đổi một số phép chuyển đến $q$, chuyển hướng chúng sang $clone$.
+    Ta phải thay đổi những phép chuyển nào?
+    Chỉ cần chuyển hướng các phép chuyển ứng với mọi hậu tố của xâu $w + c$ (trong đó $w$ là xâu dài nhất của $p$), tức là ta cần tiếp tục đi theo các liên kết hậu tố, bắt đầu từ đỉnh $p$, cho đến khi gặp trạng thái giả $-1$ hoặc gặp một phép chuyển dẫn đến trạng thái khác $q$.
 
-### Linear number of operations
+### Số thao tác là tuyến tính { #linear-number-of-operations }
 
-First we immediately make the assumption that the size of the alphabet is **constant**.
-If this is not the case, then it will not be possible to talk about the linear time complexity.
-The list of transitions from one vertex will be stored in a balanced tree, which allows you to quickly perform key search operations and adding keys.
-Therefore if we denote with $k$ the size of the alphabet, then the asymptotic behavior of the algorithm will be $O(n \log k)$ with $O(n)$ memory.
-However if the alphabet is small enough, then you can sacrifice memory by avoiding balanced trees, and store the transitions at each vertex as an array of length $k$ (for quick searching by key) and a dynamic list (to quickly traverse all available keys).
-Thus we reach the $O(n)$ time complexity for the algorithm, but at a cost of $O(n k)$ memory complexity.
+Trước hết, ta giả sử ngay rằng kích thước bảng chữ cái là **hằng số**.
+Nếu không thì không thể nói đến độ phức tạp thời gian tuyến tính.
+Danh sách phép chuyển đi ra từ một đỉnh được lưu trong một cây cân bằng, cho phép thực hiện nhanh các thao tác tìm khóa và thêm khóa.
+Do đó, nếu ký hiệu $k$ là kích thước bảng chữ cái thì dáng điệu tiệm cận của thuật toán là $O(n \log k)$ với $O(n)$ bộ nhớ.
+Tuy nhiên, nếu bảng chữ cái đủ nhỏ thì có thể hy sinh bộ nhớ để không dùng cây cân bằng, và lưu các phép chuyển ở mỗi đỉnh bằng một mảng độ dài $k$ (để tìm nhanh theo khóa) cùng một danh sách động (để duyệt nhanh mọi khóa đang có).
+Như vậy ta đạt độ phức tạp thời gian $O(n)$ cho thuật toán, nhưng với cái giá là độ phức tạp bộ nhớ $O(n k)$.
 
-So we will consider the size of the alphabet to be constant, i.e. each operation of searching for a transition on a character, adding a transition, searching for the next transition - all these operations can be done in $O(1)$.
+Vì vậy ta sẽ coi kích thước bảng chữ cái là hằng số, tức là mỗi thao tác tìm phép chuyển theo một ký tự, thêm phép chuyển, tìm phép chuyển tiếp theo - tất cả đều làm được trong $O(1)$.
 
-If we consider all parts of the algorithm, then it contains three places in the algorithm in which the linear complexity is not obvious:
+Nếu xét mọi phần của thuật toán thì có ba chỗ mà độ phức tạp tuyến tính không hiển nhiên:
 
-  - The first place is the traversal through the suffix links from the state $last$, adding transitions with the character $c$.
-  - The second place is the copying of transitions when the state $q$ is cloned into a new state $clone$.
-  - Third place is changing the transition leading to $q$, redirecting them to $clone$.
+  - Chỗ thứ nhất là việc duyệt theo các liên kết hậu tố từ trạng thái $last$, thêm các phép chuyển theo ký tự $c$.
+  - Chỗ thứ hai là việc sao chép các phép chuyển khi trạng thái $q$ được nhân bản thành trạng thái mới $clone$.
+  - Chỗ thứ ba là việc thay đổi các phép chuyển dẫn đến $q$, chuyển hướng chúng sang $clone$.
 
-We use the fact that the size of the suffix automaton (both in the number of states and in the number of transitions) is **linear**.
-(The proof of the linearity of the number of states is the algorithm itself, and the proof of linearity of the number of states is given below, after the implementation of the algorithm).
+Ta sử dụng sự kiện là kích thước của automat hậu tố (cả số trạng thái lẫn số phép chuyển) là **tuyến tính**.
+(Chứng minh tính tuyến tính của số trạng thái chính là bản thân thuật toán, còn chứng minh tính tuyến tính của số trạng thái được trình bày ở dưới, sau phần cài đặt thuật toán).
 
-Thus the total complexity of the **first and second places** is obvious, after all each operation adds only one amortized new transition to the automaton.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Vế sau phải là "số phép chuyển" (bản gốc ghi nhầm thành số trạng thái).
+<!-- /vi:them -->
 
-It remains to estimate the total complexity of the **third place**, in which we redirect transitions, that pointed originally to $q$, to $clone$.
-We denote $v = longest(p)$.
-This is a suffix of the string $s$, and with each iteration its length decreases - and therefore the position $v$ as the suffix of the string $s$ increases monotonically with each iteration.
-In this case, if before the first iteration of the loop, the corresponding string $v$ was at the depth $k$ ($k \ge 2$) from $last$ (by counting the depth as the number of suffix links), then after the last iteration the string $v + c$ will be a $2$-th suffix link on the path from $cur$ (which will become the new value $last$).
+Do đó tổng độ phức tạp của **chỗ thứ nhất và thứ hai** là hiển nhiên, vì xét cho cùng, mỗi thao tác chỉ thêm một phép chuyển mới (tính theo khấu hao) vào automat.
 
-Thus, each iteration of this loop leads to the fact that the position of the string $longest(link(link(last))$ as a suffix of the current string will monotonically increase.
-Therefore this cycle cannot be executed more than $n$ iterations, which was required to prove.
+Còn lại là ước lượng tổng độ phức tạp của **chỗ thứ ba**, nơi ta chuyển hướng các phép chuyển ban đầu trỏ đến $q$ sang $clone$.
+Ta ký hiệu $v = longest(p)$.
+Đây là một hậu tố của xâu $s$, và qua mỗi lần lặp độ dài của nó giảm - do đó vị trí của $v$ với tư cách hậu tố của xâu $s$ tăng đơn điệu sau mỗi lần lặp.
+Trong trường hợp này, nếu trước lần lặp đầu tiên của vòng lặp, xâu $v$ tương ứng nằm ở độ sâu $k$ ($k \ge 2$) tính từ $last$ (tính độ sâu là số liên kết hậu tố), thì sau lần lặp cuối, xâu $v + c$ sẽ là liên kết hậu tố thứ $2$ trên đường đi từ $cur$ (trạng thái này sẽ trở thành giá trị $last$ mới).
 
-### Implementation
+Như vậy, mỗi lần lặp của vòng này làm cho vị trí của xâu $longest(link(link(last))$, với tư cách hậu tố của xâu hiện tại, tăng đơn điệu.
+Do đó vòng lặp này không thể thực hiện quá $n$ lần, đó là điều phải chứng minh.
 
-First we describe a data structure that will store all information about a specific transition ($len$, $link$ and the list of transitions).
-If necessary you can add a terminal flag here, as well as other information.
-We will store the list of transitions in the form of a $map$, which allows us to achieve total $O(n)$ memory and $O(n \log k)$ time for processing the entire string.
+### Cài đặt { #implementation }
+
+Trước hết ta mô tả một cấu trúc dữ liệu lưu mọi thông tin về một trạng thái cụ thể ($len$, $link$ và danh sách các phép chuyển).
+Nếu cần, có thể thêm vào đây một cờ kết thúc cũng như các thông tin khác.
+Ta lưu danh sách phép chuyển dưới dạng $map$, nhờ đó đạt được tổng cộng $O(n)$ bộ nhớ và $O(n \log k)$ thời gian để xử lý toàn bộ xâu.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Câu đầu của đoạn này trong bản gốc viết "transition" (phép chuyển); phải là trạng thái.
+<!-- /vi:them -->
 
 ```{.cpp file=suffix_automaton_struct}
 struct state {
@@ -350,8 +362,8 @@ struct state {
 };
 ```
 
-The suffix automaton itself will be stored in an array of these structures $state$.
-We store the current size $sz$ and also the variable $last$, the state corresponding to the entire string at the moment.
+Bản thân automat hậu tố được lưu trong một mảng các cấu trúc $state$ này.
+Ta lưu kích thước hiện tại $sz$ cùng biến $last$, là trạng thái ứng với toàn bộ xâu tại thời điểm đó.
 
 ```{.cpp file=suffix_automaton_def}
 const int MAXLEN = 100000;
@@ -359,7 +371,7 @@ state st[MAXLEN * 2];
 int sz, last;
 ```
 
-We give a function that initializes a suffix automaton (creating a suffix automaton with a single state).
+Đây là hàm khởi tạo automat hậu tố (tạo một automat hậu tố chỉ có một trạng thái).
 
 ```{.cpp file=suffix_automaton_init}
 void sa_init() {
@@ -370,7 +382,7 @@ void sa_init() {
 }
 ```
 
-And finally we give the implementation of the main function - which adds the next character to the end of the current line, rebuilding the machine accordingly.
+Và cuối cùng là cài đặt của hàm chính - hàm này thêm ký tự tiếp theo vào cuối xâu hiện tại và xây lại automat cho phù hợp.
 
 ```{.cpp file=suffix_automaton_extend}
 void sa_extend(char c) {
@@ -403,102 +415,102 @@ void sa_extend(char c) {
 }
 ```
 
-As mentioned above, if you sacrifice memory ($O(n k)$, where $k$ is the size of the alphabet), then you can achieve the build time of the machine in $O(n)$, even for any alphabet size $k$.
-But for this you will have to store an array of size $k$ in each state (for quickly jumping to the transition of the letter), and additional a list of all transitions (to quickly iterate over the transitions them).
+Như đã nói ở trên, nếu hy sinh bộ nhớ ($O(n k)$, trong đó $k$ là kích thước bảng chữ cái) thì có thể đạt thời gian dựng automat $O(n)$, kể cả với bảng chữ cái kích thước $k$ bất kỳ.
+Nhưng để làm vậy, ở mỗi trạng thái phải lưu một mảng kích thước $k$ (để nhảy nhanh đến phép chuyển theo chữ cái), và thêm một danh sách mọi phép chuyển (để duyệt nhanh qua chúng).
 
-## Additional properties
+## Các tính chất bổ sung { #additional-properties }
 
-### Number of states
+### Số trạng thái { #number-of-states }
 
-The number of states in a suffix automaton of the string $s$ of length $n$ **doesn't exceed** $2n - 1$ (for $n \ge 2$).
+Số trạng thái trong automat hậu tố của xâu $s$ độ dài $n$ **không vượt quá** $2n - 1$ (với $n \ge 2$).
 
-The proof is the construction algorithm itself, since initially the automaton consists of one state, and in the first and second iteration only a single state will be created, and in the remaining $n-2$ steps at most $2$ states will be created each.
+Chứng minh chính là bản thân thuật toán xây dựng, vì ban đầu automat gồm một trạng thái, ở lần lặp thứ nhất và thứ hai chỉ tạo một trạng thái, còn ở $n-2$ bước còn lại mỗi bước tạo nhiều nhất $2$ trạng thái.
 
-However we can also **show** this estimation **without knowing the algorithm**.
-Let us recall that the number of states is equal to the number of different sets $endpos$.
-In addition these sets $endpos$ form a tree (a parent vertex contains all children sets in his set).
-Consider this tree and transform it a little bit:
-as long as it has an internal vertex with only one child (which means that the set of the child misses at least one position from the parent set), we create a new child with the set of the missing positions.
-In the end we have a tree in which each inner vertex has a degree greater than one, and the number of leaves does not exceed $n$.
-Therefore there are no more than $2n - 1$ vertices in such a tree.
+Tuy nhiên ta cũng có thể **chỉ ra** ước lượng này **mà không cần biết thuật toán**.
+Nhắc lại rằng số trạng thái bằng số tập $endpos$ khác nhau.
+Ngoài ra các tập $endpos$ này tạo thành một cây (đỉnh cha chứa trong tập của nó tập của mọi con).
+Xét cây này và biến đổi nó một chút:
+chừng nào nó còn một đỉnh trong chỉ có một con (nghĩa là tập của đỉnh con thiếu ít nhất một vị trí so với tập của cha), ta tạo thêm một con mới có tập gồm các vị trí còn thiếu.
+Cuối cùng ta có một cây trong đó mỗi đỉnh trong có bậc lớn hơn một, và số lá không vượt quá $n$.
+Do đó trong một cây như vậy không có quá $2n - 1$ đỉnh.
 
-This bound of the number of states can actually be achieved for each $n$.
-A possible string is:
+Cận này của số trạng thái thực sự đạt được với mọi $n$.
+Một xâu như vậy là:
 
 $$\text{"abbb}\dots \text{bbb"}$$
 
-In each iteration, starting at the third one, the algorithm will split a state, resulting in exactly $2n - 1$ states.
+Ở mỗi lần lặp, kể từ lần thứ ba, thuật toán sẽ tách một trạng thái, cho ra đúng $2n - 1$ trạng thái.
 
-### Number of transitions
+### Số phép chuyển { #number-of-transitions }
 
-The number of transitions in a suffix automaton of a string $s$ of length $n$ **doesn't exceed** $3n - 4$ (for $n \ge 3$).
+Số phép chuyển trong automat hậu tố của xâu $s$ độ dài $n$ **không vượt quá** $3n - 4$ (với $n \ge 3$).
 
-Let us prove this:
+Ta chứng minh điều này:
 
-Let us first estimate the number of continuous transitions.
-Consider a spanning tree of the longest paths in the automaton starting in the state $t_0$.
-This skeleton will consist of only the continuous edges, and therefore their number is less than the number of states, i.e. it does not exceed $2n - 2$.
+Trước tiên ta ước lượng số phép chuyển liên tục.
+Xét một cây khung gồm các đường đi dài nhất trong automat bắt đầu tại trạng thái $t_0$.
+Bộ khung này chỉ gồm các cạnh liên tục, do đó số cạnh của nó nhỏ hơn số trạng thái, tức là không vượt quá $2n - 2$.
 
-Now let us estimate the number of non-continuous transitions.
-Let the current non-continuous transition be $(p, q)$ with the character $c$.
-We take the correspondent string $u + c + w$, where the string $u$ corresponds to the longest path from the initial state to $p$, and $w$ to the longest path from $q$ to any terminal state.
-On one hand, each such string $u + c + w$ for each incomplete strings will be different (since the strings $u$ and $w$ are formed only by complete transitions).
-On the other hand each such string $u + c + w$, by the definition of the terminal states, will be a suffix of the entire string $s$.
-Since there are only $n$ non-empty suffixes of $s$, and none of the strings $u + c + w$ can contain $s$ (because the entire string only contains complete transitions), the total number of incomplete transitions does not exceed $n - 1$.
+Bây giờ ta ước lượng số phép chuyển không liên tục.
+Gọi phép chuyển không liên tục đang xét là $(p, q)$ với ký tự $c$.
+Ta lấy xâu tương ứng $u + c + w$, trong đó xâu $u$ ứng với đường đi dài nhất từ trạng thái đầu đến $p$, còn $w$ ứng với đường đi dài nhất từ $q$ đến một trạng thái kết thúc bất kỳ.
+Một mặt, các xâu $u + c + w$ ứng với các phép chuyển không liên tục khác nhau là khác nhau (vì các xâu $u$ và $w$ chỉ được tạo bởi các phép chuyển liên tục).
+Mặt khác, theo định nghĩa trạng thái kết thúc, mỗi xâu $u + c + w$ như vậy là một hậu tố của toàn bộ xâu $s$.
+Vì $s$ chỉ có $n$ hậu tố không rỗng, và không xâu $u + c + w$ nào có thể chứa $s$ (do toàn bộ xâu chỉ gồm các phép chuyển liên tục), tổng số phép chuyển không liên tục không vượt quá $n - 1$.
 
-Combining these two estimates gives us the bound $3n - 3$.
-However, since the maximum number of states can only be achieved with the test case $\text{"abbb\dots bbb"}$ and this case has clearly less than $3n - 3$ transitions, we get the tighter bound of $3n - 4$ for the number of transitions in a suffix automaton.
+Kết hợp hai ước lượng này ta được cận $3n - 3$.
+Tuy nhiên, vì số trạng thái lớn nhất chỉ đạt được với bộ thử $\text{"abbb\dots bbb"}$ và trường hợp này rõ ràng có ít hơn $3n - 3$ phép chuyển, ta được cận chặt hơn là $3n - 4$ cho số phép chuyển trong automat hậu tố.
 
-This bound can also be achieved with the string:
+Cận này cũng đạt được với xâu:
 
 $$\text{"abbb}\dots \text{bbbc"}$$
 
-## Applications
+## Ứng dụng { #applications }
 
-Here we look at some tasks that can be solved using the suffix automaton.
-For the simplicity we assume that the alphabet size $k$ is constant, which allows us to consider the complexity of appending a character and the traversal as constant.
+Ở đây ta xem xét một số bài toán giải được bằng automat hậu tố.
+Để đơn giản, ta giả sử kích thước bảng chữ cái $k$ là hằng số, nhờ đó có thể coi độ phức tạp của việc thêm một ký tự và việc duyệt là hằng số.
 
-### Check for occurrence
+### Kiểm tra sự xuất hiện { #check-for-occurrence }
 
-Given a text $T$, and multiple patterns $P$.
-We have to check whether or not the strings $P$ appear as a substring of $T$.
+Cho một văn bản $T$ và nhiều mẫu $P$.
+Ta phải kiểm tra xem các xâu $P$ có xuất hiện như một xâu con của $T$ hay không.
 
-We build a suffix automaton of the text $T$ in $O(length(T))$ time.
-To check if a pattern $P$ appears in $T$, we follow the transitions, starting from $t_0$, according to the characters of $P$.
-If at some point there doesn't exists a transition, then the pattern $P$ doesn't appear as a substring of $T$.
-If we can process the entire string $P$ this way, then the string appears in $T$.
+Ta dựng automat hậu tố của văn bản $T$ trong $O(length(T))$ thời gian.
+Để kiểm tra mẫu $P$ có xuất hiện trong $T$ không, ta đi theo các phép chuyển, bắt đầu từ $t_0$, theo các ký tự của $P$.
+Nếu đến một lúc nào đó không có phép chuyển, thì mẫu $P$ không xuất hiện như một xâu con của $T$.
+Nếu xử lý được toàn bộ xâu $P$ theo cách này thì xâu đó có xuất hiện trong $T$.
 
-It is clear that this will take $O(length(P))$ time for each string $P$.
-Moreover the algorithm actually finds the length of the longest prefix of $P$ that appears in the text.
+Rõ ràng việc này tốn $O(length(P))$ thời gian cho mỗi xâu $P$.
+Hơn nữa, thuật toán thực chất tìm được độ dài của tiền tố dài nhất của $P$ xuất hiện trong văn bản.
 
-### Number of different substrings
+### Số xâu con khác nhau { #number-of-different-substrings }
 
-Given a string $S$.
-You want to compute the number of different substrings.
+Cho một xâu $S$.
+Cần tính số xâu con khác nhau.
 
-Let us build a suffix automaton for the string $S$.
+Ta dựng automat hậu tố cho xâu $S$.
 
-Each substring of $S$ corresponds to some path in the automaton.
-Therefore the number of different substrings is equal to the number of different paths in the automaton starting at $t_0$.
+Mỗi xâu con của $S$ ứng với một đường đi nào đó trong automat.
+Do đó số xâu con khác nhau bằng số đường đi khác nhau trong automat bắt đầu tại $t_0$.
 
-Given that the suffix automaton is a directed acyclic graph, the number of different ways can be computed using dynamic programming.
+Vì automat hậu tố là đồ thị có hướng không chu trình, số đường đi khác nhau có thể tính bằng quy hoạch động.
 
-Namely, let $d[v]$ be the number of ways, starting at the state $v$ (including the path of length zero).
-Then we have the recursion:
+Cụ thể, gọi $d[v]$ là số đường đi bắt đầu tại trạng thái $v$ (kể cả đường đi độ dài không).
+Khi đó ta có công thức truy hồi:
 
 $$d[v] = 1 + \sum_{w : (v, w, c) \in DAWG} d[w]$$
 
-I.e. $d[v]$ can be expressed as the sum of answers for all ends of the transitions of $v$.
+Tức là $d[v]$ biểu diễn được dưới dạng tổng các đáp án của mọi đầu cuối của các phép chuyển từ $v$.
 
-The number of different substrings is the value $d[t_0] - 1$ (since we don't count the empty substring).
+Số xâu con khác nhau là giá trị $d[t_0] - 1$ (vì ta không đếm xâu con rỗng).
 
-Total time complexity: $O(length(S))$
+Tổng độ phức tạp thời gian: $O(length(S))$
 
 
-Alternatively, we can take advantage of the fact that each state $v$ matches to substrings of length $[minlen(v),len(v)]$.
-Therefore, given $minlen(v) = 1 + len(link(v))$, we have total distinct substrings at state $v$ being $len(v) - minlen(v) + 1 = len(v) - (1 + len(link(v))) + 1 = len(v) - len(link(v))$.
+Một cách khác là tận dụng việc mỗi trạng thái $v$ khớp với các xâu con có độ dài $[minlen(v),len(v)]$.
+Do đó, với $minlen(v) = 1 + len(link(v))$, tổng số xâu con phân biệt tại trạng thái $v$ là $len(v) - minlen(v) + 1 = len(v) - (1 + len(link(v))) + 1 = len(v) - len(link(v))$.
 
-This is demonstrated succinctly below:
+Điều này được minh họa ngắn gọn dưới đây:
 
 ```cpp
 long long get_diff_strings(){
@@ -510,27 +522,27 @@ long long get_diff_strings(){
 }
 ```
 
-While this is also $O(length(S))$, it requires no extra space and no recursive calls, consequently running faster in practice.
+Cách này cũng là $O(length(S))$, nhưng không cần bộ nhớ phụ và không có lời gọi đệ quy, nên trên thực tế chạy nhanh hơn.
 
-### Total length of all different substrings
+### Tổng độ dài của mọi xâu con khác nhau { #total-length-of-all-different-substrings }
 
-Given a string $S$.
-We want to compute the total length of all its various substrings.
+Cho một xâu $S$.
+Ta muốn tính tổng độ dài của tất cả các xâu con khác nhau của nó.
 
-The solution is similar to the previous one, only now it is necessary to consider two quantities for the dynamic programming part:
-the number of different substrings $d[v]$ and their total length $ans[v]$.
+Lời giải tương tự bài trước, chỉ khác là giờ phần quy hoạch động phải xét hai đại lượng:
+số xâu con khác nhau $d[v]$ và tổng độ dài của chúng $ans[v]$.
 
-We already described how to compute $d[v]$ in the previous task.
-The value $ans[v]$ can be computed using the recursion:
+Cách tính $d[v]$ đã được mô tả ở bài trước.
+Giá trị $ans[v]$ có thể tính bằng công thức truy hồi:
 
 $$ans[v] = \sum_{w : (v, w, c) \in DAWG} d[w] + ans[w]$$
 
-We take the answer of each adjacent vertex $w$, and add to it $d[w]$ (since every substring is one character longer when starting from the state $v$).
+Ta lấy đáp án của mỗi đỉnh kề $w$ rồi cộng thêm $d[w]$ (vì mỗi xâu con dài thêm một ký tự khi xuất phát từ trạng thái $v$).
 
-Again this task can be computed in $O(length(S))$ time.
+Bài này cũng tính được trong $O(length(S))$ thời gian.
 
-Alternatively, we can, again, take advantage of the fact that each state $v$ matches to substrings of length $[minlen(v),len(v)]$.
-Since $minlen(v) = 1 + len(link(v))$ and the arithmetic series formula $S_n = n \cdot \frac{a_1+a_n}{2}$ (where $S_n$ denotes the sum of $n$ terms, $a_1$ representing the first term, and $a_n$ representing the last), we can compute the length of substrings at a state in constant time.  We then sum up these totals for each state $v \neq t_0$ in the automaton. This is shown by the code below:
+Một cách khác, ta lại tận dụng việc mỗi trạng thái $v$ khớp với các xâu con có độ dài $[minlen(v),len(v)]$.
+Vì $minlen(v) = 1 + len(link(v))$ và theo công thức tổng cấp số cộng $S_n = n \cdot \frac{a_1+a_n}{2}$ (trong đó $S_n$ là tổng của $n$ số hạng, $a_1$ là số hạng đầu và $a_n$ là số hạng cuối), ta tính được tổng độ dài các xâu con tại một trạng thái trong thời gian hằng số. Sau đó cộng các tổng này trên mọi trạng thái $v \neq t_0$ của automat. Đoạn mã dưới đây thể hiện điều đó:
 
 ```cpp
 long long get_tot_len_diff_substings() {
@@ -547,123 +559,127 @@ long long get_tot_len_diff_substings() {
 }
 ```
 
-This approach runs in  $O(length(S))$ time, but experimentally runs 20x faster than the memoized dynamic programming version on randomized strings. It requires no extra space and no recursion.
+Cách này chạy trong $O(length(S))$ thời gian, nhưng theo thực nghiệm nhanh hơn 20 lần so với phiên bản quy hoạch động có nhớ trên các xâu ngẫu nhiên. Nó không cần bộ nhớ phụ và không dùng đệ quy.
 
-### Lexicographically $k$-th substring {data-toc-label="Lexicographically k-th substring"}
+### Xâu con thứ $k$ theo thứ tự từ điển { #lexicographically-k-th-substring data-toc-label="Xâu con thứ k theo thứ tự từ điển" }
 
-Given a string $S$.
-We have to answer multiple queries.
-For each given number $K_i$ we have to find the $K_i$-th string in the lexicographically ordered list of all substrings.
+Cho một xâu $S$.
+Ta phải trả lời nhiều truy vấn.
+Với mỗi số $K_i$ cho trước, ta phải tìm xâu thứ $K_i$ trong danh sách mọi xâu con sắp theo thứ tự từ điển.
 
-The solution to this problem is based on the idea of the previous two problems.
-The lexicographically $k$-th substring corresponds to the lexicographically $k$-th path in the suffix automaton.
-Therefore after counting the number of paths from each state, we can easily search for the $k$-th path starting from the root of the automaton.
+Lời giải bài này dựa trên ý tưởng của hai bài trước.
+Xâu con thứ $k$ theo thứ tự từ điển ứng với đường đi thứ $k$ theo thứ tự từ điển trong automat hậu tố.
+Do đó, sau khi đếm số đường đi từ mỗi trạng thái, ta dễ dàng tìm được đường đi thứ $k$ bắt đầu từ gốc của automat.
 
-This takes $O(length(S))$ time for preprocessing and then $O(length(ans) \cdot k)$ for each query (where $ans$ is the answer for the query and $k$ is the size of the alphabet).
+Cách này tốn $O(length(S))$ thời gian tiền xử lý, sau đó $O(length(ans) \cdot k)$ cho mỗi truy vấn (trong đó $ans$ là đáp án của truy vấn và $k$ là kích thước bảng chữ cái).
 
-### Smallest cyclic shift
+### Phép dịch vòng nhỏ nhất { #smallest-cyclic-shift }
 
-Given a string $S$.
-We want to find the lexicographically smallest cyclic shift.
+Cho một xâu $S$.
+Ta muốn tìm xâu dịch vòng nhỏ nhất theo thứ tự từ điển.
 
-We construct a suffix automaton for the string $S + S$.
-Then the automaton will contain in itself as paths all the cyclic shifts of the string $S$.
+Ta dựng automat hậu tố cho xâu $S + S$.
+Khi đó automat sẽ chứa mọi xâu dịch vòng của xâu $S$ dưới dạng các đường đi.
 
-Consequently the problem is reduced to finding the lexicographically smallest path of length $length(S)$, which can be done in a trivial way: we start in the initial state and greedily pass through the transitions with the minimal character.
+Vì vậy bài toán quy về tìm đường đi độ dài $length(S)$ nhỏ nhất theo thứ tự từ điển, việc này làm được một cách đơn giản: bắt đầu ở trạng thái đầu và tham lam đi theo các phép chuyển có ký tự nhỏ nhất.
 
-Total time complexity is $O(length(S))$.
+Tổng độ phức tạp thời gian là $O(length(S))$.
 
-### Number of occurrences
+### Số lần xuất hiện { #number-of-occurrences }
 
-For a given text $T$.
-We have to answer multiple queries.
-For each given pattern $P$ we have to find out how many times the string $P$ appears in the string $T$ as a substring.
+Cho một văn bản $T$.
+Ta phải trả lời nhiều truy vấn.
+Với mỗi mẫu $P$ cho trước, ta phải tìm số lần xâu $P$ xuất hiện trong xâu $T$ như một xâu con.
 
-We construct the suffix automaton for the text $T$.
+Ta dựng automat hậu tố cho văn bản $T$.
 
-Next we do the following preprocessing:
-for each state $v$ in the automaton we calculate the number $cnt[v]$ that is equal to the size of the set $endpos(v)$.
-In fact all strings corresponding to the same state $v$ appear in the text $T$ an equal amount of times, which is equal to the number of positions in the set $endpos$.
+Tiếp theo, ta tiền xử lý như sau:
+với mỗi trạng thái $v$ của automat, ta tính số $cnt[v]$ bằng kích thước của tập $endpos(v)$.
+Thực tế, mọi xâu ứng với cùng một trạng thái $v$ xuất hiện trong văn bản $T$ số lần bằng nhau, và bằng số vị trí trong tập $endpos$.
 
-However we cannot construct the sets $endpos$ explicitly, therefore we only consider their sizes $cnt$.
+Tuy nhiên ta không thể dựng tường minh các tập $endpos$, nên chỉ xét kích thước $cnt$ của chúng.
 
-To compute them we proceed as follows.
-For each state, if it was not created by cloning (and if it is not the initial state $t_0$), we initialize it with $cnt = 1$.
-Then we will go through all states in decreasing order of their length $len$, and add the current value $cnt[v]$ to the suffix links:
+Để tính chúng, ta làm như sau.
+Với mỗi trạng thái, nếu nó không được tạo ra bằng nhân bản (và không phải trạng thái đầu $t_0$), ta khởi tạo $cnt = 1$.
+Sau đó ta duyệt mọi trạng thái theo thứ tự độ dài $len$ giảm dần, và cộng giá trị hiện tại $cnt[v]$ vào liên kết hậu tố:
 
 $$cnt[link(v)] \text{ += } cnt[v]$$
 
-This gives the correct value for each state.
+Việc này cho giá trị đúng ở mọi trạng thái.
 
-Why is this correct?
-The total number of states obtained _not_ via cloning is exactly $length(T)$, and the first $i$ of them appeared when we added the first $i$ characters.
-Consequently for each of these states we count the corresponding position at which it was processed.
-Therefore initially we have $cnt = 1$ for each such state, and $cnt = 0$ for all other.
+Tại sao điều này đúng?
+Số trạng thái được tạo ra _không_ bằng nhân bản đúng bằng $length(T)$, và $i$ trạng thái đầu trong số đó xuất hiện khi ta thêm $i$ ký tự đầu.
+Vì vậy với mỗi trạng thái này ta đếm vị trí tương ứng mà tại đó nó được xử lý.
+Do đó ban đầu ta có $cnt = 1$ cho mỗi trạng thái như vậy, và $cnt = 0$ cho mọi trạng thái còn lại.
 
-Then we apply the following operation for each $v$: $cnt[link(v)] \text{ += } cnt[v]$.
-The meaning behind this is, that if a string $v$ appears $cnt[v]$ times, then also all its suffixes appear at the exact same end positions, therefore also $cnt[v]$ times.
+Sau đó ta áp dụng phép toán sau cho mỗi $v$: $cnt[link(v)] \text{ += } cnt[v]$.
+Ý nghĩa của nó là: nếu xâu $v$ xuất hiện $cnt[v]$ lần thì mọi hậu tố của nó cũng xuất hiện tại đúng các vị trí kết thúc đó, do đó cũng $cnt[v]$ lần.
 
-Why don't we overcount in this procedure (i.e. don't count some positions twice)?
-Because we add the positions of a state to only one other state, so it can not happen that one state directs its positions to another state twice in two different ways.
+Tại sao thủ tục này không đếm thừa (tức là không đếm một vị trí hai lần)?
+Vì ta chỉ cộng các vị trí của một trạng thái vào đúng một trạng thái khác, nên không thể xảy ra chuyện một trạng thái chuyển các vị trí của nó đến một trạng thái khác hai lần theo hai cách.
 
-Thus we can compute the quantities $cnt$ for all states in the automaton in $O(length(T))$ time.
+Như vậy ta tính được các đại lượng $cnt$ cho mọi trạng thái của automat trong $O(length(T))$ thời gian.
 
-After that answering a query by just looking up the value $cnt[t]$, where $t$ is the state corresponding to the pattern, if such a state exists.
-Otherwise answer with $0$.
-Answering a query takes $O(length(P))$ time.
+Sau đó, để trả lời một truy vấn chỉ cần tra giá trị $cnt[t]$, trong đó $t$ là trạng thái ứng với mẫu, nếu trạng thái đó tồn tại.
+Ngược lại thì trả lời $0$.
+Trả lời một truy vấn tốn $O(length(P))$ thời gian.
 
-### First occurrence position
+### Vị trí xuất hiện đầu tiên { #first-occurrence-position }
 
-Given a text $T$ and multiple queries.
-For each query string $P$ we want to find the position of the first occurrence of $P$ in the string $T$ (the position of the beginning of $P$).
+Cho một văn bản $T$ và nhiều truy vấn.
+Với mỗi xâu truy vấn $P$, ta muốn tìm vị trí của lần xuất hiện đầu tiên của $P$ trong xâu $T$ (vị trí bắt đầu của $P$).
 
-We again construct a suffix automaton.
-Additionally we precompute the position $firstpos$ for all states in the automaton, i.e. for each state $v$ we want to find the position $firstpos[v]$ of the end of the first occurrence.
-In other words, we want to find in advance the minimal element of each set $endpos$ (since obviously cannot maintain all sets $endpos$ explicitly).
+Ta lại dựng automat hậu tố.
+Ngoài ra, ta tính trước vị trí $firstpos$ cho mọi trạng thái của automat, tức là với mỗi trạng thái $v$ ta muốn tìm vị trí $firstpos[v]$ kết thúc của lần xuất hiện đầu tiên.
+Nói cách khác, ta muốn tìm trước phần tử nhỏ nhất của mỗi tập $endpos$ (vì hiển nhiên không thể duy trì tường minh mọi tập $endpos$).
 
-To maintain these positions $firstpos$ we extend the function `sa_extend()`.
-When we create a new state $cur$, we set:
+Để duy trì các vị trí $firstpos$ này, ta mở rộng hàm `sa_extend()`.
+Khi tạo trạng thái mới $cur$, ta đặt:
 
 $$firstpos(cur) = len(cur) - 1$$
 
-And when we clone a vertex $q$ as $clone$, we set:
+Còn khi nhân bản đỉnh $q$ thành $clone$, ta đặt:
 
 $$firstpos(clone) = firstpos(q)$$
 
-(since the only other option for a value would be $firstpos(cur)$ which is definitely too big)
+(vì lựa chọn giá trị duy nhất còn lại là $firstpos(cur)$, mà giá trị này chắc chắn quá lớn)
 
-Thus the answer for a query is simply $firstpos(t) - length(P) + 1$, where $t$ is the state corresponding to the string $P$.
-Answering a query again takes only $O(length(P))$ time.
+Như vậy đáp án của một truy vấn đơn giản là $firstpos(t) - length(P) + 1$, trong đó $t$ là trạng thái ứng với xâu $P$.
+Trả lời một truy vấn cũng chỉ tốn $O(length(P))$ thời gian.
 
-### All occurrence positions
+### Mọi vị trí xuất hiện { #all-occurrence-positions }
 
-This time we have to display all positions of the occurrences in the string $T$.
+Lần này ta phải đưa ra mọi vị trí xuất hiện trong xâu $T$.
 
-Again we construct a suffix automaton for the text $T$.
-Similar as in the previous task we compute the position $firstpos$ for all states.
+Ta lại dựng automat hậu tố cho văn bản $T$.
+Tương tự bài trước, ta tính vị trí $firstpos$ cho mọi trạng thái.
 
-Clearly $firstpos(t)$ is part of the answer, if $t$ is the state corresponding to a query string $P$.
-So we took into account the state of the automaton containing $P$.
-What other states do we need to take into account?
-All states that correspond to strings for which $P$ is a suffix.
-In other words we need to find all the states that can reach the state $t$ via suffix links.
+Rõ ràng $firstpos(t)$ thuộc đáp án, nếu $t$ là trạng thái ứng với xâu truy vấn $P$.
+Vậy là ta đã tính đến trạng thái của automat chứa $P$.
+Còn cần tính đến những trạng thái nào khác?
+Mọi trạng thái ứng với những xâu nhận $P$ làm hậu tố.
+Nói cách khác, ta cần tìm mọi trạng thái đến được trạng thái $t$ qua các liên kết hậu tố.
 
-Therefore to solve the problem we need to save for each state a list of suffix references leading to it.
-The answer to the query then will then contain all $firstpos$ for each state that we can find on a DFS / BFS starting from the state $t$ using only the suffix references.
+Do đó, để giải bài này ta cần lưu ở mỗi trạng thái một danh sách các tham chiếu hậu tố trỏ đến nó.
+Đáp án của truy vấn sẽ gồm mọi $firstpos$ của từng trạng thái tìm được khi chạy DFS / BFS từ trạng thái $t$, chỉ dùng các tham chiếu hậu tố.
 
-Overall, this requires $O(length (T))$ for preprocessing and $O(length(P) + answer(P))$ for each request, where $answer(P)$ — this is the size of the answer.
+Tổng cộng, cách này cần $O(length (T))$ để tiền xử lý và $O(length(P) + answer(P))$ cho mỗi truy vấn, trong đó $answer(P)$ — là kích thước đáp án.
 
-First, we walk down the automaton for each character in the pattern to find our starting node requiring $O(length(P))$.  Then, we use our workaround which will work in time $O(answer(P))$, because we will not visit a state twice (because only one suffix link leaves each state, so there cannot be two different paths leading to the same state).
+Trước hết, ta đi xuống automat theo từng ký tự của mẫu để tìm nút xuất phát, tốn $O(length(P))$. Sau đó ta dùng cách làm trên, chạy trong $O(answer(P))$ thời gian, vì ta không thăm một trạng thái hai lần (do từ mỗi trạng thái chỉ có một liên kết hậu tố đi ra, nên không thể có hai đường đi khác nhau dẫn đến cùng một trạng thái).
 
-We only must take into account that two different states can have the same $firstpos$ value.
-This happens if one state was obtained by cloning another.
-However, this doesn't ruin the complexity, since each state can only have at most one clone.
+Ta chỉ cần lưu ý rằng hai trạng thái khác nhau có thể có cùng giá trị $firstpos$.
+Điều này xảy ra nếu một trạng thái được tạo ra bằng cách nhân bản trạng thái kia.
+Tuy nhiên, việc này không làm hỏng độ phức tạp, vì mỗi trạng thái chỉ có thể có nhiều nhất một bản sao.
 
-Moreover, we can also get rid of the duplicate positions, if we don't output the positions from the cloned states.
-In fact a state, that a cloned state can reach, is also reachable from the original state.
-Thus if we remember the flag `is_cloned` for each state, we can simply ignore the cloned states and only output $firstpos$ for all other states.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Thực ra một trạng thái có thể bị nhân bản nhiều lần (ví dụ khi dựng automat cho xâu "cabbab"). Độ phức tạp $O(answer(P))$ vẫn đúng: mỗi trạng thái nhân bản có ít nhất hai con trong cây liên kết hậu tố, nên số bản sao được thăm ít hơn số trạng thái không phải bản sao.
+<!-- /vi:them -->
 
-Here are some implementation sketches:
+Hơn nữa, ta còn có thể loại được các vị trí trùng bằng cách không in vị trí từ các trạng thái nhân bản.
+Thực vậy, trạng thái nào mà một trạng thái nhân bản đi đến được thì trạng thái gốc cũng đi đến được.
+Vì vậy, nếu ta ghi nhớ cờ `is_cloned` cho mỗi trạng thái thì có thể đơn giản bỏ qua các trạng thái nhân bản và chỉ in $firstpos$ của các trạng thái còn lại.
+
+Đây là phác thảo cài đặt:
 
 ```cpp
 struct state {
@@ -687,50 +703,50 @@ void output_all_occurrences(int v, int P_length) {
 }
 ```
 
-### Shortest non-appearing string
+### Xâu ngắn nhất không xuất hiện { #shortest-non-appearing-string }
 
-Given a string $S$ and a certain alphabet.
-We have to find a string of the smallest length, that doesn't appear in $S$.
+Cho một xâu $S$ và một bảng chữ cái nào đó.
+Ta phải tìm một xâu có độ dài nhỏ nhất không xuất hiện trong $S$.
 
-We will apply dynamic programming on the suffix automaton built for the string $S$.
+Ta sẽ áp dụng quy hoạch động trên automat hậu tố dựng cho xâu $S$.
 
-Let $d[v]$ be the answer for the node $v$, i.e. we already processed part of the substring, are currently in the state $v$, and want to find the smallest number of characters that have to be added to find a non-existent transition.
-Computing $d[v]$ is very simple.
-If there is not transition using at least one character of the alphabet, then $d[v] = 1$.
-Otherwise one character is not enough, and so we need to take the minimum of all answers of all transitions:
+Gọi $d[v]$ là đáp án cho nút $v$, tức là ta đã xử lý xong một phần xâu con, hiện đang ở trạng thái $v$, và muốn tìm số ký tự ít nhất phải thêm vào để gặp một phép chuyển không tồn tại.
+Tính $d[v]$ rất đơn giản.
+Nếu có ít nhất một ký tự của bảng chữ cái không có phép chuyển tương ứng thì $d[v] = 1$.
+Ngược lại thì một ký tự là không đủ, nên ta phải lấy giá trị nhỏ nhất trong các đáp án qua mọi phép chuyển:
 
 $$d[v] = 1 + \min_{w:(v,w,c) \in SA} d[w].$$
 
-The answer to the problem will be $d[t_0]$, and the actual string can be restored using the computed array $d[]$.
+Đáp án của bài toán là $d[t_0]$, và có thể khôi phục xâu cụ thể nhờ mảng $d[]$ đã tính.
 
-### Longest common substring of two strings
+### Xâu con chung dài nhất của hai xâu { #longest-common-substring-of-two-strings }
 
-Given two strings $S$ and $T$.
-We have to find the longest common substring, i.e. such a string $X$ that appears as a substring in $S$ and also in $T$.
+Cho hai xâu $S$ và $T$.
+Ta phải tìm xâu con chung dài nhất, tức là một xâu $X$ xuất hiện như xâu con trong $S$ và cũng trong $T$.
 
-We construct a suffix automaton for the string $S$.
+Ta dựng automat hậu tố cho xâu $S$.
 
-We will now take the string $T$, and for each prefix look for the longest suffix of this prefix in $S$.
-In other words, for each position in the string $T$, we want to find the longest common substring of $S$ and $T$ ending in that position.
+Bây giờ ta lấy xâu $T$, và với mỗi tiền tố, tìm hậu tố dài nhất của tiền tố này có trong $S$.
+Nói cách khác, với mỗi vị trí trong xâu $T$, ta muốn tìm xâu con chung dài nhất của $S$ và $T$ kết thúc tại vị trí đó.
 
-For this we will use two variables, the **current state** $v$, and the **current length** $l$.
-These two variables will describe the current matching part: its length and the state that corresponds to it.
+Để làm việc này ta dùng hai biến: **trạng thái hiện tại** $v$ và **độ dài hiện tại** $l$.
+Hai biến này mô tả phần đang khớp: độ dài của nó và trạng thái ứng với nó.
 
-Initially $v = t_0$ and $l = 0$, i.e. the match is empty.
+Ban đầu $v = t_0$ và $l = 0$, tức là phần khớp rỗng.
 
-Now let us describe how we can add a character $T[i]$ and recalculate the answer for it.
+Bây giờ ta mô tả cách thêm một ký tự $T[i]$ và tính lại đáp án cho nó.
 
-  - If there is a transition from $v$ with the character $T[i]$, then we simply follow the transition and increase $l$ by one.
-  - If there is no such transition, we have to shorten the current matching part, which means that we need to follow the suffix link: $v = link(v)$.
-    At the same time, the current length has to be shortened.
-    Obviously we need to assign $l = len(v)$, since after passing through the suffix link we end up in state whose corresponding longest string is a substring.
-  - If there is still no transition using the required character, we repeat and again go through the suffix link and decrease $l$, until we find a transition or we reach the fictional state $-1$ (which means that the symbol $T[i]$ doesn't appear at all in $S$, so we assign $v = l = 0$).
+  - Nếu từ $v$ có phép chuyển theo ký tự $T[i]$ thì ta chỉ việc đi theo phép chuyển đó và tăng $l$ lên một.
+  - Nếu không có phép chuyển như vậy, ta phải rút ngắn phần đang khớp, nghĩa là cần đi theo liên kết hậu tố: $v = link(v)$.
+    Đồng thời phải rút ngắn độ dài hiện tại.
+    Hiển nhiên ta cần gán $l = len(v)$, vì sau khi đi qua liên kết hậu tố, ta đến một trạng thái mà xâu dài nhất ứng với nó là một xâu con.
+  - Nếu vẫn không có phép chuyển theo ký tự cần thiết, ta lặp lại, tiếp tục đi qua liên kết hậu tố và giảm $l$, cho đến khi tìm được phép chuyển hoặc đến trạng thái giả $-1$ (nghĩa là ký hiệu $T[i]$ hoàn toàn không xuất hiện trong $S$, nên ta gán $v = l = 0$).
 
-The answer to the task will be the maximum of all the values $l$.
+Đáp án của bài toán là giá trị lớn nhất trong mọi giá trị $l$.
 
-The complexity of this part is $O(length(T))$, since in one move we can either increase $l$ by one, or make several passes through the suffix links, each one ends up reducing the value $l$.
+Độ phức tạp của phần này là $O(length(T))$, vì trong một bước ta hoặc tăng $l$ lên một, hoặc đi vài lần qua các liên kết hậu tố, mỗi lần đều làm giảm giá trị $l$.
 
-Implementation:
+Cài đặt:
 
 ```cpp
 string lcs (string S, string T) {
@@ -757,25 +773,25 @@ string lcs (string S, string T) {
 } 
 ```
 
-### Largest common substring of multiple strings
+### Xâu con chung dài nhất của nhiều xâu { #largest-common-substring-of-multiple-strings }
 
-There are $k$ strings $S_i$ given.
-We have to find the longest common substring, i.e. such a string $X$ that appears as substring in each string $S_i$.
+Cho $k$ xâu $S_i$.
+Ta phải tìm xâu con chung dài nhất, tức là một xâu $X$ xuất hiện như xâu con trong mọi xâu $S_i$.
 
-We join all strings into one large string $T$, separating the strings by a special characters $D_i$ (one for each string):
+Ta nối tất cả các xâu thành một xâu lớn $T$, ngăn cách chúng bằng các ký tự đặc biệt $D_i$ (mỗi xâu một ký tự):
 
 $$T = S_1 + D_1 + S_2 + D_2 + \dots + S_k + D_k.$$
 
-Then we construct the suffix automaton for the string $T$.
+Sau đó ta dựng automat hậu tố cho xâu $T$.
 
-Now we need to find a string in the machine, which is contained in all the strings $S_i$, and this can be done by using the special added characters.
-Note that if a substring is included in some string $S_j$, then in the suffix automaton exists a path starting from this substring containing the character $D_j$ and not containing the other characters $D_1, \dots, D_{j-1}, D_{j+1}, \dots, D_k$.
+Bây giờ ta cần tìm trong automat một xâu nằm trong mọi xâu $S_i$, và việc này làm được nhờ các ký tự đặc biệt đã thêm.
+Để ý rằng nếu một xâu con nằm trong xâu $S_j$ nào đó, thì trong automat hậu tố tồn tại một đường đi bắt đầu từ xâu con này, chứa ký tự $D_j$ và không chứa các ký tự còn lại $D_1, \dots, D_{j-1}, D_{j+1}, \dots, D_k$.
 
-Thus we need to calculate the attainability, which tells us for each state of the machine and each symbol $D_i$ if there exists such a path.
-This can easily be computed by DFS or BFS and dynamic programming.
-After that, the answer to the problem will be the string $longest(v)$ for the state $v$, from which the paths were exists for all special characters.
+Vì vậy ta cần xác định khả năng đến được: với mỗi trạng thái của automat và mỗi ký hiệu $D_i$, có tồn tại đường đi như vậy hay không.
+Việc này dễ dàng tính được bằng DFS hoặc BFS kết hợp quy hoạch động.
+Sau đó, đáp án của bài toán là xâu $longest(v)$ của trạng thái $v$ mà từ đó tồn tại các đường đi cho mọi ký tự đặc biệt.
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
   - [CSES - Finding Patterns](https://cses.fi/problemset/task/2102)
   - [CSES - Counting Patterns](https://cses.fi/problemset/task/2103)
