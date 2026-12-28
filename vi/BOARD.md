@@ -20,3 +20,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-28 10:33 | claude | DONE | P12 xong cả gói |
 | 2026-12-28 10:33 | claude | PUSH | vi: báo lỗi bản gốc qua bảng chung (vi/RULES.md) |
 | 2026-12-28 10:33 | claude | NOTE | Lỗi bản gốc P12 đã ghi chú vi:them: LIS (vẫn đếm được bằng tìm kiếm nhị phân); knuth-optimization (z, y gán ngược ở trường hợp b<c); profile-dynamics (quy ước bit ngược với code); zero_matrix (chỉ số 0..m-1, d[j] tính cả hàng i). |
+| 2026-12-28 10:33 | claude | CLAIM | P13: Nền tảng |
