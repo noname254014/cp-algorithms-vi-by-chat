@@ -4,175 +4,175 @@ tags:
 e_maxx_link: segment_tree
 ---
 
-# Segment Tree
+# Cây phân đoạn { #segment-tree }
 
-A Segment Tree is a data structure that stores information about array intervals as a tree. This allows answering range queries over an array efficiently, while still being flexible enough to allow quick modification of the array.
-This includes finding the sum of consecutive array elements $a[l \dots r)$, or finding the minimum element in a such a range in $O(\log n)$ time. 
-Between answering such queries, the Segment Tree allows modifying the array by replacing one element, or even changing the elements of a whole subsegment (e.g. assigning all elements $a[l \dots r)$ to any value, or adding a value to all element in the subsegment). 
+Cây phân đoạn (Segment Tree) là một cấu trúc dữ liệu lưu trữ thông tin về các khoảng của mảng dưới dạng một cây. Điều này cho phép trả lời các truy vấn trên khoảng của mảng một cách hiệu quả, đồng thời vẫn đủ linh hoạt để cho phép sửa đổi mảng nhanh chóng.
+Nó bao gồm việc tìm tổng các phần tử liên tiếp của mảng $a[l \dots r)$, hoặc tìm phần tử nhỏ nhất trong một khoảng như vậy trong thời gian $O(\log n)$.
+Giữa các lần trả lời truy vấn như vậy, Cây phân đoạn cho phép sửa đổi mảng bằng cách thay thế một phần tử, hoặc thậm chí thay đổi các phần tử của cả một đoạn con (ví dụ gán tất cả các phần tử $a[l \dots r)$ bằng một giá trị nào đó, hoặc cộng một giá trị vào tất cả các phần tử trong đoạn con).
 
-In general, a Segment Tree is a very flexible data structure, and a huge number of problems can be solved with it. 
-Additionally, it is also possible to apply more complex operations and answer more complex queries (see [Advanced versions of Segment Trees](segment_tree.md#advanced-versions-of-segment-trees)).
-In particular the Segment Tree can be easily generalized to larger dimensions. 
-For instance, with a two-dimensional Segment Tree you can answer sum or minimum queries over some subrectangle of a given matrix in only $O(\log^2 n)$ time. 
+Nhìn chung, Cây phân đoạn là một cấu trúc dữ liệu rất linh hoạt, và một số lượng lớn bài toán có thể được giải bằng nó.
+Ngoài ra, cũng có thể áp dụng các phép toán phức tạp hơn và trả lời các truy vấn phức tạp hơn (xem [Các phiên bản nâng cao của Cây phân đoạn](segment_tree.md#advanced-versions-of-segment-trees)).
+Đặc biệt, Cây phân đoạn có thể dễ dàng tổng quát hóa lên các chiều lớn hơn.
+Ví dụ, với Cây phân đoạn hai chiều, bạn có thể trả lời các truy vấn tổng hoặc tối thiểu trên một hình chữ nhật con nào đó của một ma trận cho trước chỉ trong thời gian $O(\log^2 n)$.
 
-One important property of Segment Trees is that they require only a linear amount of memory.
-The standard Segment Tree requires $4n$ vertices for working on an array of size $n$. 
+Một tính chất quan trọng của Cây phân đoạn là chúng chỉ yêu cầu lượng bộ nhớ tuyến tính.
+Cây phân đoạn chuẩn cần $4n$ đỉnh để làm việc với một mảng có kích thước $n$.
 
-## Simplest form of a Segment Tree
+## Dạng đơn giản nhất của Cây phân đoạn { #simplest-form-of-a-segment-tree }
 
-To start easy, we consider the simplest form of a Segment Tree. 
-We want to answer sum queries efficiently. 
-The formal definition of our task is:
-Given an array $a[0 \dots n-1]$, the Segment Tree must be able to find the sum of elements between the indices $l$ and $r$ (i.e. computing the sum $\sum_{i=l}^r a[i]$), and also handle changing values of the elements in the array (i.e. perform assignments of the form $a[i] = x$).
-The Segment Tree should be able to process **both** queries in $O(\log n)$ time.
+Để bắt đầu dễ dàng, ta xét dạng đơn giản nhất của Cây phân đoạn.
+Ta muốn trả lời các truy vấn tổng một cách hiệu quả.
+Định nghĩa hình thức của bài toán là:
+Cho một mảng $a[0 \dots n-1]$, Cây phân đoạn phải có khả năng tìm tổng các phần tử giữa các chỉ số $l$ và $r$ (tức là tính tổng $\sum_{i=l}^r a[i]$), và cũng phải xử lý việc thay đổi giá trị các phần tử trong mảng (tức là thực hiện các phép gán có dạng $a[i] = x$).
+Cây phân đoạn phải có khả năng xử lý **cả hai** loại truy vấn trong thời gian $O(\log n)$.
 
-This is an improvement over the simpler approaches.
-A naive array implementation - just using a simple array - can update elements in $O(1)$, but requires $O(n)$ to compute each sum query.
-And precomputed prefix sums can compute sum queries in $O(1)$, but updating an array element requires $O(n)$ changes to the prefix sums.
+Đây là một cải tiến so với các cách tiếp cận đơn giản hơn.
+Cài đặt mảng ngây thơ - chỉ dùng một mảng đơn giản - có thể cập nhật phần tử trong $O(1)$, nhưng cần $O(n)$ để tính mỗi truy vấn tổng.
+Và các tổng tiền tố tính sẵn có thể tính truy vấn tổng trong $O(1)$, nhưng việc cập nhật một phần tử mảng yêu cầu $O(n)$ thay đổi đối với các tổng tiền tố.
 
-### Structure of the Segment Tree
+### Cấu trúc của Cây phân đoạn { #structure-of-the-segment-tree }
 
-We can take a divide-and-conquer approach when it comes to array segments. 
-We compute and store the sum of the elements of the whole array, i.e. the sum of the segment $a[0 \dots n-1]$. 
-We then split the array into two halves $a[0 \dots (n-1)/2]$ and $a[(n+1)/2 \dots n-1]$ and compute the sum of each halve and store them. 
-Each of these two halves in turn are split in half, and so on until all segments reach size $1$. 
+Ta có thể áp dụng cách tiếp cận chia để trị khi nói đến các đoạn của mảng.
+Ta tính và lưu trữ tổng các phần tử của toàn bộ mảng, tức là tổng của đoạn $a[0 \dots n-1]$.
+Sau đó ta chia mảng thành hai nửa $a[0 \dots (n-1)/2]$ và $a[(n+1)/2 \dots n-1]$ và tính tổng của mỗi nửa rồi lưu trữ chúng.
+Mỗi nửa trong hai nửa này lại được chia đôi, và cứ tiếp tục như vậy cho đến khi tất cả các đoạn đạt kích thước $1$.
 
-We can view these segments as forming a binary tree: 
-the root of this tree is the segment $a[0 \dots n-1]$, and each vertex (except leaf vertices) has exactly two child vertices. 
-This is why the data structure is called "Segment Tree", even though in most implementations the tree is not constructed explicitly (see [Implementation](segment_tree.md#implementation)).
+Ta có thể xem các đoạn này tạo thành một cây nhị phân:
+gốc của cây này là đoạn $a[0 \dots n-1]$, và mỗi đỉnh (trừ các đỉnh lá) có đúng hai đỉnh con.
+Đây là lý do cấu trúc dữ liệu được gọi là "Cây phân đoạn" (Segment Tree), mặc dù trong hầu hết các cài đặt cây không được xây dựng một cách tường minh (xem [Cài đặt](segment_tree.md#implementation)).
 
-Here is a visual representation of such a Segment Tree over the array $a = [1, 3, -2, 8, -7]$:
+Dưới đây là hình minh họa của một Cây phân đoạn như vậy trên mảng $a = [1, 3, -2, 8, -7]$:
 
-!["Sum Segment Tree"](sum-segment-tree.png)
+!["Cây phân đoạn tổng"](sum-segment-tree.png)
 
-From this short description of the data structure, we can already conclude that a Segment Tree only requires a linear number of vertices. 
-The first level of the tree contains a single node (the root), the second level will contain two vertices, in the third it will contain four vertices, until the number of vertices reaches $n$. 
-Thus the number of vertices in the worst case can be estimated by the sum $1 + 2 + 4 + \dots + 2^{\lceil\log_2 n\rceil} \lt 2^{\lceil\log_2 n\rceil + 1} \lt 4n$.
+Từ mô tả ngắn gọn này về cấu trúc dữ liệu, ta đã có thể kết luận rằng Cây phân đoạn chỉ cần số lượng đỉnh tuyến tính.
+Tầng đầu tiên của cây chứa một nút duy nhất (gốc), tầng thứ hai sẽ chứa hai đỉnh, tầng thứ ba sẽ chứa bốn đỉnh, cho đến khi số đỉnh đạt $n$.
+Do đó số đỉnh trong trường hợp xấu nhất có thể được ước lượng bởi tổng $1 + 2 + 4 + \dots + 2^{\lceil\log_2 n\rceil} \lt 2^{\lceil\log_2 n\rceil + 1} \lt 4n$.
 
-It is worth noting that whenever $n$ is not a power of two, not all levels of the Segment Tree will be completely filled. 
-We can see that behavior in the image.
-For now we can forget about this fact, but it will become important later during the implementation.
+Đáng chú ý là bất cứ khi nào $n$ không phải là lũy thừa của hai, không phải tất cả các tầng của Cây phân đoạn đều được lấp đầy.
+Ta có thể thấy hành vi đó trong hình.
+Hiện tại ta có thể quên đi sự thật này, nhưng nó sẽ trở nên quan trọng sau này trong phần cài đặt.
 
-The height of the Segment Tree is $O(\log n)$, because when going down from the root to the leaves the size of the segments decreases approximately by half. 
+Chiều cao của Cây phân đoạn là $O(\log n)$, vì khi đi xuống từ gốc đến các lá, kích thước của các đoạn giảm xấp xỉ một nửa.
 
-### Construction
+### Xây dựng { #construction }
 
-Before constructing the segment tree, we need to decide:
+Trước khi xây dựng cây phân đoạn, ta cần quyết định:
 
-1. the *value* that gets stored at each node of the segment tree.
-   For example, in a sum segment tree, a node would store the sum of the elements in its range $[l, r]$.
-2. the *merge* operation that merges two siblings in a segment tree.
-   For example, in a sum segment tree, the two nodes corresponding to the ranges $a[l_1 \dots r_1]$ and $a[l_2 \dots r_2]$ would be merged into a node corresponding to the range $a[l_1 \dots r_2]$ by adding the values of the two nodes.
+1. *giá trị* được lưu tại mỗi nút của cây phân đoạn.
+   Ví dụ, trong cây phân đoạn tổng, một nút sẽ lưu tổng các phần tử trong khoảng của nó $[l, r]$.
+2. phép *hợp nhất* (merge) hợp nhất hai nút anh em trong cây phân đoạn.
+   Ví dụ, trong cây phân đoạn tổng, hai nút tương ứng với các khoảng $a[l_1 \dots r_1]$ và $a[l_2 \dots r_2]$ sẽ được hợp nhất thành một nút tương ứng với khoảng $a[l_1 \dots r_2]$ bằng cách cộng các giá trị của hai nút.
 
-Note that a vertex is a "leaf vertex", if its corresponding segment covers only one value in the original array. It is present at the lowermost level of a segment tree. Its value would be equal to the (corresponding) element $a[i]$. 
+Lưu ý rằng một đỉnh là "đỉnh lá" nếu đoạn tương ứng của nó chỉ bao phủ một giá trị trong mảng ban đầu. Nó nằm ở tầng thấp nhất của cây phân đoạn. Giá trị của nó sẽ bằng phần tử (tương ứng) $a[i]$.
 
-Now, for construction of the segment tree, we start at the bottom level (the leaf vertices) and assign them their respective values. On the basis of these values, we can compute the values of the previous level, using the `merge` function.
-And on the basis of those, we can compute the values of the previous, and repeat the procedure until we reach the root vertex. 
+Bây giờ, để xây dựng cây phân đoạn, ta bắt đầu từ tầng dưới cùng (các đỉnh lá) và gán cho chúng các giá trị tương ứng. Dựa trên các giá trị này, ta có thể tính giá trị của tầng trước, sử dụng hàm `merge`.
+Và dựa trên các giá trị đó, ta có thể tính giá trị của tầng trước nữa, và lặp lại thủ tục cho đến khi ta đạt đến đỉnh gốc.
 
-It is convenient to describe this operation recursively in the other direction, i.e., from the root vertex to the leaf vertices. The construction procedure, if called on a non-leaf vertex, does the following:
+Ta có thể mô tả phép toán này một cách đệ quy theo hướng ngược lại, tức là từ đỉnh gốc đến các đỉnh lá. Thủ tục xây dựng, nếu được gọi trên một đỉnh không phải lá, sẽ làm như sau:
 
-1. recursively construct the values of the two child vertices
-2. merge the computed values of these children.
+1. xây dựng đệ quy các giá trị của hai đỉnh con
+2. hợp nhất các giá trị đã tính của hai đỉnh con này.
 
-We start the construction at the root vertex, and hence, we are able to compute the entire segment tree.
+Ta bắt đầu xây dựng tại đỉnh gốc, và do đó ta có thể tính toàn bộ cây phân đoạn.
 
-The time complexity of this construction is $O(n)$, assuming that the merge operation is constant time (the merge operation gets called $n-1$ times, which is equal to the number of internal nodes in the segment tree).
+Độ phức tạp thời gian của phép xây dựng này là $O(n)$, giả sử phép hợp nhất có thời gian hằng (phép hợp nhất được gọi $n-1$ lần, bằng với số nút trong của cây phân đoạn).
 
-### Sum queries
+### Truy vấn tổng { #sum-queries }
 
-For now we are going to answer sum queries. As an input we receive two integers $l$ and $r$, and we have to compute the sum of the segment $a[l \dots r)$ in $O(\log n)$ time. 
+Hiện tại ta sẽ trả lời các truy vấn tổng. Đầu vào là hai số nguyên $l$ và $r$, và ta phải tính tổng của đoạn $a[l \dots r)$ trong thời gian $O(\log n)$.
 
-To do this, we will traverse the Segment Tree and use the precomputed sums of the segments.
-Let's assume that we are currently at the vertex that covers the segment $a[tl \dots tr)$.
-There are three possible cases:
-1. $[tl \dots tr)$ is completely contained in $[l \dots r)$: In this case, we know that the sum of this segment will surely be a part of the final answer, so we return this sum.
-2. $[tl \dots tr)$ partially covers $[l \dots r)$: In this case, we cannot include this vertex's sum and we must explore both the left and right children. First we go to the left child ($[tl \dots tm)$), compute a partial answer for this vertex (i.e. the sum of values of the intersection between the segment of the query and the segment of the left child), then go to the right child ($[tm \dots tr)$), compute the partial answer using that vertex, and then combine the answers by adding them.
-3. There is no intersection between $[tl \dots tr)$ and $[l \dots r)$: This segment does not contribute to the sum, so we return zero.
+Để làm điều này, ta sẽ duyệt Cây phân đoạn và sử dụng các tổng đã tính sẵn của các đoạn.
+Giả sử hiện tại ta đang ở đỉnh bao phủ đoạn $a[tl \dots tr)$.
+Có ba trường hợp có thể xảy ra:
+1. $[tl \dots tr)$ được bao trọn trong $[l \dots r)$: Trong trường hợp này, ta biết rằng tổng của đoạn này chắc chắn sẽ là một phần của đáp án cuối cùng, nên ta trả về tổng này.
+2. $[tl \dots tr)$ bao phủ một phần $[l \dots r)$: Trong trường hợp này, ta không thể đưa tổng của đỉnh này vào và ta phải khám phá cả con trái và con phải. Đầu tiên ta đi đến đỉnh con trái ($[tl \dots tm)$), tính đáp án một phần cho đỉnh này (tức là tổng các giá trị của giao giữa đoạn truy vấn và đoạn của đỉnh con trái), sau đó đi đến đỉnh con phải ($[tm \dots tr)$), tính đáp án một phần sử dụng đỉnh đó, rồi kết hợp các đáp án bằng cách cộng chúng lại.
+3. Không có giao nhau giữa $[tl \dots tr)$ và $[l \dots r)$: Đoạn này không đóng góp vào tổng, nên ta trả về số 0.
 
-So, processing a sum query is a function that recursively calls itself with left and right children until it finds a complete or no overlap between ranges.
+Vì vậy, việc xử lý một truy vấn tổng là một hàm gọi đệ quy chính nó với các đỉnh con trái và phải cho đến khi nó tìm thấy sự bao trọn hoặc không giao nhau giữa các khoảng.
 
-In other words, the calculation of the query is a traversal of the tree, which spreads through all necessary branches of the tree, and uses the precomputed sum values of the segments in the tree. 
+Nói cách khác, việc tính truy vấn là một phép duyệt cây, lan ra tất cả các nhánh cần thiết của cây, và sử dụng các giá trị tổng đã tính sẵn của các đoạn trong cây.
 
-Obviously we will start the traversal from the root vertex of the Segment Tree.
+Rõ ràng ta sẽ bắt đầu phép duyệt từ đỉnh gốc của Cây phân đoạn.
 
-The procedure is illustrated in the following image.
-Again the array $a = [1, 3, -2, 8, -7]$ is used, and here we want to compute the sum $\sum_{i=2}^4 a[i]$.
-The colored vertices will be visited, and we will use the precomputed values of the green vertices.
-This gives us the result $-2 + 1 = -1$.
+Thủ tục được minh họa trong hình sau.
+Lần này vẫn dùng mảng $a = [1, 3, -2, 8, -7]$, và ở đây ta muốn tính tổng $\sum_{i=2}^4 a[i]$.
+Các đỉnh được tô màu sẽ được thăm, và ta sẽ sử dụng các giá trị đã tính sẵn của các đỉnh màu xanh lá.
+Điều này cho ta kết quả $-2 + 1 = -1$.
 
-!["Sum Segment Tree Query"](sum-segment-tree-query.png)
+!["Truy vấn Cây phân đoạn tổng"](sum-segment-tree-query.png)
 
-Why is the complexity of this algorithm $O(\log n)$?
-To show this complexity we look at each level of the tree. 
-It turns out, that for each level we only visit not more than four vertices. 
-And since the height of the tree is $O(\log n)$, we receive the desired running time. 
+Tại sao độ phức tạp của thuật toán này là $O(\log n)$?
+Để chứng minh độ phức tạp này, ta xem xét từng tầng của cây.
+Hóa ra, ở mỗi tầng ta chỉ thăm không quá bốn đỉnh.
+Và vì chiều cao của cây là $O(\log n)$, ta thu được thời gian chạy mong muốn.
 
-We can show that this proposition (at most four vertices each level) is true by induction.
-At the first level, we only visit one vertex, the root vertex, so here we visit less than four vertices. 
-Now let's look at an arbitrary level.
-By induction hypothesis, we visit at most four vertices. 
-If we only visit at most two vertices, the next level has at most four vertices. That is trivial, because each vertex can only cause at most two recursive calls. 
-So let's assume that we visit three or four vertices in the current level. 
-From those vertices, we will analyze the vertices in the middle more carefully. 
-Since the sum query asks for the sum of a continuous subarray, we know that segments corresponding to the visited vertices in the middle will be completely covered by the segment of the sum query. 
-Therefore these vertices will not make any recursive calls. 
-So only the most left, and the most right vertex will have the potential to make recursive calls. 
-And those will only create at most four recursive calls, so also the next level will satisfy the assertion.
-We can say that one branch approaches the left boundary of the query, and the second branch approaches the right one. 
+Ta có thể chứng minh mệnh đề này (tối đa bốn đỉnh ở mỗi tầng) là đúng bằng quy nạp.
+Ở tầng đầu tiên, ta chỉ thăm một đỉnh, đỉnh gốc, nên ở đây ta thăm ít hơn bốn đỉnh.
+Bây giờ hãy xem xét một tầng bất kỳ.
+Theo giả thiết quy nạp, ta thăm tối đa bốn đỉnh.
+Nếu ta chỉ thăm tối đa hai đỉnh, tầng tiếp theo có tối đa bốn đỉnh. Điều đó là hiển nhiên, vì mỗi đỉnh chỉ có thể gây ra tối đa hai lời gọi đệ quy.
+Vì vậy hãy giả sử ta thăm ba hoặc bốn đỉnh ở tầng hiện tại.
+Từ các đỉnh đó, ta sẽ phân tích kỹ hơn các đỉnh ở giữa.
+Vì truy vấn tổng yêu cầu tổng của một mảng con liên tục, ta biết rằng các đoạn tương ứng với các đỉnh được thăm ở giữa sẽ được đoạn của truy vấn tổng bao trọn.
+Do đó các đỉnh này sẽ không thực hiện bất kỳ lời gọi đệ quy nào.
+Vì vậy chỉ có đỉnh ngoài cùng bên trái và đỉnh ngoài cùng bên phải mới có khả năng thực hiện lời gọi đệ quy.
+Và những đỉnh đó sẽ chỉ tạo ra tối đa bốn lời gọi đệ quy, nên tầng tiếp theo cũng sẽ thỏa mãn khẳng định.
+Ta có thể nói rằng một nhánh tiến về phía biên trái của truy vấn, và nhánh thứ hai tiến về phía biên phải.
 
-Therefore we visit at most $4 \log n$ vertices in total, and that is equal to a running time of $O(\log n)$. 
+Do đó ta thăm tối đa $4 \log n$ đỉnh tổng cộng, và điều đó tương đương với thời gian chạy $O(\log n)$.
 
-In conclusion the query works by dividing the input segment into several sub-segments for which all the sums are already precomputed and stored in the tree. 
-And if we stop partitioning whenever the query segment coincides with the vertex segment, then we only need $O(\log n)$ such segments, which gives the effectiveness of the Segment Tree. 
+Tóm lại, truy vấn hoạt động bằng cách chia đoạn đầu vào thành một số đoạn con mà tất cả các tổng của chúng đã được tính sẵn và lưu trong cây.
+Và nếu ta ngừng chia mỗi khi đoạn truy vấn trùng với đoạn đỉnh, thì ta chỉ cần $O(\log n)$ đoạn như vậy, điều này tạo nên hiệu quả của Cây phân đoạn.
 
-### Update queries
+### Truy vấn cập nhật { #update-queries }
 
-Now we want to modify a specific element in the array, let's say we want to do the assignment $a[i] = x$. 
-And we have to rebuild the Segment Tree, such that it corresponds to the new, modified array. 
+Bây giờ ta muốn sửa đổi một phần tử cụ thể trong mảng, giả sử ta muốn thực hiện phép gán $a[i] = x$.
+Và ta phải xây dựng lại Cây phân đoạn, sao cho nó tương ứng với mảng mới đã sửa đổi.
 
-This query is easier than the sum query. 
-Each level of a Segment Tree forms a partition of the array. 
-Therefore an element $a[i]$ only contributes to one segment from each level. 
-Thus only $O(\log n)$ vertices need to be updated. 
+Truy vấn này dễ hơn truy vấn tổng.
+Mỗi tầng của Cây phân đoạn tạo thành một phân hoạch của mảng.
+Do đó một phần tử $a[i]$ chỉ đóng góp vào một đoạn ở mỗi tầng.
+Vì vậy chỉ cần $O(\log n)$ đỉnh cần được cập nhật.
 
-It is easy to see, that the update request can be implemented using a recursive function. 
-The function gets passed the current tree vertex, and it recursively calls itself with one of the two child vertices (the one that contains $a[i]$ in its segment), and after that recomputes its sum value, similar how it is done in the build method (that is as the sum of its two children). 
+Dễ thấy rằng yêu cầu cập nhật có thể được cài đặt bằng một hàm đệ quy.
+Hàm nhận được đỉnh cây hiện tại, và nó gọi đệ quy chính nó với một trong hai đỉnh con (đỉnh có đoạn chứa $a[i]$), và sau đó tính lại giá trị tổng của nó, tương tự như cách làm trong phương thức xây dựng (tức là bằng tổng của hai đỉnh con).
 
-Again here is a visualization using the same array.
-Here we perform the update $a[2] = 3$.
-The green vertices are the vertices that we visit and update.
+Một lần nữa đây là hình minh họa sử dụng cùng mảng.
+Ở đây ta thực hiện cập nhật $a[2] = 3$.
+Các đỉnh màu xanh lá là các đỉnh mà ta thăm và cập nhật.
 
-!["Sum Segment Tree Update"](sum-segment-tree-update.png)
+!["Cập nhật Cây phân đoạn tổng"](sum-segment-tree-update.png)
 
-### Implementation ### { #implementation}
+### Cài đặt ### { #implementation}
 
-The main consideration is how to store the Segment Tree.
-Of course we can define a $\text{Vertex}$ struct and create objects, that store the boundaries of the segment, its sum and additionally also pointers to its child vertices.
-However, this requires storing a lot of redundant information in the form of pointers.
-We will use a simple trick to make this a lot more efficient by using an _implicit data structure_: Only storing the sums in an array.
-(A similar method is used for binary heaps).
-The sum of the root vertex at index 1, the sums of its two child vertices at indices 2 and 3, the sums of the children of those two vertices at indices 4 to 7, and so on. 
-With 1-indexing, conveniently the left child of a vertex at index $i$ is stored at index $2i$, and the right one at index $2i + 1$. 
-Equivalently, the parent of a vertex at index $i$ is stored at $i/2$ (integer division).
+Xem xét chính là cách lưu trữ Cây phân đoạn.
+Tất nhiên ta có thể định nghĩa một struct $\text{Vertex}$ và tạo các đối tượng lưu trữ ranh giới của đoạn, tổng của nó và thêm cả các con trỏ tới các đỉnh con của nó.
+Tuy nhiên, điều này đòi hỏi lưu trữ rất nhiều thông tin dư thừa dưới dạng con trỏ.
+Ta sẽ sử dụng một mẹo đơn giản để làm điều này hiệu quả hơn nhiều bằng cách sử dụng một _cấu trúc dữ liệu ngầm_: Chỉ lưu các tổng trong một mảng.
+(Một phương pháp tương tự được sử dụng cho các đống nhị phân).
+Tổng của đỉnh gốc ở chỉ số 1, các tổng của hai đỉnh con của nó ở các chỉ số 2 và 3, các tổng của các con của hai đỉnh đó ở các chỉ số 4 đến 7, v.v.
+Với đánh chỉ số từ 1, một cách thuận tiện, đỉnh con trái của đỉnh ở chỉ số $i$ được lưu ở chỉ số $2i$, và đỉnh con phải ở chỉ số $2i + 1$.
+Tương đương, cha của đỉnh ở chỉ số $i$ được lưu ở $i/2$ (chia nguyên).
 
-This simplifies the implementation a lot. 
-We don't need to store the structure of the tree in memory. 
-It is defined implicitly. 
-We only need one array which contains the sums of all segments. 
+Điều này đơn giản hóa cài đặt rất nhiều.
+Ta không cần lưu cấu trúc của cây trong bộ nhớ.
+Nó được định nghĩa ngầm.
+Ta chỉ cần một mảng chứa các tổng của tất cả các đoạn.
 
-As noted before, we need to store at most $4n$ vertices.
-It might be less, but for convenience we always allocate an array of size $4n$.
-There will be some elements in the sum array, that will not correspond to any vertices in the actual tree, but this doesn't complicate the implementation.
+Như đã lưu ý trước đó, ta cần lưu tối đa $4n$ đỉnh.
+Có thể ít hơn, nhưng để thuận tiện ta luôn cấp phát một mảng có kích thước $4n$.
+Sẽ có một số phần tử trong mảng tổng không tương ứng với bất kỳ đỉnh nào trong cây thực tế, nhưng điều này không làm phức tạp cài đặt.
 
-So, we store the Segment Tree simply as an array $t[]$ with a size of four times the input size $n$:
+Vì vậy, ta lưu Cây phân đoạn đơn giản dưới dạng một mảng $t[]$ với kích thước gấp bốn lần kích thước đầu vào $n$:
 
 ```{.cpp file=segment_tree_implementation_definition}
 int n, t[4*MAXN];
 ```
 
-The procedure for constructing the Segment Tree from a given array $a[]$ looks like this: 
-it is a recursive function with the parameters $a[]$ (the input array), $v$ (the index of the current vertex), and the boundaries $tl$ and $tr$ of the current segment. 
-In the main program this function will be called with the parameters of the root vertex: $v = 1$, $tl = 0$, and $tr = n$. 
+Thủ tục xây dựng Cây phân đoạn từ một mảng $a[]$ cho trước trông như sau:
+nó là một hàm đệ quy với các tham số $a[]$ (mảng đầu vào), $v$ (chỉ số của đỉnh hiện tại), và các ranh giới $tl$ và $tr$ của đoạn hiện tại.
+Trong chương trình chính, hàm này sẽ được gọi với các tham số của đỉnh gốc: $v = 1$, $tl = 0$, và $tr = n$.
 
 ```{.cpp file=segment_tree_implementation_build}
 void build(int a[], int v, int tl, int tr) {
@@ -187,8 +187,8 @@ void build(int a[], int v, int tl, int tr) {
 }
 ```
 
-Further the function for answering sum queries is also a recursive function, which receives as parameters information about the current vertex/segment (i.e. the index $v$ and the boundaries $tl$ and $tr$) and also the information about the boundaries of the query, $l$ and $r$. 
-In order to simplify the code, this function always does two recursive calls, even if only one is necessary - in that case the superfluous recursive call will have $l > r$, and this can easily be caught using an additional check at the beginning of the function.
+Tiếp theo, hàm trả lời truy vấn tổng cũng là một hàm đệ quy, nhận làm tham số thông tin về đỉnh/đoạn hiện tại (tức là chỉ số $v$ và các ranh giới $tl$ và $tr$) và cả thông tin về các ranh giới của truy vấn, $l$ và $r$.
+Để đơn giản hóa mã, hàm này luôn thực hiện hai lời gọi đệ quy, ngay cả khi chỉ cần một - trong trường hợp đó lời gọi đệ quy thừa sẽ có $l > r$, và điều này có thể dễ dàng được bắt bằng một kiểm tra bổ sung ở đầu hàm.
 
 ```{.cpp file=segment_tree_implementation_sum}
 int sum(int v, int tl, int tr, int l, int r) {
@@ -202,7 +202,7 @@ int sum(int v, int tl, int tr, int l, int r) {
 }
 ```
 
-Finally the update query. The function will also receive information about the current vertex/segment, and additionally also the parameter of the update query (i.e. the position of the element and its new value).
+Cuối cùng là truy vấn cập nhật. Hàm cũng sẽ nhận thông tin về đỉnh/đoạn hiện tại, và thêm cả tham số của truy vấn cập nhật (tức là vị trí của phần tử và giá trị mới của nó).
 
 ```{.cpp file=segment_tree_implementation_update}
 void update(int v, int tl, int tr, int pos, int new_val) {
@@ -219,54 +219,54 @@ void update(int v, int tl, int tr, int pos, int new_val) {
 }
 ```
 
-### Memory efficient implementation
+### Cài đặt tiết kiệm bộ nhớ { #memory-efficient-implementation }
 
-Most people use the implementation from the previous section. If you look at the array `t` you can see that it follows the numbering of the tree nodes in the order of a BFS traversal (level-order traversal). 
-Using this traversal the children of vertex $v$ are $2v$ and $2v + 1$ respectively.
-However if $n$ is not a power of two, this method will skip some indices and leave some parts of the array `t` unused.
-The memory consumption is limited by $4n$, even though a Segment Tree of an array of $n$ elements requires only $2n - 1$ vertices.
+Hầu hết mọi người sử dụng cài đặt từ phần trước. Nếu bạn nhìn vào mảng `t`, bạn sẽ thấy nó theo thứ tự đánh số của các nút cây theo thứ tự duyệt BFS (duyệt theo tầng).
+Sử dụng phép duyệt này, các con của đỉnh $v$ lần lượt là $2v$ và $2v + 1$.
+Tuy nhiên nếu $n$ không phải là lũy thừa của hai, phương pháp này sẽ bỏ qua một số chỉ số và để lại một số phần của mảng `t` không được sử dụng.
+Mức tiêu thụ bộ nhớ bị giới hạn bởi $4n$, mặc dù một Cây phân đoạn của mảng có $n$ phần tử chỉ cần $2n - 1$ đỉnh.
 
-However it can be reduced. 
-We renumber the vertices of the tree in the order of an Euler tour traversal (pre-order traversal), and we write all these vertices next to each other.
+Tuy nhiên nó có thể được giảm.
+Ta đánh số lại các đỉnh của cây theo thứ tự duyệt Euler tour (duyệt trước), và ta ghi tất cả các đỉnh này cạnh nhau.
 
-Let's look at a vertex at index $v$, and let it be responsible for the segment $[l, r]$, and let $mid = \dfrac{l + r}{2}$.
-It is obvious that the left child will have the index $v + 1$.
-The left child is responsible for the segment $[l, mid]$, i.e. in total there will be $2 * (mid - l + 1) - 1$ vertices in the left child's subtree.
-Thus we can compute the index of the right child of $v$. The index will be $v + 2 * (mid - l + 1)$.
-By this numbering we achieve a reduction of the necessary memory to $2n$.
+Hãy xem xét một đỉnh ở chỉ số $v$, và giả sử nó chịu trách nhiệm cho đoạn $[l, r]$, và đặt $mid = \dfrac{l + r}{2}$.
+Rõ ràng đỉnh con trái sẽ có chỉ số $v + 1$.
+Đỉnh con trái chịu trách nhiệm cho đoạn $[l, mid]$, tức là tổng cộng sẽ có $2 * (mid - l + 1) - 1$ đỉnh trong cây con của đỉnh con trái.
+Do đó ta có thể tính chỉ số của đỉnh con phải của $v$. Chỉ số sẽ là $v + 2 * (mid - l + 1)$.
+Bằng cách đánh số này, ta đạt được sự giảm bộ nhớ cần thiết xuống $2n$.
 
-## <a name="advanced-versions-of-segment-trees"></a>Advanced versions of Segment Trees
+## <a name="advanced-versions-of-segment-trees"></a>Các phiên bản nâng cao của Cây phân đoạn { #advanced-versions-of-segment-trees }
 
 
-A Segment Tree is a very flexible data structure, and allows variations and extensions in many different directions. 
-Let's try to categorize them below. 
+Cây phân đoạn là một cấu trúc dữ liệu rất linh hoạt, và cho phép các biến thể cũng như mở rộng theo nhiều hướng khác nhau.
+Hãy thử phân loại chúng dưới đây.
 
-### More complex queries
+### Các truy vấn phức tạp hơn { #more-complex-queries }
 
-It can be quite easy to change the Segment Tree in a direction, such that it computes different queries (e.g. computing the minimum / maximum instead of the sum), but it also can be very nontrivial. 
+Có thể khá dễ dàng thay đổi Cây phân đoạn theo một hướng, sao cho nó tính các truy vấn khác (ví dụ tính giá trị nhỏ nhất / lớn nhất thay vì tổng), nhưng nó cũng có thể rất không tầm thường.
 
-#### Finding the maximum
+#### Tìm giá trị lớn nhất { #finding-the-maximum }
 
-Let us slightly change the condition of the problem described above: instead of querying the sum, we will now make maximum queries.
+Hãy thay đổi nhẹ điều kiện của bài toán đã mô tả ở trên: thay vì truy vấn tổng, bây giờ ta sẽ thực hiện các truy vấn lớn nhất.
 
-The tree will have exactly the same structure as the tree described above. 
-We only need to change the way $t[v]$ is computed in the $\text{build}$ and $\text{update}$ functions.
-$t[v]$ will now store the maximum of the corresponding segment. 
-And we also need to change the calculation of the returned value of the $\text{sum}$ function (replacing the summation by the maximum).
+Cây sẽ có chính xác cùng cấu trúc như cây đã mô tả ở trên.
+Ta chỉ cần thay đổi cách $t[v]$ được tính trong các hàm $\text{build}$ và $\text{update}$.
+$t[v]$ bây giờ sẽ lưu giá trị lớn nhất của đoạn tương ứng.
+Và ta cũng cần thay đổi cách tính giá trị trả về của hàm $\text{sum}$ (thay phép cộng bằng phép lấy lớn nhất).
 
-Of course this problem can be easily changed into computing the minimum instead of the maximum.
+Tất nhiên bài toán này có thể dễ dàng được thay đổi thành tính giá trị nhỏ nhất thay vì lớn nhất.
 
-Instead of showing an implementation to this problem, the implementation will be given to a more complex version of this problem in the next section.
+Thay vì trình bày một cài đặt cho bài toán này, cài đặt sẽ được đưa ra cho một phiên bản phức tạp hơn của bài toán này trong phần tiếp theo.
 
-#### Finding the maximum and the number of times it appears 
+#### Tìm giá trị lớn nhất và số lần nó xuất hiện { #finding-the-maximum-and-the-number-of-times-it-appears }
 
-This task is very similar to the previous one.
-In addition of finding the maximum, we also have to find the number of occurrences of the maximum. 
+Bài toán này rất giống bài trước.
+Ngoài việc tìm giá trị lớn nhất, ta cũng phải tìm số lần xuất hiện của giá trị lớn nhất.
 
-To solve this problem, we store a pair of numbers at each vertex in the tree: 
-In addition to the maximum we also store the number of occurrences of it in the corresponding segment. 
-Determining the correct pair to store at $t[v]$ can still be done in constant time using the information of the pairs stored at the child vertices. 
-Combining two such pairs should be done in a separate function, since this will be an operation that we will do while building the tree, while answering maximum queries and while performing modifications.
+Để giải bài toán này, ta lưu một cặp số tại mỗi đỉnh trong cây:
+Ngoài giá trị lớn nhất, ta còn lưu số lần xuất hiện của nó trong đoạn tương ứng.
+Xác định cặp đúng cần lưu tại $t[v]$ vẫn có thể được thực hiện trong thời gian hằng bằng thông tin của các cặp được lưu tại các đỉnh con.
+Việc kết hợp hai cặp như vậy nên được thực hiện trong một hàm riêng, vì đây sẽ là một phép toán mà ta sẽ thực hiện khi xây dựng cây, khi trả lời các truy vấn lớn nhất và khi thực hiện các sửa đổi.
 
 ```{.cpp file=segment_tree_maximum_and_count}
 pair<int, int> t[4*MAXN];
@@ -313,30 +313,30 @@ void update(int v, int tl, int tr, int pos, int new_val) {
     }
 }
 ```
-#### Compute the greatest common divisor / least common multiple
+#### Tính ước chung lớn nhất / bội chung nhỏ nhất { #compute-the-greatest-common-divisor-least-common-multiple }
 
-In this problem we want to compute the GCD / LCM of all numbers of given ranges of the array. 
+Trong bài toán này, ta muốn tính GCD / LCM của tất cả các số trong các khoảng cho trước của mảng.
 
-This interesting variation of the Segment Tree can be solved in exactly the same way as the Segment Trees we derived for sum / minimum / maximum queries:
-it is enough to store the GCD / LCM of the corresponding vertex in each vertex of the tree. 
-Combining two vertices can be done by computing the GCD / LCM of both vertices.
+Biến thể thú vị này của Cây phân đoạn có thể được giải chính xác theo cách giống như các Cây phân đoạn mà ta đã suy ra cho các truy vấn tổng / nhỏ nhất / lớn nhất:
+chỉ cần lưu GCD / LCM của đỉnh tương ứng tại mỗi đỉnh trong cây.
+Việc kết hợp hai đỉnh có thể được thực hiện bằng cách tính GCD / LCM của cả hai đỉnh.
 
-#### Counting the number of zeros, searching for the $k$-th zero { #counting-zero-search-kth data-toc-label="Counting the number of zeros, searching for the k-th zero"}
+#### Đếm số số 0, tìm số 0 thứ $k$ { #counting-zero-search-kth data-toc-label="Đếm số số 0, tìm số 0 thứ k"}
 
-In this problem we want to find the number of zeros in a given range, and additionally find the index of the $k$-th zero using a second function.
+Trong bài toán này, ta muốn tìm số lượng số 0 trong một khoảng cho trước, và thêm vào đó tìm chỉ số của số 0 thứ $k$ bằng một hàm thứ hai.
 
-Again we have to change the store values of the tree a bit:
-This time we will store the number of zeros in each segment in $t[]$. 
-It is pretty clear, how to implement the $\text{build}$, $\text{update}$ and $\text{count_zero}$ functions, we can simply use the ideas from the sum query problem.
-Thus we solved the first part of the problem.
+Một lần nữa ta phải thay đổi các giá trị lưu trữ của cây một chút:
+Lần này ta sẽ lưu số lượng số 0 trong mỗi đoạn vào $t[]$.
+Khá rõ ràng cách cài đặt các hàm $\text{build}$, $\text{update}$ và $\text{count_zero}$, ta chỉ cần sử dụng các ý tưởng từ bài toán truy vấn tổng.
+Như vậy ta đã giải được phần đầu của bài toán.
 
-Now we learn how to solve the problem of finding the $k$-th zero in the array $a[]$. 
-To do this task, we will descend the Segment Tree, starting at the root vertex, and moving each time to either the left or the right child, depending on which segment contains the $k$-th zero.
-In order to decide to which child we need to go, it is enough to look at the number of zeros appearing in the segment corresponding to the left vertex.
-If this precomputed count is greater or equal to $k$, it is necessary to descend to the left child, and otherwise descent to the right child.
-Notice, if we chose the right child, we have to subtract the number of zeros of the left child from $k$.
+Bây giờ ta học cách giải bài toán tìm số 0 thứ $k$ trong mảng $a[]$.
+Để làm bài toán này, ta sẽ đi xuống Cây phân đoạn, bắt đầu tại đỉnh gốc, và mỗi lần di chuyển đến đỉnh con trái hoặc phải, tùy thuộc vào đoạn nào chứa số 0 thứ $k$.
+Để quyết định ta cần đi đến đỉnh con nào, chỉ cần nhìn vào số lượng số 0 xuất hiện trong đoạn tương ứng với đỉnh con trái.
+Nếu số đếm đã tính sẵn này lớn hơn hoặc bằng $k$, cần đi xuống đỉnh con trái, và ngược lại đi xuống đỉnh con phải.
+Lưu ý, nếu ta chọn đỉnh con phải, ta phải trừ số lượng số 0 của đỉnh con trái khỏi $k$.
 
-In the implementation we can handle the special case, $a[]$ containing less than $k$ zeros, by returning -1.
+Trong cài đặt, ta có thể xử lý trường hợp đặc biệt, $a[]$ chứa ít hơn $k$ số 0, bằng cách trả về -1.
 
 ```{.cpp file=segment_tree_kth_zero}
 int find_kth(int v, int tl, int tr, int k) {
@@ -352,29 +352,29 @@ int find_kth(int v, int tl, int tr, int k) {
 }
 ```
 
-#### Searching for an array prefix with a given amount
+#### Tìm một tiền tố của mảng có tổng cho trước { #searching-for-an-array-prefix-with-a-given-amount }
 
-The task is as follows: 
-for a given value $x$ we have to quickly find smallest index $i$ such that the sum of the first $i$ elements of the array $a[]$ is greater or equal to $x$ (assuming that the array $a[]$ only contains non-negative values).
+Bài toán như sau:
+với một giá trị $x$ cho trước, ta phải nhanh chóng tìm chỉ số nhỏ nhất $i$ sao cho tổng của $i$ phần tử đầu tiên của mảng $a[]$ lớn hơn hoặc bằng $x$ (giả sử mảng $a[]$ chỉ chứa các giá trị không âm).
 
-This task can be solved using binary search, computing the sum of the prefixes with the Segment Tree.
-However this will lead to a $O(\log^2 n)$ solution.
+Bài toán này có thể được giải bằng tìm kiếm nhị phân, tính tổng các tiền tố bằng Cây phân đoạn.
+Tuy nhiên điều này sẽ dẫn đến một lời giải $O(\log^2 n)$.
 
-Instead we can use the same idea as in the previous section, and find the position by descending the tree:
-by moving each time to the left or the right, depending on the sum of the left child.
-Thus finding the answer in $O(\log n)$ time.
+Thay vào đó ta có thể sử dụng ý tưởng giống như trong phần trước, và tìm vị trí bằng cách đi xuống cây:
+bằng cách mỗi lần di chuyển sang trái hoặc sang phải, tùy thuộc vào tổng của đỉnh con trái.
+Như vậy tìm được đáp án trong thời gian $O(\log n)$.
 
-#### Searching for the first element greater than a given amount
+#### Tìm phần tử đầu tiên lớn hơn một giá trị cho trước { #searching-for-the-first-element-greater-than-a-given-amount }
 
-The task is as follows: 
-for a given value $x$ and a range $a[l \dots r)$ find the smallest $i$  in the range $a[l \dots r)$, such that $a[i]$ is greater than $x$.
+Bài toán như sau:
+với một giá trị $x$ và một khoảng $a[l \dots r)$ cho trước, tìm $i$ nhỏ nhất trong khoảng $a[l \dots r)$, sao cho $a[i]$ lớn hơn $x$.
 
-This task can be solved using binary search over max prefix queries with the Segment Tree.
-However, this will lead to a $O(\log^2 n)$ solution.
+Bài toán này có thể được giải bằng tìm kiếm nhị phân trên các truy vấn tiền tố lớn nhất với Cây phân đoạn.
+Tuy nhiên, điều này sẽ dẫn đến một lời giải $O(\log^2 n)$.
 
-Instead, we can use the same idea as in the previous sections, and find the position by descending the tree:
-by moving each time to the left or the right, depending on the maximum value of the left child.
-Thus finding the answer in $O(\log n)$ time. 
+Thay vào đó, ta có thể sử dụng ý tưởng giống như trong các phần trước, và tìm vị trí bằng cách đi xuống cây:
+bằng cách mỗi lần di chuyển sang trái hoặc sang phải, tùy thuộc vào giá trị lớn nhất của đỉnh con trái.
+Như vậy tìm được đáp án trong thời gian $O(\log n)$.
 
 ```{.cpp file=segment_tree_first_greater}
 int get_first(int v, int tl, int tr, int l, int r, int x) {
@@ -390,29 +390,29 @@ int get_first(int v, int tl, int tr, int l, int r, int x) {
 }
 ```
 
-#### Finding subsegments with the maximal sum
+#### Tìm các đoạn con có tổng lớn nhất { #finding-subsegments-with-the-maximal-sum }
 
-Here again we receive a range $a[l \dots r)$ for each query, this time we have to find a subsegment $a[l^\prime \dots r^\prime)$ such that $l \le l^\prime$ and $r^\prime \le r$ and the sum of the elements of this segment is maximal. 
-As before we also want to be able to modify individual elements of the array. 
-The elements of the array can be negative, and the optimal subsegment can be empty (e.g. if all elements are negative).
+Ở đây một lần nữa ta nhận một khoảng $a[l \dots r)$ cho mỗi truy vấn, lần này ta phải tìm một đoạn con $a[l^\prime \dots r^\prime)$ sao cho $l \le l^\prime$ và $r^\prime \le r$ và tổng các phần tử của đoạn này là lớn nhất.
+Như trước đây, ta cũng muốn có khả năng sửa đổi các phần tử riêng lẻ của mảng.
+Các phần tử của mảng có thể là số âm, và đoạn con tối ưu có thể rỗng (ví dụ nếu tất cả các phần tử đều âm).
 
-This problem is a non-trivial usage of a Segment Tree.
-This time we will store four values for each vertex: 
-the sum of the segment, the maximum prefix sum, the maximum suffix sum, and the sum of the maximal subsegment in it.
-In other words for each segment of the Segment Tree the answer is already precomputed as well as the answers for segments touching the left and the right boundaries of the segment.
+Bài toán này là một cách sử dụng không tầm thường của Cây phân đoạn.
+Lần này ta sẽ lưu bốn giá trị cho mỗi đỉnh:
+tổng của đoạn, tổng tiền tố lớn nhất, tổng hậu tố lớn nhất, và tổng của đoạn con lớn nhất trong đó.
+Nói cách khác, đối với mỗi đoạn của Cây phân đoạn, đáp án đã được tính sẵn cũng như các đáp án cho các đoạn tiếp xúc với biên trái và biên phải của đoạn.
 
-How to build a tree with such data?
-Again we compute it in a recursive fashion: 
-we first compute all four values for the left and the right child, and then combine those to archive the four values for the current vertex.
-Note the answer for the current vertex is either:
+Làm sao xây dựng một cây với dữ liệu như vậy?
+Một lần nữa ta tính nó một cách đệ quy:
+ta trước tiên tính cả bốn giá trị cho đỉnh con trái và phải, sau đó kết hợp chúng để đạt được bốn giá trị cho đỉnh hiện tại.
+Lưu ý đáp án cho đỉnh hiện tại là một trong:
 
- * the answer of the left child, which means that the optimal subsegment is entirely placed in the segment of the left child
- * the answer of the right child, which means that the optimal subsegment is entirely placed in the segment of the right child
- * the sum of the maximum suffix sum of the left child and the maximum prefix sum of the right child, which means that the optimal subsegment intersects with both children.
+ * đáp án của đỉnh con trái, nghĩa là đoạn con tối ưu hoàn toàn nằm trong đoạn của đỉnh con trái
+ * đáp án của đỉnh con phải, nghĩa là đoạn con tối ưu hoàn toàn nằm trong đoạn của đỉnh con phải
+ * tổng của tổng hậu tố lớn nhất của đỉnh con trái và tổng tiền tố lớn nhất của đỉnh con phải, nghĩa là đoạn con tối ưu giao với cả hai đỉnh con.
 
-Hence the answer to the current vertex is the maximum of these three values. 
-Computing the maximum prefix / suffix sum is even easier. 
-Here is the implementation of the $\text{combine}$ function, which receives only data from the left and right child, and returns the data of the current vertex. 
+Do đó đáp án cho đỉnh hiện tại là giá trị lớn nhất trong ba giá trị này.
+Việc tính tổng tiền tố / hậu tố lớn nhất thậm chí còn dễ hơn.
+Đây là cài đặt hàm $\text{combine}$, nhận chỉ dữ liệu từ đỉnh con trái và phải, và trả về dữ liệu của đỉnh hiện tại.
 
 ```{.cpp file=segment_tree_maximal_sum_subsegments1}
 struct data {
@@ -429,9 +429,9 @@ data combine(data l, data r) {
 }
 ```
 
-Using the $\text{combine}$ function it is easy to build the Segment Tree. 
-We can implement it in exactly the same way as in the previous implementations.
-To initialize the leaf vertices, we additionally create the auxiliary function $\text{make_data}$, which will return a $\text{data}$ object holding the information of a single value.
+Sử dụng hàm $\text{combine}$, ta có thể dễ dàng xây dựng Cây phân đoạn.
+Ta có thể cài đặt nó chính xác theo cách giống như trong các cài đặt trước.
+Để khởi tạo các đỉnh lá, ta thêm hàm phụ trợ $\text{make_data}$, sẽ trả về một đối tượng $\text{data}$ chứa thông tin của một giá trị đơn.
 
 ```{.cpp file=segment_tree_maximal_sum_subsegments2}
 data make_data(int val) {
@@ -466,9 +466,9 @@ void update(int v, int tl, int tr, int pos, int new_val) {
 }
 ```
 
-It only remains, how to compute the answer to a query. 
-To answer it, we go down the tree as before, breaking the query into several subsegments that coincide with the segments of the Segment Tree, and combine the answers in them into a single answer for the query.
-Then it should be clear, that the work is exactly the same as in the simple Segment Tree, but instead of summing / minimizing / maximizing the values, we use the $\text{combine}$ function.
+Chỉ còn lại cách tính đáp án cho một truy vấn.
+Để trả lời nó, ta đi xuống cây như trước, chia truy vấn thành một số đoạn con trùng với các đoạn của Cây phân đoạn, và kết hợp các đáp án trong chúng thành một đáp án duy nhất cho truy vấn.
+Sau đó sẽ rõ ràng rằng công việc chính xác giống như trong Cây phân đoạn đơn giản, nhưng thay vì cộng / lấy nhỏ nhất / lấy lớn nhất các giá trị, ta sử dụng hàm $\text{combine}$.
 
 ```{.cpp file=segment_tree_maximal_sum_subsegments3}
 data query(int v, int tl, int tr, int l, int r) {
@@ -482,39 +482,39 @@ data query(int v, int tl, int tr, int l, int r) {
 }
 ```
 
-### <a name="saving-the-entire-subarrays-in-each-vertex"></a>Saving the entire subarrays in each vertex
+### <a name="saving-the-entire-subarrays-in-each-vertex"></a>Lưu toàn bộ các đoạn con trong mỗi đỉnh { #saving-the-entire-subarrays-in-each-vertex }
 
-This is a separate subsection that stands apart from the others, because at each vertex of the Segment Tree we don't store information about the corresponding segment in compressed form (sum, minimum, maximum, ...), but store all elements of the segment.
-Thus the root of the Segment Tree will store all elements of the array, the left child vertex will store the first half of the array, the right vertex the second half, and so on.
+Đây là một tiểu mục riêng biệt tách ra khỏi các mục khác, vì tại mỗi đỉnh của Cây phân đoạn, ta không lưu thông tin về đoạn tương ứng dưới dạng nén (tổng, nhỏ nhất, lớn nhất, ...), mà lưu tất cả các phần tử của đoạn.
+Do đó gốc của Cây phân đoạn sẽ lưu tất cả các phần tử của mảng, đỉnh con trái sẽ lưu nửa đầu của mảng, đỉnh con phải lưu nửa sau, và cứ tiếp tục như vậy.
 
-In its simplest application of this technique we store the elements in sorted order.
-In more complex versions the elements are not stored in lists, but more advanced data structures (sets, maps, ...). 
-But all these methods have the common factor, that each vertex requires linear memory (i.e. proportional to the length of the corresponding segment).
+Trong ứng dụng đơn giản nhất của kỹ thuật này, ta lưu các phần tử theo thứ tự đã sắp xếp.
+Trong các phiên bản phức tạp hơn, các phần tử không được lưu trong các danh sách, mà trong các cấu trúc dữ liệu nâng cao hơn (tập hợp, ánh xạ, ...).
+Nhưng tất cả các phương pháp này có điểm chung là mỗi đỉnh yêu cầu bộ nhớ tuyến tính (tức là tỷ lệ với độ dài của đoạn tương ứng).
 
-The first natural question, when considering these Segment Trees, is about memory consumption.
-Intuitively this might look like $O(n^2)$ memory, but it turns out that the complete tree will only need $O(n \log n)$ memory.
-Why is this so?
-Quite simply, because each element of the array falls into $O(\log n)$ segments (remember the height of the tree is $O(\log n)$). 
+Câu hỏi tự nhiên đầu tiên khi xem xét các Cây phân đoạn này là về mức tiêu thụ bộ nhớ.
+Trực giác điều này có thể trông giống $O(n^2)$ bộ nhớ, nhưng hóa ra toàn bộ cây sẽ chỉ cần $O(n \log n)$ bộ nhớ.
+Tại sao lại như vậy?
+Khá đơn giản, vì mỗi phần tử của mảng rơi vào $O(\log n)$ đoạn (hãy nhớ chiều cao của cây là $O(\log n)$).
 
-So in spite of the apparent extravagance of such a Segment Tree, it consumes only slightly more memory than the usual Segment Tree. 
+Vì vậy mặc dù sự phô trương rõ ràng của một Cây phân đoạn như vậy, nó chỉ tiêu thụ nhiều hơn một chút so với Cây phân đoạn thông thường.
 
-Several typical applications of this data structure are described below.
-It is worth noting the similarity of these Segment Trees with 2D data structures (in fact this is a 2D data structure, but with rather limited capabilities).
+Một số ứng dụng điển hình của cấu trúc dữ liệu này được mô tả dưới đây.
+Đáng chú ý là sự tương đồng của các Cây phân đoạn này với các cấu trúc dữ liệu 2D (thực tế đây là một cấu trúc dữ liệu 2D, nhưng với khả năng khá hạn chế).
 
-#### Find the smallest number greater or equal to a specified number. No modification queries.
+#### Tìm số nhỏ nhất lớn hơn hoặc bằng một số chỉ định. Không có truy vấn sửa đổi. { #find-the-smallest-number-greater-or-equal-to-a-specified-number-no-modification-queries }
 
-We want to answer queries of the following form: 
-for three given numbers $(l, r, x)$ we have to find the minimal number in the segment $a[l \dots r)$ which is greater than or equal to $x$.
+Ta muốn trả lời các truy vấn có dạng sau:
+với ba số $(l, r, x)$ cho trước, ta phải tìm số nhỏ nhất trong đoạn $a[l \dots r)$ lớn hơn hoặc bằng $x$.
 
-We construct a Segment Tree. 
-In each vertex we store a sorted list of all numbers occurring in the corresponding segment, like described above. 
-How to build such a Segment Tree as effectively as possible?
-As always we approach this problem recursively: let the lists of the left and right children already be constructed, and we want to build the list for the current vertex.
-From this view the operation is now trivial and can be accomplished in linear time:
-We only need to combine the two sorted lists into one, which can be done by iterating over them using two pointers. 
-The C++ STL already has an implementation of this algorithm.
+Ta xây dựng một Cây phân đoạn.
+Tại mỗi đỉnh, ta lưu một danh sách đã sắp xếp của tất cả các số xuất hiện trong đoạn tương ứng, như đã mô tả ở trên.
+Làm sao xây dựng một Cây phân đoạn như vậy hiệu quả nhất có thể?
+Như mọi khi, ta tiếp cận bài toán này một cách đệ quy: giả sử các danh sách của đỉnh con trái và phải đã được xây dựng, và ta muốn xây dựng danh sách cho đỉnh hiện tại.
+Từ góc nhìn này, phép toán giờ đây là hiển nhiên và có thể được thực hiện trong thời gian tuyến tính:
+Ta chỉ cần kết hợp hai danh sách đã sắp xếp thành một, điều này có thể được thực hiện bằng cách duyệt qua chúng sử dụng hai con trỏ.
+C++ STL đã có sẵn một cài đặt của thuật toán này.
 
-Because this structure of the Segment Tree and the similarities to the merge sort algorithm, the data structure is also often called "Merge Sort Tree".
+Vì cấu trúc này của Cây phân đoạn và sự tương đồng với thuật toán sắp xếp trộn, cấu trúc dữ liệu này cũng thường được gọi là "Merge Sort Tree" (cây sắp xếp trộn).
 
 ```{.cpp file=segment_tree_smallest_number_greater1}
 vector<int> t[4*MAXN];
@@ -532,18 +532,18 @@ void build(int a[], int v, int tl, int tr) {
 }
 ```
 
-We already know that the Segment Tree constructed in this way will require $O(n \log n)$ memory.
-And thanks to this implementation its construction also takes $O(n \log n)$ time, after all each list is constructed in linear time in respect to its size. 
+Ta đã biết rằng Cây phân đoạn được xây dựng theo cách này sẽ yêu cầu $O(n \log n)$ bộ nhớ.
+Và nhờ cài đặt này, việc xây dựng nó cũng mất $O(n \log n)$ thời gian, suy cho cùng mỗi danh sách được xây dựng trong thời gian tuyến tính theo kích thước của nó.
 
-Now consider the answer to the query. 
-We will go down the tree, like in the regular Segment Tree, breaking our segment $a[l \dots r)$ into several subsegments (into at most $O(\log n)$ pieces). 
-It is clear that the answer of the whole answer is the minimum of each of the subqueries.
-So now we only need to understand, how to respond to a query on one such subsegment that corresponds with some vertex of the tree.
+Bây giờ xem xét việc trả lời truy vấn.
+Ta sẽ đi xuống cây, như trong Cây phân đoạn thông thường, chia đoạn $a[l \dots r)$ của ta thành một số đoạn con (tối đa $O(\log n)$ phần).
+Rõ ràng rằng đáp án của toàn bộ truy vấn là giá trị nhỏ nhất của mỗi truy vấn con.
+Vậy bây giờ ta chỉ cần hiểu cách trả lời một truy vấn trên một đoạn con như vậy tương ứng với một đỉnh nào đó của cây.
 
-We are at some vertex of the Segment Tree and we want to compute the answer to the query, i.e. find the minimum number greater that or equal to a given number $x$. 
-Since the vertex contains the list of elements in sorted order, we can simply perform a binary search on this list and return the first number, greater than or equal to $x$.
+Ta đang ở một đỉnh nào đó của Cây phân đoạn và ta muốn tính đáp án cho truy vấn, tức là tìm số nhỏ nhất lớn hơn hoặc bằng một số $x$ cho trước.
+Vì đỉnh chứa danh sách các phần tử theo thứ tự đã sắp xếp, ta chỉ cần thực hiện tìm kiếm nhị phân trên danh sách này và trả về số đầu tiên lớn hơn hoặc bằng $x$.
 
-Thus the answer to the query in one segment of the tree takes $O(\log n)$ time, and the entire query is processed in $O(\log^2 n)$.
+Do đó đáp án cho truy vấn trên một đoạn của cây mất $O(\log n)$ thời gian, và toàn bộ truy vấn được xử lý trong $O(\log^2 n)$.
 
 ```{.cpp file=segment_tree_smallest_number_greater2}
 int query(int v, int tl, int tr, int l, int r, int x) {
@@ -561,27 +561,27 @@ int query(int v, int tl, int tr, int l, int r, int x) {
 }
 ```
 
-The constant $\text{INF}$ is equal to some large number that is bigger than all numbers in the array. 
-Its usage means, that there is no number greater than or equal to $x$ in the segment. 
-It has the meaning of "there is no answer in the given interval".
+Hằng số $\text{INF}$ bằng một số lớn nào đó lớn hơn tất cả các số trong mảng.
+Việc sử dụng nó có nghĩa là không có số nào lớn hơn hoặc bằng $x$ trong đoạn.
+Nó có ý nghĩa là "không có đáp án trong khoảng cho trước".
 
-#### Find the smallest number greater or equal to a specified number. With modification queries.
+#### Tìm số nhỏ nhất lớn hơn hoặc bằng một số chỉ định. Với các truy vấn sửa đổi. { #find-the-smallest-number-greater-or-equal-to-a-specified-number-with-modification-queries }
 
-This task is similar to the previous.
-The last approach has a disadvantage, it was not possible to modify the array between answering queries.
-Now we want to do exactly this: a modification query will do the assignment $a[i] = y$.
+Bài toán này tương tự bài trước.
+Cách tiếp cận cuối cùng có một nhược điểm, không thể sửa đổi mảng giữa các lần trả lời truy vấn.
+Bây giờ ta muốn làm chính xác điều này: một truy vấn sửa đổi sẽ thực hiện phép gán $a[i] = y$.
 
-The solution is similar to the solution of the previous problem, but instead of lists at each vertex of the Segment Tree, we will store a balanced list that allows you to quickly search for numbers, delete numbers, and insert new numbers. 
-Since the array can contain a number repeated, the optimal choice is the data structure $\text{multiset}$. 
+Lời giải tương tự như lời giải của bài toán trước, nhưng thay vì các danh sách tại mỗi đỉnh của Cây phân đoạn, ta sẽ lưu một danh sách cân bằng cho phép tìm kiếm số, xóa số và chèn số mới một cách nhanh chóng.
+Vì mảng có thể chứa một số lặp lại, lựa chọn tối ưu là cấu trúc dữ liệu $\text{multiset}$.
 
-The construction of such a Segment Tree is done in pretty much the same way as in the previous problem, only now we need to combine $\text{multiset}$s and not sorted lists.
-This leads to a construction time of $O(n \log^2 n)$ (in general merging two red-black trees can be done in linear time, but the C++ STL doesn't guarantee this time complexity).
+Việc xây dựng một Cây phân đoạn như vậy được thực hiện gần như theo cách giống như trong bài toán trước, chỉ khác là bây giờ ta cần kết hợp các $\text{multiset}$ chứ không phải các danh sách đã sắp xếp.
+Điều này dẫn đến thời gian xây dựng $O(n \log^2 n)$ (nói chung việc trộn hai cây đỏ-đen có thể được thực hiện trong thời gian tuyến tính, nhưng C++ STL không đảm bảo độ phức tạp thời gian này).
 
-The $\text{query}$ function is also almost equivalent, only now the $\text{lower_bound}$ function of the $\text{multiset}$ function should be called instead ($\text{std::lower_bound}$ only works in $O(\log n)$ time if used with random-access iterators).
+Hàm $\text{query}$ cũng gần như tương đương, chỉ khác là bây giờ hàm $\text{lower_bound}$ của $\text{multiset}$ nên được gọi thay thế ($\text{std::lower_bound}$ chỉ hoạt động trong thời gian $O(\log n)$ nếu sử dụng với các iterator truy cập ngẫu nhiên).
 
-Finally the modification request. 
-To process it, we must go down the tree, and modify all $\text{multiset}$ from the corresponding segments that contain the affected element.
-We simply delete the old value of this element (but only one occurrence), and insert the new value.
+Cuối cùng là yêu cầu sửa đổi.
+Để xử lý nó, ta phải đi xuống cây, và sửa đổi tất cả các $\text{multiset}$ của các đoạn tương ứng chứa phần tử bị ảnh hưởng.
+Ta chỉ cần xóa giá trị cũ của phần tử này (nhưng chỉ một lần xuất hiện), và chèn giá trị mới.
 
 ```cpp
 void update(int v, int tl, int tr, int pos, int new_val) {
@@ -599,81 +599,81 @@ void update(int v, int tl, int tr, int pos, int new_val) {
 }
 ```
 
-Processing of this modification query also takes $O(\log^2 n)$ time.
+Việc xử lý truy vấn sửa đổi này cũng mất $O(\log^2 n)$ thời gian.
 
-#### Find the smallest number greater or equal to a specified number. Acceleration with "fractional cascading".
+#### Tìm số nhỏ nhất lớn hơn hoặc bằng một số chỉ định. Tăng tốc với "fractional cascading". { #find-the-smallest-number-greater-or-equal-to-a-specified-number-acceleration-with-fractional-cascading }
 
-We have the same problem statement, we want to find the minimal number greater than or equal to $x$ in a segment, but this time in $O(\log n)$ time.
-We will improve the time complexity using the technique "fractional cascading".
+Ta có cùng đề bài, ta muốn tìm số nhỏ nhất lớn hơn hoặc bằng $x$ trong một đoạn, nhưng lần này trong thời gian $O(\log n)$.
+Ta sẽ cải thiện độ phức tạp thời gian bằng kỹ thuật "fractional cascading" (phân tầng phân số).
 
-Fractional cascading is a simple technique that allows you to improve the running time of multiple binary searches, which are conducted at the same time. 
-Our previous approach to the search query was, that we divide the task into several subtasks, each of which is solved with a binary search. 
-Fractional cascading allows you to replace all of these binary searches with a single one.
+Fractional cascading là một kỹ thuật đơn giản cho phép cải thiện thời gian chạy của nhiều tìm kiếm nhị phân, được thực hiện đồng thời. 
+Cách tiếp cận trước đây của ta đối với truy vấn tìm kiếm là chia bài toán thành một số bài toán con, mỗi bài được giải bằng một tìm kiếm nhị phân.
+Fractional cascading cho phép thay thế tất cả các tìm kiếm nhị phân này bằng một tìm kiếm duy nhất.
 
-The simplest and most obvious example of fractional cascading is the following problem:
-there are $k$ sorted lists of numbers, and we must find in each list the first number greater than or equal to the given number.
+Ví dụ đơn giản và rõ ràng nhất của fractional cascading là bài toán sau:
+có $k$ danh sách số đã sắp xếp, và ta phải tìm trong mỗi danh sách số đầu tiên lớn hơn hoặc bằng số cho trước.
 
-Instead of performing a binary search for each list, we could merge all lists into one big sorted list.
-Additionally for each element $y$ we store a list of results of searching for $y$ in each of the $k$ lists.
-Therefore if we want to find the smallest number greater than or equal to $x$, we just need to perform one single binary search, and from the list of indices we can determine the smallest number in each list.
-This approach however requires $O(n \cdot k)$ ($n$ is the length of the combined lists), which can be quite inefficient. 
+Thay vì thực hiện tìm kiếm nhị phân cho mỗi danh sách, ta có thể trộn tất cả các danh sách thành một danh sách lớn đã sắp xếp.
+Thêm vào đó, đối với mỗi phần tử $y$, ta lưu một danh sách các kết quả của việc tìm kiếm $y$ trong mỗi danh sách trong $k$ danh sách.
+Do đó nếu ta muốn tìm số nhỏ nhất lớn hơn hoặc bằng $x$, ta chỉ cần thực hiện một tìm kiếm nhị phân duy nhất, và từ danh sách các chỉ số ta có thể xác định số nhỏ nhất trong mỗi danh sách.
+Tuy nhiên cách tiếp cận này đòi hỏi $O(n \cdot k)$ bộ nhớ ($n$ là độ dài của các danh sách đã trộn), điều này có thể khá không hiệu quả.
 
-Fractional cascading reduces this memory complexity to $O(n)$ memory, by creating from the $k$ input lists $k$ new lists, in which each list contains the corresponding list and additionally also every second element of the following new list.
-Using this structure it is only necessary to store two indices, the index of the element in the original list, and the index of the element in the following new list.
-So this approach only uses $O(n)$ memory, and still can answer the queries using a single binary search. 
+Fractional cascading giảm độ phức tạp bộ nhớ này xuống $O(n)$ bộ nhớ, bằng cách tạo từ $k$ danh sách đầu vào $k$ danh sách mới, trong đó mỗi danh sách chứa danh sách tương ứng và thêm cả mỗi phần tử thứ hai của danh sách mới tiếp theo.
+Sử dụng cấu trúc này, chỉ cần lưu hai chỉ số, chỉ số của phần tử trong danh sách ban đầu, và chỉ số của phần tử trong danh sách mới tiếp theo.
+Vì vậy cách tiếp cận này chỉ sử dụng $O(n)$ bộ nhớ, và vẫn có thể trả lời các truy vấn bằng một tìm kiếm nhị phân duy nhất.
 
-But for our application we do not need the full power of fractional cascading.
-In our Segment Tree a vertex will contain the sorted list of all elements that occur in either the left or the right subtrees (like in the Merge Sort Tree). 
-Additionally to this sorted list, we store two positions for each element.
-For an element $y$ we store the smallest index $i$, such that the $i$th element in the sorted list of the left child is greater or equal to $y$.
-And we store the smallest index $j$, such that the $j$th element in the sorted list of the right child is greater or equal to $y$.
-These values can be computed in parallel to the merging step when we build the tree.
+Nhưng đối với ứng dụng của ta, ta không cần toàn bộ sức mạnh của fractional cascading.
+Trong Cây phân đoạn của ta, một đỉnh sẽ chứa danh sách đã sắp xếp của tất cả các phần tử xuất hiện trong cây con trái hoặc phải (như trong Merge Sort Tree).
+Thêm vào danh sách đã sắp xếp này, ta lưu hai vị trí cho mỗi phần tử.
+Đối với một phần tử $y$, ta lưu chỉ số nhỏ nhất $i$, sao cho phần tử thứ $i$ trong danh sách đã sắp xếp của đỉnh con trái lớn hơn hoặc bằng $y$.
+Và ta lưu chỉ số nhỏ nhất $j$, sao cho phần tử thứ $j$ trong danh sách đã sắp xếp của đỉnh con phải lớn hơn hoặc bằng $y$.
+Các giá trị này có thể được tính song song với bước trộn khi ta xây dựng cây.
 
-How does this speed up the queries?
+Điều này tăng tốc các truy vấn như thế nào?
 
-Remember, in the normal solution we did a binary search in every node.
-But with this modification, we can avoid all except one.
+Hãy nhớ, trong lời giải thông thường, ta thực hiện tìm kiếm nhị phân ở mọi nút.
+Nhưng với sửa đổi này, ta có thể tránh tất cả ngoại trừ một.
 
-To answer a query, we simply do a binary search in the root node.
-This gives us the smallest element $y \ge x$ in the complete array, but it also gives us two positions.
-The index of the smallest element greater or equal $x$ in the left subtree, and the index of the smallest element $y$ in the right subtree. Notice that $\ge y$ is the same as $\ge x$, since our array doesn't contain any elements between $x$ and $y$.
-In the normal Merge Sort Tree solution we would compute these indices via binary search, but with the help of the precomputed values we can just look them up in $O(1)$.
-And we can repeat that until we visited all nodes that cover our query interval.
+Để trả lời một truy vấn, ta chỉ cần thực hiện tìm kiếm nhị phân tại nút gốc.
+Điều này cho ta phần tử nhỏ nhất $y \ge x$ trong toàn bộ mảng, nhưng nó cũng cho ta hai vị trí.
+Chỉ số của phần tử nhỏ nhất lớn hơn hoặc bằng $x$ trong cây con trái, và chỉ số của phần tử nhỏ nhất $y$ trong cây con phải. Lưu ý rằng $\ge y$ giống như $\ge x$, vì mảng của ta không chứa bất kỳ phần tử nào giữa $x$ và $y$.
+Trong lời giải Merge Sort Tree thông thường, ta sẽ tính các chỉ số này qua tìm kiếm nhị phân, nhưng với sự trợ giúp của các giá trị đã tính sẵn, ta chỉ cần tra cứu chúng trong $O(1)$.
+Và ta có thể lặp lại điều đó cho đến khi ta thăm tất cả các nút bao phủ khoảng truy vấn của ta.
 
-To summarize, as usual we touch $O(\log n)$ nodes during a query. In the root node we do a binary search, and in all other nodes we only do constant work.
-This means the complexity for answering a query is $O(\log n)$.
+Tóm lại, như thường lệ, ta chạm vào $O(\log n)$ nút trong một truy vấn. Tại nút gốc, ta thực hiện tìm kiếm nhị phân, và ở tất cả các nút khác, ta chỉ thực hiện công việc hằng.
+Điều này có nghĩa là độ phức tạp để trả lời một truy vấn là $O(\log n)$.
 
-But notice, that this uses three times more memory than a normal Merge Sort Tree, which already uses a lot of memory ($O(n \log n)$).
+Nhưng hãy lưu ý, điều này sử dụng gấp ba lần bộ nhớ so với một Merge Sort Tree thông thường, vốn đã sử dụng rất nhiều bộ nhớ ($O(n \log n)$).
 
-It is straightforward to apply this technique to a problem, that doesn't require any modification queries.
-The two positions are just integers and can easily be computed by counting when merging the two sorted sequences.
+Việc áp dụng kỹ thuật này cho một bài toán không yêu cầu bất kỳ truy vấn sửa đổi nào là đơn giản.
+Hai vị trí chỉ là các số nguyên và có thể dễ dàng được tính bằng cách đếm khi trộn hai dãy đã sắp xếp.
 
-It is still possible to also allow modification queries, but that complicates the entire code.
-Instead of integers, you need to store the sorted array as `multiset`, and instead of indices you need to store iterators.
-And you need to work very carefully, so that you increment or decrement the correct iterators during a modification query.
+Vẫn có thể cho phép cả các truy vấn sửa đổi, nhưng điều đó làm phức tạp toàn bộ mã.
+Thay vì các số nguyên, ta cần lưu mảng đã sắp xếp dưới dạng `multiset`, và thay vì các chỉ số ta cần lưu các iterator.
+Và ta cần làm việc rất cẩn thận, sao cho tăng hoặc giảm các iterator đúng trong một truy vấn sửa đổi.
 
-#### Other possible variations
+#### Các biến thể khả dĩ khác { #other-possible-variations }
 
-This technique implies a whole new class of possible applications. 
-Instead of storing a $\text{vector}$ or a $\text{multiset}$ in each vertex, other data structures can be used:
-other Segment Trees (somewhat discussed in [Generalization to higher dimensions](segment_tree.md#generalization-to-higher-dimensions)), Fenwick Trees, Cartesian trees, etc.
+Kỹ thuật này ngụ ý một lớp ứng dụng khả dĩ hoàn toàn mới.
+Thay vì lưu một $\text{vector}$ hoặc một $\text{multiset}$ trong mỗi đỉnh, các cấu trúc dữ liệu khác có thể được sử dụng:
+các Cây phân đoạn khác (được thảo luận phần nào trong [Tổng quát hóa lên các chiều cao hơn](segment_tree.md#generalization-to-higher-dimensions)), Cây Fenwick, cây Cartesian, v.v.
 
-### Range updates (Lazy Propagation)
+### Cập nhật trên khoảng (Lan truyền lười biếng) { #range-updates-lazy-propagation }
 
-All problems in the above sections discussed modification queries that only affected a single element of the array each.
-However the Segment Tree allows applying modification queries to an entire segment of contiguous elements, and perform the query in the same time $O(\log n)$. 
+Tất cả các bài toán trong các phần trên đều thảo luận về các truy vấn sửa đổi chỉ ảnh hưởng đến một phần tử đơn lẻ của mảng mỗi lần.
+Tuy nhiên Cây phân đoạn cho phép áp dụng các truy vấn sửa đổi lên toàn bộ một đoạn gồm các phần tử liên tục, và thực hiện truy vấn trong cùng thời gian $O(\log n)$.
 
-#### Addition on segments
+#### Cộng trên các đoạn { #addition-on-segments }
 
-We begin by considering problems of the simplest form: the modification query should add a number $x$ to all numbers in the segment $a[l \dots r)$.
-The second query, that we are supposed to answer, asked simply for the value of $a[i]$.
+Ta bắt đầu bằng cách xem xét các bài toán có dạng đơn giản nhất: truy vấn sửa đổi phải cộng một số $x$ vào tất cả các số trong đoạn $a[l \dots r)$.
+Truy vấn thứ hai mà ta phải trả lời chỉ hỏi giá trị của $a[i]$.
 
-To make the addition query efficient, we store at each vertex in the Segment Tree how many we should add to all numbers in the corresponding segment. 
-For example, if the query "add 3 to the whole array $a[0 \dots n-1]$" comes, then we place the number 3 in the root of the tree.
-In general we have to place this number to multiple segments, which form a partition of the query segment. 
-Thus we don't have to change all $O(n)$ values, but only $O(\log n)$ many.
+Để làm cho truy vấn cộng trở nên hiệu quả, ta lưu tại mỗi đỉnh trong Cây phân đoạn số mà ta nên cộng vào tất cả các số trong đoạn tương ứng.
+Ví dụ, nếu truy vấn "cộng 3 vào toàn bộ mảng $a[0 \dots n-1]$" đến, thì ta đặt số 3 vào gốc của cây.
+Nói chung, ta phải đặt số này vào nhiều đoạn, tạo thành một phân hoạch của đoạn truy vấn.
+Do đó ta không phải thay đổi tất cả $O(n)$ giá trị, mà chỉ $O(\log n)$ giá trị.
 
-If now there comes a query that asks the current value of a particular array entry, it is enough to go down the tree and add up all values found along the way.
+Nếu bây giờ có một truy vấn hỏi giá trị hiện tại của một phần tử mảng cụ thể, chỉ cần đi xuống cây và cộng tất cả các giá trị tìm thấy trên đường đi.
 
 ```cpp
 void build(int a[], int v, int tl, int tr) {
@@ -710,37 +710,37 @@ int get(int v, int tl, int tr, int pos) {
 }
 ```
 
-#### Assignment on segments
+#### Gán trên các đoạn { #assignment-on-segments }
 
-Suppose now that the modification query asks to assign each element of a certain segment $a[l \dots r)$ to some value $p$.
-As a second query we will again consider reading the value of the array $a[i]$.
+Giả sử bây giờ truy vấn sửa đổi yêu cầu gán mỗi phần tử của một đoạn $a[l \dots r)$ nào đó bằng một giá trị $p$.
+Làm truy vấn thứ hai, ta sẽ lại xem xét việc đọc giá trị của mảng $a[i]$.
 
-To perform this modification query on a whole segment, you have to store at each vertex of the Segment Tree whether the corresponding segment is covered entirely with the same value or not.
-This allows us to make a "lazy" update: 
-instead of changing all segments in the tree that cover the query segment, we only change some, and leave others unchanged.
-A marked vertex will mean, that every element of the corresponding segment is assigned to that value, and actually also the complete subtree should only contain this value.
-In a sense we are lazy and delay writing the new value to all those vertices.
-We can do this tedious task later, if this is necessary.
+Để thực hiện truy vấn sửa đổi này trên toàn bộ một đoạn, ta phải lưu tại mỗi đỉnh của Cây phân đoạn xem đoạn tương ứng có được bao phủ hoàn toàn bởi cùng một giá trị hay không.
+Điều này cho phép ta thực hiện một cập nhật "lười biếng":
+thay vì thay đổi tất cả các đoạn trong cây bao phủ đoạn truy vấn, ta chỉ thay đổi một số đoạn, và để nguyên các đoạn khác.
+Một đỉnh được đánh dấu sẽ có nghĩa là mọi phần tử của đoạn tương ứng được gán bằng giá trị đó, và thực tế cả cây con cũng chỉ nên chứa giá trị này.
+Theo một nghĩa nào đó, ta lười biếng và trì hoãn việc ghi giá trị mới vào tất cả các đỉnh đó.
+Ta có thể làm công việc tẻ nhạt này sau, nếu cần thiết.
 
-So after the modification query is executed, some parts of the tree become irrelevant - some modifications remain unfulfilled in it.
+Vì vậy sau khi truy vấn sửa đổi được thực thi, một số phần của cây trở nên không liên quan - một số sửa đổi vẫn chưa được thực hiện trong đó.
 
-For example if a modification query "assign a number to the whole array $a[0 \dots n-1]$" gets executed, in the Segment Tree only a single change is made - the number is placed in the root of the tree and this vertex gets marked.
-The remaining segments remain unchanged, although in fact the number should be placed in the whole tree.
+Ví dụ, nếu một truy vấn sửa đổi "gán một số vào toàn bộ mảng $a[0 \dots n-1]$" được thực hiện, trong Cây phân đoạn chỉ có một thay đổi duy nhất được thực hiện - số được đặt vào gốc của cây và đỉnh này được đánh dấu.
+Các đoạn còn lại vẫn không thay đổi, mặc dù thực tế số nên được đặt trong toàn bộ cây.
 
-Suppose now that the second modification query says, that the first half of the array $a[0 \dots n/2]$ should be assigned with some other number. 
-To process this query we must assign each element in the whole left child of the root vertex with that number. 
-But before we do this, we must first sort out the root vertex first. 
-The subtlety here is that the right half of the array should still be assigned to the value of the first query, and at the moment there is no information for the right half stored.
+Giả sử bây giờ truy vấn sửa đổi thứ hai nói rằng nửa đầu của mảng $a[0 \dots n/2]$ nên được gán bằng một số khác.
+Để xử lý truy vấn này, ta phải gán mỗi phần tử trong toàn bộ đỉnh con trái của đỉnh gốc bằng số đó.
+Nhưng trước khi làm điều này, ta phải giải quyết đỉnh gốc trước.
+Sự tinh tế ở đây là nửa phải của mảng vẫn nên được gán bằng giá trị của truy vấn đầu tiên, và tại thời điểm đó không có thông tin nào được lưu cho nửa phải.
 
-The way to solve this is to push the information of the root to its children, i.e. if the root of the tree was assigned with any number, then we assign the left and the right child vertices with this number and remove the mark of the root.
-After that, we can assign the left child with the new value, without losing any necessary information.
+Cách giải quyết là đẩy thông tin của gốc xuống các đỉnh con của nó, tức là nếu gốc của cây được gán một số nào đó, thì ta gán cho cả đỉnh con trái và đỉnh con phải bằng số đó và xóa dấu của gốc.
+Sau đó, ta có thể gán cho đỉnh con trái giá trị mới, mà không mất bất kỳ thông tin cần thiết nào.
 
-Summarizing we get:
-for any queries (a modification or reading query) during the descent along the tree we should always push information from the current vertex into both of its children. 
-We can understand this in such a way, that when we descent the tree we apply delayed modifications, but exactly as much as necessary (so not to degrade the complexity of $O(\log n)$). 
+Tóm tắt lại, ta có:
+đối với bất kỳ truy vấn nào (truy vấn sửa đổi hoặc truy vấn đọc) trong quá trình đi xuống cây, ta nên luôn luôn đẩy thông tin từ đỉnh hiện tại xuống cả hai đỉnh con của nó.
+Ta có thể hiểu điều này theo cách rằng khi đi xuống cây, ta áp dụng các sửa đổi bị trì hoãn, nhưng chính xác bằng mức cần thiết (để không làm giảm độ phức tạp $O(\log n)$).
 
-For the implementation we need to make a $\text{push}$ function, which will receive the current vertex, and it will push the information for its vertex to both its children. 
-We will call this function at the beginning of the query functions (but we will not call it from the leaves, because there is no need to push information from them any further).
+Đối với cài đặt, ta cần tạo một hàm $\text{push}$, sẽ nhận đỉnh hiện tại, và nó sẽ đẩy thông tin của đỉnh đó xuống cả hai đỉnh con của nó.
+Ta sẽ gọi hàm này ở đầu các hàm truy vấn (nhưng ta sẽ không gọi nó từ các lá, vì không cần đẩy thông tin từ chúng xuống thêm nữa).
 
 ```cpp
 void push(int v) {
@@ -778,20 +778,20 @@ int get(int v, int tl, int tr, int pos) {
 }
 ```
 
-Notice: the function $\text{get}$ can also be implemented in a different way: 
-do not make delayed updates, but immediately return the value $t[v]$ if $marked[v]$ is true.
+Lưu ý: hàm $\text{get}$ cũng có thể được cài đặt theo một cách khác:
+không thực hiện các cập nhật trì hoãn, mà trả về ngay giá trị $t[v]$ nếu $marked[v]$ là true.
 
-#### Adding on segments, querying for maximum
+#### Cộng trên các đoạn, truy vấn giá trị lớn nhất { #adding-on-segments-querying-for-maximum }
 
-Now the modification query is to add a number to all elements in a range, and the reading query is to find the maximum in a range.
+Bây giờ truy vấn sửa đổi là cộng một số vào tất cả các phần tử trong một khoảng, và truy vấn đọc là tìm giá trị lớn nhất trong một khoảng.
 
-So for each vertex of the Segment Tree we have to store the maximum of the corresponding subsegment. 
-The interesting part is how to recompute these values during a modification request.
+Vì vậy đối với mỗi đỉnh của Cây phân đoạn, ta phải lưu giá trị lớn nhất của đoạn con tương ứng.
+Phần thú vị là cách tính lại các giá trị này trong một yêu cầu sửa đổi.
 
-For this purpose we store an additional value for each vertex. 
-In this value we store the addends we haven't propagated to the child vertices.
-Before traversing to a child vertex, we call $\text{push}$ and propagate the value to both children.
-We have to do this in both the $\text{update}$ function and the $\text{query}$ function.
+Cho mục đích này, ta lưu thêm một giá trị cho mỗi đỉnh.
+Trong giá trị này, ta lưu các số hạng cộng mà ta chưa lan truyền xuống các đỉnh con.
+Trước khi duyệt đến một đỉnh con, ta gọi $\text{push}$ và lan truyền giá trị xuống cả hai đỉnh con.
+Ta phải làm điều này trong cả hàm $\text{update}$ và hàm $\text{query}$.
 
 ```cpp
 void build(int a[], int v, int tl, int tr) {
@@ -840,27 +840,26 @@ int query(int v, int tl, int tr, int l, int r) {
 }
 ```
 
-### <a name="generalization-to-higher-dimensions"></a>Generalization to higher dimensions
+### <a name="generalization-to-higher-dimensions"></a>Tổng quát hóa lên các chiều cao hơn { #generalization-to-higher-dimensions }
 
-A Segment Tree can be generalized quite natural to higher dimensions.
-If in the one-dimensional case we split the indices of the array into segments, then in the two-dimensional we make an ordinary Segment Tree with respect to the first indices, and for each segment we build an ordinary Segment Tree with respect to the second indices.
+Cây phân đoạn có thể được tổng quát hóa khá tự nhiên lên các chiều cao hơn.
 
-#### Simple 2D Segment Tree
+#### Cây phân đoạn 2D đơn giản { #simple-2d-segment-tree }
 
-A matrix $a[0 \dots n-1, 0 \dots m-1]$ is given, and we have to find the sum (or minimum/maximum) on some submatrix $a[x_1 \dots x_2, y_1 \dots y_2]$, as well as perform modifications of individual matrix elements (i.e. queries of the form $a[x][y] = p$).
+Cho một ma trận $a[0 \dots n-1, 0 \dots m-1]$, và ta phải tìm tổng (hoặc giá trị nhỏ nhất/lớn nhất) trên một ma trận con $a[x_1 \dots x_2, y_1 \dots y_2]$ nào đó, cũng như thực hiện các sửa đổi các phần tử riêng lẻ của ma trận (tức là các truy vấn có dạng $a[x][y] = p$).
 
-So we build a 2D Segment Tree: first the Segment Tree using the first coordinate ($x$), then the second ($y$).
+Vì vậy ta xây dựng một Cây phân đoạn 2D: trước tiên là Cây phân đoạn theo tọa độ thứ nhất ($x$), sau đó là theo tọa độ thứ hai ($y$).
 
-To make the construction process more understandable, you can forget for a while that the matrix is two-dimensional, and only leave the first coordinate.
-We will construct an ordinary one-dimensional Segment Tree using only the first coordinate.
-But instead of storing a number in a segment, we store an entire Segment Tree: 
-i.e. at this moment we remember that we also have a second coordinate; but because at this moment the first coordinate is already fixed to some interval $[l \dots r)$, we actually work with such a strip $a[l \dots r, 0 \dots m-1]$ and for it we build a Segment Tree.
+Để làm cho quá trình xây dựng dễ hiểu hơn, bạn có thể tạm thời quên rằng ma trận là hai chiều, và chỉ giữ lại tọa độ thứ nhất.
+Ta sẽ xây dựng một Cây phân đoạn một chiều thông thường chỉ sử dụng tọa độ thứ nhất.
+Nhưng thay vì lưu một số trong một đoạn, ta lưu toàn bộ một Cây phân đoạn:
+tức là tại thời điểm này ta nhớ rằng ta cũng có tọa độ thứ hai; nhưng vì tại thời điểm này tọa độ thứ nhất đã được cố định cho một khoảng $[l \dots r)$ nào đó, ta thực sự làm việc với một dải $a[l \dots r, 0 \dots m-1]$ như vậy và đối với nó, ta xây dựng một Cây phân đoạn.
 
-Here is the implementation of the construction of a 2D Segment Tree.
-It actually represents two separate blocks: 
-the construction of a Segment Tree along the $x$ coordinate ($\text{build}_x$), and the $y$ coordinate ($\text{build}_y$).
-For the leaf nodes in $\text{build}_y$ we have to separate two cases: 
-when the current segment of the first coordinate $[tlx \dots trx]$ has length 1, and when it has a length greater than one. In the first case, we just take the corresponding value from the matrix, and in the second case we can combine the values of two Segment Trees from the left and the right son in the coordinate $x$.
+Đây là cài đặt việc xây dựng một Cây phân đoạn 2D.
+Nó thực sự đại diện cho hai khối riêng biệt:
+việc xây dựng Cây phân đoạn dọc theo tọa độ $x$ ($\text{build}_x$), và tọa độ $y$ ($\text{build}_y$).
+Đối với các nút lá trong $\text{build}_y$, ta phải phân biệt hai trường hợp:
+khi đoạn hiện tại của tọa độ thứ nhất $[tlx \dots trx]$ có độ dài 1, và khi nó có độ dài lớn hơn một. Trong trường hợp thứ nhất, ta chỉ lấy giá trị tương ứng từ ma trận, và trong trường hợp thứ hai, ta có thể kết hợp các giá trị của hai Cây phân đoạn từ đỉnh con trái và phải theo tọa độ $x$.
 
 ```cpp
 void build_y(int vx, int lx, int rx, int vy, int ly, int ry) {
@@ -887,11 +886,11 @@ void build_x(int vx, int lx, int rx) {
 }
 ```
 
-Such a Segment Tree still uses a linear amount of memory, but with a larger constant: $16 n m$.
-It is clear that the described procedure $\text{build}_x$ also works in linear time. 
+Một Cây phân đoạn như vậy vẫn sử dụng lượng bộ nhớ tuyến tính, nhưng với một hằng số lớn hơn: $16 n m$.
+Rõ ràng thủ tục $\text{build}_x$ đã mô tả cũng hoạt động trong thời gian tuyến tính.
 
-Now we turn to processing of queries. We will answer to the two-dimensional query using the same principle: 
-first break the query on the first coordinate, and then for every reached vertex, we call the corresponding Segment Tree of the second coordinate.
+Bây giờ ta chuyển sang việc xử lý các truy vấn. Ta sẽ trả lời truy vấn hai chiều bằng cùng nguyên tắc:
+trước tiên chia truy vấn theo tọa độ thứ nhất, và sau đó đối với mỗi đỉnh đạt được, ta gọi Cây phân đoạn tương ứng của tọa độ thứ hai.
 
 ```cpp
 int sum_y(int vx, int vy, int tly, int try_, int ly, int ry) {
@@ -915,12 +914,12 @@ int sum_x(int vx, int tlx, int trx, int lx, int rx, int ly, int ry) {
 }
 ```
 
-This function works in $O(\log n \log m)$ time, since it first descends the tree in the first coordinate, and for each traversed vertex in the tree it makes a query in the corresponding Segment Tree along the second coordinate.
+Hàm này hoạt động trong thời gian $O(\log n \log m)$, vì nó trước tiên đi xuống cây theo tọa độ thứ nhất, và đối với mỗi đỉnh được duyệt trong cây, nó thực hiện một truy vấn trong Cây phân đoạn tương ứng dọc theo tọa độ thứ hai.
 
-Finally we consider the modification query. 
-We want to learn how to modify the Segment Tree in accordance with the change in the value of some element $a[x][y] = p$.
-It is clear, that the changes will occur only in those vertices of the first Segment Tree that cover the coordinate $x$ (and such will be $O(\log n)$), and for Segment Trees corresponding to them the changes will only occurs at those vertices that covers the coordinate $y$ (and such will be $O(\log m)$).
-Therefore the implementation will be not very different form the one-dimensional case, only now we first descend the first coordinate, and then the second.
+Cuối cùng ta xem xét truy vấn sửa đổi.
+Ta muốn học cách sửa đổi Cây phân đoạn phù hợp với sự thay đổi giá trị của một phần tử $a[x][y] = p$.
+Rõ ràng, các thay đổi sẽ chỉ xảy ra ở những đỉnh của Cây phân đoạn thứ nhất bao phủ tọa độ $x$ (và sẽ có $O(\log n)$ đỉnh như vậy), và đối với các Cây phân đoạn tương ứng với chúng, các thay đổi sẽ chỉ xảy ra ở những đỉnh bao phủ tọa độ $y$ (và sẽ có $O(\log m)$ đỉnh như vậy).
+Do đó cài đặt sẽ không khác nhiều so với trường hợp một chiều, chỉ khác là bây giờ ta trước tiên đi xuống tọa độ thứ nhất, rồi đến tọa độ thứ hai.
 
 ```cpp
 void update_y(int vx, int lx, int rx, int vy, int ly, int ry, int x, int y, int new_val) {
@@ -951,41 +950,41 @@ void update_x(int vx, int lx, int rx, int x, int y, int new_val) {
 }
 ```
 
-#### Compression of 2D Segment Tree
+#### Nén Cây phân đoạn 2D { #compression-of-2d-segment-tree }
 
-Let the problem be the following: there are $n$ points on the plane given by their coordinates $(x_i, y_i)$ and queries of the form "count the number of points lying in the rectangle $((x_1, y_1), (x_2, y_2))$".
-It is clear that in the case of such a problem it becomes unreasonably wasteful to construct a two-dimensional Segment Tree with $O(n^2)$ elements.
-Most on this memory will be wasted, since each single point can only get into $O(\log n)$ segments of the tree along the first coordinate, and therefore the total "useful" size of all tree segments on the second coordinate is $O(n \log n)$.
+Giả sử bài toán như sau: có $n$ điểm trên mặt phẳng được cho bởi tọa độ $(x_i, y_i)$ của chúng và các truy vấn có dạng "đếm số điểm nằm trong hình chữ nhật $((x_1, y_1), (x_2, y_2))$".
+Rõ ràng rằng trong trường hợp bài toán như vậy, việc xây dựng một Cây phân đoạn hai chiều với $O(n^2)$ phần tử trở nên lãng phí một cách vô lý.
+Phần lớn bộ nhớ này sẽ bị lãng phí, vì mỗi điểm đơn lẻ chỉ có thể rơi vào $O(\log n)$ đoạn của cây dọc theo tọa độ thứ nhất, và do đó tổng kích thước "hữu ích" của tất cả các đoạn cây trên tọa độ thứ hai là $O(n \log n)$.
 
-So we proceed as follows:
-at each vertex of the Segment Tree with respect to the first coordinate we store a Segment Tree constructed only by those second coordinates that occur in the current segment of the first coordinates. 
-In other words, when constructing a Segment Tree inside some vertex with index $vx$ and the boundaries $tlx$ and $trx$, we only consider those points that fall into this interval $x \in [tlx, trx]$, and build a Segment Tree just using them.
+Vì vậy ta tiến hành như sau:
+tại mỗi đỉnh của Cây phân đoạn theo tọa độ thứ nhất, ta lưu một Cây phân đoạn chỉ được xây dựng bằng các tọa độ thứ hai xuất hiện trong đoạn hiện tại của tọa độ thứ nhất.
+Nói cách khác, khi xây dựng một Cây phân đoạn bên trong một đỉnh nào đó với chỉ số $vx$ và các ranh giới $tlx$ và $trx$, ta chỉ xem xét những điểm rơi vào khoảng này $x \in [tlx, trx]$, và xây dựng một Cây phân đoạn chỉ sử dụng chúng.
 
-Thus we will achieve that each Segment Tree on the second coordinate will occupy exactly as much memory as it should.
-As a result, the total amount of memory will decrease to $O(n \log n)$.
-We still can answer the queries in $O(\log^2 n)$ time, we just have to make a binary search on the second coordinate, but this will not worsen the complexity.
+Như vậy ta sẽ đạt được rằng mỗi Cây phân đoạn trên tọa độ thứ hai sẽ chiếm chính xác lượng bộ nhớ mà nó cần.
+Kết quả là, tổng lượng bộ nhớ sẽ giảm xuống $O(n \log n)$.
+Ta vẫn có thể trả lời các truy vấn trong thời gian $O(\log^2 n)$, ta chỉ cần thực hiện tìm kiếm nhị phân trên tọa độ thứ hai, nhưng điều này sẽ không làm xấu đi độ phức tạp.
 
-But modification queries will be impossible with this structure:
-in fact if a new point appears, we have to add a new element in the middle of some Segment Tree along the second coordinate, which cannot be effectively done.
+Nhưng các truy vấn sửa đổi sẽ không thể thực hiện với cấu trúc này:
+thực tế nếu một điểm mới xuất hiện, ta phải thêm một phần tử mới vào giữa một Cây phân đoạn nào đó dọc theo tọa độ thứ hai, điều mà không thể được thực hiện một cách hiệu quả.
 
-In conclusion we note that the two-dimensional Segment Tree contracted in the described way becomes practically equivalent to the modification of the one-dimensional Segment Tree (see [Saving the entire subarrays in each vertex](segment_tree.md#saving-the-entire-subarrays-in-each-vertex)).
-In particular the two-dimensional Segment Tree is just a special case of storing a subarray in each vertex of the tree.
-It follows, that if you gave to abandon a two-dimensional Segment Tree due to the impossibility of executing a query, it makes sense to try to replace the nested Segment Tree with some more powerful data structure, for example a Cartesian tree.
+Tóm lại, ta lưu ý rằng Cây phân đoạn hai chiều được thu nhỏ theo cách đã mô tả trở nên gần như tương đương với việc sửa đổi Cây phân đoạn một chiều (xem [Lưu toàn bộ các đoạn con trong mỗi đỉnh](segment_tree.md#saving-the-entire-subarrays-in-each-vertex)).
+Đặc biệt, Cây phân đoạn hai chiều chỉ là một trường hợp đặc biệt của việc lưu một mảng con trong mỗi đỉnh của cây.
+Suy ra rằng nếu bạn buộc phải từ bỏ Cây phân đoạn hai chiều do không thể thực hiện một truy vấn, điều đó có ý nghĩa là thử thay thế Cây phân đoạn lồng nhau bằng một cấu trúc dữ liệu mạnh hơn, ví dụ cây Cartesian.
 
-### Preserving the history of its values (Persistent Segment Tree)
+### Bảo tồn lịch sử các giá trị của nó (Cây phân đoạn bền vững) { #preserving-the-history-of-its-values-persistent-segment-tree }
 
-A persistent data structure is a data structure that remembers it previous state for each modification.
-This allows to access any version of this data structure that interest us and execute a query on it.
+Cấu trúc dữ liệu bền vững (persistent) là một cấu trúc dữ liệu ghi nhớ trạng thái trước đó của nó cho mỗi sửa đổi.
+Điều này cho phép truy cập bất kỳ phiên bản nào của cấu trúc dữ liệu mà ta quan tâm và thực hiện truy vấn trên nó.
 
-Segment Tree is a data structure that can be turned into a persistent data structure efficiently (both in time and memory consumption).
-We want to avoid copying the complete tree before each modification, and we don't want to loose the $O(\log n)$ time behavior for answering range queries.
+Cây phân đoạn là một cấu trúc dữ liệu có thể được biến thành một cấu trúc dữ liệu bền vững một cách hiệu quả (cả về thời gian và mức tiêu thụ bộ nhớ).
+Ta muốn tránh sao chép toàn bộ cây trước mỗi sửa đổi, và ta không muốn mất hành vi thời gian $O(\log n)$ khi trả lời các truy vấn trên khoảng.
 
-In fact, any change request in the Segment Tree leads to a change in the data of only $O(\log n)$ vertices along the path starting from the root. 
-So if we store the Segment Tree using pointers (i.e. a vertex stores pointers to the left and the right child vertices), then when performing the modification query, we simply need to create new vertices instead of changing the available vertices.
-Vertices that are not affected by the modification query can still be used by pointing the pointers to the old vertices.
-Thus for a modification query $O(\log n)$ new vertices will be created, including a new root vertex of the Segment Tree, and the entire previous version of the tree rooted at the old root vertex will remain unchanged.
+Thực tế, bất kỳ yêu cầu thay đổi nào trong Cây phân đoạn đều dẫn đến thay đổi dữ liệu của chỉ $O(\log n)$ đỉnh dọc theo đường bắt đầu từ gốc.
+Vì vậy nếu ta lưu Cây phân đoạn sử dụng các con trỏ (tức là một đỉnh lưu con trỏ tới các đỉnh con trái và phải), thì khi thực hiện truy vấn sửa đổi, ta chỉ cần tạo các đỉnh mới thay vì thay đổi các đỉnh có sẵn.
+Các đỉnh không bị ảnh hưởng bởi truy vấn sửa đổi vẫn có thể được sử dụng bằng cách trỏ các con trỏ tới các đỉnh cũ.
+Do đó đối với một truy vấn sửa đổi, $O(\log n)$ đỉnh mới sẽ được tạo ra, bao gồm một đỉnh gốc mới của Cây phân đoạn, và toàn bộ phiên bản trước của cây có gốc tại đỉnh gốc cũ sẽ vẫn không thay đổi.
 
-Let's give an example implementation for the simplest Segment Tree: when there is only a query asking for sums, and modification queries of single elements. 
+Hãy đưa ra một cài đặt ví dụ cho Cây phân đoạn đơn giản nhất: khi chỉ có truy vấn hỏi tổng, và các truy vấn sửa đổi các phần tử đơn lẻ.
 
 ```cpp
 struct Vertex {
@@ -1027,43 +1026,43 @@ Vertex* update(Vertex* v, int tl, int tr, int pos, int new_val) {
 }
 ```
 
-For each modification of the Segment Tree we will receive a new root vertex.
-To quickly jump between two different versions of the Segment Tree, we need to store this roots in an array.
-To use a specific version of the Segment Tree we simply call the query using the appropriate root vertex.
+Đối với mỗi sửa đổi của Cây phân đoạn, ta sẽ nhận được một đỉnh gốc mới.
+Để nhanh chóng chuyển đổi giữa hai phiên bản khác nhau của Cây phân đoạn, ta cần lưu các gốc này trong một mảng.
+Để sử dụng một phiên bản cụ thể của Cây phân đoạn, ta chỉ cần gọi truy vấn sử dụng đỉnh gốc phù hợp.
 
-With the approach described above almost any Segment Tree can be turned into a persistent data structure.
+Với cách tiếp cận đã mô tả ở trên, hầu như bất kỳ Cây phân đoạn nào cũng có thể được biến thành một cấu trúc dữ liệu bền vững.
 
-#### Finding the $k$-th smallest number in a range {data-toc-label="Finding the k-th smallest number in a range"}
+#### Tìm số nhỏ nhất thứ $k$ trong một khoảng { #finding-the-k-th-smallest-number-in-a-range data-toc-label="Tìm số nhỏ nhất thứ k trong một khoảng" }
 
-This time we have to answer queries of the form "What is the $k$-th smallest element in the range $a[l \dots r)$. 
-This query can be answered using a binary search and a Merge Sort Tree, but the time complexity for a single query would be $O(\log^3 n)$.
-We will accomplish the same task using a persistent Segment Tree in $O(\log n)$.
+Lần này ta phải trả lời các truy vấn có dạng "Phần tử nhỏ nhất thứ $k$ trong khoảng $a[l \dots r)$ là gì".
+Truy vấn này có thể được trả lời bằng tìm kiếm nhị phân và một Merge Sort Tree, nhưng độ phức tạp thời gian cho một truy vấn đơn sẽ là $O(\log^3 n)$.
+Ta sẽ hoàn thành cùng nhiệm vụ đó sử dụng một Cây phân đoạn bền vững trong $O(\log n)$.
 
-First we will discuss a solution for a simpler problem:
-We will only consider arrays in which the elements are bound by $0 \le a[i] \lt n$.
-And we only want to find the $k$-th smallest element in some prefix of the array $a$.
-It will be very easy to extent the developed ideas later for not restricted arrays and not restricted range queries.
-Note that we will be using 1 based indexing for $a$.
+Trước tiên ta sẽ thảo luận một lời giải cho một bài toán đơn giản hơn:
+Ta sẽ chỉ xem xét các mảng mà các phần tử bị giới hạn bởi $0 \le a[i] \lt n$.
+Và ta chỉ muốn tìm phần tử nhỏ nhất thứ $k$ trong một tiền tố nào đó của mảng $a$.
+Sẽ rất dễ dàng mở rộng các ý tưởng đã phát triển sau này cho các mảng không bị giới hạn và các truy vấn trên khoảng không bị giới hạn.
+Lưu ý rằng ta sẽ sử dụng đánh chỉ số từ 1 cho $a$.
 
-We will use a Segment Tree that counts all appearing numbers, i.e. in the Segment Tree we will store the histogram of the array.
-So the leaf vertices will store how often the values $0$, $1$, $\dots$, $n-1$ will appear in the array, and the other vertices store how many numbers in some range are in the array. 
-In other words we create a regular Segment Tree with sum queries over the histogram of the array.
-But instead of creating all $n$ Segment Trees for every possible prefix, we will create one persistent one, that will contain the same information.
-We will start with an empty Segment Tree (all counts will be $0$) pointed to by $root_0$, and add the elements $a[1]$, $a[2]$, $\dots$, $a[n]$ one after another.
-For each modification we will receive a new root vertex, let's call $root_i$ the root of the Segment Tree after inserting the first $i$ elements of the array $a$.
-The Segment Tree rooted at $root_i$ will contain the histogram of the prefix $a[1 \dots i]$.
-Using this Segment Tree we can find in $O(\log n)$ time the position of the $k$-th element using the same technique discussed in [Counting the number of zeros, searching for the $k$-th zero](segment_tree.md#counting-zero-search-kth).
+Ta sẽ sử dụng một Cây phân đoạn đếm tất cả các số xuất hiện, tức là trong Cây phân đoạn, ta sẽ lưu biểu đồ tần suất (histogram) của mảng.
+Vì vậy các đỉnh lá sẽ lưu số lần các giá trị $0$, $1$, $\dots$, $n-1$ xuất hiện trong mảng, và các đỉnh khác lưu số lượng các số trong một khoảng nào đó có trong mảng.
+Nói cách khác, ta tạo một Cây phân đoạn thông thường với các truy vấn tổng trên biểu đồ tần suất của mảng.
+Nhưng thay vì tạo tất cả $n$ Cây phân đoạn cho mọi tiền tố khả dĩ, ta sẽ tạo một cây bền vững, chứa cùng thông tin.
+Ta sẽ bắt đầu với một Cây phân đoạn rỗng (tất cả các số đếm sẽ là $0$) được trỏ bởi $root_0$, và thêm các phần tử $a[1]$, $a[2]$, $\dots$, $a[n]$ lần lượt từng cái một.
+Đối với mỗi sửa đổi, ta sẽ nhận được một đỉnh gốc mới, hãy gọi $root_i$ là gốc của Cây phân đoạn sau khi chèn $i$ phần tử đầu tiên của mảng $a$.
+Cây phân đoạn có gốc tại $root_i$ sẽ chứa biểu đồ tần suất của tiền tố $a[1 \dots i]$.
+Sử dụng Cây phân đoạn này, ta có thể tìm trong thời gian $O(\log n)$ vị trí của phần tử thứ $k$ bằng cùng kỹ thuật đã thảo luận trong [Đếm số số 0, tìm số 0 thứ $k$](segment_tree.md#counting-zero-search-kth).
 
-Now to the not-restricted version of the problem.
+Bây giờ đến phiên bản không bị giới hạn của bài toán.
 
-First for the restriction on the queries: 
-Instead of only performing these queries over a prefix of $a$, we want to use any arbitrary segments $a[l \dots r)$.
-Here we need a Segment Tree that represents the histogram of the elements in the range $a[l \dots r)$. 
-It is easy to see that such a Segment Tree is just the difference between the Segment Tree rooted at $root_{r}$ and the Segment Tree rooted at $root_{l-1}$, i.e. every vertex in the $[l \dots r)$ Segment Tree can be computed with the vertex of the $root_{r}$ tree minus the vertex of the $root_{l-1}$ tree.
+Trước tiên là giới hạn trên các truy vấn:
+Thay vì chỉ thực hiện các truy vấn này trên một tiền tố của $a$, ta muốn sử dụng bất kỳ đoạn tùy ý nào $a[l \dots r)$.
+Ở đây ta cần một Cây phân đoạn biểu diễn biểu đồ tần suất của các phần tử trong khoảng $a[l \dots r)$.
+Dễ thấy rằng một Cây phân đoạn như vậy chỉ là hiệu giữa Cây phân đoạn có gốc tại $root_{r}$ và Cây phân đoạn có gốc tại $root_{l-1}$, tức là mỗi đỉnh trong Cây phân đoạn $[l \dots r)$ có thể được tính bằng đỉnh của cây $root_{r}$ trừ đi đỉnh của cây $root_{l-1}$.
 
-In the implementation of the $\text{find_kth}$ function this can be handled by passing two vertex pointer and computing the count/sum of the current segment as difference of the two counts/sums of the vertices.
+Trong cài đặt hàm $\text{find_kth}$, điều này có thể được xử lý bằng cách truyền hai con trỏ đỉnh và tính số đếm/tổng của đoạn hiện tại như hiệu của hai số đếm/tổng của các đỉnh.
 
-Here are the modified $\text{build}$, $\text{update}$  and $\text{find_kth}$ functions
+Đây là các hàm $\text{build}$, $\text{update}$ và $\text{find_kth}$ đã sửa đổi
 
 ```{.cpp file=kth_smallest_persistent_segment_tree}
 Vertex* build(int tl, int tr) {
@@ -1093,8 +1092,8 @@ int find_kth(Vertex* vl, Vertex *vr, int tl, int tr, int k) {
 }
 ```
 
-As already written above, we need to store the root of the initial Segment Tree, and also all the roots after each update.
-Here is the code for building a persistent Segment Tree over an vector `a` with elements in the range `[0, MAX_VALUE]`.
+Như đã viết ở trên, ta cần lưu gốc của Cây phân đoạn ban đầu, và cả tất cả các gốc sau mỗi cập nhật.
+Đây là mã xây dựng một Cây phân đoạn bền vững trên một vector `a` với các phần tử trong khoảng `[0, MAX_VALUE]`.
 
 ```{.cpp file=kth_smallest_persistent_segment_tree_build}
 int tl = 0, tr = MAX_VALUE + 1;
@@ -1108,26 +1107,26 @@ for (int i = 0; i < a.size(); i++) {
 int result = find_kth(roots[2], roots[20], tl, tr, 5);
 ```
 
-Now to the restrictions on the array elements:
-We can actually transform any array to such an array by index compression.
-The smallest element in the array will gets assigned the value 0, the second smallest the value 1, and so forth.
-It is easy to generate lookup tables (e.g. using $\text{map}$), that convert a value to its index and vice versa in $O(\log n)$ time.
+Bây giờ đến các giới hạn trên các phần tử của mảng:
+Ta thực sự có thể biến đổi bất kỳ mảng nào thành mảng như vậy bằng nén chỉ số.
+Phần tử nhỏ nhất trong mảng sẽ được gán giá trị 0, phần tử nhỏ thứ hai được gán giá trị 1, v.v.
+Dễ dàng tạo các bảng tra cứu (ví dụ sử dụng $\text{map}$), chuyển đổi một giá trị thành chỉ số của nó và ngược lại trong thời gian $O(\log n)$.
 
 
 
-### Dynamic segment tree
+### Cây phân đoạn động { #dynamic-segment-tree }
 
-(Called so because its shape is dynamic and the nodes are usually dynamically allocated.
-Also known as _implicit segment tree_ or _sparse segment tree_.)
+(Được gọi như vậy vì hình dạng của nó là động và các nút thường được cấp phát động.
+Còn được biết đến là _cây phân đoạn ngầm_ hoặc _cây phân đoạn thưa_.)
 
-Previously, we considered cases when we have the ability to build the original segment tree. But what to do if the original size is filled with some default element, but its size does not allow you to completely build up to it in advance?
+Trước đây, ta đã xem xét các trường hợp khi ta có khả năng xây dựng cây phân đoạn ban đầu. Nhưng phải làm gì nếu kích thước ban đầu được lấp đầy bởi một phần tử mặc định nào đó, nhưng kích thước của nó không cho phép ta xây dựng hoàn chỉnh lên đến nó từ trước?
 
-We can solve this problem by creating a segment tree lazily (incrementally). Initially, we will create only the root, and we will create the other vertices only when we need them.
-In this case, we will use the implementation on pointers(before going to the vertex children, check whether they are created, and if not, create them).
-Each query has still only the complexity $O(\log n)$, which is small enough for most use-cases (e.g. $\log_2 10^9 \approx 30$).
+Ta có thể giải bài toán này bằng cách tạo một cây phân đoạn một cách lười biếng (tăng dần). Ban đầu, ta sẽ chỉ tạo gốc, và ta sẽ chỉ tạo các đỉnh khác khi ta cần chúng.
+Trong trường hợp này, ta sẽ sử dụng cài đặt trên các con trỏ (trước khi đi đến các đỉnh con, kiểm tra xem chúng đã được tạo chưa, và nếu chưa thì tạo chúng).
+Mỗi truy vấn vẫn chỉ có độ phức tạp $O(\log n)$, đủ nhỏ cho hầu hết các trường hợp sử dụng (ví dụ $\log_2 10^9 \approx 30$).
 
-In this implementation we have two queries, adding a value to a position (initially all values  are $0$), and computing the sum of all values in a range.
-`Vertex(0, n)` will be the root vertex of the implicit tree.
+Trong cài đặt này, ta có hai truy vấn, thêm một giá trị vào một vị trí (ban đầu tất cả các giá trị đều là $0$), và tính tổng tất cả các giá trị trong một khoảng.
+`Vertex(0, n)` sẽ là đỉnh gốc của cây ngầm.
 
 ```cpp
 struct Vertex {
@@ -1170,34 +1169,33 @@ struct Vertex {
 };
 ```
 
-Obviously this idea can be extended in lots of different ways. E.g. by adding support for range updates via lazy propagation.
+Rõ ràng ý tưởng này có thể được mở rộng theo nhiều cách khác nhau. Ví dụ bằng cách thêm hỗ trợ cho các cập nhật trên khoảng thông qua lan truyền lười biếng.
 
-## Practice Problems
+## Các bài tập { #practice-problems }
 
-* [SPOJ - KQUERY](http://www.spoj.com/problems/KQUERY/) [Persistent segment tree / Merge sort tree]
+* [SPOJ - KQUERY](http://www.spoj.com/problems/KQUERY/) [Cây phân đoạn bền vững / Cây sắp xếp trộn]
 * [Codeforces - The Brega Game](https://codeforces.com/gym/106667/problem/J)
 * [Codeforces - Xenia and Bit Operations](https://codeforces.com/problemset/problem/339/D)
 * [UVA 11402 - Ahoy, Pirates!](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2397)
 * [SPOJ - GSS3](http://www.spoj.com/problems/GSS3/)
 * [Codeforces - Sereja And Brackets](https://codeforces.com/contest/380/problem/C)
 * [Codeforces - Distinct Characters Queries](https://codeforces.com/problemset/problem/1234/D)
-* [Codeforces - Knight Tournament](https://codeforces.com/contest/356/problem/A) [For beginners]
+* [Codeforces - Knight Tournament](https://codeforces.com/contest/356/problem/A) [Dành cho người mới bắt đầu]
 * [Codeforces - Ant colony](https://codeforces.com/contest/474/problem/F)
 * [Codeforces - Drazil and Park](https://codeforces.com/contest/515/problem/E)
 * [Codeforces - Circular RMQ](https://codeforces.com/problemset/problem/52/C)
 * [Codeforces - Lucky Array](https://codeforces.com/contest/121/problem/E)
 * [Codeforces - The Child and Sequence](https://codeforces.com/contest/438/problem/D)
-* [Codeforces - DZY Loves Fibonacci Numbers](https://codeforces.com/contest/446/problem/C) [Lazy propagation]
+* [Codeforces - DZY Loves Fibonacci Numbers](https://codeforces.com/contest/446/problem/C) [Lan truyền lười biếng]
 * [Codeforces - Alphabet Permutations](https://codeforces.com/problemset/problem/610/E)
 * [Codeforces - Eyes Closed](https://codeforces.com/problemset/problem/895/E)
 * [Codeforces - Kefa and Watch](https://codeforces.com/problemset/problem/580/E)
 * [Codeforces - A Simple Task](https://codeforces.com/problemset/problem/558/E)
 * [Codeforces - SUM and REPLACE](https://codeforces.com/problemset/problem/920/F)
-* [Codeforces - XOR on Segment](https://codeforces.com/problemset/problem/242/E) [Lazy propagation]
-* [Codeforces - Please, another Queries on Array?](https://codeforces.com/problemset/problem/1114/F) [Lazy propagation]
-* [COCI - Deda](https://oj.uz/problem/view/COCI17_deda) [Last element smaller or equal to x / Binary search]
+* [Codeforces - XOR on Segment](https://codeforces.com/problemset/problem/242/E) [Lan truyền lười biếng]
+* [Codeforces - Please, another Queries on Array?](https://codeforces.com/problemset/problem/1114/F) [Lan truyền lười biếng]
+* [COCI - Deda](https://oj.uz/problem/view/COCI17_deda) [Phần tử cuối cùng nhỏ hơn hoặc bằng x / Tìm kiếm nhị phân]
 * [Codeforces - The Untended Antiquity](https://codeforces.com/problemset/problem/869/E) [2D]
 * [CSES - Hotel Queries](https://cses.fi/problemset/task/1143)
 * [CSES - Polynomial Queries](https://cses.fi/problemset/task/1736)
 * [CSES - Range Updates and Sums](https://cses.fi/problemset/task/1735)
-
