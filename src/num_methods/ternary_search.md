@@ -4,74 +4,74 @@ tags:
 e_maxx_link: ternary_search
 ---	
 
-# Ternary Search
+# Tìm kiếm ba phân { #ternary-search }
 
-We are given a function $f(x)$ which is unimodal on an interval $[l, r]$. By unimodal function, we mean one of two behaviors of the function: 
+Cho một hàm $f(x)$ đơn điệu (unimodal) trên đoạn $[l, r]$. Hàm đơn điệu nghĩa là hàm có một trong hai hành vi sau:
 
-1. The function strictly increases first, reaches a maximum (at a single point or over an interval), and then strictly decreases.
+1. Hàm tăng nghiêm ngặt trước, đạt cực đại (tại một điểm hoặc trên một đoạn), rồi giảm nghiêm ngặt.
 
-2. The function strictly decreases first, reaches a minimum, and then strictly increases.
+2. Hàm giảm nghiêm ngặt trước, đạt cực tiểu, rồi tăng nghiêm ngặt.
 
-In this article, we will assume the first scenario.
-The second scenario is completely symmetrical to the first.
+Trong bài viết này, ta giả sử trường hợp thứ nhất.
+Trường hợp thứ hai hoàn toàn đối xứng với trường hợp thứ nhất.
 
-The task is to find the maximum of function $f(x)$ on the interval $[l, r]$.
+Nhiệm vụ là tìm cực đại của hàm $f(x)$ trên đoạn $[l, r]$.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-Consider any 2 points $m_1$, and $m_2$ in this interval: $l < m_1 < m_2 < r$. We evaluate the function at $m_1$ and $m_2$, i.e. find the values of $f(m_1)$ and $f(m_2)$. Now, we get one of three options:
+Xét hai điểm bất kỳ $m_1$ và $m_2$ trong đoạn này: $l < m_1 < m_2 < r$. Ta đánh giá hàm tại $m_1$ và $m_2$, tức là tìm các giá trị $f(m_1)$ và $f(m_2)$. Khi đó ta có một trong ba khả năng:
 
 -   $f(m_1) < f(m_2)$
 
-    The desired maximum can not be located on the left side of $m_1$, i.e. on the interval $[l, m_1]$, since either both points $m_1$ and $m_2$ or just $m_1$ belong to the area where the function increases. In either case, this means that we have to search for the maximum in the segment $[m_1, r]$.
+    Cực đại cần tìm không thể nằm ở bên trái $m_1$, tức là trên đoạn $[l, m_1]$, vì hoặc cả hai điểm $m_1$ và $m_2$, hoặc chỉ mình $m_1$ thuộc vùng hàm đang tăng. Trong cả hai trường hợp, điều này nghĩa là ta phải tìm cực đại trên đoạn $[m_1, r]$.
 
 -   $f(m_1) > f(m_2)$
 
-    This situation is symmetrical to the previous one: the maximum can not be located on the right side of $m_2$, i.e. on the interval $[m_2, r]$, and the search space is reduced to the segment $[l, m_2]$.
+    Tình huống này đối xứng với tình huống trước: cực đại không thể nằm ở bên phải $m_2$, tức là trên đoạn $[m_2, r]$, và không gian tìm kiếm thu nhỏ còn đoạn $[l, m_2]$.
 
 -   $f(m_1) = f(m_2)$
 
-    We can see that either both of these points belong to the area where the value of the function is maximized, or $m_1$ is in the area of increasing values and $m_2$ is in the area of descending values (here we used the strictness of function increasing/decreasing). Thus, the search space is reduced to $[m_1, m_2]$. To simplify the code, this case can be combined with any of the previous cases.
+    Ta thấy rằng hoặc cả hai điểm này đều thuộc vùng giá trị hàm đạt cực đại, hoặc $m_1$ nằm trong vùng giá trị tăng và $m_2$ nằm trong vùng giá trị giảm (ở đây ta dùng tính nghiêm ngặt của sự tăng/giảm của hàm). Do đó không gian tìm kiếm thu nhỏ còn $[m_1, m_2]$. Để đơn giản hóa mã, trường hợp này có thể gộp với bất kỳ trường hợp nào trước đó.
 
-Thus, based on the comparison of the values in the two inner points, we can replace the current interval $[l, r]$ with a new, shorter interval $[l^\prime, r^\prime]$. Repeatedly applying the described procedure to the interval, we can get an arbitrarily short interval. Eventually, its length will be less than a certain pre-defined constant (accuracy), and the process can be stopped. This is a numerical method, so we can assume that after that the function reaches its maximum at all points of the last interval $[l, r]$. Without loss of generality, we can take $f(l)$ as the return value.
+Như vậy, dựa trên việc so sánh giá trị tại hai điểm trong, ta có thể thay đoạn hiện tại $[l, r]$ bằng một đoạn mới, ngắn hơn $[l^\prime, r^\prime]$. Áp dụng lặp lại thủ tục đã mô tả cho đoạn này, ta có thể thu được một đoạn ngắn tùy ý. Cuối cùng, độ dài của nó sẽ nhỏ hơn một hằng số định trước (độ chính xác), và quá trình có thể dừng lại. Đây là phương pháp số, nên ta có thể giả sử sau đó hàm đạt cực đại tại mọi điểm của đoạn cuối cùng $[l, r]$. Không mất tính tổng quát, ta có thể lấy $f(l)$ làm giá trị trả về.
 
-We didn't impose any restrictions on the choice of points $m_1$ and $m_2$. This choice will define the convergence rate and the accuracy of the implementation. The most common way is to choose the points so that they divide the interval $[l, r]$ into three equal parts. Thus, we have
+Ta không đặt ràng buộc nào cho việc chọn các điểm $m_1$ và $m_2$. Lựa chọn này sẽ quyết định tốc độ hội tụ và độ chính xác của cài đặt. Cách phổ biến nhất là chọn các điểm sao cho chúng chia đoạn $[l, r]$ thành ba phần bằng nhau. Khi đó ta có
 
 $$m_1 = l + \frac{(r - l)}{3}$$
 
 $$m_2 = r - \frac{(r - l)}{3}$$ 
 
-If $m_1$ and $m_2$ are chosen to be closer to each other, the convergence rate will increase slightly.
+Nếu $m_1$ và $m_2$ được chọn gần nhau hơn, tốc độ hội tụ sẽ tăng nhẹ.
 
-### Run time analysis
+### Phân tích thời gian chạy { #run-time-analysis }
 
 $$T(n) = T({2n}/{3}) + O(1) = \Theta(\log n)$$
 
-It can be visualized as follows: every time after evaluating the function at points $m_1$ and $m_2$, we are essentially ignoring about one third of the interval, either the left or right one. Thus the size of the search space is ${2n}/{3}$ of the original one. 
+Có thể hình dung như sau: mỗi lần sau khi đánh giá hàm tại các điểm $m_1$ và $m_2$, về cơ bản ta bỏ qua khoảng một phần ba của đoạn, hoặc bên trái hoặc bên phải. Như vậy kích thước không gian tìm kiếm còn ${2n}/{3}$ so với ban đầu. 
 
-Applying [Master's Theorem](https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)), we get the desired complexity estimate.
+Áp dụng [Định lý Master](https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)), ta được ước lượng độ phức tạp mong muốn.
 
-### The case of the integer arguments
+### Trường hợp đối số nguyên { #the-case-of-the-integer-arguments }
 
-If $f(x)$ takes integer parameter, the interval $[l, r]$ becomes discrete. Since we did not impose any restrictions on the choice of points $m_1$ and $m_2$, the correctness of the algorithm is not affected. $m_1$ and $m_2$ can still be chosen to divide $[l, r]$ into 3 approximately equal parts.
+Nếu $f(x)$ nhận tham số nguyên, đoạn $[l, r]$ trở nên rời rạc. Vì ta không đặt ràng buộc nào cho việc chọn các điểm $m_1$ và $m_2$, tính đúng đắn của thuật toán không bị ảnh hưởng. $m_1$ và $m_2$ vẫn có thể được chọn để chia $[l, r]$ thành 3 phần gần bằng nhau.
 
-The difference occurs in the stopping criterion of the algorithm. Ternary search will have to stop when $(r - l) < 3$, because in that case we can no longer select $m_1$ and $m_2$ to be different from each other as well as from $l$ and $r$, and this can cause an infinite loop. Once $(r - l) < 3$, the remaining pool of candidate points $(l, l + 1, \ldots, r)$ needs to be checked to find the point which produces the maximum value $f(x)$.
+Sự khác biệt nằm ở tiêu chí dừng của thuật toán. Tìm kiếm ba phân sẽ phải dừng khi $(r - l) < 3$, vì trong trường hợp đó ta không còn chọn được $m_1$ và $m_2$ khác nhau cũng như khác $l$ và $r$, và điều này có thể gây vòng lặp vô hạn. Khi $(r - l) < 3$, tập các điểm ứng viên còn lại $(l, l + 1, \ldots, r)$ cần được kiểm tra để tìm điểm cho giá trị cực đại $f(x)$.
 
-### Golden section search
+### Tìm kiếm theo tiết diện vàng { #golden-section-search }
 
-In some cases computing $f(x)$ may be quite slow, but reducing the number of iterations is infeasible due to precision issues. Fortunately, it is possible to compute $f(x)$ only once at each iteration (except the first one).
+Trong một số trường hợp, việc tính $f(x)$ có thể khá chậm, nhưng việc giảm số vòng lặp là bất khả thi do vấn đề độ chính xác. May mắn là có thể chỉ tính $f(x)$ một lần ở mỗi vòng lặp (trừ vòng lặp đầu tiên).
 
-To see how to do this, let's revisit the selection method for $m_1$ and $m_2$. Suppose that we select $m_1$ and $m_2$ on $[l, r]$ in such a way that $\frac{r - l}{r - m_1} = \frac{r - l}{m_2 - l} = \varphi$ where $\varphi$ is some constant. In order to reduce the amount of computations, we want to select such $\varphi$ that on the next iteration one of the new evaluation points $m_1'$, $m_2'$ will coincide with either $m_1$ or $m_2$, so that we can reuse the already computed function value.
+Để xem cách làm, hãy xem lại phương pháp chọn $m_1$ và $m_2$. Giả sử ta chọn $m_1$ và $m_2$ trên $[l, r]$ sao cho $\frac{r - l}{r - m_1} = \frac{r - l}{m_2 - l} = \varphi$, trong đó $\varphi$ là một hằng số nào đó. Để giảm lượng tính toán, ta muốn chọn $\varphi$ sao cho ở vòng lặp tiếp theo một trong hai điểm đánh giá mới $m_1'$, $m_2'$ sẽ trùng với $m_1$ hoặc $m_2$, nhờ đó ta có thể tái sử dụng giá trị hàm đã tính.
 
-Now suppose that after the current iteration we set $l = m_1$. Then the point $m_1'$ will satisfy $\frac{r - m_1}{r - m_1'} = \varphi$. We want this point to coincide with $m_2$, meaning that $\frac{r - m_1}{r - m_2} = \varphi$.
+Giờ giả sử sau vòng lặp hiện tại ta đặt $l = m_1$. Khi đó điểm $m_1'$ sẽ thỏa $\frac{r - m_1}{r - m_1'} = \varphi$. Ta muốn điểm này trùng với $m_2$, nghĩa là $\frac{r - m_1}{r - m_2} = \varphi$.
 
-Multiplying both sides of $\frac{r - m_1}{r - m_2} = \varphi$ by $\frac{r - m_2}{r - l}$ we obtain $\frac{r - m_1}{r - l} = \varphi\frac{r - m_2}{r - l}$. Note that $\frac{r - m_1}{r - l} = \frac{1}{\varphi}$ and $\frac{r - m_2}{r - l} = \frac{r - l + l - m_2}{r - l} = 1 - \frac{1}{\varphi}$. Substituting that and multiplying by $\varphi$, we obtain the following equation:
+Nhân cả hai vế của $\frac{r - m_1}{r - m_2} = \varphi$ với $\frac{r - m_2}{r - l}$, ta được $\frac{r - m_1}{r - l} = \varphi\frac{r - m_2}{r - l}$. Lưu ý rằng $\frac{r - m_1}{r - l} = \frac{1}{\varphi}$ và $\frac{r - m_2}{r - l} = \frac{r - l + l - m_2}{r - l} = 1 - \frac{1}{\varphi}$. Thay vào và nhân với $\varphi$, ta được phương trình sau:
 
 $\varphi^2 - \varphi - 1 = 0$
 
-This is a well-known golden section equation. Solving it yields $\frac{1 \pm \sqrt{5}}{2}$. Since $\varphi$ must be positive, we obtain $\varphi = \frac{1 + \sqrt{5}}{2}$. By applying the same logic to the case when we set $r = m_2$ and want $m_2'$ to coincide with $m_1$, we obtain the same value of $\varphi$ as well. So, if we choose $m_1 = l + \frac{r - l}{1 + \varphi}$ and $m_2 = r - \frac{r - l}{1 + \varphi}$, on each iteration we can re-use one of the values $f(x)$ computed on the previous iteration.
+Đây là phương trình tiết diện vàng nổi tiếng. Giải nó cho $\frac{1 \pm \sqrt{5}}{2}$. Vì $\varphi$ phải dương, ta được $\varphi = \frac{1 + \sqrt{5}}{2}$. Áp dụng logic tương tự cho trường hợp ta đặt $r = m_2$ và muốn $m_2'$ trùng với $m_1$, ta cũng thu được cùng giá trị $\varphi$. Do đó, nếu ta chọn $m_1 = l + \frac{r - l}{1 + \varphi}$ và $m_2 = r - \frac{r - l}{1 + \varphi}$, thì ở mỗi vòng lặp ta có thể tái sử dụng một trong các giá trị $f(x)$ đã tính ở vòng lặp trước.
 
-## Implementation
+## Cài đặt { #implementation }
 
 ```cpp
 double ternary_search(double l, double r) {
@@ -90,11 +90,11 @@ double ternary_search(double l, double r) {
 }
 ```
 
-Here `eps` is in fact the absolute error (not taking into account errors due to the inaccurate calculation of the function).
+Ở đây `eps` thực chất là sai số tuyệt đối (không tính đến sai số do việc tính hàm không chính xác).
 
-Instead of the criterion `r - l > eps`, we can select a constant number of iterations as a stopping criterion. The number of iterations should be chosen to ensure the required accuracy. Typically, in most programming challenges the error limit is ${10}^{-6}$ and thus 200 - 300 iterations are sufficient. Also, the number of iterations doesn't depend on the values of $l$ and $r$, so the number of iterations corresponds to the required relative error.
+Thay vì tiêu chí `r - l > eps`, ta có thể chọn một số vòng lặp cố định làm tiêu chí dừng. Số vòng lặp nên được chọn để đảm bảo độ chính xác yêu cầu. Thông thường, trong hầu hết các bài thi lập trình, giới hạn sai số là ${10}^{-6}$ và do đó 200 - 300 vòng lặp là đủ. Ngoài ra, số vòng lặp không phụ thuộc vào giá trị của $l$ và $r$, nên số vòng lặp tương ứng với sai số tương đối yêu cầu.
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
 - [Codeforces - New Bakery](https://codeforces.com/problemset/problem/1978/B)
 - [Codechef - Race time](https://www.codechef.com/problems/AMCS03)

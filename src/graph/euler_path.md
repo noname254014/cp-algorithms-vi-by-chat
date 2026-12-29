@@ -1,28 +1,28 @@
 ---
-title: Tìm đường đi Euler trong $O(M)$
+title: Tìm đường Euler trong $O(M)$
 tags:
   - Translated
 e_maxx_link: euler_path
 ---
-# Tìm đường đi Euler trong $O(M)$ { #finding-the-eulerian-path-in-om }
+# Tìm đường Euler trong $O(M)$ { #finding-the-eulerian-path-in-om }
 
-Đường đi Euler là một đường đi trong đồ thị đi qua tất cả các cạnh của nó đúng một lần.
-Chu trình Euler là một đường đi Euler là một chu trình.
+Một đường Euler là một đường đi trong đồ thị đi qua tất cả các cạnh của nó đúng một lần.
+Một chu trình Euler là một đường Euler là một chu trình.
 
-Bài toán là tìm đường đi Euler trong một **multigraph vô hướng có khuyên** (loops).
+Bài toán là tìm đường Euler trong một **đa đồ thị vô hướng có khuyên**.
 
 ## Thuật toán { #algorithm }
 
-Trước tiên ta có thể kiểm tra xem có đường đi Euler hay không.
-Ta có thể dùng định lý sau. Một chu trình Euler tồn tại nếu và chỉ nếu bậc của tất cả các đỉnh đều chẵn.
-Và một đường đi Euler tồn tại nếu và chỉ nếu số đỉnh có bậc lẻ là hai (hoặc bằng không, trong trường hợp tồn tại chu trình Euler).
-Ngoài ra, tất nhiên, đồ thị phải đủ liên thông (tức là, nếu ta xóa tất cả các đỉnh cô lập khỏi nó, ta phải thu được một đồ thị liên thông).
+Trước tiên ta có thể kiểm tra xem có đường Euler không.
+Ta có thể dùng định lý sau. Một chu trình Euler tồn tại nếu và chỉ nếu bậc của tất cả các đỉnh là chẵn.
+Và một đường Euler tồn tại nếu và chỉ nếu số đỉnh có bậc lẻ là hai (hoặc không, trong trường hợp tồn tại chu trình Euler).
+Ngoài ra, tất nhiên, đồ thị phải đủ liên thông (tức là, nếu bạn xóa tất cả các đỉnh cô lập khỏi nó, bạn sẽ thu được một đồ thị liên thông).
 
-Để tìm đường đi Euler / chu trình Euler, ta có thể dùng chiến lược sau:
+Để tìm đường Euler / chu trình Euler, ta có thể dùng chiến lược sau:
 Ta tìm tất cả các chu trình đơn và kết hợp chúng thành một — đây sẽ là chu trình Euler.
-Nếu đồ thị là loại mà đường đi Euler không phải là chu trình, thì thêm cạnh còn thiếu, tìm chu trình Euler, rồi xóa cạnh thừa.
+Nếu đồ thị sao cho đường Euler không phải là chu trình, thì thêm cạnh còn thiếu, tìm chu trình Euler, rồi xóa cạnh thừa.
 
-Việc tìm tất cả các chu trình và kết hợp chúng có thể được thực hiện bằng một thủ tục đệ quy đơn giản:
+Tìm tất cả các chu trình và kết hợp chúng có thể được thực hiện bằng một thủ tục đệ quy đơn giản:
 
 ```nohighlight
 procedure FindEulerPath(V)
@@ -34,7 +34,7 @@ procedure FindEulerPath(V)
 
 Độ phức tạp của thuật toán này hiển nhiên là tuyến tính theo số cạnh.
 
-Nhưng ta có thể viết cùng thuật toán đó ở dạng không đệ quy:
+Nhưng ta có thể viết cùng thuật toán dưới dạng không đệ quy:
 
 ```nohighlight
 stack St;
@@ -54,32 +54,32 @@ Dễ dàng kiểm tra sự tương đương của hai dạng thuật toán này.
 
 ## Bài toán Domino { #the-domino-problem }
 
-Ở đây ta đưa ra một bài toán chu trình Euler kinh điển — bài toán Domino.
+Ta đưa ra ở đây một bài toán chu trình Euler cổ điển — bài toán Domino.
 
-Có $N$ quân domino, như đã biết, ở cả hai đầu quân domino có ghi một số (thường từ 1 đến 6, nhưng trong trường hợp của ta điều đó không quan trọng). Ta muốn xếp tất cả các quân domino thành một hàng sao cho các số trên bất kỳ hai quân domino kề nhau, ghi trên cạnh chung của chúng, trùng nhau. Các quân domino được phép lật.
+Có $N$ quân domino, như đã biết, ở cả hai đầu domino một số được ghi (thường từ 1 đến 6, nhưng trong trường hợp của chúng ta điều đó không quan trọng). Bạn muốn xếp tất cả các quân domino thành một hàng sao cho các số trên bất kỳ hai quân domino kề nào, ghi ở hai đầu giáp nhau, trùng nhau. Các quân domino được phép lật.
 
-Phát biểu lại bài toán. Gọi các số ghi trên mặt dưới là các đỉnh của đồ thị, và các quân domino là các cạnh của đồ thị này (mỗi domino với các số $(a,b)$ là các cạnh $(a,b)$ và $(b,a)$). Khi đó bài toán của ta được quy về bài toán tìm đường đi Euler trong đồ thị này.
+Tái phát biểu bài toán. Cho các số được ghi ở hai đầu là các đỉnh của đồ thị, và các quân domino là các cạnh của đồ thị này (mỗi domino với các số $(a,b)$ là các cạnh $(a,b)$ và $(b,a)$). Khi đó bài toán của chúng ta quy về bài toán tìm đường Euler trong đồ thị này.
 
 ## Cài đặt { #implementation }
 
-Chương trình dưới đây tìm kiếm và xuất ra một chu trình hoặc đường đi Euler trong một đồ thị, hoặc xuất $-1$ nếu nó không tồn tại.
+Chương trình dưới đây tìm và xuất ra một chu trình hoặc đường Euler trong một đồ thị, hoặc xuất $-1$ nếu nó không tồn tại.
 
-Trước tiên, chương trình kiểm tra bậc của các đỉnh: nếu không có đỉnh nào có bậc lẻ, thì đồ thị có chu trình Euler, nếu có $2$ đỉnh có bậc lẻ, thì trong đồ thị chỉ có đường đi Euler (nhưng không có chu trình Euler), nếu có nhiều hơn $2$ đỉnh như vậy, thì trong đồ thị không có chu trình Euler hay đường đi Euler.
-Để tìm đường đi Euler (không phải chu trình), hãy làm như sau: nếu $V1$ và $V2$ là hai đỉnh có bậc lẻ, thì chỉ cần thêm một cạnh $(V1, V2)$, trong đồ thị thu được ta tìm chu trình Euler (nó hiển nhiên sẽ tồn tại), rồi xóa cạnh "giả" $(V1, V2)$ khỏi đáp án.
-Ta sẽ tìm chu trình Euler chính xác như mô tả ở trên (dạng không đệ quy), và đồng thời ở cuối thuật toán này ta sẽ kiểm tra xem đồ thị có liên thông hay không (nếu đồ thị không liên thông, thì ở cuối thuật toán sẽ còn một số cạnh trong đồ thị, và trong trường hợp này ta cần in $-1$).
+Trước tiên, chương trình kiểm tra bậc của các đỉnh: nếu không có đỉnh nào có bậc lẻ, thì đồ thị có chu trình Euler, nếu có $2$ đỉnh có bậc lẻ, thì trong đồ thị chỉ có đường Euler (nhưng không có chu trình Euler), nếu có nhiều hơn $2$ đỉnh như vậy, thì trong đồ thị không có chu trình Euler hay đường Euler.
+Để tìm đường Euler (không phải chu trình), hãy làm như sau: nếu $V1$ và $V2$ là hai đỉnh có bậc lẻ, thì chỉ cần thêm một cạnh $(V1, V2)$, trong đồ thị kết quả ta tìm chu trình Euler (nó hiển nhiên sẽ tồn tại), rồi xóa cạnh “giả” $(V1, V2)$ khỏi đáp án.
+Ta sẽ tìm chu trình Euler chính xác như mô tả ở trên (dạng không đệ quy), và đồng thời ở cuối thuật toán này ta sẽ kiểm tra xem đồ thị có liên thông không (nếu đồ thị không liên thông, thì ở cuối thuật toán một số cạnh sẽ còn lại trong đồ thị, và trong trường hợp này ta cần in $-1$).
 Cuối cùng, chương trình tính đến việc có thể có các đỉnh cô lập trong đồ thị.
 
-Lưu ý rằng ta dùng một ma trận kề trong bài toán này.
-Đồng thời cài đặt này xử lý việc tìm cạnh tiếp theo bằng duyệt vét, đòi hỏi lặp qua toàn bộ hàng trong ma trận lặp đi lặp lại.
-Cách tốt hơn sẽ là lưu đồ thị dưới dạng danh sách kề, và xóa các cạnh trong $O(1)$ đồng thời đánh dấu các cạnh ngược trong một danh sách riêng.
-Theo cách này ta có thể đạt được một thuật toán $O(M)$.
+Lưu ý rằng ta dùng ma trận kề trong bài toán này.
+Cũng lưu ý cài đặt này tìm cạnh tiếp theo bằng cách vét cạn, yêu cầu duyệt qua toàn bộ hàng trong ma trận lặp đi lặp lại.
+Cách tốt hơn sẽ là lưu đồ thị dưới dạng danh sách kề, và xóa các cạnh trong $O(1)$ và đánh dấu các cạnh ngược trong một danh sách riêng.
+Bằng cách này ta có thể đạt được thuật toán $O(M)$.
 
 ```cpp
 int main() {
     int n;
     cin >> n;
     vector<vector<int>> g(n, vector<int>(n));
-    // reading the graph in the adjacency matrix
+    // đọc đồ thị trong ma trận kề
 
     vector<int> deg(n);
     for (int i = 0; i < n; ++i) {

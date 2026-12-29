@@ -4,65 +4,65 @@ tags:
 e_maxx_link: voronoi_diagram_2d_n4
 ---
 
-# Tam giác hóa Delaunay và sơ đồ Voronoi { #delaunay-triangulation-and-voronoi-diagram }
+# Tam giác Delaunay và sơ đồ Voronoi { #delaunay-triangulation-and-voronoi-diagram }
 
-Xét một tập hợp $\{p_i\}$ các điểm trên mặt phẳng.
-Một **sơ đồ Voronoi** $V(\{p_i\})$ của $\{p_i\}$ là một phân hoạch của mặt phẳng thành $n$ vùng $V_i$, trong đó $V_i = \{p\in\mathbb{R}^2;\ \rho(p, p_i) = \min\ \rho(p, p_k)\}$.
+Xét một tập $\{p_i\}$ các điểm trên mặt phẳng.
+**Sơ đồ Voronoi** $V(\{p_i\})$ của $\{p_i\}$ là một phép chia mặt phẳng thành $n$ vùng $V_i$, trong đó $V_i = \{p\in\mathbb{R}^2;\ \rho(p, p_i) = \min\ \rho(p, p_k)\}$.
 Các ô của sơ đồ Voronoi là các đa giác (có thể vô hạn).
-Một **tam giác hóa Delaunay** $D(\{p_i\})$ của $\{p_i\}$ là một phép tam giác hóa trong đó mọi điểm $p_i$ nằm bên ngoài hoặc trên biên của đường tròn ngoại tiếp của mỗi tam giác $T \in D(\{p_i\})$.
+**Tam giác Delaunay** $D(\{p_i\})$ của $\{p_i\}$ là một phép tam giác hóa trong đó mọi điểm $p_i$ nằm ngoài hoặc trên biên đường tròn ngoại tiếp của mỗi tam giác $T \in D(\{p_i\})$.
 
-Có một trường hợp suy biến khó chịu khi sơ đồ Voronoi không liên thông và tam giác hóa Delaunay không tồn tại. Trường hợp này là khi tất cả các điểm thẳng hàng.
+Có một trường hợp suy biến khó chịu khi sơ đồ Voronoi không liên thông và tam giác Delaunay không tồn tại. Đó là trường hợp tất cả các điểm thẳng hàng.
 
 ## Tính chất { #properties }
 
-Tam giác hóa Delaunay tối đa hóa góc nhỏ nhất trong tất cả các phép tam giác hóa có thể.
+Tam giác Delaunay tối đa hóa góc nhỏ nhất trong số mọi phép tam giác hóa khả dĩ.
 
-Cây khung nhỏ nhất Euclid của một tập điểm là một tập con của các cạnh của tam giác hóa Delaunay của nó.
+Cây khung trải nhỏ nhất theo khoảng cách Euclid của một tập điểm là một tập con các cạnh của tam giác Delaunay tương ứng.
 
 ## Tính đối ngẫu { #duality }
 
-Giả sử $\{p_i\}$ không thẳng hàng và trong $\{p_i\}$ không có bốn điểm nào nằm trên một đường tròn. Khi đó $V(\{p_i\})$ và $D(\{p_i\})$ là đối ngẫu, nên nếu ta có được một trong hai, ta có thể có được cái kia trong $O(n)$. Phải làm gì nếu không phải trường hợp này? Trường hợp thẳng hàng có thể được xử lý dễ dàng. Ngược lại, $V$ và $D'$ là đối ngẫu, trong đó $D'$ thu được từ $D$ bằng cách xóa tất cả các cạnh sao cho hai tam giác trên cạnh này chia sẻ đường tròn ngoại tiếp.
+Giả sử $\{p_i\}$ không thẳng hàng và trong $\{p_i\}$ không có bốn điểm nào nằm trên một đường tròn. Khi đó $V(\{p_i\})$ và $D(\{p_i\})$ là đối ngẫu, nên nếu ta có được một trong hai, ta có thể tìm được cái kia trong $O(n)$. Còn nếu không phải vậy thì sao? Trường hợp thẳng hàng có thể xử lý dễ dàng. Ngược lại, $V$ và $D'$ là đối ngẫu, trong đó $D'$ thu được từ $D$ bằng cách xóa mọi cạnh mà hai tam giác kề cạnh đó cùng chia sẻ đường tròn ngoại tiếp.
 
 ## Xây dựng Delaunay và Voronoi { #building-delaunay-and-voronoi }
 
-Do tính đối ngẫu, ta chỉ cần một thuật toán nhanh để tính chỉ một trong $V$ và $D$. Ta sẽ mô tả cách xây dựng $D(\{p_i\})$ trong $O(n\log n)$. Tam giác hóa sẽ được xây dựng qua thuật toán chia để trị do Guibas và Stolfi đề xuất.
+Nhờ tính đối ngẫu, ta chỉ cần một thuật toán nhanh để tính một trong hai $V$ và $D$. Ta sẽ mô tả cách xây dựng $D(\{p_i\})$ trong $O(n\log n)$. Phép tam giác hóa sẽ được xây dựng bằng thuật toán chia và trị của Guibas và Stolfi.
 
 ## Cấu trúc dữ liệu quad-edge { #quad-edge-data-structure }
 
-Trong thuật toán, $D$ sẽ được lưu trữ bên trong cấu trúc dữ liệu quad-edge. Cấu trúc này được mô tả trong hình:
+Trong quá trình chạy thuật toán, $D$ sẽ được lưu trong cấu trúc dữ liệu quad-edge. Cấu trúc này được mô tả trong hình:
 <div style="text-align: center;">
   <img src="quad-edge.png" alt="Quad-Edge">
 </div>
 
-Trong thuật toán, ta sẽ sử dụng các hàm sau trên các cạnh:
+Trong thuật toán, ta sẽ dùng các hàm sau trên các cạnh:
 
   1. `make_edge(a, b)`<br>
-    Hàm này tạo một cạnh cô lập từ điểm `a` đến điểm `b` cùng với cạnh ngược của nó và cả hai cạnh đối ngẫu.
+    Hàm này tạo một cạnh cô lập từ điểm `a` tới điểm `b` cùng với cạnh ngược của nó và cả hai cạnh đối ngẫu.
   2. `splice(a, b)`<br>
     Đây là hàm then chốt của thuật toán. Nó hoán đổi `a->Onext` với `b->Onext` và `a->Onext->Rot->Onext` với `b->Onext->Rot->Onext`.
   3. `delete_edge(e)`<br>
-    Hàm này xóa e khỏi tam giác hóa. Để xóa `e`, ta chỉ cần gọi `splice(e, e->Oprev)` và `splice(e->Rev, e->Rev->Oprev)`.
+    Hàm này xóa e khỏi phép tam giác hóa. Để xóa `e`, ta có thể đơn giản gọi `splice(e, e->Oprev)` và `splice(e->Rev, e->Rev->Oprev)`.
   4. `connect(a, b)`<br>
-    Hàm này tạo một cạnh mới `e` từ `a->Dest` đến `b->Org` sao cho `a`, `b`, `e` đều có cùng mặt trái. Để làm điều này, ta gọi `e = make_edge(a->Dest, b->Org)`, `splice(e, a->Lnext)` và `splice(e->Rev, b)`.
+    Hàm này tạo một cạnh mới `e` từ `a->Dest` tới `b->Org` sao cho `a`, `b`, `e` đều có cùng mặt trái. Để làm vậy, ta gọi `e = make_edge(a->Dest, b->Org)`, `splice(e, a->Lnext)` và `splice(e->Rev, b)`.
 
 ## Thuật toán { #algorithm }
 
-Thuật toán sẽ tính tam giác hóa và trả về hai quad-edge: cạnh bao lồi ngược chiều kim đồng hồ đi ra từ đỉnh ngoài cùng bên trái và cạnh bao lồi chiều kim đồng hồ đi ra từ đỉnh ngoài cùng bên phải.
+Thuật toán sẽ tính phép tam giác hóa và trả về hai quad-edge: cạnh bao lồi ngược chiều kim đồng hồ đi ra từ đỉnh ngoài cùng bên trái và cạnh bao lồi theo chiều kim đồng hồ đi ra từ đỉnh ngoài cùng bên phải.
 
-Hãy sắp xếp tất cả các điểm theo x, và nếu $x_1 = x_2$ thì theo y. Hãy giải bài toán cho một đoạn $(l, r)$ nào đó (ban đầu $(l, r) = (0, n - 1)$). Nếu $r - l + 1 = 2$, ta sẽ thêm một cạnh $(p[l], p[r])$ và trả về. Nếu $r - l + 1 = 3$, trước tiên ta sẽ thêm các cạnh $(p[l], p[l + 1])$ và $(p[l + 1], p[r])$. Ta cũng phải nối chúng bằng `splice(a->Rev, b)`. Bây giờ ta phải đóng tam giác. Hành động tiếp theo của ta sẽ phụ thuộc vào hướng của $p[l], p[l + 1], p[r]$. Nếu chúng thẳng hàng, ta không thể tạo tam giác, nên ta chỉ đơn giản trả về `(a, b->Rev)`. Ngược lại, ta tạo một cạnh mới `c` bằng cách gọi `connect(b, a)`. Nếu các điểm có hướng ngược chiều kim đồng hồ, ta trả về `(a, b->Rev)`. Ngược lại ta trả về `(c->Rev, c)`.
+Ta sắp xếp tất cả các điểm theo x, và nếu $x_1 = x_2$ thì theo y. Ta giải bài toán cho một đoạn $(l, r)$ nào đó (ban đầu $(l, r) = (0, n - 1)$). Nếu $r - l + 1 = 2$, ta sẽ thêm cạnh $(p[l], p[r])$ và trả về. Nếu $r - l + 1 = 3$, trước tiên ta thêm các cạnh $(p[l], p[l + 1])$ và $(p[l + 1], p[r])$. Ta cũng phải nối chúng lại bằng `splice(a->Rev, b)`. Bây giờ ta phải khép tam giác lại. Hành động tiếp theo của ta sẽ phụ thuộc vào định hướng của $p[l], p[l + 1], p[r]$. Nếu chúng thẳng hàng, ta không thể tạo tam giác, nên ta đơn giản trả về `(a, b->Rev)`. Ngược lại, ta tạo một cạnh mới `c` bằng cách gọi `connect(b, a)`. Nếu các điểm định hướng ngược chiều kim đồng hồ, ta trả về `(a, b->Rev)`. Ngược lại ta trả về `(c->Rev, c)`.
 
-Bây giờ giả sử $r - l + 1 \ge 4$. Trước tiên, hãy giải $L = (l, \frac{l + r}{2})$ và $R = (\frac{l + r}{2} + 1, r)$ một cách đệ quy. Bây giờ ta phải gộp các tam giác hóa này thành một tam giác hóa. Lưu ý rằng các điểm của ta đã được sắp xếp, nên trong khi gộp, ta sẽ thêm các cạnh từ L đến R (các cạnh gọi là _cross_) và xóa một số cạnh từ L đến L và từ R đến R.
-Cấu trúc của các cạnh cross là gì? Tất cả các cạnh này phải cắt một đường thẳng song song với trục y và đặt tại giá trị x chia tách. Điều này thiết lập một thứ tự tuyến tính của các cạnh cross, nên ta có thể nói về các cạnh cross liên tiếp, cạnh cross thấp nhất, v.v. Thuật toán sẽ thêm các cạnh cross theo thứ tự tăng dần. Lưu ý rằng bất kỳ hai cạnh cross kề nhau nào sẽ có một điểm đầu mút chung, và cạnh thứ ba của tam giác mà chúng xác định đi từ L đến L hoặc từ R đến R. Hãy gọi cạnh cross hiện tại là cạnh cơ sở. Cạnh kế tiếp của cạnh cơ sở sẽ hoặc đi từ điểm đầu mút bên trái của cạnh cơ sở đến một trong các hàng xóm R của điểm đầu mút bên phải hoặc ngược lại.
-Xét đường tròn ngoại tiếp của cạnh cơ sở và cạnh cross trước đó.
-Giả sử đường tròn này được biến đổi thành các đường tròn khác có cạnh cơ sở làm dây cung nhưng nằm xa hơn theo hướng Oy.
-Đường tròn của ta sẽ đi lên một lúc, nhưng trừ khi cạnh cơ sở là tiếp tuyến trên của L và R, ta sẽ gặp một điểm thuộc về L hoặc R tạo ra một tam giác mới không có điểm nào trong đường tròn ngoại tiếp.
-Cạnh L-R mới của tam giác này là cạnh cross tiếp theo được thêm.
-Để làm điều này một cách hiệu quả, ta tính hai cạnh `lcand` và `rcand` sao cho `lcand` trỏ đến điểm L đầu tiên gặp trong quá trình này, và `rcand` trỏ đến điểm R đầu tiên.
-Sau đó ta chọn cái sẽ được gặp trước. Ban đầu cạnh cơ sở trỏ đến tiếp tuyến dưới của L và R.
+Bây giờ giả sử $r - l + 1 \ge 4$. Trước tiên, ta giải đệ quy $L = (l, \frac{l + r}{2})$ và $R = (\frac{l + r}{2} + 1, r)$. Bây giờ ta phải gộp hai phép tam giác hóa này thành một phép tam giác hóa. Lưu ý rằng các điểm của ta đã được sắp xếp, nên trong lúc gộp ta sẽ thêm các cạnh từ L tới R (gọi là các cạnh _cross_) và xóa một số cạnh từ L tới L và từ R tới R.
+Cấu trúc của các cạnh chéo là gì? Tất cả các cạnh này phải cắt một đường thẳng song song với trục y và đặt tại giá trị x của điểm chia. Điều này tạo ra một thứ tự tuyến tính của các cạnh chéo, nên ta có thể nói về các cạnh chéo liên tiếp, cạnh chéo dưới cùng, v.v. Thuật toán sẽ thêm các cạnh chéo theo thứ tự tăng dần. Lưu ý rằng hai cạnh chéo kề nhau bất kỳ sẽ có một đầu mút chung, và cạnh thứ ba của tam giác chúng định nghĩa đi từ L tới L hoặc từ R tới R. Gọi cạnh chéo hiện tại là cạnh cơ sở. Cạnh kế tiếp của cạnh cơ sở sẽ hoặc đi từ đầu mút trái của cạnh cơ sở tới một trong các điểm kề của đầu mút phải thuộc R, hoặc ngược lại.
+Xét đường tròn ngoại tiếp của cạnh cơ sở và cạnh chéo trước đó.
+Giả sử đường tròn này được biến thành các đường tròn khác có cạnh cơ sở làm dây cung nhưng nằm sâu hơn theo hướng Oy.
+Đường tròn của ta sẽ đi lên một lúc, nhưng trừ khi cạnh cơ sở là tiếp tuyến trên của L và R, ta sẽ gặp một điểm thuộc L hoặc R tạo ra một tam giác mới không chứa điểm nào trong đường tròn ngoại tiếp.
+Cạnh L-R mới của tam giác này chính là cạnh chéo tiếp theo được thêm.
+Để làm điều này hiệu quả, ta tính hai cạnh `lcand` và `rcand` sao cho `lcand` trỏ tới điểm L đầu tiên gặp trong quá trình này, và `rcand` trỏ tới điểm R đầu tiên.
+Rồi ta chọn cái sẽ được gặp trước. Ban đầu cạnh cơ sở trỏ tới tiếp tuyến dưới của L và R.
 
 ## Cài đặt { #implementation }
 
-Lưu ý rằng cài đặt hàm in_circle là riêng cho GCC.
+Lưu ý rằng cài đặt của hàm in_circle là riêng cho GCC.
 
 ```{.cpp file=delaunay}
 typedef long long ll;
@@ -306,7 +306,7 @@ vector<tuple<pt, pt, pt>> delaunay(vector<pt> p) {
 }
 ```
 
-## Các bài tập { #problems }
+## Bài tập { #problems }
  * [TIMUS 1504 Good Manners](http://acm.timus.ru/problem.aspx?space=1&num=1504)
  * [TIMUS 1520 Empire Strikes Back](http://acm.timus.ru/problem.aspx?space=1&num=1520)
  * [SGU 383 Caravans](https://codeforces.com/problemsets/acmsguru/problem/99999/383)

@@ -5,75 +5,76 @@ tags:
 ---
 # Định vị điểm trong $O(log n)$ { #point-location-in-olog-n }
 
-Xét bài toán sau: bạn được cho một [phân hoạch phẳng](https://en.wikipedia.org/wiki/Planar_straight-line_graph) không có bất kỳ đỉnh nào bậc một và bậc không, cùng với rất nhiều truy vấn.
-Mỗi truy vấn là một điểm, mà ta cần xác định mặt của phân hoạch mà nó thuộc về.
-Ta sẽ trả lời mỗi truy vấn trong $O(\log n)$ một cách ngoại tuyến.<br>
-Bài toán này có thể phát sinh khi bạn cần định vị một số điểm trong một sơ đồ Voronoi hoặc trong một đa giác đơn.
+Xét bài toán sau: cho trước một [phân hoạch phẳng](https://en.wikipedia.org/wiki/Planar_straight-line_graph) không có đỉnh nào có bậc 1 hoặc bậc 0, cùng rất nhiều truy vấn.
+Mỗi truy vấn là một điểm, và ta phải xác định điểm đó thuộc mặt nào của phân hoạch.
+Ta sẽ trả lời mỗi truy vấn trong $O(\log n)$ theo kiểu ngoại tuyến.<br>
+Bài toán này có thể phát sinh khi bạn cần định vị một số điểm trong sơ đồ Voronoi hoặc trong một đa giác đơn nào đó.
 
 ## Thuật toán { #algorithm }
 
-Đầu tiên, đối với mỗi điểm truy vấn $p\ (x_0, y_0)$, ta muốn tìm một cạnh sao cho nếu điểm thuộc về bất kỳ cạnh nào, điểm nằm trên cạnh mà ta tìm được, ngược lại cạnh này phải cắt đường thẳng $x = x_0$ tại một điểm duy nhất $(x_0, y)$ nào đó, trong đó $y < y_0$ và $y$ này là lớn nhất trong tất cả các cạnh như vậy.
-Hình ảnh sau thể hiện cả hai trường hợp.
+Trước tiên, với mỗi điểm truy vấn $p\ (x_0, y_0)$, ta muốn tìm một cạnh sao cho: nếu điểm thuộc một cạnh nào đó thì điểm nằm trên cạnh ta tìm được; ngược lại, cạnh này phải cắt đường thẳng $x = x_0$ tại một điểm duy nhất $(x_0, y)$ với $y < y_0$, và $y$ này là lớn nhất trong tất cả các cạnh như vậy.
+Hình sau minh họa cả hai trường hợp.
 
 <div style="text-align: center;">
-  <img src="point_location_goal.png" alt="Hình ảnh mục tiêu">
+  <img src="point_location_goal.png" alt="Hình minh họa mục tiêu">
 </div>
 
-Ta sẽ giải bài toán này một cách ngoại tuyến bằng thuật toán đường quét. Hãy lặp qua các tọa độ x của các điểm truy vấn và các điểm đầu mút của các cạnh theo thứ tự tăng dần và giữ một tập hợp các cạnh $s$. Đối với mỗi tọa độ x, ta sẽ thêm một số sự kiện trước.
+Ta sẽ giải bài này theo kiểu ngoại tuyến bằng thuật toán đường quét. Duyệt các tọa độ x của các điểm truy vấn và các đầu mút cạnh theo thứ tự tăng dần, đồng thời duy trì một tập hợp các cạnh $s$. Với mỗi tọa độ x, ta sẽ thêm sẵn một số sự kiện.
 
-Các sự kiện sẽ có bốn loại: _add_, _remove_, _vertical_, _get_.
-Đối với mỗi cạnh đứng (cả hai điểm đầu mút có cùng tọa độ x), ta sẽ thêm một sự kiện _vertical_ cho tọa độ x tương ứng.
-Đối với mỗi cạnh khác, ta sẽ thêm một sự kiện _add_ cho giá trị nhỏ nhất của các tọa độ x của các điểm đầu mút và một sự kiện _remove_ cho giá trị lớn nhất của các tọa độ x của các điểm đầu mút.
-Cuối cùng, đối với mỗi điểm truy vấn, ta sẽ thêm một sự kiện _get_ cho tọa độ x của nó.
+Các sự kiện có bốn loại: _add_ (thêm), _remove_ (xóa), _vertical_ (dọc), _get_ (lấy).
+Với mỗi cạnh thẳng đứng (hai đầu mút có cùng tọa độ x), ta thêm một sự kiện _vertical_ cho tọa độ x tương ứng.
+Với mỗi cạnh còn lại, ta thêm một sự kiện _add_ cho hoành độ nhỏ nhất của hai đầu mút và một sự kiện _remove_ cho hoành độ lớn nhất của hai đầu mút.
+Cuối cùng, với mỗi điểm truy vấn ta thêm một sự kiện _get_ cho tọa độ x của nó.
 
-Đối với mỗi tọa độ x, ta sẽ sắp xếp các sự kiện theo loại của chúng theo thứ tự (_vertical_, _get_, _remove_, _add_).
-Hình ảnh sau thể hiện tất cả các sự kiện đã sắp xếp cho mỗi tọa độ x.
+Với mỗi tọa độ x, ta sắp xếp các sự kiện theo loại theo thứ tự (_vertical_, _get_, _remove_, _add_).
+Hình sau cho thấy tất cả các sự kiện đã sắp xếp theo thứ tự cho mỗi tọa độ x.
 
 <div style="text-align: center;">
-  <img src="point_location_events.png" alt="Hình ảnh các sự kiện">
+  <img src="point_location_events.png" alt="Hình minh họa các sự kiện">
 </div>
 
-Ta sẽ giữ hai tập hợp trong quá trình đường quét.
-Một tập hợp $t$ cho tất cả các cạnh không đứng, và một tập hợp $vert$ đặc biệt cho các cạnh đứng.
-Ta sẽ xóa tập hợp $vert$ ở đầu mỗi tọa độ x được xử lý.
+Trong quá trình đường quét, ta duy trì hai tập hợp.
+Một tập $t$ chứa tất cả các cạnh không thẳng đứng, và một tập $vert$ dành riêng cho các cạnh thẳng đứng.
+Ta sẽ xóa sạch tập $vert$ ở đầu mỗi lần xử lý một tọa độ x.
 
 Bây giờ hãy xử lý các sự kiện cho một tọa độ x cố định.
 
- - Nếu ta nhận được một sự kiện _vertical_, ta sẽ chỉ đơn giản chèn giá trị nhỏ nhất của tọa độ y của các điểm đầu mút của cạnh tương ứng vào $vert$.
- - Nếu ta nhận được một sự kiện _remove_ hoặc _add_, ta sẽ xóa cạnh tương ứng khỏi $t$ hoặc thêm nó vào $t$.
- - Cuối cùng, đối với mỗi sự kiện _get_, ta phải kiểm tra xem điểm có nằm trên một cạnh đứng nào đó hay không bằng cách thực hiện tìm kiếm nhị phân trong $vert$.
-Nếu điểm không nằm trên bất kỳ cạnh đứng nào, ta phải tìm đáp án cho truy vấn này trong $t$.
-Để làm điều này, ta lại thực hiện một tìm kiếm nhị phân.
-Để xử lý một số trường hợp suy biến (ví dụ trong trường hợp tam giác $(0,~0)$, $(0,~2)$, $(1, 1)$ khi ta truy vấn điểm $(0,~0)$), ta phải trả lời tất cả các sự kiện _get_ một lần nữa sau khi đã xử lý tất cả các sự kiện cho tọa độ x này và chọn đáp án tốt nhất trong hai đáp án.
+ - Nếu nhận sự kiện _vertical_, ta đơn giản chèn tung độ nhỏ nhất của hai đầu mút cạnh tương ứng vào $vert$.
+ - Nếu nhận sự kiện _remove_ hoặc _add_, ta xóa cạnh tương ứng khỏi $t$ hoặc thêm nó vào $t$.
+ - Cuối cùng, với mỗi sự kiện _get_, ta phải kiểm tra xem điểm có nằm trên một cạnh thẳng đứng nào đó không bằng cách tìm kiếm nhị phân trong $vert$.
+Nếu điểm không nằm trên cạnh thẳng đứng nào, ta phải tìm đáp án cho truy vấn này trong $t$.
+Để làm việc đó, ta lại thực hiện tìm kiếm nhị phân.
+Để xử lý một số trường hợp suy biến (ví dụ với tam giác $(0,~0)$, $(0,~2)$, $(1, 1)$ khi ta truy vấn điểm $(0,~0)$), ta phải trả lời lại tất cả các sự kiện _get_ sau khi đã xử lý hết sự kiện của tọa độ x này và chọn đáp án tốt hơn trong hai đáp án.
 
-Bây giờ hãy chọn một bộ so sánh cho tập hợp $t$.
-Bộ so sánh này nên kiểm tra xem một cạnh không nằm trên cạnh kia đối với mọi tọa độ x mà cả hai cùng bao phủ. Giả sử ta có hai cạnh $(a, b)$ và $(c, d)$. Khi đó bộ so sánh là (bằng mã giả):<br>
+Bây giờ hãy chọn một comparator cho tập $t$.
+Comparator này phải kiểm tra xem cạnh này có nằm phía trên cạnh kia hay không với mọi tọa độ x mà cả hai cùng bao phủ. Giả sử ta có hai cạnh $(a, b)$ và $(c, d)$. Khi đó comparator là (dạng mã giả):<br>
 
 $val = sgn((b - a)\times(c - a)) + sgn((b - a)\times(d - a))$<br>
-<b>if</b> $val \neq 0$<br>
-<b>then return</b> $val > 0$<br>
+<b>nếu</b> $val \neq 0$<br>
+<b>thì trả về</b> $val > 0$<br>
 $val = sgn((d - c)\times(a - c)) + sgn((d - c)\times(b - c))$<br>
-<b>return</b> $val < 0$<br>
+<b>trả về</b> $val < 0$<br>
 
-Bây giờ đối với mỗi truy vấn, ta có cạnh tương ứng.
-Làm sao để tìm mặt? Nếu ta không tìm được cạnh, điều đó có nghĩa là điểm nằm trong mặt ngoài.
-Nếu điểm thuộc về cạnh mà ta tìm được, mặt không duy nhất.
-Ngược lại, có hai ứng viên — các mặt được bao bởi cạnh này.
-Làm sao kiểm tra xem đâu là đáp án? Lưu ý rằng cạnh không đứng.
+Bây giờ với mỗi truy vấn, ta đã có cạnh tương ứng.
+Làm sao tìm mặt?
+Nếu ta không tìm được cạnh nào, nghĩa là điểm nằm ở mặt ngoài cùng.
+Nếu điểm thuộc cạnh ta tìm được, mặt không duy nhất.
+Ngược lại, có hai ứng viên — các mặt bị chặn bởi cạnh này.
+Kiểm tra xem cái nào là đáp án thế nào? Lưu ý rằng cạnh không thẳng đứng.
 Khi đó đáp án là mặt nằm phía trên cạnh này.
-Hãy tìm mặt như vậy cho mỗi cạnh không đứng.
-Xét một phép duyệt ngược chiều kim đồng hồ của mỗi mặt.
-Nếu trong quá trình duyệt này ta tăng tọa độ x khi đi qua cạnh, thì mặt này chính là mặt mà ta cần tìm cho cạnh này.
+Hãy tìm mặt như vậy cho mỗi cạnh không thẳng đứng.
+Xét một lần duyệt ngược chiều kim đồng hồ của mỗi mặt.
+Nếu trong lần duyệt này ta tăng tọa độ x khi đi qua cạnh, thì mặt đó chính là mặt ta cần tìm cho cạnh này.
 
 ## Ghi chú { #notes }
 
-Thực tế, với các cây bền vững, cách tiếp cận này có thể được sử dụng để trả lời các truy vấn trực tuyến.
+Thực tế, với các cây bền, cách tiếp cận này có thể dùng để trả lời truy vấn trực tuyến.
 
 ## Cài đặt { #implementation }
 
-Đoạn mã sau được cài đặt cho số nguyên, nhưng có thể dễ dàng sửa đổi để hoạt động với số thực (bằng cách thay đổi các phương thức so sánh và kiểu điểm).
-Cài đặt này giả định rằng phân hoạch được lưu trữ đúng đắn bên trong một [DCEL](https://en.wikipedia.org/wiki/Doubly_connected_edge_list) và mặt ngoài được đánh số $-1$.<br>
-Đối với mỗi truy vấn, một cặp $(1, i)$ được trả về nếu điểm nằm hoàn toàn bên trong mặt số $i$, và một cặp $(0, i)$ được trả về nếu điểm nằm trên cạnh số $i$.
+Đoạn mã sau được cài đặt cho số nguyên, nhưng có thể dễ dàng sửa để chạy với số thực (bằng cách đổi các hàm so sánh và kiểu điểm).
+Cài đặt này giả định rằng phân hoạch được lưu đúng trong một [DCEL](https://en.wikipedia.org/wiki/Doubly_connected_edge_list) và mặt ngoài cùng được đánh số $-1$.<br>
+Với mỗi truy vấn, cặp $(1, i)$ được trả về nếu điểm nằm hoàn toàn trong mặt số $i$, và cặp $(0, i)$ được trả về nếu điểm nằm trên cạnh số $i$.
 
 ```{.cpp file=point-location}
 typedef long long ll;
@@ -294,6 +295,6 @@ vector<pair<int, int>> point_location(DCEL planar, vector<pt> queries)
 }
 ```
 
-## Các bài tập { #problems }
+## Bài toán { #problems }
  * [TIMUS 1848 Fly Hunt](http://acm.timus.ru/problem.aspx?space=1&num=1848&locale=en)
  * [UVA 12310 Point Location](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=297&page=show_problem&problem=3732)

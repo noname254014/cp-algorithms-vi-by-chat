@@ -4,191 +4,191 @@ tags:
 e_maxx_link: assignment_hungary
 ---
 
-# Hungarian algorithm for solving the assignment problem
+# Thuật toán Hungarian giải bài toán gán { #hungarian-algorithm-for-solving-the-assignment-problem }
 
-## Statement of the assignment problem
+## Phát biểu bài toán gán { #statement-of-the-assignment-problem }
 
-There are several standard formulations of the assignment problem (all of which are essentially equivalent). Here are some of them:
+Có một số phát biểu chuẩn của bài toán gán (tất cả về cơ bản là tương đương nhau). Dưới đây là một số trong số đó:
 
-- There are $n$ jobs and $n$ workers. Each worker specifies the amount of money they expect for a particular job. Each worker can be assigned to only one job. The objective is to assign jobs to workers in a way that minimizes the total cost.
+- Có $n$ công việc và $n$ công nhân. Mỗi công nhân đưa ra số tiền họ mong đợi cho một công việc cụ thể. Mỗi công nhân chỉ có thể được gán cho một công việc. Mục tiêu là gán các công việc cho các công nhân sao cho tổng chi phí là nhỏ nhất.
 
-- Given an $n \times n$ matrix $A$, the task is to select one number from each row such that exactly one number is chosen from each column, and the sum of the selected numbers is minimized.
+- Cho một ma trận $n \times n$ $A$, nhiệm vụ là chọn một số từ mỗi hàng sao cho đúng một số được chọn từ mỗi cột, và tổng các số được chọn là nhỏ nhất.
 
-- Given an $n \times n$ matrix $A$, the task is to find a permutation $p$ of length $n$ such that the value $\sum A[i]\left[p[i]\right]$ is minimized.
+- Cho một ma trận $n \times n$ $A$, nhiệm vụ là tìm một hoán vị $p$ có độ dài $n$ sao cho giá trị $\sum A[i]\left[p[i]\right]$ là nhỏ nhất.
 
-- Consider a complete bipartite graph with $n$ vertices per part, where each edge is assigned a weight. The objective is to find a perfect matching with the minimum total weight.
+- Xét một đồ thị hai phía đầy đủ với $n$ đỉnh mỗi phần, trong đó mỗi cạnh được gán một trọng số. Mục tiêu là tìm một ghép cặp hoàn hảo có tổng trọng số nhỏ nhất.
 
-It is important to note that all the above scenarios are "**square**" problems, meaning both dimensions are always equal to $n$. In practice, similar "**rectangular**" formulations are often encountered, where $n$ is not equal to $m$, and the task is to select $\min(n,m)$ elements. However, it can be observed that a "rectangular" problem can always be transformed into a "square" problem by adding rows or columns with zero or infinite values, respectively.
+Điều quan trọng cần lưu ý là tất cả các tình huống trên đều là bài toán “**vuông**”, nghĩa là cả hai chiều luôn bằng $n$. Trong thực tế, các phát biểu “**chữ nhật**” tương tự thường gặp, trong đó $n$ không bằng $m$, và nhiệm vụ là chọn $\min(n,m)$ phần tử. Tuy nhiên, có thể nhận thấy rằng bài toán “chữ nhật” luôn có thể được biến thành bài toán “vuông” bằng cách thêm các hàng hoặc cột với các giá trị bằng không hoặc vô hạn, tương ứng.
 
-We also note that by analogy with the search for a **minimum** solution, one can also pose the problem of finding a **maximum** solution. However, these two problems are equivalent to each other: it is enough to multiply all the weights by $-1$.
+Ta cũng lưu ý rằng tương tự với việc tìm nghiệm **nhỏ nhất**, ta cũng có thể đặt bài toán tìm nghiệm **lớn nhất**. Tuy nhiên, hai bài toán này tương đương với nhau: chỉ cần nhân tất cả các trọng số với $-1$.
 
-## Hungarian algorithm
+## Thuật toán Hungarian { #hungarian-algorithm }
 
-### Historical reference
+### Tham khảo lịch sử { #historical-reference }
 
-The algorithm was developed and published by Harold **Kuhn** in 1955. Kuhn himself gave it the name "Hungarian" because it was based on the earlier work by Hungarian mathematicians Dénes Kőnig and Jenő Egerváry.<br>
-In 1957, James **Munkres** showed that this algorithm runs in (strictly) polynomial time, independently from the cost.<br>
-Therefore, in literature, this algorithm is known not only as the "Hungarian", but also as the "Kuhn-Munkres algorithm" or "Munkres algorithm".<br>
-However, it was recently discovered in 2006 that the same algorithm was invented **a century before Kuhn** by the German mathematician Carl Gustav **Jacobi**. His work, _About the research of the order of a system of arbitrary ordinary differential equations_, which was published posthumously in 1890, contained, among other findings, a polynomial algorithm for solving the assignment problem. Unfortunately, since the publication was in Latin, it went unnoticed among mathematicians.
+Thuật toán được phát triển và công bố bởi Harold **Kuhn** vào năm 1955. Chính Kuhn đã đặt cho nó cái tên “Hungarian” vì nó dựa trên công trình trước đó của các nhà toán học người Hungary Dénes Kőnig và Jenő Egerváry.<br>
+Năm 1957, James **Munkres** đã chứng minh rằng thuật toán này chạy trong thời gian đa thức (nghiêm ngặt), độc lập với chi phí.<br>
+Do đó, trong tài liệu, thuật toán này được biết đến không chỉ với tên “Hungarian”, mà còn là “thuật toán Kuhn-Munkres” hay “thuật toán Munkres”.<br>
+Tuy nhiên, gần đây người ta phát hiện vào năm 2006 rằng cùng thuật toán này đã được phát minh **một thế kỷ trước Kuhn** bởi nhà toán học người Đức Carl Gustav **Jacobi**. Công trình của ông, _About the research of the order of a system of arbitrary ordinary differential equations_, được xuất bản sau khi ông mất vào năm 1890, đã chứa, cùng với các phát hiện khác, một thuật toán đa thức để giải bài toán gán. Đáng tiếc, vì ấn phẩm bằng tiếng Latin, nó đã không được các nhà toán học chú ý.
 
-It is also worth noting that Kuhn's original algorithm had an asymptotic complexity of $\mathcal{O}(n^4)$, and only later Jack **Edmonds** and Richard **Karp** (and independently **Tomizawa**) showed how to improve it to an asymptotic complexity of $\mathcal{O}(n^3)$.
+Cũng đáng lưu ý rằng thuật toán nguyên bản của Kuhn có độ phức tạp tiệm cận $\mathcal{O}(n^4)$, và chỉ sau đó Jack **Edmonds** và Richard **Karp** (và độc lập là **Tomizawa**) mới chỉ ra cách cải tiến nó xuống độ phức tạp tiệm cận $\mathcal{O}(n^3)$.
 
-### The $\mathcal{O}(n^4)$ algorithm
+### Thuật toán $\mathcal{O}(n^4)$ { #the-mathcalon4-algorithm }
 
-To avoid ambiguity, we note right away that we are mainly concerned with the assignment problem in a matrix formulation (i.e., given a matrix $A$, you need to select $n$ cells from it that are in different rows and columns). We index arrays starting with $1$, i.e., for example, a matrix $A$ has indices $A[1 \dots n][1 \dots n]$.
+Để tránh nhầm lẫn, ta lưu ý ngay rằng ta chủ yếu quan tâm đến bài toán gán ở dạng phát biểu ma trận (tức là, cho một ma trận $A$, bạn cần chọn $n$ ô từ đó nằm ở các hàng và cột khác nhau). Ta đánh chỉ số mảng bắt đầu từ $1$, tức là ví dụ, ma trận $A$ có các chỉ số $A[1 \dots n][1 \dots n]$.
 
-We will also assume that all numbers in matrix A are **non-negative** (if this is not the case, you can always make the matrix non-negative by adding some constant to all numbers).
+Ta cũng sẽ giả sử rằng tất cả các số trong ma trận A đều **không âm** (nếu không phải vậy, bạn luôn có thể làm cho ma trận không âm bằng cách cộng một hằng số nào đó vào tất cả các số).
 
-Let's call a **potential** two arbitrary arrays of numbers $u[1 \ldots n]$ and $v[1 \ldots n]$, such that the following condition is satisfied:
+Ta sẽ gọi **thế năng (potential)** là hai mảng số tùy ý $u[1 \ldots n]$ và $v[1 \ldots n]$, sao cho điều kiện sau được thỏa mãn:
 
 $$u[i]+v[j]\leq A[i][j],\quad i=1\dots n,\ j=1\dots n$$
 
-(As you can see, $u[i]$ corresponds to the $i$-th row, and $v[j]$ corresponds to the $j$-th column of the matrix).
+(Như bạn có thể thấy, $u[i]$ tương ứng với hàng thứ $i$, và $v[j]$ tương ứng với cột thứ $j$ của ma trận).
 
-Let's call **the value $f$ of the potential** the sum of its elements:
+Ta sẽ gọi **giá trị $f$ của thế năng** là tổng các phần tử của nó:
 
 $$f=\sum_{i=1}^{n} u[i] + \sum_{j=1}^{n} v[j].$$
 
-On one hand, it is easy to see that the cost of the desired solution $sol$ **is not less than** the value of any potential.
+Một mặt, dễ thấy rằng chi phí của nghiệm mong muốn $sol$ **không nhỏ hơn** giá trị của bất kỳ thế năng nào.
 
 !!! info ""
 
-    **Lemma.** $sol\geq f.$
+    **Bổ đề.** $sol\geq f.$
 
-??? info "Proof"
+??? info "Chứng minh"
 
-    The desired solution of the problem consists of $n$ cells of the matrix $A$, so $u[i]+v[j]\leq A[i][j]$ for each of them. Since all the elements in $sol$ are in different rows and columns, summing these inequalities over all the selected $A[i][j]$, you get $f$ on the left side of the inequality, and $sol$ on the right side.
+    Nghiệm mong muốn của bài toán gồm $n$ ô của ma trận $A$, nên $u[i]+v[j]\leq A[i][j]$ cho mỗi ô trong số đó. Vì tất cả các phần tử trong $sol$ nằm ở các hàng và cột khác nhau, cộng các bất đẳng thức này trên tất cả các $A[i][j]$ đã chọn, bạn sẽ được $f$ ở vế trái của bất đẳng thức, và $sol$ ở vế phải.
 
-On the other hand, it turns out that there is always a solution and a potential that turns this inequality into **equality**. The Hungarian algorithm described below will be a constructive proof of this fact. For now, let's just pay attention to the fact that if any solution has a cost equal to any potential, then this solution is **optimal**.
+Mặt khác, hóa ra luôn tồn tại một nghiệm và một thế năng biến bất đẳng thức này thành **đẳng thức**. Thuật toán Hungarian mô tả dưới đây sẽ là một chứng minh xây dựng cho sự thật này. Tạm thời, ta chỉ lưu ý rằng nếu một nghiệm bất kỳ có chi phí bằng giá trị của một thế năng nào đó, thì nghiệm đó là **tối ưu**.
 
-Let's fix some potential. Let's call an edge $(i,j)$ **rigid** if $u[i]+v[j]=A[i][j].$
+Ta cố định một thế năng nào đó. Ta gọi một cạnh $(i,j)$ là **cứng (rigid)** nếu $u[i]+v[j]=A[i][j].$
 
-Recall an alternative formulation of the assignment problem, using a bipartite graph. Denote with $H$ a bipartite graph composed only of rigid edges. The Hungarian algorithm will maintain, for the current potential, **the maximum-number-of-edges matching** $M$ of the graph $H$. As soon as $M$ contains $n$ edges, then the solution to the problem will be just $M$ (after all, it will be a solution whose cost coincides with the value of a potential).
+Nhắc lại một phát biểu thay thế của bài toán gán, dùng đồ thị hai phía. Ký hiệu $H$ là một đồ thị hai phía chỉ gồm các cạnh cứng. Thuật toán Hungarian sẽ duy trì, cho thế năng hiện tại, **ghép cặp có số cạnh lớn nhất** $M$ của đồ thị $H$. Ngay khi $M$ chứa $n$ cạnh, thì lời giải của bài toán chính là $M$ (suy cho cùng, nó sẽ là một nghiệm có chi phí trùng với giá trị của một thế năng).
 
-Let's proceed directly to **the description of the algorithm**.
+Ta đi thẳng vào **mô tả thuật toán**.
 
-**Step 1.** At the beginning, the potential is assumed to be zero ($u[i]=v[i]=0$ for all $i$), and the matching $M$ is assumed to be empty.
+**Bước 1.** Ban đầu, thế năng được giả sử bằng không ($u[i]=v[i]=0$ cho mọi $i$), và ghép cặp $M$ được giả sử rỗng.
 
-**Step 2.** Further, at each step of the algorithm, we try, without changing the potential, to increase the cardinality of the current matching $M$ by one (recall that the matching is searched in the graph of rigid edges $H$). To do this, the usual [Kuhn Algorithm for finding the maximum matching in bipartite graphs](kuhn_maximum_bipartite_matching.md) is used. Let us recall the algorithm here.
-All edges of the matching $M$ are oriented in the direction from the right part to the left one, and all other edges of the graph $H$ are oriented in the opposite direction.
+**Bước 2.** Tiếp theo, ở mỗi bước của thuật toán, ta cố gắng, không thay đổi thế năng, tăng lực lượng của ghép cặp hiện tại $M$ thêm một (nhắc lại rằng ghép cặp được tìm trong đồ thị các cạnh cứng $H$). Để làm điều này, ta dùng [Thuật toán Kuhn tìm ghép cặp cực đại trong đồ thị hai phía](kuhn_maximum_bipartite_matching.md) thông thường. Hãy nhắc lại thuật toán ở đây.
+Tất cả các cạnh của ghép cặp $M$ được định hướng theo chiều từ phần bên phải sang phần bên trái, và tất cả các cạnh khác của đồ thị $H$ được định hướng theo chiều ngược lại.
 
-Recall (from the terminology of searching for matchings) that a vertex is called saturated if an edge of the current matching is adjacent to it. A vertex that is not adjacent to any edge of the current matching is called unsaturated. A path of odd length, in which the first edge does not belong to the matching, and for all subsequent edges there is an alternating belonging to the matching (belongs/does not belong) - is called an augmenting path.
-From all unsaturated vertices in the left part, a [depth-first](depth-first-search.md) or [breadth-first](breadth-first-search.md) traversal is started. If, as a result of the search, it was possible to reach an unsaturated vertex of the right part, we have found an augmenting path from the left part to the right one. If we include odd edges of the path and remove the even ones in the matching (i.e. include the first edge in the matching, exclude the second, include the third, etc.), then we will increase the matching cardinality by one.
+Nhắc lại (từ thuật ngữ tìm ghép cặp) rằng một đỉnh được gọi là bão hòa nếu một cạnh của ghép cặp hiện tại kề với nó. Một đỉnh không kề với bất kỳ cạnh nào của ghép cặp hiện tại được gọi là chưa bão hòa. Một đường đi có độ dài lẻ, trong đó cạnh đầu tiên không thuộc ghép cặp, và với tất cả các cạnh tiếp theo có sự xen kẽ thuộc/không thuộc ghép cặp — được gọi là đường đi tăng cường (augmenting path).
+Từ tất cả các đỉnh chưa bão hòa ở phần bên trái, một phép duyệt [theo chiều sâu](depth-first-search.md) hoặc [theo chiều rộng](breadth-first-search.md) được khởi động. Nếu, kết quả của phép tìm kiếm, ta có thể đến được một đỉnh chưa bão hòa của phần bên phải, ta đã tìm được một đường đi tăng cường từ phần bên trái sang phần bên phải. Nếu ta đưa các cạnh lẻ của đường đi vào ghép cặp và loại các cạnh chẵn (tức là đưa cạnh thứ nhất vào ghép cặp, loại cạnh thứ hai, đưa cạnh thứ ba, v.v.), thì ta sẽ tăng lực lượng ghép cặp thêm một.
 
-If there was no augmenting path, then the current matching $M$ is maximum in the graph $H$.
+Nếu không có đường đi tăng cường, thì ghép cặp hiện tại $M$ là cực đại trong đồ thị $H$.
 
-**Step 3.** If at the current step, it is not possible to increase the cardinality of the current matching, then a recalculation of the potential is performed in such a way that, at the next steps, there will be more opportunities to increase the matching.
+**Bước 3.** Nếu ở bước hiện tại, không thể tăng lực lượng của ghép cặp hiện tại, thì một phép tính lại thế năng được thực hiện sao cho, ở các bước tiếp theo, sẽ có nhiều cơ hội hơn để tăng ghép cặp.
 
-Denote by $Z_1$ the set of vertices of the left part that were visited during the last traversal of Kuhn's algorithm, and through $Z_2$ the set of visited vertices of the right part.
+Ký hiệu $Z_1$ là tập các đỉnh của phần bên trái đã được duyệt trong lần duyệt cuối của thuật toán Kuhn, và $Z_2$ là tập các đỉnh đã duyệt của phần bên phải.
 
-Let's calculate the value $\Delta$:
+Ta tính giá trị $\Delta$:
 
 $$\Delta = \min_{i\in Z_1,\ j\notin Z_2} A[i][j]-u[i]-v[j].$$
 
 !!! info ""
 
-     **Lemma.** $\Delta > 0.$
+     **Bổ đề.** $\Delta > 0.$
 
-??? info "Proof"
+??? info "Chứng minh"
 
-    Suppose $\Delta=0$. Then there exists a rigid edge $(i,j)$ with $i\in Z_1$ and $j\notin Z_2$. It follows that the edge $(i,j)$ must be oriented from the right part to the left one, i.e. $(i,j)$ must be included in the matching $M$. However, this is impossible, because we could not get to the saturated vertex $i$ except by going along the edge from j to i. So $\Delta > 0$.
+    Giả sử $\Delta=0$. Khi đó tồn tại một cạnh cứng $(i,j)$ với $i\in Z_1$ và $j\notin Z_2$. Suy ra cạnh $(i,j)$ phải được định hướng từ phần bên phải sang phần bên trái, tức là $(i,j)$ phải nằm trong ghép cặp $M$. Tuy nhiên, điều này là không thể, vì ta không thể đến được đỉnh bão hòa $i$ trừ khi đi dọc theo cạnh từ j đến i. Vậy $\Delta > 0$.
 
-Now let's **recalculate the potential** in this way:
+Giờ ta **tính lại thế năng** theo cách này:
 
-- for all vertices $i\in Z_1$, do $u[i] \gets u[i]+\Delta$,
+- với tất cả các đỉnh $i\in Z_1$, thực hiện $u[i] \gets u[i]+\Delta$,
 
-- for all vertices $j\in Z_2$, do $v[j] \gets v[j]-\Delta$.
-
-!!! info ""
-
-    **Lemma.** The resulting potential is still a correct potential.
-
-??? info "Proof"
-
-    We will show that, after recalculation, $u[i]+v[j]\leq A[i][j]$ for all $i,j$. For all the elements of $A$ with $i\in Z_1$ and $j\in Z_2$, the sum $u[i]+v[j]$ does not change, so the inequality remains true. For all the elements with $i\notin Z_1$ and $j\in Z_2$, the sum $u[i]+v[j]$ decreases by $\Delta$, so the inequality is still true. For the other elements whose $i\in Z_1$ and $j\notin Z_2$, the sum increases, but the inequality is still preserved, since the value $\Delta$ is, by definition, the maximum increase that does not change the inequality.
+- với tất cả các đỉnh $j\in Z_2$, thực hiện $v[j] \gets v[j]-\Delta$.
 
 !!! info ""
 
-    **Lemma.** The old matching $M$ of rigid edges is valid, i.e. all edges of the matching will remain rigid.
+    **Bổ đề.** Thế năng thu được vẫn là một thế năng đúng.
 
-??? info "Proof"
+??? info "Chứng minh"
 
-    For some rigid edge $(i,j)$ to stop being rigid as a result of a change in potential, it is necessary that equality $u[i] + v[j] = A[i][j]$ turns into inequality $u[i] + v[j] < A[i][j]$. However, this can happen only when $i \notin Z_1$ and $j \in Z_2$. But $i \notin Z_1$ implies that the edge $(i,j)$ could not be a matching edge.
+    Ta sẽ chứng minh rằng, sau khi tính lại, $u[i]+v[j]\leq A[i][j]$ cho mọi $i,j$. Với tất cả các phần tử của $A$ có $i\in Z_1$ và $j\in Z_2$, tổng $u[i]+v[j]$ không đổi, nên bất đẳng thức vẫn đúng. Với tất cả các phần tử có $i\notin Z_1$ và $j\in Z_2$, tổng $u[i]+v[j]$ giảm đi $\Delta$, nên bất đẳng thức vẫn đúng. Với các phần tử còn lại có $i\in Z_1$ và $j\notin Z_2$, tổng tăng lên, nhưng bất đẳng thức vẫn được bảo toàn, vì giá trị $\Delta$ theo định nghĩa là mức tăng tối đa không làm thay đổi bất đẳng thức.
 
 !!! info ""
 
-    **Lemma.** After each recalculation of the potential, the number of vertices reachable by the traversal, i.e. $|Z_1|+|Z_2|$, strictly increases.
+    **Bổ đề.** Ghép cặp cũ $M$ của các cạnh cứng vẫn hợp lệ, tức là tất cả các cạnh của ghép cặp sẽ vẫn cứng.
 
-??? info "Proof"
+??? info "Chứng minh"
 
-    First, note that any vertex that was reachable before recalculation, is still reachable. Indeed, if some vertex is reachable, then there is some path from reachable vertices to it, starting from the unsaturated vertex of the left part; since for edges of the form $(i,j),\ i\in Z_1,\ j\in Z_2$ the sum $u[i]+v[j]$ does not change, this entire path will be preserved after changing the potential.
-    Secondly, we show that after a recalculation, at least one new vertex will be reachable. This follows from the definition of $\Delta$: the edge $(i,j)$ which $\Delta$ refers to will become rigid, so vertex $j$ will be reachable from vertex $i$.
+    Để một cạnh cứng $(i,j)$ nào đó ngừng là cứng do thay đổi thế năng, cần đẳng thức $u[i] + v[j] = A[i][j]$ trở thành bất đẳng thức $u[i] + v[j] < A[i][j]$. Tuy nhiên, điều này chỉ có thể xảy ra khi $i \notin Z_1$ và $j \in Z_2$. Nhưng $i \notin Z_1$ hàm ý cạnh $(i,j)$ không thể là cạnh ghép cặp.
 
-Due to the last lemma, **no more than $n$ potential recalculations can occur** before an augmenting path is found and the matching cardinality of $M$ is increased.
-Thus, sooner or later, a potential that corresponds to a perfect matching $M^*$ will be found, and $M^*$ will be the answer to the problem.
-If we talk about the complexity of the algorithm, then it is $\mathcal{O}(n^4)$: in total there should be at most $n$ increases in matching, before each of which there are no more than $n$ potential recalculations, each of which is performed in time $\mathcal{O}(n^2)$.
+!!! info ""
 
-We will not give the implementation for the $\mathcal{O}(n^4)$ algorithm here, since it will turn out to be no shorter than the implementation for the $\mathcal{O}(n^3)$ one, described below.
+    **Bổ đề.** Sau mỗi lần tính lại thế năng, số đỉnh có thể đến được bằng phép duyệt, tức là $|Z_1|+|Z_2|$, tăng nghiêm ngặt.
 
-### The $\mathcal{O}(n^3)$ algorithm
+??? info "Chứng minh"
 
-Now let's learn how to implement the same algorithm in $\mathcal{O}(n^3)$ (for rectangular problems $n \times m$, $\mathcal{O}(n^2m)$).
+    Thứ nhất, lưu ý rằng bất kỳ đỉnh nào có thể đến được trước khi tính lại, vẫn có thể đến được. Thật vậy, nếu một đỉnh nào đó có thể đến được, thì tồn tại một đường đi nào đó từ các đỉnh có thể đến được đến nó, bắt đầu từ đỉnh chưa bão hòa của phần bên trái; vì với các cạnh dạng $(i,j),\ i\in Z_1,\ j\in Z_2$ tổng $u[i]+v[j]$ không đổi, toàn bộ đường đi này sẽ được bảo toàn sau khi thay đổi thế năng.
+    Thứ hai, ta chứng minh rằng sau khi tính lại, ít nhất một đỉnh mới sẽ có thể đến được. Điều này suy ra từ định nghĩa của $\Delta$: cạnh $(i,j)$ mà $\Delta$ tham chiếu tới sẽ trở thành cứng, nên đỉnh $j$ sẽ có thể đến được từ đỉnh $i$.
 
-The key idea is to **consider matrix rows one by one**, and not all at once. Thus, the algorithm described above will take the following form:
+Do bổ đề cuối cùng, **không quá $n$ lần tính lại thế năng có thể xảy ra** trước khi một đường đi tăng cường được tìm thấy và lực lượng ghép cặp của $M$ được tăng.
+Như vậy, sớm hay muộn, một thế năng tương ứng với ghép cặp hoàn hảo $M^*$ sẽ được tìm thấy, và $M^*$ sẽ là đáp án của bài toán.
+Nếu nói về độ phức tạp của thuật toán, thì nó là $\mathcal{O}(n^4)$: tổng cộng tối đa nên có $n$ lần tăng ghép cặp, trước mỗi lần có không quá $n$ lần tính lại thế năng, mỗi lần được thực hiện trong thời gian $\mathcal{O}(n^2)$.
 
-1.  Consider the next row of the matrix $A$.
+Ta sẽ không đưa cài đặt cho thuật toán $\mathcal{O}(n^4)$ ở đây, vì nó sẽ không ngắn hơn cài đặt cho thuật toán $\mathcal{O}(n^3)$, được mô tả dưới đây.
 
-2.  While there is no increasing path starting in this row, recalculate the potential.
+### Thuật toán $\mathcal{O}(n^3)$ { #the-mathcalon3-algorithm }
 
-3.  As soon as an augmenting path is found, propagate the matching along it (thus including the last edge in the matching), and restart from step 1 (to consider the next line).
+Giờ ta học cách cài đặt cùng thuật toán đó trong $\mathcal{O}(n^3)$ (đối với bài toán chữ nhật $n \times m$, là $\mathcal{O}(n^2m)$).
 
-To achieve the required complexity, it is necessary to implement steps 2-3, which are performed for each row of the matrix, in time $\mathcal{O}(n^2)$ (for rectangular problems in $\mathcal{O}(nm)$).
+Ý tưởng chính là **xét các hàng của ma trận từng hàng một**, chứ không phải tất cả cùng lúc. Như vậy, thuật toán đã mô tả ở trên sẽ có dạng sau:
 
-To do this, recall two facts proved above:
+1.  Xét hàng tiếp theo của ma trận $A$.
 
-- With a change in the potential, the vertices that were reachable by Kuhn's traversal will remain reachable.
+2.  Trong khi chưa có đường đi tăng cường bắt đầu từ hàng này, tính lại thế năng.
 
-- In total, only $\mathcal{O}(n)$ recalculations of the potential could occur before an augmenting path was found.
+3.  Ngay khi tìm được đường đi tăng cường, truyền ghép cặp dọc theo nó (qua đó đưa cạnh cuối cùng vào ghép cặp), và khởi động lại từ bước 1 (để xét hàng tiếp theo).
 
-From this follow these **key ideas** that allow us to achieve the required complexity:
+Để đạt được độ phức tạp yêu cầu, cần cài đặt các bước 2-3, được thực hiện cho mỗi hàng của ma trận, trong thời gian $\mathcal{O}(n^2)$ (đối với bài toán chữ nhật là $\mathcal{O}(nm)$).
 
-- To check for the presence of an augmenting path, there is no need to start the Kuhn traversal again after each potential recalculation. Instead, you can make the Kuhn traversal in an **iterative form**: after each recalculation of the potential, look at the added rigid edges and, if their left ends were reachable, mark their right ends reachable as well and continue the traversal from them.
+Để làm điều này, nhắc lại hai sự thật đã chứng minh ở trên:
 
-- Developing this idea further, we can present the algorithm as follows: at each step of the loop, the potential is recalculated. Subsequently, a column that has become reachable is identified (which will always exist as new reachable vertices emerge after every potential recalculation). If the column is unsaturated, an augmenting chain is discovered. Conversely, if the column is saturated, the matching row also becomes reachable.
+- Khi thế năng thay đổi, các đỉnh có thể đến được bằng phép duyệt của Kuhn sẽ vẫn có thể đến được.
 
-- To quickly recalculate the potential (faster than the $\mathcal{O}(n^2)$ naive version), you need to maintain auxiliary minima for each of the columns:
+- Tổng cộng, chỉ $\mathcal{O}(n)$ lần tính lại thế năng có thể xảy ra trước khi một đường đi tăng cường được tìm thấy.
+
+Từ đó suy ra các **ý tưởng chính** cho phép ta đạt độ phức tạp yêu cầu:
+
+- Để kiểm tra sự tồn tại của đường đi tăng cường, không cần khởi động lại phép duyệt của Kuhn sau mỗi lần tính lại thế năng. Thay vào đó, ta có thể thực hiện phép duyệt của Kuhn ở **dạng lặp**: sau mỗi lần tính lại thế năng, xem xét các cạnh cứng mới được thêm và, nếu đầu bên trái của chúng có thể đến được, đánh dấu đầu bên phải của chúng cũng có thể đến được và tiếp tục phép duyệt từ chúng.
+
+- Phát triển ý tưởng này xa hơn, ta có thể trình bày thuật toán như sau: ở mỗi bước của vòng lặp, thế năng được tính lại. Sau đó, một cột đã trở nên có thể đến được được xác định (luôn tồn tại khi các đỉnh mới có thể đến được xuất hiện sau mỗi lần tính lại thế năng). Nếu cột chưa bão hòa, một chuỗi tăng cường được phát hiện. Ngược lại, nếu cột đã bão hòa, hàng ghép cặp tương ứng cũng trở nên có thể đến được.
+
+- Để tính lại thế năng nhanh (nhanh hơn phiên bản ngây thơ $\mathcal{O}(n^2)$), cần duy trì các cực tiểu phụ cho mỗi cột:
 
     <br><div style="text-align:center">$minv[j]=\min_{i\in Z_1} A[i][j]-u[i]-v[j].$</div><br>
 
-    It's easy to see that the desired value $\Delta$ is expressed in terms of them as follows:
+    Dễ thấy rằng giá trị $\Delta$ mong muốn được biểu diễn theo chúng như sau:
 
     <br><div style="text-align:center">$\Delta=\min_{j\notin Z_2} minv[j].$</div><br>
 
-    Thus, finding $\Delta$ can now be done in $\mathcal{O}(n)$.
+    Như vậy, việc tìm $\Delta$ bây giờ có thể thực hiện trong $\mathcal{O}(n)$.
 
-    It is necessary to update the array $minv$ when new visited rows appear. This can be done in $\mathcal{O}(n)$ for the added row (which adds up over all rows to $\mathcal{O}(n^2)$). It is also necessary to update the array $minv$ when recalculating the potential, which is also done in time $\mathcal{O}(n)$ ($minv$ changes only for columns that have not yet been reached: namely, it decreases by $\Delta$).
+    Cần cập nhật mảng $minv$ khi các hàng đã duyệt mới xuất hiện. Điều này có thể thực hiện trong $\mathcal{O}(n)$ cho hàng được thêm (cộng lại trên tất cả các hàng thành $\mathcal{O}(n^2)$). Cũng cần cập nhật mảng $minv$ khi tính lại thế năng, việc này cũng được thực hiện trong thời gian $\mathcal{O}(n)$ ($minv$ chỉ thay đổi đối với các cột chưa được đến: cụ thể, nó giảm đi $\Delta$).
 
-Thus, the algorithm takes the following form: in the outer loop, we consider matrix rows one by one. Each row is processed in time $\mathcal{O}(n^2)$, since only $\mathcal{O}(n)$ potential recalculations could occur (each in time $\mathcal{O}(n)$), and the array $minv$ is maintained in time $\mathcal{O}(n^2)$; Kuhn's algorithm will work in time $\mathcal{O}(n^2)$ (since it is presented in the form of $\mathcal{O}(n)$ iterations, each of which visits a new column).
+Như vậy, thuật toán có dạng sau: trong vòng lặp ngoài, ta xét các hàng của ma trận từng hàng một. Mỗi hàng được xử lý trong thời gian $\mathcal{O}(n^2)$, vì chỉ $\mathcal{O}(n)$ lần tính lại thế năng có thể xảy ra (mỗi lần trong thời gian $\mathcal{O}(n)$), và mảng $minv$ được duy trì trong thời gian $\mathcal{O}(n^2)$; thuật toán của Kuhn sẽ chạy trong thời gian $\mathcal{O}(n^2)$ (vì nó được trình bày dưới dạng $\mathcal{O}(n)$ vòng lặp, mỗi vòng duyệt một cột mới).
 
-The resulting complexity is $\mathcal{O}(n^3)$ or, if the problem is rectangular, $\mathcal{O}(n^2m)$.
+Độ phức tạp thu được là $\mathcal{O}(n^3)$ hoặc, nếu bài toán là chữ nhật, $\mathcal{O}(n^2m)$.
 
-## Implementation of the Hungarian algorithm
+## Cài đặt thuật toán Hungarian { #implementation-of-the-hungarian-algorithm }
 
-The implementation below was developed by **Andrey Lopatin** several years ago. It is distinguished by amazing conciseness: the entire algorithm consists of **30 lines of code**.
+Cài đặt dưới đây được phát triển bởi **Andrey Lopatin** cách đây vài năm. Nó nổi bật với sự ngắn gọn đáng kinh ngạc: toàn bộ thuật toán gồm **30 dòng mã**.
 
-The implementation finds a solution for the rectangular matrix $A[1\dots n][1\dots m]$, where $n\leq m$. The matrix is ​1-based for convenience and code brevity: this implementation introduces a dummy zero row and zero column, which allows us to write many cycles in a general form, without additional checks.
+Cài đặt tìm nghiệm cho ma trận chữ nhật $A[1\dots n][1\dots m]$, trong đó $n\leq m$. Ma trận được đánh chỉ số từ 1 để tiện lợi và ngắn gọn mã: cài đặt này đưa vào một hàng không giả và một cột không giả, cho phép ta viết nhiều vòng lặp ở dạng tổng quát, không cần kiểm tra bổ sung.
 
-Arrays $u[0 \ldots n]$ and $v[0 \ldots m]$ store potential. Initially, they are set to zero, which is consistent with a matrix of zero rows (Note that it is unimportant for this implementation whether or not the matrix $A$ contains negative numbers).
+Các mảng $u[0 \ldots n]$ và $v[0 \ldots m]$ lưu thế năng. Ban đầu, chúng được đặt bằng không, điều này phù hợp với ma trận các hàng không (Lưu ý rằng đối với cài đặt này, việc ma trận $A$ có chứa số âm hay không là không quan trọng).
 
-The array $p[0 \ldots m]$ contains a matching: for each column $j = 1 \ldots m$, it stores the number $p[j]$ of the selected row (or $0$ if nothing has been selected yet). For the convenience of implementation, $p[0]$ is assumed to be equal to the number of the current row.
+Mảng $p[0 \ldots m]$ chứa một ghép cặp: với mỗi cột $j = 1 \ldots m$, nó lưu số $p[j]$ của hàng được chọn (hoặc $0$ nếu chưa có gì được chọn). Để tiện cho cài đặt, $p[0]$ được giả sử bằng số của hàng hiện tại.
 
-The array $minv[1 \ldots m]$ contains, for each column $j$, the auxiliary minima necessary for a quick recalculation of the potential, as described above.
+Mảng $minv[1 \ldots m]$ chứa, cho mỗi cột $j$, các cực tiểu phụ cần thiết cho việc tính lại thế năng nhanh, như đã mô tả ở trên.
 
-The array $way[1 \ldots m]$ contains information about where these minimums are reached so that we can later reconstruct the augmenting path. Note that, to reconstruct the path, it is sufficient to store only column values, since the row numbers can be taken from the matching (i.e., from the array $p$). Thus, $way[j]$, for each column $j$, contains the number of the previous column in the path (or $0$ if there is none).
+Mảng $way[1 \ldots m]$ chứa thông tin về nơi các cực tiểu này đạt được để sau đó ta có thể tái dựng đường đi tăng cường. Lưu ý rằng, để tái dựng đường đi, chỉ cần lưu các giá trị cột, vì số hàng có thể lấy từ ghép cặp (tức là từ mảng $p$). Như vậy, $way[j]$, với mỗi cột $j$, chứa số của cột trước đó trong đường đi (hoặc $0$ nếu không có).
 
-The algorithm itself is an outer **loop through the rows of the matrix**, inside which the $i$-th row of the matrix is ​​considered. The first _do-while_ loop runs until a free column $j0$ is found. Each iteration of the loop marks visited a new column with the number $j0$ (calculated at the last iteration; and initially equal to zero - i.e. we start from a dummy column), as well as a new row $i0$ - adjacent to it in the matching (i.e. $p[j0]$; and initially when $j0=0$ the $i$-th row is taken). Due to the appearance of a new visited row $i0$, you need to recalculate the array $minv$ and $\Delta$ accordingly. If $\Delta$ is updated, then the column $j1$ becomes the minimum that has been reached (note that with such an implementation $\Delta$ could turn out to be equal to zero, which means that the potential cannot be changed at the current step: there is already a new reachable column). After that, the potential and the $minv$ array are recalculated. At the end of the "do-while" loop, we found an augmenting path ending in a column $j0$ that can be "unrolled" using the ancestor array $way$.
+Bản thân thuật toán là một **vòng lặp ngoài qua các hàng của ma trận**, bên trong đó hàng thứ $i$ của ma trận được xét. Vòng lặp _do-while_ đầu tiên chạy cho đến khi tìm được một cột tự do $j0$. Mỗi vòng lặp đánh dấu đã duyệt một cột mới với số $j0$ (được tính ở vòng lặp cuối; và ban đầu bằng không - tức là ta bắt đầu từ một cột giả), cũng như một hàng mới $i0$ - kề với nó trong ghép cặp (tức là $p[j0]$; và ban đầu khi $j0=0$ thì lấy hàng thứ $i$). Do sự xuất hiện của một hàng đã duyệt mới $i0$, cần tính lại mảng $minv$ và $\Delta$ tương ứng. Nếu $\Delta$ được cập nhật, thì cột $j1$ trở thành cột cực tiểu đã đạt được (lưu ý rằng với cài đặt như vậy $\Delta$ có thể bằng không, nghĩa là thế năng không thể thay đổi ở bước hiện tại: đã có một cột mới có thể đến được). Sau đó, thế năng và mảng $minv$ được tính lại. Ở cuối vòng lặp "do-while", ta tìm được một đường đi tăng cường kết thúc ở cột $j0$ có thể được "gỡ" bằng mảng tổ tiên $way$.
 
-The constant <tt>INF</tt> is "infinity", i.e. some number, obviously greater than all possible numbers in the input matrix $A$.
+Hằng số <tt>INF</tt> là "vô cực", tức là một số nào đó, rõ ràng lớn hơn tất cả các số có thể có trong ma trận đầu vào $A$.
 
 ```{.cpp file=hungarian}
 vector<int> u (n+1), v (m+1), p (m+1), way (m+1);
@@ -223,7 +223,7 @@ for (int i=1; i<=n; ++i) {
 }
 ```
 
-To restore the answer in a more familiar form, i.e. finding for each row $i = 1 \ldots n$ the number $ans[i]$ of the column selected in it, can be done as follows:
+Để khôi phục đáp án ở dạng quen thuộc hơn, tức là tìm cho mỗi hàng $i = 1 \ldots n$ số $ans[i]$ của cột được chọn trong đó, có thể làm như sau:
 
 ```cpp
 vector<int> ans (n+1);
@@ -231,68 +231,68 @@ for (int j=1; j<=m; ++j)
     ans[p[j]] = j;
 ```
 
-The cost of the matching can simply be taken as the potential of the zero column (taken with the opposite sign). Indeed, as you can see from the code, $-v[0]$ contains the sum of all the values of $\Delta$​​, i.e. total change in potential. Although several values ​​​​of $u[i]$ and $v[j]$ could change at once, the total change in the potential is exactly equal to $\Delta$, since until there is an augmenting path, the number of reachable rows is exactly one more than the number of the reachable columns (only the current row $i$ does not have a "pair" in the form of a visited column):
+Chi phí của ghép cặp có thể đơn giản lấy là thế năng của cột không (lấy với dấu ngược lại). Thật vậy, như bạn có thể thấy từ mã, $-v[0]$ chứa tổng tất cả các giá trị của $\Delta$​, tức là tổng thay đổi thế năng. Mặc dù một số giá trị $u[i]$ và $v[j]$ có thể thay đổi cùng lúc, tổng thay đổi thế năng đúng bằng $\Delta$, vì cho đến khi có đường đi tăng cường, số hàng có thể đến được đúng bằng số cột có thể đến được cộng thêm một (chỉ hàng hiện tại $i$ không có "cặp" dưới dạng cột đã duyệt):
 
 ```cpp
 int cost = -v[0];
 ```
 
-## Connection to the Successive Shortest Path Algorithm
+## Liên hệ với thuật toán Đường đi Ngắn nhất Kế tiếp { #connection-to-the-successive-shortest-path-algorithm }
 
-The Hungarian algorithm can be seen as the [Successive Shortest Path Algorithm](min_cost_flow.md), adapted for the assignment problem. Without going into the details, let's provide an intuition regarding the connection between them.
+Thuật toán Hungarian có thể được xem là [Thuật toán Đường đi Ngắn nhất Kế tiếp](min_cost_flow.md), được điều chỉnh cho bài toán gán. Không đi vào chi tiết, ta đưa ra trực giác về mối liên hệ giữa chúng.
 
-The Successive Shortest Path algorithm uses a modified version of Johnson's algorithm as reweighting technique. This one is divided into four steps:
+Thuật toán Đường đi Ngắn nhất Kế tiếp dùng một phiên bản biến đổi của thuật toán Johnson làm kỹ thuật gán lại trọng số. Nó được chia thành bốn bước:
 
-- Use the [Bellman-Ford](bellman_ford.md) algorithm, starting from the source $s$ and, for each node, find the minimum weight $h(v)$ of a path from $s$ to $v$.
+- Dùng thuật toán [Bellman-Ford](bellman_ford.md), bắt đầu từ đỉnh nguồn $s$ và, cho mỗi đỉnh, tìm trọng số nhỏ nhất $h(v)$ của đường đi từ $s$ đến $v$.
 
-For every step of the main algorithm:
+Với mỗi bước của thuật toán chính:
 
-- Reweight the edges of the original graph in this way: $w(u,v) \gets w(u,v)+h(u)-h(v)$.
-- Use [Dijkstra](dijkstra.md)'s algorithm to find the shortest-paths subgraph of the original network.
-- Update potentials for the next iteration.
+- Gán lại trọng số các cạnh của đồ thị ban đầu theo cách này: $w(u,v) \gets w(u,v)+h(u)-h(v)$.
+- Dùng thuật toán [Dijkstra](dijkstra.md) để tìm đồ thị con đường đi ngắn nhất của mạng ban đầu.
+- Cập nhật thế năng cho vòng lặp tiếp theo.
 
-Given this description, we can observe that there is a strong analogy between $h(v)$ and potentials: it can be checked that they are equal up to a constant offset. In addition, it can be shown that, after reweighting, the set of all zero-weight edges represents the shortest-path subgraph where the main algorithm tries to increase the flow. This also happens in the Hungarian algorithm: we create a subgraph made of rigid edges (the ones for which the quantity $A[i][j]-u[i]-v[j]$ is zero), and we try to increase the size of the matching.
+Với mô tả này, ta có thể nhận thấy rằng có một sự tương tự mạnh giữa $h(v)$ và các thế năng: có thể kiểm tra rằng chúng bằng nhau sai khác một hằng số cộng. Ngoài ra, có thể chứng minh rằng, sau khi gán lại trọng số, tập tất cả các cạnh có trọng số bằng không biểu diễn đồ thị con đường đi ngắn nhất nơi thuật toán chính cố tăng luồng. Điều này cũng xảy ra trong thuật toán Hungarian: ta tạo một đồ thị con gồm các cạnh cứng (những cạnh có đại lượng $A[i][j]-u[i]-v[j]$ bằng không), và ta cố tăng kích thước của ghép cặp.
 
-In step 4, all the $h(v)$ are updated: every time we modify the flow network, we should guarantee that the distances from the source are correct (otherwise, in the next iteration, Dijkstra's algorithm might fail). This sounds like the update performed on the potentials, but in this case, they are not equally incremented.
+Ở bước 4, tất cả các $h(v)$ được cập nhật: mỗi lần ta sửa mạng luồng, ta phải đảm bảo rằng các khoảng cách từ đỉnh nguồn là đúng (nếu không, ở vòng lặp tiếp theo, thuật toán Dijkstra có thể thất bại). Điều này nghe giống phép cập nhật thực hiện trên các thế năng, nhưng trong trường hợp này, chúng không được tăng đều như nhau.
 
-To deepen the understanding of potentials, refer to this [article](https://codeforces.com/blog/entry/105658).
+Để hiểu sâu hơn về thế năng, tham khảo [bài viết này](https://codeforces.com/blog/entry/105658).
 
-## Task examples
+## Ví dụ bài toán { #task-examples }
 
-Here are a few examples related to the assignment problem, from very trivial to less obvious tasks:
+Dưới đây là một vài ví dụ liên quan đến bài toán gán, từ rất đơn giản đến các bài ít hiển nhiên hơn:
 
-- Given a bipartite graph, it is required to find in it **the maximum matching with the minimum weight** (i.e., first of all, the size of the matching is maximized, and secondly, its cost is minimized).<br>
-  To solve it, we simply build an assignment problem, putting the number "infinity" in place of the missing edges. After that, we solve the problem with the Hungarian algorithm, and remove edges of infinite weight from the answer (they could enter the answer if the problem does not have a solution in the form of a perfect matching).
+- Cho một đồ thị hai phía, yêu cầu tìm trong đó **ghép cặp cực đại có trọng số nhỏ nhất** (tức là, trước hết, kích thước ghép cặp được tối đa hóa, và thứ hai, chi phí của nó được tối thiểu hóa).<br>
+  Để giải, ta đơn giản xây dựng một bài toán gán, đặt số "vô cực" thay cho các cạnh thiếu. Sau đó, ta giải bài toán bằng thuật toán Hungarian, và loại các cạnh trọng số vô cực khỏi đáp án (chúng có thể đi vào đáp án nếu bài toán không có lời giải dưới dạng ghép cặp hoàn hảo).
 
-- Given a bipartite graph, it is required to find in it **the maximum matching with the maximum weight**.<br>
-  The solution is again obvious, all weights must be multiplied by minus one.
+- Cho một đồ thị hai phía, yêu cầu tìm trong đó **ghép cặp cực đại có trọng số lớn nhất**.<br>
+  Lời giải lại hiển nhiên, tất cả các trọng số phải được nhân với trừ một.
 
-- The task of **detecting moving objects in images**: two images were taken, as a result of which two sets of coordinates were obtained. It is required to correlate the objects in the first and second images, i.e. determine for each point of the second image, which point of the first image it corresponded to. In this case, it is required to minimize the sum of distances between the compared points (i.e., we are looking for a solution in which the objects have taken the shortest path in total).<br>
-  To solve, we simply build and solve an assignment problem, where the weights of the edges are the Euclidean distances between points.
+- Bài toán **phát hiện vật thể chuyển động trong ảnh**: hai bức ảnh được chụp, kết quả là thu được hai tập tọa độ. Yêu cầu tương quan các vật thể trong ảnh thứ nhất và thứ hai, tức là xác định cho mỗi điểm của ảnh thứ hai, nó tương ứng với điểm nào của ảnh thứ nhất. Trong trường hợp này, yêu cầu tối thiểu hóa tổng khoảng cách giữa các điểm được so sánh (tức là, ta đang tìm nghiệm mà các vật thể đã đi quãng đường ngắn nhất tổng cộng).<br>
+  Để giải, ta đơn giản xây dựng và giải một bài toán gán, trong đó trọng số của các cạnh là khoảng cách Euclid giữa các điểm.
 
-- The task of **detecting moving objects by locators**: there are two locators that can't determine the position of an object in space, but only its direction. Both locators (located at different points) received information in the form of $n$ such directions. It is required to determine the position of objects, i.e. determine the expected positions of objects and their corresponding pairs of directions in such a way that the sum of distances from objects to direction rays is minimized.<br>
-  Solution: again, we simply build and solve the assignment problem, where the vertices of the left part are the $n$ directions from the first locator, the vertices of the right part are the $n$ directions from the second locator, and the weights of the edges are the distances between the corresponding rays.
+- Bài toán **phát hiện vật thể chuyển động bằng bộ định vị**: có hai bộ định vị không thể xác định vị trí của vật thể trong không gian, mà chỉ xác định hướng của nó. Cả hai bộ định vị (nằm ở các điểm khác nhau) nhận được thông tin dưới dạng $n$ hướng như vậy. Yêu cầu xác định vị trí của các vật thể, tức là xác định các vị trí kỳ vọng của vật thể và các cặp hướng tương ứng của chúng sao cho tổng khoảng cách từ vật thể đến các tia hướng là nhỏ nhất.<br>
+  Lời giải: lại, ta đơn giản xây dựng và giải bài toán gán, trong đó các đỉnh của phần bên trái là $n$ hướng từ bộ định vị thứ nhất, các đỉnh của phần bên phải là $n$ hướng từ bộ định vị thứ hai, và trọng số của các cạnh là khoảng cách giữa các tia tương ứng.
 
-- Covering a **directed acyclic graph with paths**: given a directed acyclic graph, it is required to find the smallest number of paths (if equal, with the smallest total weight) so that each vertex of the graph lies in exactly one path.<br>
-  The solution is to build the corresponding bipartite graph from the given graph and find the maximum matching of the minimum weight in it. See separate article for more details.
+- Phủ một **đồ thị có hướng không chu trình bằng các đường đi**: cho một đồ thị có hướng không chu trình, yêu cầu tìm số đường đi nhỏ nhất (nếu bằng nhau, với tổng trọng số nhỏ nhất) sao cho mỗi đỉnh của đồ thị nằm trong đúng một đường đi.<br>
+  Lời giải là xây dựng đồ thị hai phía tương ứng từ đồ thị đã cho và tìm ghép cặp cực đại có trọng số nhỏ nhất trong đó. Xem bài viết riêng để biết thêm chi tiết.
 
-- **Tree coloring book**. Given a tree in which each vertex, except for leaves, has exactly $k-1$ children. It is required to choose for each vertex one of the $k$ colors available so that no two adjacent vertices have the same color. In addition, for each vertex and each color, the cost of painting this vertex with this color is known, and it is required to minimize the total cost.<br>
-  To solve this problem, we use dynamic programming. Namely, let's learn how to calculate the value $d[v][c]$, where $v$ is the vertex number, $c$ is the color number, and the value $d[v][c]$ itself is the minimum cost needed to color all the vertices in the subtree rooted at $v$, and the vertex $v$ itself with color $c$. To calculate such a value $d[v][c]$, it is necessary to distribute the remaining $k-1$ colors among the children of the vertex $v$, and for this, it is necessary to build and solve the assignment problem (in which the vertices of the left part are colors, the vertices of the right part are children, and the weights of the edges are the corresponding values of $d$).<br>
-  Thus, each value $d[v][c]$ is calculated using the solution of the assignment problem, which ultimately gives the asymptotic $\mathcal{O}(nk^4)$.
+- **Sách tô màu cây**. Cho một cây trong đó mỗi đỉnh, trừ các lá, có đúng $k-1$ con. Yêu cầu chọn cho mỗi đỉnh một trong $k$ màu có sẵn sao cho không có hai đỉnh kề nhau có cùng màu. Ngoài ra, với mỗi đỉnh và mỗi màu, chi phí tô đỉnh đó bằng màu đó là đã biết, và yêu cầu tối thiểu hóa tổng chi phí.<br>
+  Để giải bài toán này, ta dùng quy hoạch động. Cụ thể, hãy học cách tính giá trị $d[v][c]$, trong đó $v$ là số đỉnh, $c$ là số màu, và bản thân giá trị $d[v][c]$ là chi phí nhỏ nhất cần thiết để tô tất cả các đỉnh trong cây con có gốc tại $v$, và chính đỉnh $v$ bằng màu $c$. Để tính giá trị $d[v][c]$ như vậy, cần phân phối $k-1$ màu còn lại cho các con của đỉnh $v$, và để làm điều này, cần xây dựng và giải bài toán gán (trong đó các đỉnh của phần bên trái là các màu, các đỉnh của phần bên phải là các con, và trọng số của các cạnh là các giá trị $d$ tương ứng).<br>
+  Như vậy, mỗi giá trị $d[v][c]$ được tính bằng lời giải của bài toán gán, cuối cùng cho độ phức tạp tiệm cận $\mathcal{O}(nk^4)$.
 
-- If, in the assignment problem, the weights are not on the edges, but on the vertices, and only **on the vertices of the same part**, then it's not necessary to use the Hungarian algorithm: just sort the vertices by weight and run the usual [Kuhn algorithm](kuhn_maximum_bipartite_matching.md) (for more details, see a [separate article](http://e-maxx.ru/algo/vertex_weighted_matching)).
+- Nếu, trong bài toán gán, các trọng số không nằm trên các cạnh, mà trên các đỉnh, và chỉ **trên các đỉnh của cùng một phần**, thì không cần dùng thuật toán Hungarian: chỉ cần sắp xếp các đỉnh theo trọng số và chạy [thuật toán Kuhn](kuhn_maximum_bipartite_matching.md) thông thường (để biết thêm chi tiết, xem [bài viết riêng](http://e-maxx.ru/algo/vertex_weighted_matching)).
 
-- Consider the following **special case**. Let each vertex of the left part be assigned some number $\alpha[i]$, and each vertex of the right part $\beta[j]$. Let the weight of any edge $(i,j)$ be equal to $\alpha[i]\cdot \beta[j]$ (the numbers $\alpha[i]$ and $\beta[j]$ are known). Solve the assignment problem.<br>
-  To solve it without the Hungarian algorithm, we first consider the case when both parts have two vertices. In this case, as you can easily see, it is better to connect the vertices in the reverse order: connect the vertex with the smaller $\alpha[i]$ to the vertex with the larger $\beta[j]$. This rule can be easily generalized to an arbitrary number of vertices: you need to sort the vertices of the first part in increasing order of $\alpha[i]$ values, the second part in decreasing order of $\beta[j]$ values, and connect the vertices in pairs in that order. Thus, we obtain a solution with complexity of $\mathcal{O}(n\log n)$.
+- Xét **trường hợp đặc biệt** sau. Gán cho mỗi đỉnh của phần bên trái một số $\alpha[i]$ nào đó, và mỗi đỉnh của phần bên phải $\beta[j]$. Cho trọng số của bất kỳ cạnh $(i,j)$ nào bằng $\alpha[i]\cdot \beta[j]$ (các số $\alpha[i]$ và $\beta[j]$ là đã biết). Giải bài toán gán.<br>
+  Để giải nó không cần thuật toán Hungarian, ta trước hết xét trường hợp khi cả hai phần có hai đỉnh. Trong trường hợp này, như bạn dễ dàng thấy, tốt hơn là nối các đỉnh theo thứ tự ngược: nối đỉnh có $\alpha[i]$ nhỏ hơn với đỉnh có $\beta[j]$ lớn hơn. Quy tắc này có thể dễ dàng tổng quát hóa cho số đỉnh tùy ý: bạn cần sắp xếp các đỉnh của phần thứ nhất theo thứ tự tăng dần của giá trị $\alpha[i]$, phần thứ hai theo thứ tự giảm dần của giá trị $\beta[j]$, và nối các đỉnh thành từng cặp theo thứ tự đó. Như vậy, ta thu được một lời giải với độ phức tạp $\mathcal{O}(n\log n)$.
 
-- **The Problem of Potentials**. Given a matrix $A[1 \ldots n][1 \ldots m]$, it is required to find two arrays $u[1 \ldots n]$ and $v[1 \ldots m]$ such that, for any $i$ and $j$, $u[i] + v[j] \leq a[i][j]$ and the sum of elements of arrays $u$ and $v$ is maximum.<br>
-  Knowing the Hungarian algorithm, the solution to this problem will not be difficult: the Hungarian algorithm just finds such a potential $u, v$ that satisfies the condition of the problem. On the other hand, without knowledge of the Hungarian algorithm, it seems almost impossible to solve such a problem.
+- **Bài toán Thế năng**. Cho một ma trận $A[1 \ldots n][1 \ldots m]$, yêu cầu tìm hai mảng $u[1 \ldots n]$ và $v[1 \ldots m]$ sao cho, với bất kỳ $i$ và $j$, $u[i] + v[j] \leq a[i][j]$ và tổng các phần tử của các mảng $u$ và $v$ là lớn nhất.<br>
+  Biết thuật toán Hungarian, lời giải cho bài toán này sẽ không khó: thuật toán Hungarian chỉ đơn giản tìm một thế năng $u, v$ thỏa mãn điều kiện của bài toán. Mặt khác, không biết thuật toán Hungarian, dường như gần như không thể giải bài toán như vậy.
 
-    !!! info "Remark"
+    !!! info "Nhận xét"
 
-        This task is also called the **dual problem** of the assignment problem: minimizing the total cost of the assignment is equivalent to maximizing the sum of the potentials.
+        Bài toán này còn được gọi là **bài toán đối ngẫu** của bài toán gán: việc tối thiểu hóa tổng chi phí của phép gán tương đương với việc tối đa hóa tổng các thế năng.
 
-## Literature
+## Tài liệu tham khảo { #literature }
 
 - [Ravindra Ahuja, Thomas Magnanti, James Orlin. Network Flows [1993]](https://books.google.it/books/about/Network_Flows.html?id=rFuLngEACAAJ&redir_esc=y)
 
@@ -300,7 +300,7 @@ Here are a few examples related to the assignment problem, from very trivial to 
 
 - [James Munkres. Algorithms for Assignment and Transportation Problems [1957]](https://www.jstor.org/stable/2098689)
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
 - [UVA - Crime Wave - The Sequel](http://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1687)
 

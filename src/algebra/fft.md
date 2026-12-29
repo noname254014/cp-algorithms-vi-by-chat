@@ -86,7 +86,7 @@ Giả sử có đa thức $A(x)$ bậc $n - 1$, với $n$ là lũy thừa của 
 
 $$A(x) = a_0 x^0 + a_1 x^1 + \dots + a_{n-1} x^{n-1}$$
 
-Ta chia thành hai đa thức nhỏ hơn, một chứa các hệ số ở vị trí chẵn, một chứa các hệ số ở vị trí lẻ:
+Ta chia thành hai đa thức nhỏ hơn, một chỉ chứa các hệ số ở vị trí chẵn, một chứa các hệ số ở vị trí lẻ:
 
 $$\begin{align}
 A_0(x) &= a_0 x^0 + a_2 x^1 + \dots + a_{n-2} x^{\frac{n}{2}-1} \\

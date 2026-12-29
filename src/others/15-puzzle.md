@@ -4,39 +4,39 @@ tags:
 e_maxx_link: 15_puzzle
 ---
 
-# 15 Puzzle Game: Existence Of The Solution
+# Trò chơi 15 Puzzle: Tồn tại nghiệm hay không { #15-puzzle-game-existence-of-the-solution }
 
-This game is played on a $4 \times 4$ board. On this board there are $15$ playing tiles numbered from 1 to 15. One cell is left empty (denoted by 0). You need to get the board to the position presented below by repeatedly moving one of the tiles to the free space:
+Trò chơi này chơi trên bàn cờ $4 \times 4$. Trên bàn cờ này có $15$ quân bài đánh số từ 1 đến 15 và một ô trống (ký hiệu bằng 0). Ta cần đưa bàn cờ về vị trí trình bày dưới đây bằng cách liên tục di chuyển một trong các quân bài vào ô trống:
 
 $$\begin{matrix} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 & 12 \\ 13 & 14 & 15 & 0 \end{matrix}$$
 
-The game "15 Puzzle” was created by Noyes Chapman in 1880.
+Trò chơi “15 Puzzle” được Noyes Chapman tạo ra năm 1880.
 
-## Existence Of The Solution
+## Tồn tại nghiệm { #existence-of-the-solution }
 
-Let's consider this problem: given a position on the board, determine whether a sequence of moves which leads to a solution exists.
+Hãy xét bài toán sau: cho một vị trí trên bàn cờ, xác định xem có tồn tại một chuỗi nước đi dẫn đến nghiệm hay không.
 
-Suppose we have some position on the board:
+Giả sử ta có một vị trí nào đó trên bàn cờ:
 
 $$\begin{matrix} a_1 & a_2 & a_3 & a_4 \\ a_5 & a_6 & a_7 & a_8 \\ a_9 & a_{10} & a_{11} & a_{12} \\ a_{13} & a_{14} & a_{15} & a_{16} \end{matrix}$$
 
-where one of the elements equals zero and indicates an empty cell $a_z  = 0$
+trong đó một trong các phần tử bằng không và chỉ ra ô trống $a_z  = 0$
 
-Let’s consider the permutation:
+Xét hoán vị:
 
 $$a_1 a_2 ... a_{z-1} a_{z+1} ... a_{15} a_{16}$$
 
-i.e. the permutation of numbers corresponding to the position on the board without a zero element
+ tức là hoán vị các số tương ứng với vị trí trên bàn cờ, bỏ qua phần tử bằng không.
 
-Let $N$ be the number of inversions in this permutation (i.e. the number of such elements $a_i$  and $a_j$  that $i < j$, but $a_i  > a_j$).
+Gọi $N$ là số nghịch thế trong hoán vị này (tức là số các cặp phần tử $a_i$ và $a_j$ sao cho $i < j$ nhưng $a_i > a_j$).
 
-Suppose $K$ is an index of a row where the empty element is located (i.e. using our convention, $K = (z - 1) \div \ 4 + 1$).
+Giả sử $K$ là chỉ số hàng mà phần tử trống nằm (tức là theo quy ước của ta, $K = (z - 1) \div \ 4 + 1$).
 
-Then, **the solution exists iff $N + K$ is even**.
+Khi đó, **nghiệm tồn tại khi và chỉ khi $N + K$ là số chẵn**.
 
-## Implementation
+## Cài đặt { #implementation }
 
-The algorithm above can be illustrated with the following program code:
+Thuật toán trên có thể được minh họa bằng đoạn mã chương trình sau:
 
 ```cpp
 int a[16];
@@ -56,14 +56,14 @@ for (int i=0; i<16; ++i)
 puts ((inv & 1) ? "No Solution" : "Solution Exists");
 ```
 
-## Proof
+## Chứng minh { #proof }
 
-In 1879 Johnson proved that if $N + K$ is odd, then the solution doesn’t exist, and in the same year Story proved that all positions when $N + K$ is even have a solution.
+Năm 1879 Johnson chứng minh rằng nếu $N + K$ là số lẻ thì nghiệm không tồn tại, và cùng năm đó Story chứng minh rằng mọi vị trí mà $N + K$ là số chẵn đều có nghiệm.
 
-However, all these proofs were quite complex.
+Tuy nhiên, tất cả các chứng minh đó đều khá phức tạp.
 
-In 1999 Archer proposed a much simpler proof (you can download his article [here](http://www.cs.cmu.edu/afs/cs/academic/class/15859-f01/www/notes/15-puzzle.pdf)).
+Năm 1999 Archer đề xuất một chứng minh đơn giản hơn nhiều (bạn có thể tải bài viết của ông [ở đây](http://www.cs.cmu.edu/afs/cs/academic/class/15859-f01/www/notes/15-puzzle.pdf)).
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
 * [Hackerrank - N-puzzle](https://www.hackerrank.com/challenges/n-puzzle)

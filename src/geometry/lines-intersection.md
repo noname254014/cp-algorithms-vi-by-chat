@@ -29,7 +29,7 @@ Nếu mẫu số bằng $0$, tức là
 $$\begin{vmatrix}a_1 & b_1 \cr a_2 & b_2\end{vmatrix} = a_1 b_2 - a_2 b_1 = 0 $$
 
 thì hoặc hệ không có nghiệm (hai đường thẳng song song và khác nhau), hoặc có vô số nghiệm (hai đường thẳng trùng nhau).
-Nếu ta cần phân biệt hai trường hợp này, ta phải kiểm tra xem các hệ số $c$ có tỉ lệ thuận với cùng tỉ số như các hệ số $a$ và $b$ hay không.
+Nếu ta cần phân biệt hai trường hợp này, ta phải kiểm tra xem các hệ số $c$ có cùng tỉ lệ với các hệ số $a$ và $b$ hay không.
 Để làm điều đó, ta chỉ cần tính các định thức sau, và nếu cả hai đều bằng $0$ thì hai đường thẳng trùng nhau:
 
 $$\begin{vmatrix}a_1 & c_1 \cr a_2 & c_2\end{vmatrix}, \begin{vmatrix}b_1 & c_1 \cr b_2 & c_2\end{vmatrix} $$

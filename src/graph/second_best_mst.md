@@ -2,6 +2,7 @@
 tags:
   - Original
 ---
+
 # Cây khung nhỏ nhất tốt thứ hai { #second-best-minimum-spanning-tree }
 
 Một Cây khung Nhỏ nhất $T$ là một cây cho đồ thị $G$ cho trước nối trên tất cả các đỉnh của đồ thị cho trước và có tổng trọng số các cạnh là tối thiểu, trong số tất cả các cây khung có thể.
@@ -13,6 +14,7 @@ Gọi $T$ là Cây khung Nhỏ nhất của một đồ thị $G$.
 Có thể nhận thấy rằng, Cây khung Nhỏ nhất tốt thứ hai khác với $T$ chỉ bởi một phép thay thế cạnh. (Đối với chứng minh của phát biểu này, tham khảo bài 23-1 [tại đây](http://www-bcf.usc.edu/~shanghua/teaching/Spring2010/public_html/files/HW2_Solutions_A.pdf)).
 
 Vậy ta cần tìm một cạnh $e_{new}$ không nằm trong $T$, và thay nó bằng một cạnh trong $T$ (gọi nó là $e_{old}$) sao cho đồ thị mới $T' = (T \cup \{e_{new}\}) \setminus \{e_{old}\}$ là một cây khung và hiệu trọng số ($e_{new} - e_{old}$) là tối thiểu.
+
 
 ## Dùng thuật toán Kruskal { #using-kruskals-algorithm }
 
@@ -26,6 +28,7 @@ Ta có thể dùng thuật toán Kruskal để tìm MST trước, sau đó chỉ
 Lưu ý: ta không cần sắp xếp lại các cạnh cho Bước 3.
 
 Vậy, độ phức tạp thời gian tổng sẽ là $O(E \log V + E + V E)$ = $O(V E)$.
+
 
 ## Mô hình hóa thành bài toán Tổ tiên Chung Gần nhất (LCA) { #modeling-into-a-lowest-common-ancestor-lca-problem }
 

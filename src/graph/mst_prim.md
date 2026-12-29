@@ -8,7 +8,7 @@ e_maxx_link: mst_prim
 
 Cho một đồ thị vô hướng có trọng số $G$ với $n$ đỉnh và $m$ cạnh.
 Bạn muốn tìm một cây khung của đồ thị này nối tất cả các đỉnh và có trọng số nhỏ nhất (tức là tổng trọng số của các cạnh là tối thiểu).
-Một cây khung là một tập các cạnh sao cho bất kỳ đỉnh nào cũng có thể đến bất kỳ đỉnh khác qua đúng một đường đi đơn.
+Một cây khung là một tập các cạnh sao cho bất kỳ đỉnh nào cũng có thể đến bất kỳ đỉnh khác qua đúng một đường đi đơn giản.
 Cây khung có trọng số nhỏ nhất được gọi là cây khung nhỏ nhất.
 
 Trong hình bên trái bạn có thể thấy một đồ thị vô hướng có trọng số, và trong hình bên phải bạn có thể thấy cây khung nhỏ nhất tương ứng.
@@ -72,9 +72,9 @@ Vậy tất cả các cạnh ta chọn trong thuật toán Prim đều có cùng
 ## Cài đặt { #implementation }
 
 Độ phức tạp của thuật toán phụ thuộc vào cách ta tìm cạnh tối thiểu tiếp theo trong số các cạnh thích hợp.
-Có nhiều cách tiếp cận khác nhau dẫn đến các độ phức tạp khác nhau và các cài đặt khác nhau.
+Có nhiều cách tiếp cận khác nhau dẫn đến các độ phức tạp và cài đặt khác nhau.
 
-### Các cài đặt tầm thường: $O(n m)$ và $O(n^2 + m \log n)$ { #trivial-implementations-on-m-and-on2-m-log-n }
+### Các cài đặt đơn giản: $O(n m)$ và $O(n^2 + m \log n)$ { #trivial-implementations-on-m-and-on2-m-log-n }
 
 Nếu ta tìm cạnh bằng cách lặp qua tất cả các cạnh có thể, thì mất $O(m)$ thời gian để tìm cạnh có trọng số tối thiểu.
 Độ phức tạp tổng sẽ là $O(n m)$.

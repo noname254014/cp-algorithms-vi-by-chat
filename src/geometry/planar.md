@@ -1,65 +1,65 @@
 ---
-title: Tìm các mặt của một đồ thị phẳng
+title: Tìm các miền của đồ thị phẳng
 tags:
   - Translated
 e_maxx_link: facets
 ---
-# Tìm các mặt của một đồ thị phẳng { #finding-faces-of-a-planar-graph }
+# Tìm các miền của đồ thị phẳng { #finding-faces-of-a-planar-graph }
 
-Xét một đồ thị $G$ với $n$ đỉnh và $m$ cạnh, có thể được vẽ trên mặt phẳng sao cho hai cạnh chỉ cắt nhau tại một đỉnh chung (nếu tồn tại).
-Các đồ thị như vậy được gọi là **phẳng**. Bây giờ giả sử rằng ta được cho một đồ thị phẳng cùng với một cách nhúng đường thẳng của nó, nghĩa là đối với mỗi đỉnh $v$ ta có một điểm tương ứng $(x, y)$ và tất cả các cạnh được vẽ dưới dạng các đoạn thẳng giữa các điểm này mà không giao nhau (cách nhúng như vậy luôn tồn tại). Các đoạn thẳng này chia mặt phẳng thành nhiều vùng, được gọi là các mặt. Chính xác một trong các mặt là không bị chặn. Mặt này được gọi là **ngoài**, trong khi các mặt còn lại được gọi là **trong**.
+Xét một đồ thị $G$ có $n$ đỉnh và $m$ cạnh, có thể vẽ trên mặt phẳng sao cho hai cạnh chỉ cắt nhau tại một đỉnh chung (nếu có).
+Các đồ thị như vậy được gọi là **phẳng**. Giờ giả sử ta được cho một đồ thị phẳng cùng với phép nhúng đường thẳng của nó, nghĩa là với mỗi đỉnh $v$ ta có một điểm tương ứng $(x, y)$ và tất cả các cạnh được vẽ thành các đoạn thẳng giữa các điểm này mà không cắt nhau (phép nhúng như vậy luôn tồn tại). Các đoạn thẳng này chia mặt phẳng thành một số miền, được gọi là các miền mặt (face). Đúng một trong các miền mặt là không bị chặn. Miền này được gọi là **ngoài**, còn các miền còn lại được gọi là **trong**.
 
-Trong bài viết này, ta sẽ xử lý việc tìm cả các mặt trong và ngoài của một đồ thị phẳng. Ta sẽ giả sử đồ thị là liên thông.
+Trong bài viết này, ta sẽ xử lý việc tìm cả các miền mặt trong và ngoài của một đồ thị phẳng. Ta sẽ giả sử đồ thị là liên thông.
 
 ## Một số sự thật về đồ thị phẳng { #some-facts-about-planar-graphs }
 
-Trong phần này, ta trình bày một số sự thật về đồ thị phẳng mà không chứng minh. Người đọc quan tâm đến chứng minh nên tham khảo [Graph Theory của R. Diestel](https://www.math.uni-hamburg.de/home/diestel/books/graph.theory/preview/Ch4.pdf) (xem thêm [các bài giảng video về tính phẳng](https://www.youtube.com/@DiestelGraphTheory) dựa trên cuốn sách này) hoặc một cuốn sách khác.
+Trong mục này, ta trình bày một số sự thật về đồ thị phẳng mà không chứng minh. Bạn đọc quan tâm đến chứng minh nên tham khảo [Graph Theory của R. Diestel](https://www.math.uni-hamburg.de/home/diestel/books/graph.theory/preview/Ch4.pdf) (xem thêm [bài giảng video về planarity](https://www.youtube.com/@DiestelGraphTheory) dựa trên cuốn sách này) hoặc một cuốn sách khác.
 
 ### Định lý Euler { #eulers-theorem }
-Định lý Euler phát biểu rằng bất kỳ cách nhúng đúng đắn nào của một đồ thị phẳng liên thông với $n$ đỉnh, $m$ cạnh và $f$ mặt đều thỏa mãn:
+Định lý Euler phát biểu rằng mọi phép nhúng đúng của một đồ thị phẳng liên thông có $n$ đỉnh, $m$ cạnh và $f$ miền mặt thỏa mãn:
 
 $$n - m + f = 2$$
 
-Và tổng quát hơn, mọi đồ thị phẳng có $k$ thành phần liên thông đều thỏa mãn:
+Và tổng quát hơn, mọi đồ thị phẳng có $k$ thành phần liên thông thỏa mãn:
 
 $$n - m + f = 1 + k$$
 
-### Số cạnh của một đồ thị phẳng. { #number-of-edges-of-a-planar-graph }
-Nếu $n \ge 3$ thì số cạnh tối đa của một đồ thị phẳng với $n$ đỉnh là $3n - 6$. Số này đạt được bởi bất kỳ đồ thị phẳng liên thông nào trong đó mỗi mặt được bao bởi một tam giác. Về độ phức tạp, sự thật này nghĩa là $m = O(n)$ đối với bất kỳ đồ thị phẳng nào.
+### Số cạnh của đồ thị phẳng. { #number-of-edges-of-a-planar-graph }
+Nếu $n \ge 3$ thì số cạnh tối đa của một đồ thị phẳng có $n$ đỉnh là $3n - 6$. Số này đạt được bởi bất kỳ đồ thị phẳng liên thông nào mà mỗi miền mặt bị chặn bởi một tam giác. Xét về độ phức tạp, sự thật này nghĩa là $m = O(n)$ với mọi đồ thị phẳng.
 
-### Số mặt của một đồ thị phẳng. { #number-of-faces-of-a-planar-graph }
-Là hệ quả trực tiếp của sự thật trên, nếu $n \ge 3$ thì số mặt tối đa của một đồ thị phẳng với $n$ đỉnh là $2n - 4$.
+### Số miền mặt của đồ thị phẳng. { #number-of-faces-of-a-planar-graph }
+Như hệ quả trực tiếp của sự thật trên, nếu $n \ge 3$ thì số miền mặt tối đa của một đồ thị phẳng có $n$ đỉnh là $2n - 4$.
 
-### Bậc đỉnh nhỏ nhất trong một đồ thị phẳng. { #minimum-vertex-degree-in-a-planar-graph }
-Mọi đồ thị phẳng đều có một đỉnh bậc 5 hoặc nhỏ hơn.
+### Bậc đỉnh nhỏ nhất trong đồ thị phẳng. { #minimum-vertex-degree-in-a-planar-graph }
+Mọi đồ thị phẳng đều có một đỉnh có bậc 5 hoặc nhỏ hơn.
 
 ## Thuật toán { #the-algorithm }
 
-Đầu tiên, sắp xếp các cạnh kề nhau cho mỗi đỉnh theo góc cực.
-Bây giờ hãy duyệt qua đồ thị theo cách sau. Giả sử rằng ta đi vào đỉnh $u$ qua cạnh $(v, u)$ và $(u, w)$ là cạnh tiếp theo sau $(v, u)$ trong danh sách kề đã sắp xếp của $u$. Khi đó đỉnh tiếp theo sẽ là $w$. Hóa ra rằng nếu ta bắt đầu phép duyệt này tại một cạnh nào đó $(v, u)$, ta sẽ duyệt chính xác một trong các mặt kề với $(v, u)$, mặt cụ thể tùy thuộc vào việc bước đầu tiên của ta là từ $u$ đến $v$ hay từ $v$ đến $u$.
+Trước tiên, sắp xếp các cạnh kề nhau của mỗi đỉnh theo góc cực.
+Bây giờ ta duyệt đồ thị theo cách sau. Giả sử ta đi vào đỉnh $u$ qua cạnh $(v, u)$ và $(u, w)$ là cạnh tiếp theo sau $(v, u)$ trong danh sách kề đã sắp xếp của $u$. Khi đó đỉnh tiếp theo sẽ là $w$. Ta có thể thấy rằng nếu bắt đầu duyệt này từ một cạnh $(v, u)$ nào đó, ta sẽ duyệt chính xác một trong các miền mặt kề với $(v, u)$, miền cụ thể phụ thuộc vào việc bước đầu tiên của ta là từ $u$ đến $v$ hay từ $v$ đến $u$.
 
-Bây giờ thuật toán khá rõ ràng. Ta phải lặp qua tất cả các cạnh của đồ thị và bắt đầu phép duyệt cho mỗi cạnh chưa được duyệt bởi một trong các phép duyệt trước. Bằng cách này ta sẽ tìm thấy mỗi mặt chính xác một lần, và mỗi cạnh sẽ được duyệt hai lần (mỗi lần một hướng).
+Giờ thuật toán khá rõ ràng. Ta phải duyệt qua tất cả các cạnh của đồ thị và bắt đầu duyệt cho mỗi cạnh chưa được duyệt bởi một trong các lần duyệt trước. Bằng cách này ta sẽ tìm mỗi miền mặt đúng một lần, và mỗi cạnh sẽ được duyệt hai lần (mỗi lần một hướng).
 
 ### Tìm cạnh tiếp theo { #finding-the-next-edge }
-Trong quá trình duyệt, ta phải tìm cạnh tiếp theo theo thứ tự ngược chiều kim đồng hồ. Cách hiển nhiên nhất để tìm cạnh tiếp theo là tìm kiếm nhị phân theo góc. Tuy nhiên, với thứ tự ngược chiều kim đồng hồ của các cạnh kề cho mỗi đỉnh, ta có thể tính trước các cạnh tiếp theo và lưu chúng trong một bảng băm. Nếu các cạnh đã được sắp xếp theo góc, độ phức tạp của việc tìm tất cả các mặt trong trường hợp này trở thành tuyến tính.
+Trong quá trình duyệt, ta phải tìm cạnh tiếp theo theo thứ tự nghịch chiều kim đồng hồ. Cách hiển nhiên nhất để tìm cạnh tiếp theo là tìm kiếm nhị phân theo góc. Tuy nhiên, với thứ tự nghịch chiều kim đồng hồ của các cạnh kề cho mỗi đỉnh, ta có thể tính trước các cạnh tiếp theo và lưu chúng trong bảng băm. Nếu các cạnh đã được sắp xếp theo góc, độ phức tạp của việc tìm tất cả các miền mặt trong trường hợp này trở thành tuyến tính.
 
-### Tìm mặt ngoài { #finding-the-outer-face }
-Không khó để nhận thấy rằng thuật toán duyệt mỗi mặt trong theo thứ tự chiều kim đồng hồ và mặt ngoài theo thứ tự ngược chiều kim đồng hồ, nên mặt ngoài có thể được tìm bằng cách kiểm tra thứ tự của mỗi mặt.
+### Tìm miền mặt ngoài { #finding-the-outer-face }
+Không khó để thấy rằng thuật toán duyệt mỗi miền mặt trong theo thứ tự kim đồng hồ và miền mặt ngoài theo thứ tự nghịch chiều kim đồng hồ, nên miền mặt ngoài có thể được tìm bằng cách kiểm tra thứ tự của từng miền mặt.
 
 ### Độ phức tạp { #complexity }
-Khá rõ ràng rằng độ phức tạp của thuật toán là $O(m \log m)$ do sắp xếp, và vì $m = O(n)$, thực tế nó là $O(n \log n)$. Như đã đề cập trước đó, không cần sắp xếp thì độ phức tạp trở thành $O(n)$.
+Khá rõ ràng rằng độ phức tạp của thuật toán là $O(m \log m)$ do việc sắp xếp, và vì $m = O(n)$, nó thực sự là $O(n \log n)$. Như đã đề cập, không sắp xếp thì độ phức tạp trở thành $O(n)$.
 
-## Nếu đồ thị không liên thông thì sao? { #what-if-the-graph-isnt-connected }
+## Còn nếu đồ thị không liên thông thì sao? { #what-if-the-graph-isnt-connected }
 
-Thoạt nhìn có thể có vẻ rằng việc tìm các mặt của một đồ thị không liên thông không khó hơn nhiều vì ta có thể chạy cùng thuật toán cho mỗi thành phần liên thông. Tuy nhiên, các thành phần có thể được vẽ theo kiểu lồng nhau, tạo thành các **lỗ hổng** (xem hình ảnh bên dưới). Trong trường hợp này, mặt trong của một thành phần nào đó trở thành mặt ngoài của một số thành phần khác và có biên không liên thông phức tạp. Xử lý các trường hợp như vậy khá khó, một cách tiếp cận khả thi là xác định các thành phần lồng nhau bằng các thuật toán [định vị điểm](point-location.md).
+Thoạt nhìn, có vẻ việc tìm các miền mặt của một đồ thị không liên thông không khó hơn nhiều vì ta có thể chạy cùng thuật toán cho từng thành phần liên thông. Tuy nhiên, các thành phần có thể được vẽ lồng nhau, tạo thành các **lỗ** (xem hình dưới). Trong trường hợp này, miền mặt trong của một số thành phần trở thành miền mặt ngoài của một số thành phần khác và có biên không liên thông phức tạp. Xử lý các trường hợp như vậy khá khó; một cách tiếp cận khả thi là nhận diện các thành phần lồng nhau bằng các thuật toán [định vị điểm](point-location.md).
 
 <div style="text-align: center;">
-  <img src="planar_hole.png" alt="Đồ thị phẳng có lỗ hổng">
+  <img src="planar_hole.png" alt="Planar graph with holes">
 </div>
 
 ## Cài đặt { #implementation }
-Cài đặt sau trả về một vectơ các đỉnh cho mỗi mặt, mặt ngoài đi trước.
-Các mặt trong được trả về theo thứ tự ngược chiều kim đồng hồ và mặt ngoài được trả về theo thứ tự chiều kim đồng hồ.
+Cài đặt sau trả về một vector các đỉnh cho mỗi miền mặt, miền mặt ngoài đứng đầu.
+Các miền mặt trong được trả về theo thứ tự nghịch chiều kim đồng hồ và miền mặt ngoài được trả về theo thứ tự kim đồng hồ.
 
 Để đơn giản, ta tìm cạnh tiếp theo bằng cách tìm kiếm nhị phân theo góc.
 ```{.cpp file=planar}
@@ -145,12 +145,12 @@ std::vector<std::vector<size_t>> find_faces(std::vector<Point> vertices, std::ve
 }
 ```
 
-## Xây dựng đồ thị phẳng từ các đoạn thẳng { #building-planar-graph-from-line-segments }
+## Dựng đồ thị phẳng từ các đoạn thẳng { #building-planar-graph-from-line-segments }
 
-Đôi khi bạn không được cho một đồ thị một cách tường minh, mà dưới dạng một tập hợp các đoạn thẳng trên mặt phẳng, và đồ thị thực sự được hình thành bởi việc cắt nhau của các đoạn thẳng đó, như thể hiện trong hình ảnh bên dưới. Trong trường hợp này bạn phải tự xây dựng đồ thị. Cách dễ nhất để làm điều này như sau. Cố định một đoạn thẳng và cắt nó với tất cả các đoạn thẳng khác. Sau đó sắp xếp tất cả các điểm giao cùng với hai điểm đầu mút của đoạn thẳng theo thứ tự từ điển và thêm chúng vào đồ thị dưới dạng các đỉnh. Ngoài ra liên kết mỗi hai đỉnh kề nhau theo thứ tự từ điển bằng một cạnh. Sau khi thực hiện thủ tục này cho tất cả các cạnh, ta sẽ có được đồ thị. Tất nhiên, ta nên đảm bảo rằng hai điểm giao bằng nhau sẽ luôn tương ứng với cùng một đỉnh. Cách dễ nhất để làm điều này là lưu các điểm trong một map theo tọa độ của chúng, coi các điểm có tọa độ khác nhau một số nhỏ (ví dụ, nhỏ hơn $10^{-9}$) là bằng nhau. Thuật toán này hoạt động trong $O(n^2 \log n)$.
+Đôi khi bạn không được cho đồ thị một cách tường minh, mà dưới dạng một tập các đoạn thẳng trên mặt phẳng, và đồ thị thực sự được tạo thành bởi các đoạn thẳng cắt nhau đó, như trong hình dưới đây. Trong trường hợp này bạn phải tự dựng đồ thị. Cách dễ nhất là như sau. Cố định một đoạn thẳng và tính giao của nó với tất cả các đoạn thẳng khác. Sau đó sắp xếp tất cả các điểm giao cùng với hai đầu mút của đoạn thẳng theo thứ tự từ điển và thêm chúng vào đồ thị như các đỉnh. Đồng thời nối mỗi cặp hai đỉnh kề nhau theo thứ tự từ điển bằng một cạnh. Sau khi thực hiện thủ tục này cho tất cả các cạnh, ta sẽ thu được đồ thị. Tất nhiên, ta phải đảm bảo rằng hai điểm giao bằng nhau luôn tương ứng với cùng một đỉnh. Cách dễ nhất để làm điều này là lưu các điểm vào một map theo tọa độ của chúng, coi các điểm có tọa độ khác nhau một số nhỏ (chẳng hạn nhỏ hơn $10^{-9}$) là bằng nhau. Thuật toán này hoạt động trong $O(n^2 \log n)$.
 
 <div style="text-align: center;">
-  <img src="planar_implicit.png" alt="Đồ thị được định nghĩa ngầm">
+  <img src="planar_implicit.png" alt="Implicitly defined graph">
 </div>
 
 ## Cài đặt { #implementation_1 }
@@ -344,6 +344,6 @@ std::pair<std::vector<Point>, std::vector<std::vector<size_t>>> build_graph(std:
 }
 ```
 
-## Các bài tập { #problems }
+## Bài toán { #problems }
  * [TIMUS 1664 Pipeline Transportation](https://acm.timus.ru/problem.aspx?space=1&num=1664)
  * [TIMUS 1681 Brother Bear's Garden](https://acm.timus.ru/problem.aspx?space=1&num=1681)
