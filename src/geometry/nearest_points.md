@@ -4,77 +4,77 @@ tags:
 e_maxx_link: nearest_points
 ---
 
-# Finding the nearest pair of points
+# Tìm cặp điểm gần nhất { #finding-the-nearest-pair-of-points }
 
-## Problem statement
+## Phát biểu bài toán { #problem-statement }
 
-Given $n$ points on the plane. Each point $p_i$ is defined by its coordinates $(x_i,y_i)$. It is required to find among them two such points, such that the distance between them is minimal:
+Cho $n$ điểm trên mặt phẳng. Mỗi điểm $p_i$ được xác định bởi tọa độ $(x_i,y_i)$ của nó. Yêu cầu tìm trong số chúng hai điểm sao cho khoảng cách giữa chúng là nhỏ nhất:
 
 $$ \min_{\scriptstyle i, j=0 \ldots n-1,\atop \scriptstyle i \neq j } \rho (p_i, p_j). $$
 
-We take the usual Euclidean distances:
+Ta lấy khoảng cách Euclid thông thường:
 
 $$ \rho (p_i,p_j) = \sqrt{(x_i-x_j)^2 + (y_i-y_j)^2} .$$
 
-The trivial algorithm - iterating over all pairs and calculating the distance for each — works in $O(n^2)$. 
+Thuật toán tầm thường — lặp qua tất cả các cặp và tính khoảng cách cho mỗi cặp — hoạt động trong $O(n^2)$.
 
-The algorithm running in time $O(n \log n)$ is described below. This algorithm was proposed by Shamos and Hoey in 1975. (Source: Ch. 5 Notes of _Algorithm Design_ by Kleinberg & Tardos, also see [here](https://ieeexplore.ieee.org/abstract/document/4567872)) Preparata and Shamos also showed that this algorithm is optimal in the decision tree model.
+Thuật toán chạy trong thời gian $O(n \log n)$ được mô tả bên dưới. Thuật toán này được Shamos và Hoey đề xuất năm 1975. (Nguồn: Ch. 5 Notes của _Algorithm Design_ của Kleinberg & Tardos, xem thêm [ở đây](https://ieeexplore.ieee.org/abstract/document/4567872)) Preparata và Shamos cũng đã chứng minh rằng thuật toán này là tối ưu trong mô hình cây quyết định.
 
-## Algorithm
-We construct an algorithm according to the general scheme of **divide-and-conquer** algorithms: the algorithm is designed as a recursive function, to which we pass a set of points; this recursive function splits this set in half, calls itself recursively on each half, and then performs some operations to combine the answers. The operation of combining consist of  detecting the cases when one point of the optimal solution fell into one half, and the other point into the other (in this case, recursive calls from each of the halves cannot detect this pair separately). The main difficulty, as always in case of divide and conquer algorithms, lies in the effective implementation of the merging stage. If a set of $n$ points is passed to the recursive function, then the merge stage should work no more than $O(n)$, then the asymptotics of the whole algorithm $T(n)$ will be found from the equation:
+## Thuật toán { #algorithm }
+Ta xây dựng thuật toán theo sơ đồ chung của các thuật toán **chia để trị**: thuật toán được thiết kế dưới dạng một hàm đệ quy, mà ta truyền vào một tập hợp các điểm; hàm đệ quy này chia tập hợp đó làm đôi, gọi chính nó một cách đệ quy trên mỗi nửa, và sau đó thực hiện một số phép toán để kết hợp các đáp án. Phép toán kết hợp gồm việc phát hiện các trường hợp khi một điểm của lời giải tối ưu rơi vào một nửa, và điểm kia rơi vào nửa kia (trong trường hợp này, các lời gọi đệ quy từ mỗi nửa không thể phát hiện cặp này một cách riêng lẻ). Khó khăn chính, như mọi khi trong trường hợp các thuật toán chia để trị, nằm ở việc cài đặt hiệu quả giai đoạn gộp. Nếu một tập hợp $n$ điểm được truyền vào hàm đệ quy, thì giai đoạn gộp nên hoạt động không quá $O(n)$, khi đó tiệm cận của toàn bộ thuật toán $T(n)$ sẽ được tìm từ phương trình:
 
-$$T(n) = 2T(n/2) + O(n).$$ 
+$$T(n) = 2T(n/2) + O(n).$$
 
-The solution to this equation, as is known, is $T(n) = O(n \log n).$
+Lời giải của phương trình này, như đã biết, là $T(n) = O(n \log n).$
 
-So, we proceed on to the construction of the algorithm. In order to come to an effective implementation of the merge stage in the future, we will divide the set of points into two subsets, according to their $x$-coordinates: In fact, we draw some vertical line dividing the set of points into two subsets of approximately the same size. It is convenient to make such a partition as follows: We sort the points in the standard way as pairs of numbers, ie.:
+Vậy, ta tiến hành xây dựng thuật toán. Để đạt được cài đặt hiệu quả cho giai đoạn gộp trong tương lai, ta sẽ chia tập hợp các điểm thành hai tập con, theo tọa độ $x$ của chúng: Thực tế, ta vẽ một đường thẳng đứng chia tập hợp các điểm thành hai tập con có kích thước xấp xỉ bằng nhau. Thuận tiện nhất là thực hiện phân hoạch như vậy như sau: Ta sắp xếp các điểm theo cách chuẩn như các cặp số, tức là:
 
 $$p_i < p_j \Longleftrightarrow (x_i < x_j) \lor \Big(\left(x_i = x_j\right) \wedge \left(y_i < y_j \right) \Big) $$
 
-Then take the middle point after sorting $p_m (m = \lfloor n/2 \rfloor)$, and all the points before it and the $p_m$ itself are assigned to the first half, and all the points after it - to the second half:
+Sau đó lấy điểm giữa sau khi sắp xếp $p_m (m = \lfloor n/2 \rfloor)$, và tất cả các điểm trước nó cùng với chính $p_m$ được gán cho nửa thứ nhất, và tất cả các điểm sau nó — cho nửa thứ hai:
 
 $$A_1 = \{p_i \ | \ i = 0 \ldots m \}$$
 
-$$A_2 = \{p_i \ | \ i = m + 1 \ldots n-1 \}.$$ 
+$$A_2 = \{p_i \ | \ i = m + 1 \ldots n-1 \}.$$
 
-Now, calling recursively on each of the sets $A_1$ and $A_2$, we will find the answers $h_1$ and $h_2$ for each of the halves. And take the best of them: $h = \min(h_1, h_2)$.
+Bây giờ, gọi đệ quy trên mỗi tập $A_1$ và $A_2$, ta sẽ tìm các đáp án $h_1$ và $h_2$ cho mỗi nửa. Và lấy cái tốt nhất trong số chúng: $h = \min(h_1, h_2)$.
 
-Now we need to make a **merge stage**, i.e. we try to find such pairs of points, for which the distance between which is less than $h$ and one point is lying in $A_1$ and the other in $A_2$.
-It is obvious that it is sufficient to consider only those points that are separated from the vertical line by a distance less than $h$, i.e. the set $B$ of the points considered at this stage is equal to:
+Bây giờ ta cần thực hiện một **giai đoạn gộp**, tức là ta cố gắng tìm các cặp điểm mà khoảng cách giữa chúng nhỏ hơn $h$ và một điểm nằm trong $A_1$ còn điểm kia nằm trong $A_2$.
+Rõ ràng rằng chỉ cần xét những điểm cách đường thẳng đứng một khoảng nhỏ hơn $h$, tức là tập hợp $B$ của các điểm được xét ở giai đoạn này bằng:
 
-$$B = \{ p_i\ | \ | x_i - x_m\ | < h \}.$$ 
+$$B = \{ p_i\ | \ | x_i - x_m\ | < h \}.$$
 
-For each point in the set $B$, we try to find the points that are closer to it than $h$. For example, it is sufficient to consider only those points whose $y$-coordinate differs by no more than $h$. Moreover, it makes no sense to consider those points whose $y$-coordinate is greater than the $y$-coordinate of the current point. Thus, for each point $p_i$ we define the set of considered points $C(p_i)$ as follows:
+Đối với mỗi điểm trong tập hợp $B$, ta cố tìm các điểm gần nó hơn $h$. Ví dụ, chỉ cần xét những điểm có tọa độ $y$ khác nhau không quá $h$. Hơn nữa, không có ý nghĩa khi xét những điểm có tọa độ $y$ lớn hơn tọa độ $y$ của điểm hiện tại. Như vậy, đối với mỗi điểm $p_i$ ta định nghĩa tập hợp các điểm được xét $C(p_i)$ như sau:
 
 $$C(p_i) = \{ p_j\ |\ p_j \in B,\ \ y_i - h < y_j \le y_i \}.$$
 
-If we sort the points of the set $B$ by $y$-coordinate, it will be very easy to find $C(p_i)$: these are several points in a row ahead to the point $p_i$.
+Nếu ta sắp xếp các điểm của tập hợp $B$ theo tọa độ $y$, sẽ rất dễ tìm $C(p_i)$: đó là một số điểm liên tiếp phía trước điểm $p_i$.
 
-So, in the new notation, the **merging stage** looks like this: build a set $B$, sort the points in it by $y$-coordinate, then for each point $p_i \in B$ consider all points $p_j \in C(p_i)$, and for each pair $(p_i,p_j)$ calculate the distance and compare with the current best distance.
+Vậy, theo ký hiệu mới, **giai đoạn gộp** trông như thế này: xây dựng tập hợp $B$, sắp xếp các điểm trong nó theo tọa độ $y$, sau đó đối với mỗi điểm $p_i \in B$ xét tất cả các điểm $p_j \in C(p_i)$, và đối với mỗi cặp $(p_i,p_j)$ tính khoảng cách và so sánh với khoảng cách tốt nhất hiện tại.
 
-At first glance, this is still a non-optimal algorithm: it seems that the sizes of sets $C(p_i)$ will be of order $n$, and the required asymptotics will not work. However, surprisingly, it can be proved that the size of each of the sets $C(p_i)$ is a quantity $O(1)$, i.e. it does not exceed some small constant regardless of the points themselves. Proof of this fact is given in the next section.
+Thoạt nhìn, đây vẫn là một thuật toán chưa tối ưu: dường như kích thước của các tập hợp $C(p_i)$ sẽ có bậc $n$, và tiệm cận yêu cầu sẽ không đạt được. Tuy nhiên, một cách đáng ngạc nhiên, có thể chứng minh rằng kích thước của mỗi tập hợp $C(p_i)$ là một đại lượng $O(1)$, tức là nó không vượt quá một hằng số nhỏ nào đó bất kể bản thân các điểm. Chứng minh sự thật này được trình bày trong phần tiếp theo.
 
-Finally, we pay attention to the sorting, which the above algorithm contains: first,sorting by pairs $(x, y)$, and then second, sorting the elements of the set $B$ by $y$. In fact, both of these sorts inside the recursive function can be eliminated (otherwise we would not reach the $O(n)$ estimate for the **merging stage**, and the general asymptotics of the algorithm would be $O(n \log^2 n)$). It is easy to get rid of the first sort — it is enough to perform this sort before starting the recursion: after all, the elements themselves do not change inside the recursion, so there is no need to sort again. With the second sorting a little more difficult to perform, performing it previously will not work. But, remembering the merge sort, which also works on the principle of divide-and-conquer, we can simply embed this sort in our recursion. Let recursion, taking some set of points (as we remember,ordered by pairs $(x, y)$), return the same set, but sorted by the $y$-coordinate. To do this, simply merge (in $O(n)$) the two results returned by recursive calls. This will result in a set sorted by $y$-coordinate.
+Cuối cùng, ta chú ý đến việc sắp xếp mà thuật toán trên chứa: thứ nhất, sắp xếp theo các cặp $(x, y)$, và thứ hai, sắp xếp các phần tử của tập hợp $B$ theo $y$. Thực tế, cả hai phép sắp xếp này bên trong hàm đệ quy đều có thể loại bỏ (nếu không, ta sẽ không đạt được ước lượng $O(n)$ cho **giai đoạn gộp**, và tiệm cận chung của thuật toán sẽ là $O(n \log^2 n)$. Dễ dàng loại bỏ phép sắp xếp thứ nhất — chỉ cần thực hiện phép sắp xếp này trước khi bắt đầu đệ quy: suy cho cùng, bản thân các phần tử không thay đổi bên trong đệ quy, nên không cần sắp xếp lại. Với phép sắp xếp thứ hai thì khó thực hiện hơn một chút, thực hiện nó trước sẽ không hiệu quả. Nhưng, nhớ đến thuật toán merge sort, cũng hoạt động theo nguyên tắc chia để trị, ta có thể đơn giản nhúng phép sắp xếp này vào đệ quy của mình. Hãy để đệ quy, nhận một tập hợp các điểm nào đó (như ta nhớ, đã được sắp xếp theo các cặp $(x, y)$), trả về cùng tập hợp đó, nhưng được sắp xếp theo tọa độ $y$. Để làm điều này, chỉ cần gộp (trong $O(n)$) hai kết quả được trả về bởi các lời gọi đệ quy. Điều này sẽ cho kết quả là một tập hợp được sắp xếp theo tọa độ $y$.
 
-## Evaluation of the asymptotics
+## Đánh giá tiệm cận { #evaluation-of-the-asymptotics }
 
-To show that the above algorithm is actually executed in $O(n \log n)$, we need to prove the following fact: $|C(p_i)| = O(1)$.
+Để chứng minh rằng thuật toán trên thực sự chạy trong $O(n \log n)$, ta cần chứng minh sự thật sau: $|C(p_i)| = O(1)$.
 
-So, let us consider some point $p_i$; recall that the set $C(p_i)$ is a set of points whose $y$-coordinate lies in the segment $[y_i-h; y_i]$, and, moreover, along the $x$ coordinate, the point $p_i$ itself, and all the points of the set $C(p_i)$ lie in the band width $2h$. In other words, the points we are considering $p_i$ and $C(p_i)$ lie in a rectangle of size $2h \times h$.
+Vậy, hãy xét một điểm $p_i$ nào đó; nhớ rằng tập hợp $C(p_i)$ là tập hợp các điểm có tọa độ $y$ nằm trong đoạn $[y_i-h; y_i]$, và hơn nữa, theo tọa độ $x$, bản thân điểm $p_i$ và tất cả các điểm của tập hợp $C(p_i)$ nằm trong dải có bề rộng $2h$. Nói cách khác, các điểm mà ta đang xét $p_i$ và $C(p_i)$ nằm trong một hình chữ nhật có kích thước $2h \times h$.
 
-Our task is to estimate the maximum number of points that can lie in this rectangle $2h \times h$; thus, we estimate the maximum size of the set $C(p_i)$. At the same time, when evaluating, we must not forget that there may be repeated points.
+Nhiệm vụ của ta là ước lượng số điểm tối đa có thể nằm trong hình chữ nhật $2h \times h$ này; như vậy, ta ước lượng kích thước tối đa của tập hợp $C(p_i)$. Đồng thời, khi đánh giá, ta không được quên rằng có thể có các điểm trùng lặp.
 
-Remember that $h$ was obtained from the results of two recursive calls — on sets $A_1$ and $A_2$, and $A_1$ contains points to the left of the partition line and partially on it, $A_2$ contains the remaining points of the partition line and points to the right of it. For any pair of points from $A_1$, as well as from $A_2$, the distance can not be less than $h$ — otherwise it would mean incorrect operation of the recursive function.
+Nhớ rằng $h$ thu được từ kết quả của hai lời gọi đệ quy — trên các tập hợp $A_1$ và $A_2$, và $A_1$ chứa các điểm bên trái đường phân hoạch và một phần trên nó, $A_2$ chứa các điểm còn lại của đường phân hoạch và các điểm bên phải nó. Đối với bất kỳ cặp điểm nào từ $A_1$, cũng như từ $A_2$, khoảng cách không thể nhỏ hơn $h$ — nếu không, nó sẽ có nghĩa là hàm đệ quy hoạt động không chính xác.
 
-To estimate the maximum number of points in the rectangle $2h \times h$ we divide it into two squares $h \times h$, the first square include all points $C(p_i) \cap A_1$, and the second contains all the others, i.e. $C(p_i) \cap A_2$. It follows from the above considerations that in each of these squares the distance between any two points is at least $h$.
+Để ước lượng số điểm tối đa trong hình chữ nhật $2h \times h$, ta chia nó thành hai hình vuông $h \times h$, hình vuông thứ nhất bao gồm tất cả các điểm $C(p_i) \cap A_1$, và hình vuông thứ hai chứa tất cả các điểm còn lại, tức là $C(p_i) \cap A_2$. Từ các lập luận trên suy ra rằng trong mỗi hình vuông này, khoảng cách giữa bất kỳ hai điểm nào ít nhất là $h$.
 
-We show that there are at most four points in each square. For example, this can be done as follows: divide the square into $4$ sub-squares with sides $h/2$. Then there can be no more than one point in each of these sub-squares (since even the diagonal is equal to $h / \sqrt{2}$, which is less than $h$). Therefore, there can be no more than $4$ points in the whole square.
+Ta chứng minh rằng có tối đa bốn điểm trong mỗi hình vuông. Ví dụ, điều này có thể được thực hiện như sau: chia hình vuông thành $4$ hình vuông con có cạnh $h/2$. Khi đó không thể có nhiều hơn một điểm trong mỗi hình vuông con này (vì ngay cả đường chéo cũng bằng $h / \sqrt{2}$, nhỏ hơn $h$). Do đó, không thể có nhiều hơn $4$ điểm trong toàn bộ hình vuông.
 
-So, we have proved that in a rectangle $2h \times h$ can not be more than $4 \cdot 2 = 8$ points, and, therefore, the size of the set $C(p_i)$ cannot exceed $7$, as required.
+Vậy, ta đã chứng minh rằng trong một hình chữ nhật $2h \times h$ không thể có nhiều hơn $4 \cdot 2 = 8$ điểm, và do đó, kích thước của tập hợp $C(p_i)$ không thể vượt quá $7$, như yêu cầu.
 
-## Implementation
+## Cài đặt { #implementation }
 
-We introduce a data structure to store a point (its coordinates and a number) and comparison operators required for two types of sorting:
+Ta giới thiệu một cấu trúc dữ liệu để lưu trữ một điểm (tọa độ và một số) và các toán tử so sánh cần thiết cho hai loại sắp xếp:
 
 ```{.cpp file=nearest_pair_def}
 struct pt {
@@ -97,7 +97,7 @@ int n;
 vector<pt> a;
 ```
 
-For a convenient implementation of recursion, we introduce an auxiliary function upd_ans(), which will calculate the distance between two points and check whether it is better than the current answer:
+Để cài đặt đệ quy một cách thuận tiện, ta giới thiệu một hàm phụ trợ upd_ans(), sẽ tính khoảng cách giữa hai điểm và kiểm tra xem nó có tốt hơn đáp án hiện tại hay không:
 
 ```{.cpp file=nearest_pair_update}
 double mindist;
@@ -112,11 +112,11 @@ void upd_ans(const pt & a, const pt & b) {
 }
 ```
 
-Finally, the implementation of the recursion itself. It is assumed that before calling it, the array $a[]$ is already sorted by $x$-coordinate. In recursion we pass just two pointers $l, r$, which indicate that it should look for the answer for $a[l \ldots r)$. If the distance between $r$ and $l$ is too small, the recursion must be stopped, and perform a trivial algorithm to find the nearest pair and then sort the subarray by $y$-coordinate.
+Cuối cùng, cài đặt của chính đệ quy. Giả sử rằng trước khi gọi nó, mảng $a[]$ đã được sắp xếp theo tọa độ $x$. Trong đệ quy, ta chỉ truyền hai con trỏ $l, r$, chỉ ra rằng nó nên tìm đáp án cho $a[l \ldots r)$. Nếu khoảng cách giữa $r$ và $l$ quá nhỏ, đệ quy phải được dừng lại, và thực hiện thuật toán tầm thường để tìm cặp gần nhất rồi sắp xếp mảng con theo tọa độ $y$.
 
-To merge two sets of points received from recursive calls into one (ordered by $y$-coordinate), we use the standard STL $merge()$ function, and create an auxiliary buffer $t[]$(one for all recursive calls). (Using inplace_merge () is impractical because it generally does not work in linear time.)
+Để gộp hai tập hợp các điểm nhận được từ các lời gọi đệ quy thành một (được sắp xếp theo tọa độ $y$), ta sử dụng hàm STL $merge()$ chuẩn, và tạo một bộ đệm phụ trợ $t[]$ (một cho tất cả các lời gọi đệ quy). (Sử dụng inplace_merge () là không thực tế vì nó nhìn chung không hoạt động trong thời gian tuyến tính.)
 
-Finally, the set $B$ is stored in the same array $t$.
+Cuối cùng, tập hợp $B$ được lưu trong cùng mảng $t$.
 
 ```{.cpp file=nearest_pair_rec}
 vector<pt> t;
@@ -151,9 +151,9 @@ void rec(int l, int r) {
 }
 ```
 
-By the way, if all the coordinates are integer, then at the time of the recursion you can not move to fractional values, and store in $mindist$ the square of the minimum distance.
+Nhân tiện, nếu tất cả các tọa độ là số nguyên, thì tại thời điểm đệ quy bạn có thể không cần chuyển sang giá trị phân số, và lưu trong $mindist$ bình phương của khoảng cách nhỏ nhất.
 
-In the main program, recursion should be called as follows:
+Trong chương trình chính, đệ quy nên được gọi như sau:
 
 ```{.cpp file=nearest_pair_main}
 t.resize(n);
@@ -162,53 +162,53 @@ mindist = 1E20;
 rec(0, n);
 ```
 
-## Linear time randomized algorithms
+## Các thuật toán ngẫu nhiên thời gian tuyến tính { #linear-time-randomized-algorithms }
 
-### A randomized algorithm with linear expected time
+### Một thuật toán ngẫu nhiên có thời gian kỳ vọng tuyến tính { #a-randomized-algorithm-with-linear-expected-time }
 
-An alternative method, originally proposed by Rabin in 1976, arises from a very simple idea to heuristically improve the runtime: We can divide the plane into a grid of $d \times d$ squares, then it is only required to test distances between same-block or adjacent-block points (unless all squares are disconnected from each other, but we will avoid this by design), since any other pair has a larger distance than the two points in the same square.
+Một phương pháp thay thế, ban đầu do Rabin đề xuất năm 1976, xuất phát từ một ý tưởng rất đơn giản để cải thiện thời gian chạy một cách kinh nghiệm: Ta có thể chia mặt phẳng thành một lưới các hình vuông $d \times d$, sau đó chỉ cần kiểm tra khoảng cách giữa các điểm cùng ô hoặc các ô kề nhau (trừ khi tất cả các hình vuông bị ngắt kết nối với nhau, nhưng ta sẽ tránh điều này bằng thiết kế), vì bất kỳ cặp nào khác đều có khoảng cách lớn hơn hai điểm trong cùng một hình vuông.
 
 <div style="text-align: center;">
-    <img src="nearest_points_blocks_example.png" alt="Example of the squares strategy" width="350px">
+    <img src="nearest_points_blocks_example.png" alt="Ví dụ về chiến lược các hình vuông" width="350px">
 </div>
 
 
-We will consider only the squares containing at least one point. Denote by $n_1, n_2, \dots, n_k$ the number of points in each of the $k$ remaining squares. Assuming at least two points are in the same or in adjacent squares, and that there are no duplicated points, the time complexity is $\Theta\!\left(\sum\limits_{i=1}^k n_i^2\right)$. We can look for duplicated points in expected linear time using a hash table, and in the affirmative case, the answer is this pair.
+Ta sẽ chỉ xét các hình vuông chứa ít nhất một điểm. Ký hiệu bởi $n_1, n_2, \dots, n_k$ số điểm trong mỗi hình vuông trong số $k$ hình vuông còn lại. Giả sử có ít nhất hai điểm trong cùng một hình vuông hoặc các hình vuông kề nhau, và không có điểm trùng lặp, độ phức tạp thời gian là $\Theta\!\left(\sum\limits_{i=1}^k n_i^2\right)$. Ta có thể tìm các điểm trùng lặp trong thời gian kỳ vọng tuyến tính bằng cách sử dụng bảng băm, và trong trường hợp khẳng định, đáp án là cặp này.
 
-??? info "Proof"
-	For the $i$-th square containing $n_i$ points, the number of pairs inside is $\Theta(n_i^2)$. If the $i$-th square is adjacent to the $j$-th square, then we also perform $n_i n_j \le \max(n_i, n_j)^2 \le n_i^2 + n_j^2$ distance comparisons. Notice that each square has at most $8$ adjacent squares, so we can bound the sum of all comparisons by $\Theta(\sum_{i=1}^{k} n_i^2)$. $\quad \blacksquare$
+??? info "Chứng minh"
+	Đối với hình vuông thứ $i$ chứa $n_i$ điểm, số cặp bên trong là $\Theta(n_i^2)$. Nếu hình vuông thứ $i$ kề với hình vuông thứ $j$, thì ta cũng thực hiện $n_i n_j \le \max(n_i, n_j)^2 \le n_i^2 + n_j^2$ phép so sánh khoảng cách. Lưu ý rằng mỗi hình vuông có tối đa $8$ hình vuông kề nhau, nên ta có thể chặn trên tổng của tất cả các phép so sánh bởi $\Theta(\sum_{i=1}^{k} n_i^2)$. $\quad \blacksquare$
 
-Now we need to decide on how to set $d$ so that it minimizes $\Theta\!\left(\sum\limits_{i=1}^k n_i^2\right)$.
+Bây giờ ta cần quyết định cách đặt $d$ sao cho nó tối thiểu hóa $\Theta\!\left(\sum\limits_{i=1}^k n_i^2\right)$.
 
-####  Choosing d
+####  Chọn d { #choosing-d }
 
-We need $d$ to be an approximation of the minimum distance $d$. Richard Lipton proposed to sample $n$ distances randomly and choose $d$ to be the smallest of these distances as an approximation for $d$. We now prove that the expected running time of the algorithm is linear.
+Ta cần $d$ là một xấp xỉ của khoảng cách nhỏ nhất $d$. Richard Lipton đề xuất lấy mẫu $n$ khoảng cách một cách ngẫu nhiên và chọn $d$ là nhỏ nhất trong các khoảng cách này làm xấp xỉ cho $d$. Ta bây giờ chứng minh rằng thời gian chạy kỳ vọng của thuật toán là tuyến tính.
 
-??? info "Proof"
-	Imagine the disposition of points in squares with a particular choice of $d$, say $x$. Consider $d$ a random variable, resulting from our sampling of distances. Let's define $C(x) := \sum_{i=1}^{k(x)} n_i(x)^2$ as the cost estimation for a particular disposition when we choose $d=x$. Now, let's define $\lambda(x)$ such that $C(x) = \lambda(x) \, n$. What is the probability that such choice $x$ survives the sampling of $n$ independent distances? If a single pair among the sampled ones has distance smaller than $x$, this arrangement will be replaced by the smaller $d$. Inside a square, about $1/16$ of the pairs would raise a smaller distance (imagine four subsquares in every square; using the pigeonhole principle, at least one subsquare has $n_i/4$ points), so we have about $\sum_{i=1}^{k} {n_i/4 \choose 2} \approx \sum_{i=1}^{k} \frac{1}{16} {n_i \choose 2}$ pairs which yield a smaller final $d$. This is, approximately, $\frac{1}{32} \sum_{i=1}^{k} n_i^2 = \frac{1}{32} \lambda(x) n$. On the other hand, there are about $\frac{1}{2} n^2$ pairs that can be sampled. We have that the probability of sampling a pair with distance smaller than $x$ is at least (approximately) 
+??? info "Chứng minh"
+	Hãy tưởng tượng cách bố trí các điểm trong các hình vuông với một lựa chọn cụ thể của $d$, nói là $x$. Xét $d$ là một biến ngẫu nhiên, thu được từ việc lấy mẫu các khoảng cách của ta. Hãy định nghĩa $C(x) := \sum_{i=1}^{k(x)} n_i(x)^2$ là ước lượng chi phí cho một cách bố trí cụ thể khi ta chọn $d=x$. Bây giờ, hãy định nghĩa $\lambda(x)$ sao cho $C(x) = \lambda(x) \, n$. Xác suất mà một lựa chọn $x$ như vậy sống sót qua việc lấy mẫu $n$ khoảng cách độc lập là gì? Nếu một cặp đơn lẻ trong số các cặp được lấy mẫu có khoảng cách nhỏ hơn $x$, cách bố trí này sẽ bị thay thế bởi $d$ nhỏ hơn. Bên trong một hình vuông, khoảng $1/16$ của các cặp sẽ cho một khoảng cách nhỏ hơn (hãy tưởng tượng bốn hình vuông con trong mỗi hình vuông; sử dụng nguyên lý Dirichlet, ít nhất một hình vuông con có $n_i/4$ điểm), nên ta có khoảng $\sum_{i=1}^{k} {n_i/4 \choose 2} \approx \sum_{i=1}^{k} \frac{1}{16} {n_i \choose 2}$ cặp cho $d$ cuối cùng nhỏ hơn. Điều này, xấp xỉ, là $\frac{1}{32} \sum_{i=1}^{k} n_i^2 = \frac{1}{32} \lambda(x) n$. Mặt khác, có khoảng $\frac{1}{2} n^2$ cặp có thể được lấy mẫu. Ta có xác suất lấy mẫu một cặp có khoảng cách nhỏ hơn $x$ là ít nhất (xấp xỉ)
 	
 	$$\frac{\lambda(x) \, n / 32}{n^2 / 2} = \frac{\lambda(x)/16}{n}$$
 	
-	so the probability of at least one such pair being chosen during the $n$ rounds (and therefore finding a smaller $d$) is 
+	nên xác suất có ít nhất một cặp như vậy được chọn trong $n$ vòng (và do đó tìm được $d$ nhỏ hơn) là
 	
 	$$1 - \left(1 - \frac{\lambda(x)/16}{n}\right)^n \ge 1 - e^{-\lambda(x)/16}$$
 	
-	(we have used that $(1 + x)^n \le e^{xn}$ for any real number $x$, check [Bernoulli inequalities](https://en.wikipedia.org/wiki/Bernoulli%27s_inequality#Related_inequalities)). <br> Notice this goes to $1$ exponentially as $\lambda(x)$ increases. This hints that $\lambda$ will be small for a poorly chosen $d$.
+	(ta đã sử dụng $(1 + x)^n \le e^{xn}$ đối với bất kỳ số thực $x$, kiểm tra [bất đẳng thức Bernoulli](https://en.wikipedia.org/wiki/Bernoulli%27s_inequality#Related_inequalities)). <br> Lưu ý rằng điều này tiến tới $1$ theo cấp số nhân khi $\lambda(x)$ tăng. Điều này gợi ý rằng $\lambda$ sẽ nhỏ đối với $d$ được chọn kém.
 	
 	
-	We have shown that $\Pr(d \le x) \ge 1 - e^{-\lambda(x)/16}$, or equivalently, $\Pr(d \ge x) \le e^{-\lambda(x)/16}$. We need to know $\Pr(\lambda(d) \ge \text{something})$ to be able to estimate its expected value. We notice that $\lambda(d) \ge \lambda(x) \iff d \ge x$. This is because making the squares smaller only reduces the number of points in each square (splits the points into other squares), and this keeps reducing the sum of squares. Therefore,
+	Ta đã chứng minh rằng $\Pr(d \le x) \ge 1 - e^{-\lambda(x)/16}$, hay tương đương, $\Pr(d \ge x) \le e^{-\lambda(x)/16}$. Ta cần biết $\Pr(\lambda(d) \ge \text{something})$ để có thể ước lượng giá trị kỳ vọng của nó. Ta nhận thấy rằng $\lambda(d) \ge \lambda(x) \iff d \ge x$. Điều này là vì làm cho các hình vuông nhỏ hơn chỉ giảm số điểm trong mỗi hình vuông (chia các điểm thành các hình vuông khác), và điều này liên tục giảm tổng các bình phương. Do đó,
 	
 	$$\Pr(\lambda(d) \ge \lambda(x)) = \Pr(d \ge x) \le e^{-\lambda(x)/16} \implies \Pr(\lambda(d) \ge t) \le e^{-t/16} \implies \mathbb{E}[\lambda(d)] \le \int_{0}^{+\infty} e^{-t/16} \, \mathrm{d}t = 16$$
 	
-	(we have used that $E[X] = \int_0^{+\infty} \Pr(X \ge x) \, \mathrm{d}x$, check [Stackexchange proof](https://math.stackexchange.com/a/1690829)).
+	(ta đã sử dụng $E[X] = \int_0^{+\infty} \Pr(X \ge x) \, \mathrm{d}x$, kiểm tra [chứng minh Stackexchange](https://math.stackexchange.com/a/1690829)).
 	
-	Finally, $\mathbb{E}[C(d)] = \mathbb{E}[\lambda(d) \, n] \le 16n$, and the expected running time is $O(n)$, with a reasonable constant factor. $\quad \blacksquare$
+	Cuối cùng, $\mathbb{E}[C(d)] = \mathbb{E}[\lambda(d) \, n] \le 16n$, và thời gian chạy kỳ vọng là $O(n)$, với hệ số hợp lý. $\quad \blacksquare$
 
-#### Implementation of the algorithm
+#### Cài đặt thuật toán { #implementation-of-the-algorithm }
 
-The advantage of this algorithm is that it is straightforward to implement, but still has good performance in practise. We first sample $n$ distances and set $d$ as the minimum of the distances. Then we insert points into the "blocks" by using a hash table from 2D coordinates to a vector of points. Finally, just compute distances between same-block pairs and adjacent-block pairs. Hash table operations have $O(1)$ expected time cost, and therefore our algorithm retains the $O(n)$ expected time cost with an increased constant.
+Ưu điểm của thuật toán này là nó dễ cài đặt, nhưng vẫn có hiệu suất tốt trong thực tế. Trước tiên ta lấy mẫu $n$ khoảng cách và đặt $d$ là giá trị nhỏ nhất trong các khoảng cách. Sau đó ta chèn các điểm vào các "ô" bằng cách sử dụng bảng băm từ tọa độ 2D đến vectơ các điểm. Cuối cùng, chỉ cần tính khoảng cách giữa các cặp cùng ô và các cặp ô kề nhau. Các phép toán bảng băm có chi phí thời gian kỳ vọng $O(1)$, và do đó thuật toán của ta giữ chi phí thời gian kỳ vọng $O(n)$ với hệ số tăng lên.
 
-Check out [this submission](https://judge.yosupo.jp/submission/309605) to Library Checker.
+Xem [bài nộp này](https://judge.yosupo.jp/submission/309605) trên Library Checker.
 
 ```{.cpp file=nearest_pair_randomized}
 #include <bits/stdc++.h>
@@ -327,45 +327,44 @@ pair<int,int> closest_pair_of_points(vector<pt> P) {
 ```
 
 
-### An alternative randomized linear expected time algorithm
+### Một thuật toán ngẫu nhiên khác có thời gian kỳ vọng tuyến tính { #an-alternative-randomized-linear-expected-time-algorithm }
 
-Now we introduce a different randomized algorithm which is less practical but very easy to show that it runs in expected linear time.
+Bây giờ ta giới thiệu một thuật toán ngẫu nhiên khác ít thực tế hơn nhưng rất dễ chứng minh rằng nó chạy trong thời gian kỳ vọng tuyến tính.
 
-- Permute the $n$ points randomly
-- Take $\delta := \operatorname{dist}(p_1, p_2)$
-- Partition the plane in squares of side $\delta/2$
-- For $i = 1,2,\dots,n$:
-	- Take the square corresponding to $p_i$
-	- Iterate over the $25$ squares within two steps to our square in the grid of squares partitioning the plane
-	- If some $p_j$ in those squares has $\operatorname{dist}(p_j, p_i) < \delta$, then
-		- Recompute the partition and squares with $\delta := \operatorname{dist}(p_j, p_i)$
-		- Store points $p_1, \dots, p_i$ in the corresponding squares
-	- else, store $p_i$ in the corresponding square
-- output $\delta$
+- Xáo trộn ngẫu nhiên $n$ điểm
+- Lấy $\delta := \operatorname{dist}(p_1, p_2)$
+- Phân hoạch mặt phẳng thành các hình vuông có cạnh $\delta/2$
+- Với $i = 1,2,\dots,n$:
+	- Lấy hình vuông tương ứng với $p_i$
+	- Lặp qua $25$ hình vuông trong phạm vi hai bước tính từ hình vuông của ta trong lưới các hình vuông phân hoạch mặt phẳng
+	- Nếu một $p_j$ nào đó trong các hình vuông đó có $\operatorname{dist}(p_j, p_i) < \delta$, thì
+		- Tính lại phân hoạch và các hình vuông với $\delta := \operatorname{dist}(p_j, p_i)$
+		- Lưu các điểm $p_1, \dots, p_i$ vào các hình vuông tương ứng
+	- ngược lại, lưu $p_i$ vào hình vuông tương ứng
+- xuất ra $\delta$
 
-The correctness follows from the fact that at any moment we already have some pair with distance $\delta$, so we try to find only new pairs with distance smaller than $\delta$. Since each square has side $\delta/2$, a candidate pair can be at most at a distance of $2$ squares, so for a given point we check candidates in the surrounding $25$ squares. Any point in a square further away will always give a distance larger than $\delta$.
+Tính đúng đắn suy ra từ thực tế rằng tại bất kỳ thời điểm nào ta đã có một cặp nào đó với khoảng cách $\delta$, nên ta chỉ cố tìm các cặp mới có khoảng cách nhỏ hơn $\delta$. Vì mỗi hình vuông có cạnh $\delta/2$, một cặp ứng viên có thể ở khoảng cách tối đa $2$ hình vuông, nên đối với một điểm cho trước, ta kiểm tra các ứng viên trong $25$ hình vuông xung quanh. Bất kỳ điểm nào trong một hình vuông xa hơn sẽ luôn cho một khoảng cách lớn hơn $\delta$.
 
-While this algorithm may look slow, because of recomputing everything multiple times, we can show the total expected cost is linear. 
+Mặc dù thuật toán này có vẻ chậm, vì phải tính lại mọi thứ nhiều lần, ta có thể chứng minh tổng chi phí kỳ vọng là tuyến tính.
 
-??? info "Proof"
-	Let $X_i$ the random variable that is $1$ when point $p_i$ causes a change of $\delta$ and a recomputation of the data structures, and $0$ if not. It is easy to show that the cost is $O(n + \sum_{i=1}^{n} i X_i)$, since on the $i$-th step we are considering only the first $i$ points. However, turns out that $\Pr(X_i = 1) \le \frac{2}{i}$. This is because on the $i$-th step, $\delta$ is the distance of the closest pair in $\{p_1,\dots,p_i\}$, and $\Pr(X_i = 1)$ is the probability of $p_i$ belonging to the closest pair, which only happens in $2(i-1)$ pairs out of the $i(i-1)$ possible pairs (assuming all distances are different), so the probability is at most $\frac{2(i-1)}{i(i-1)} = \frac{2}{i}$, since we previously shuffled the points uniformly.
+??? info "Chứng minh"
+	Gọi $X_i$ là biến ngẫu nhiên bằng $1$ khi điểm $p_i$ gây ra sự thay đổi của $\delta$ và việc tính lại các cấu trúc dữ liệu, và $0$ nếu không. Dễ dàng chứng minh rằng chi phí là $O(n + \sum_{i=1}^{n} i X_i)$, vì ở bước thứ $i$ ta chỉ xét $i$ điểm đầu tiên. Tuy nhiên, hóa ra $\Pr(X_i = 1) \le \frac{2}{i}$. Điều này là vì ở bước thứ $i$, $\delta$ là khoảng cách của cặp gần nhất trong $\{p_1,\dots,p_i\}$, và $\Pr(X_i = 1)$ là xác suất $p_i$ thuộc về cặp gần nhất, điều này chỉ xảy ra trong $2(i-1)$ cặp trong số $i(i-1)$ cặp có thể (giả sử tất cả các khoảng cách đều khác nhau), nên xác suất tối đa là $\frac{2(i-1)}{i(i-1)} = \frac{2}{i}$, vì trước đó ta đã xáo trộn các điểm một cách đồng nhất.
 	
-	We can therefore see that the expected cost is 
+	Do đó ta có thể thấy rằng chi phí kỳ vọng là
 	
-	$$O\!\left(n + \sum_{i=1}^{n} i \Pr(X_i = 1)\right) \le O\!\left(n + \sum_{i=1}^{n} i \frac{2}{i}\right) = O(3n) = O(n) \quad \quad \blacksquare$$ 
+	$$O\!\left(n + \sum_{i=1}^{n} i \Pr(X_i = 1)\right) \le O\!\left(n + \sum_{i=1}^{n} i \frac{2}{i}\right) = O(3n) = O(n) \quad \quad \blacksquare$$
 
+## Khái quát hóa: tìm tam giác có chu vi nhỏ nhất { #generalization-finding-a-triangle-with-minimal-perimeter }
 
-## Generalization: finding a triangle with minimal perimeter
+Thuật toán được mô tả ở trên được khái quát hóa một cách thú vị sang bài toán này: trong một tập hợp các điểm cho trước, chọn ba điểm khác nhau sao cho tổng các khoảng cách từng đôi giữa chúng là nhỏ nhất.
 
-The algorithm described above is interestingly generalized to this problem: among a given set of points, choose three different points so that the sum of pairwise distances between them is the smallest.
+Thực tế, để giải bài toán này, thuật toán vẫn giữ nguyên: ta chia mặt phẳng thành hai nửa bởi đường thẳng đứng, gọi lời giải đệ quy trên cả hai nửa, chọn giá trị nhỏ nhất $minper$ từ các chu vi tìm được, xây dựng một dải có độ dày $minper / 2$, và lặp qua tất cả các tam giác có thể cải thiện đáp án. (Lưu ý rằng tam giác có chu vi $\le minper$ có cạnh dài nhất $\le minper / 2$.)
 
-In fact, to solve this problem, the algorithm remains the same: we divide the field into two halves of the vertical line, call the solution recursively on both halves, choose the minimum $minper$ from the found perimeters, build a strip with the thickness of $minper / 2$, and iterate through all triangles that can improve the answer. (Note that the triangle with perimeter $\le minper$ has the longest side $\le minper / 2$.)
+## Các bài tập { #practice-problems }
 
-## Practice problems
-
-* [UVA 10245 "The Closest Pair Problem" [difficulty: low]](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1186)
-* [SPOJ #8725 CLOPPAIR "Closest Point Pair" [difficulty: low]](https://www.spoj.com/problems/CLOPPAIR/)
-* [CODEFORCES Team Olympiad Saratov - 2011 "Minimum amount" [difficulty: medium]](http://codeforces.com/contest/120/problem/J)
-* [Google CodeJam 2009 Final "Min Perimeter" [difficulty: medium]](https://github.com/google/coding-competitions-archive/blob/main/codejam/2009/world_finals/min_perimeter/statement.pdf)
-* [SPOJ #7029 CLOSEST "Closest Triple" [difficulty: medium]](https://www.spoj.com/problems/CLOSEST/)
-* [TIMUS 1514 National Park [difficulty: medium]](https://acm.timus.ru/problem.aspx?space=1&num=1514)
+* [UVA 10245 "The Closest Pair Problem" [độ khó: thấp]](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1186)
+* [SPOJ #8725 CLOPPAIR "Closest Point Pair" [độ khó: thấp]](https://www.spoj.com/problems/CLOPPAIR/)
+* [CODEFORCES Team Olympiad Saratov - 2011 "Minimum amount" [độ khó: trung bình]](http://codeforces.com/contest/120/problem/J)
+* [Google CodeJam 2009 Final "Min Perimeter" [độ khó: trung bình]](https://github.com/google/coding-competitions-archive/blob/main/codejam/2009/world_finals/min_perimeter/statement.pdf)
+* [SPOJ #7029 CLOSEST "Closest Triple" [độ khó: trung bình]](https://www.spoj.com/problems/CLOSEST/)
+* [TIMUS 1514 National Park [độ khó: trung bình]](https://acm.timus.ru/problem.aspx?space=1&num=1514)
