@@ -49,7 +49,7 @@
 | [P17](packages/P17.md) | Đại số tuyến tính | Ma trận | Đã dịch | 4/4 | 2.261 | claude |  |
 | [P18](packages/P18.md) | Tổ hợp | Nền tảng | Đã dịch | 3/3 | 2.396 | claude |  |
 | [P19](packages/P19.md) | Tổ hợp | Kỹ thuật | Đã dịch | 2/2 | 5.732 | claude |  |
-| [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Chưa làm | 2/5 | 3.429 |  |  |
+| [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Đang làm | 2/5 | 3.429 |  |  |
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Chưa làm | 2/5 | 5.455 |  |  |
 | [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Chưa làm | 5/13 | 5.986 |  |  |
 | [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Chưa làm | 1/6 | 5.251 |  |  |
