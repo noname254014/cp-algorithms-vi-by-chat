@@ -85,3 +85,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 00:40 | devin-3 | SAVE | src/geometry/nearest_points.md |
 | 2026-12-30 00:43 | devin-5 | SAVE | src/geometry/halfplane-intersection.md |
 | 2026-12-30 00:44 | devin-5 | NOTE | devin-5 xong gói P25 (halfplane-intersection, manhattan-distance, enclosing-circle). Build --strict sạch. |
+| 2026-12-30 00:51 | devin-3 | SAVE | src/geometry/delaunay.md |
