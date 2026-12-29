@@ -47,7 +47,7 @@
 | [P15](packages/P15.md) | Xử lý xâu | Nâng cao | Đã dịch | 1/1 | 6.548 | claude |  |
 | [P16](packages/P16.md) | Xử lý xâu | Nâng cao, Bài toán | Đã dịch | 4/4 | 4.230 | claude |  |
 | [P17](packages/P17.md) | Đại số tuyến tính | Ma trận | Đã dịch | 4/4 | 2.261 | claude |  |
-| [P18](packages/P18.md) | Tổ hợp | Nền tảng | Chưa làm | 1/3 | 2.396 |  |  |
+| [P18](packages/P18.md) | Tổ hợp | Nền tảng | Đang làm | 1/3 | 2.396 |  |  |
 | [P19](packages/P19.md) | Tổ hợp | Kỹ thuật | Chưa làm | 1/2 | 5.732 |  |  |
 | [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Chưa làm | 2/5 | 3.429 |  |  |
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Chưa làm | 2/5 | 5.455 |  |  |

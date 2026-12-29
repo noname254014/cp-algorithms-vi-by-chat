@@ -42,3 +42,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 13:04 | claude | SAVE | src/linear_algebra/determinant-gauss.md, src/linear_algebra/determinant-kraut.md, src/linear_algebra/rank-matrix.md |
 | 2026-12-29 13:05 | claude | SAVE | src/linear_algebra/linear-system-gauss.md |
 | 2026-12-29 13:05 | claude | DONE | P17 xong cả gói |
+| 2026-12-29 13:06 | claude | CLAIM | P18: Nền tảng |
