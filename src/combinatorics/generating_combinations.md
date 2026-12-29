@@ -4,20 +4,13 @@ tags:
   - Translated
 e_maxx_link: generating_combinations
 ---
-# Generating all $K$-combinations
+# Sinh mọi tổ hợp chập $K$ { #generating-all-k-combinations }
 
-In this article we will discuss the problem of generating all $K$-combinations.
-Given the natural numbers $N$ and $K$, and considering a set of numbers from $1$ to $N$.
-The task is to derive all **subsets of size $K$**.
+Trong bài này, ta bàn về bài toán sinh mọi tổ hợp chập $K$. Cho các số tự nhiên $N$ và $K$, xét tập các số từ $1$ đến $N$. Nhiệm vụ là liệt kê mọi **tập con kích thước $K$**.
 
-## Generate next lexicographical $K$-combination {data-toc-label="Generate next lexicographical K-combination"}
+## Sinh tổ hợp chập $K$ kế tiếp theo thứ tự từ điển { #generate-next-lexicographical-k-combination data-toc-label="Sinh tổ hợp chập K kế tiếp theo thứ tự từ điển" }
 
-First we will generate them in lexicographical order.
-The algorithm for this is simple. The first combination will be ${1, 2, ..., K}$. Now let's see how
-to find the combination that immediately follows this, lexicographically. To do so, we consider our
-current combination, and find the rightmost element that has not yet reached its highest possible value. Once
-finding this element, we increment it by $1$, and assign the lowest valid value to all subsequent
-elements.
+Đầu tiên, ta sinh chúng theo thứ tự từ điển. Thuật toán cho việc này rất đơn giản. Tổ hợp đầu tiên là ${1, 2, ..., K}$. Giờ hãy xem cách tìm tổ hợp đứng ngay sau nó theo thứ tự từ điển. Để làm vậy, ta xét tổ hợp hiện tại và tìm phần tử ngoài cùng bên phải chưa đạt giá trị lớn nhất có thể của nó. Khi tìm được phần tử này, ta tăng nó thêm $1$, rồi gán cho mọi phần tử đứng sau giá trị hợp lệ nhỏ nhất.
 
 ```{.cpp file=next_combination}
 bool next_combination(vector<int>& a, int n) {
@@ -34,44 +27,35 @@ bool next_combination(vector<int>& a, int n) {
 }
 ```
 
-## Generate all $K$-combinations such that adjacent combinations differ by one element {data-toc-label="Generate all K-combinations such that adjacent combinations differ by one element"}
+## Sinh mọi tổ hợp chập $K$ sao cho hai tổ hợp kề nhau khác nhau một phần tử { #generate-all-k-combinations-such-that-adjacent-combinations-differ-by-one-element data-toc-label="Sinh mọi tổ hợp chập K sao cho hai tổ hợp kề nhau khác nhau một phần tử" }
 
-This time we want to generate all $K$-combinations in such
-an order, that adjacent combinations differ exactly by one element.
+Lần này ta muốn sinh mọi tổ hợp chập $K$ theo một thứ tự sao cho hai tổ hợp kề nhau khác nhau đúng một phần tử.
 
-This can be solved using the [Gray Code](../algebra/gray-code.md):
-If we assign a bitmask to each subset, then by generating and iterating over these bitmasks with Gray codes, we can obtain our answer.
+Bài toán này có thể giải bằng [mã Gray](../algebra/gray-code.md): nếu gán cho mỗi tập con một bitmask, thì bằng cách sinh và duyệt các bitmask này theo mã Gray, ta thu được đáp án.
 
-The task of generating $K$-combinations can also be solved using Gray Codes in a different way:
-Generate Gray Codes for the numbers from $0$ to $2^N - 1$ and leave only those codes containing $K$ $1$s.
-The surprising fact is that in the resulting sequence of $K$ set bits, any two neighboring masks (including the
-first and last mask - neighboring in a cyclic sense) - will differ exactly by two bits, which is our objective (remove
-a number, add a number).
+Bài toán sinh tổ hợp chập $K$ cũng giải được bằng mã Gray theo một cách khác: sinh mã Gray cho các số từ $0$ đến $2^N - 1$ và chỉ giữ lại những mã chứa $K$ bit $1$. Điều đáng ngạc nhiên là trong dãy thu được gồm các mặt nạ có $K$ bit bật, hai mặt nạ kề nhau bất kỳ (kể cả mặt nạ đầu và mặt nạ cuối, kề nhau theo nghĩa vòng tròn) khác nhau đúng hai bit, đúng với mục tiêu của ta (bỏ một số, thêm một số).
 
-Let us prove this:
+Ta chứng minh điều này:
 
-For the proof, we recall the fact that the sequence $G(N)$ (representing the $N$<sup>th</sup> Gray Code) can 
-be obtained as follows:
+Để chứng minh, ta nhắc lại rằng dãy $G(N)$ (biểu diễn mã Gray thứ $N$<sup></sup>) có thể thu được như sau:
 
 $$G(N) = 0G(N-1) \cup 1G(N-1)^\text{R}$$
 
-That is, consider the Gray Code sequence for $N-1$, and prefix $0$ before every term. And consider the 
-reversed Gray Code sequence for $N-1$ and prefix a $1$ before every mask, and
-concatenate these two sequences.
+Tức là, xét dãy mã Gray cho $N-1$ và thêm $0$ vào trước mỗi số hạng. Đồng thời xét dãy mã Gray đảo ngược cho $N-1$ và thêm $1$ vào trước mỗi mặt nạ, rồi nối hai dãy này lại.
 
-Now we may produce our proof.
+Giờ ta có thể đưa ra chứng minh.
 
-First, we prove that the first and last masks differ exactly in two bits. To do this, it is sufficient to note
-that the first mask of the sequence $G(N)$, will be of the form $N-K$ $0$s, followed by $K$ $1$s. As
-the first bit is set as $0$, after which $(N-K-1)$ $0$s follow, after which $K$ set bits follow and the last mask will be of the form $1$, then $(N-K)$ $0$s, then $K-1$ $1$s.
-Applying the principle of mathematical induction, and using the formula for $G(N)$, concludes the proof.
+Trước hết, ta chứng minh mặt nạ đầu và mặt nạ cuối khác nhau đúng hai bit. Để làm vậy, chỉ cần để ý rằng mặt nạ đầu tiên của dãy $G(N)$ có dạng $N-K$ số $0$, theo sau là $K$ số $1$. Vì bit đầu tiên là $0$, sau đó là $(N-K-1)$ số $0$, rồi đến $K$ bit bật, còn mặt nạ cuối cùng có dạng $1$, rồi $(N-K)$ số $0$, rồi $K-1$ số $1$. Áp dụng nguyên lý quy nạp toán học và dùng công thức của $G(N)$, ta hoàn tất chứng minh.
 
-Now our task is to show that any two adjacent codes also differ exactly in two bits, we can do this by considering our recursive equation for the generation of Gray Codes. Let us assume the content of the two halves formed by $G(N-1)$ is true. Now we need to prove that the new consecutive pair formed at the junction (by the concatenation of these two halves) is also valid, i.e. they differ by exactly two bits.
+Giờ việc còn lại là chứng minh hai mã kề nhau bất kỳ cũng khác nhau đúng hai bit. Ta làm được điều này bằng cách xét công thức đệ quy sinh mã Gray. Giả sử nội dung của hai nửa tạo từ $G(N-1)$ đã đúng. Giờ ta cần chứng minh cặp kề nhau mới hình thành ở chỗ nối (do ghép hai nửa) cũng hợp lệ, tức là chúng khác nhau đúng hai bit.
 
-This can be done, as we know the last mask of the first half and the first mask of the second half. The last mask of the first half would be $1$, then $(N-K-1)$ $0$s, then $K-1$ $1$s. And the first mask of the second half would be $0$, then $(N-K-2)$ $0$s would follow, and then $K$ $1$s. Thus, comparing the two masks, we find exactly two bits that differ.
+Điều này làm được vì ta biết mặt nạ cuối của nửa thứ nhất và mặt nạ đầu của nửa thứ hai. Mặt nạ cuối của nửa thứ nhất là $1$, rồi $(N-K-1)$ số $0$, rồi $K-1$ số $1$. Còn mặt nạ đầu của nửa thứ hai là $0$, tiếp theo là $(N-K-2)$ số $0$, rồi $K$ số $1$. Như vậy, so sánh hai mặt nạ, ta thấy có đúng hai bit khác nhau.
 
-The following is a naive implementation working by generating all $2^{n}$ possible subsets, and finding subsets of size
-$K$.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Mô tả mặt nạ đầu của nửa thứ hai chưa đúng. Tính cả bit đầu, mặt nạ cuối của nửa thứ nhất là $0\,1\,0^{N-K-1}1^{K-1}$, còn mặt nạ đầu của nửa thứ hai là $1\,1\,0^{N-K}1^{K-2}$ (với $K \ge 2$). Chúng vẫn khác nhau đúng hai bit, nên kết luận không đổi.
+<!-- /vi:them -->
+
+Dưới đây là một cài đặt trực tiếp: sinh tất cả $2^{n}$ tập con có thể có rồi tìm các tập con kích thước $K$.
 
 ```{.cpp file=generate_all_combinations_naive}
 int gray_code (int n) {
@@ -99,18 +83,15 @@ void all_combinations (int n, int k) {
 }
 ```
 
-It's worth mentioning that a more efficient implementation exists that only resorts to building valid combinations and thus
-works in $O\left(N \cdot \binom{N}{K}\right)$ however it is recursive in nature and for smaller values of $N$ it probably has a larger constant
-than the previous solution.
+Đáng nói thêm là có một cài đặt hiệu quả hơn, chỉ dựng các tổ hợp hợp lệ nên chạy trong $O\left(N \cdot \binom{N}{K}\right)$; tuy nhiên nó mang tính đệ quy, và với $N$ nhỏ có lẽ nó có hằng số lớn hơn lời giải trên.
 
-The implementation is derived from the formula:
+Cài đặt này được suy ra từ công thức:
 
 $$G(N, K) = 0G(N-1, K) \cup 1G(N-1, K-1)^\text{R}$$
 
-This formula is obtained by modifying the general equation to determine the Gray code, and works by selecting the
-subsequence from appropriate elements.
+Công thức này thu được bằng cách sửa đổi công thức tổng quát xác định mã Gray, và hoạt động bằng cách chọn dãy con gồm các phần tử thích hợp.
 
-Its implementation is as follows:
+Cài đặt của nó như sau:
 
 ```{.cpp file=generate_all_combinations_fast}
 vector<int> ans;

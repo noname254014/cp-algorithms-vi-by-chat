@@ -4,54 +4,54 @@ tags:
 e_maxx_link: counting_connected_graphs
 ---
 
-# Counting labeled graphs
+# Đếm đồ thị có gán nhãn { #counting-labeled-graphs }
 
-## Labeled graphs
+## Đồ thị có gán nhãn { #labeled-graphs }
 
-Let the number of vertices in a graph be $n$.
-We have to compute the number $G_n$ of labeled graphs with $n$ vertices (labeled means that the vertices are marked with the numbers from $1$ to $n$).
-The edges of the graphs are considered undirected, and loops and multiple edges are forbidden.
+Gọi số đỉnh của đồ thị là $n$.
+Ta cần tính số $G_n$ các đồ thị có gán nhãn với $n$ đỉnh (có gán nhãn nghĩa là các đỉnh được đánh số từ $1$ đến $n$).
+Các cạnh của đồ thị được coi là vô hướng, và không cho phép khuyên hay cạnh song song.
 
-We consider the set of all possible edges of the graph.
-For each edge $(i, j)$ we can assume that $i < j$ (because the graph is undirected, and there are no loops).
-Therefore the set of all edges has the cardinality $\binom{n}{2}$, i.e. $\frac{n(n-1)}{2}$.
+Ta xét tập mọi cạnh có thể có của đồ thị.
+Với mỗi cạnh $(i, j)$, ta có thể giả sử $i < j$ (vì đồ thị vô hướng và không có khuyên).
+Do đó tập mọi cạnh có lực lượng $\binom{n}{2}$, tức là $\frac{n(n-1)}{2}$.
 
-Since any labeled graph is uniquely determined by its edges, the number of labeled graphs with $n$ vertices is equal to:
+Vì mỗi đồ thị có gán nhãn được xác định duy nhất bởi tập cạnh của nó, số đồ thị có gán nhãn với $n$ đỉnh bằng:
 
 $$G_n = 2^{\frac{n(n-1)}{2}}$$
 
-## Connected labeled graphs
+## Đồ thị liên thông có gán nhãn { #connected-labeled-graphs }
 
-Here, we additionally impose the restriction that the graph has to be connected.
+Ở đây ta thêm ràng buộc rằng đồ thị phải liên thông.
 
-Let's denote the required number of connected graphs with $n$ vertices as $C_n$.
+Ký hiệu số đồ thị liên thông $n$ đỉnh cần tìm là $C_n$.
 
-We will first discuss how many **disconnected** graphs exists.
-Then the number of connected graphs will be $G_n$ minus the number of disconnected graphs.
-Even more, we will count the number of **disconnected, rooted graphs**.A rooted graph is a graph, where we emphasize one vertex by labeling it as root.
-Obviously we have $n$ possibilities to root a graph with $n$ labeled vertices, therefore we will need to divide the number of disconnected rooted graphs by $n$ at the end to get the number of disconnected graphs.
+Trước tiên ta bàn xem có bao nhiêu đồ thị **không liên thông**.
+Khi đó số đồ thị liên thông bằng $G_n$ trừ đi số đồ thị không liên thông.
+Hơn nữa, ta sẽ đếm số **đồ thị không liên thông có gốc**. Đồ thị có gốc là đồ thị trong đó ta nhấn mạnh một đỉnh bằng cách gắn cho nó nhãn gốc.
+Hiển nhiên ta có $n$ cách chọn gốc cho một đồ thị có $n$ đỉnh gán nhãn, do đó cuối cùng ta cần chia số đồ thị không liên thông có gốc cho $n$ để được số đồ thị không liên thông.
 
-The root vertex will appear in a connected component of size $1, \dots n-1$.
-There are $k \binom{n}{k} C_k G_{n-k}$ graphs such that the root vertex is in a connected component with $k$ vertices (there are $\binom{n}{k}$ ways to choose $k$ vertices for the component, these are connected in one of $C_k$ ways, the root vertex can be any of the $k$ vertices, and the remainder $n-k$ vertices can be connected/disconnected in any way, which gives a factor of $G_{n-k}$).
-Therefore the number of disconnected graphs with $n$ vertices is:
+Đỉnh gốc sẽ nằm trong một thành phần liên thông có kích thước $1, \dots n-1$.
+Có $k \binom{n}{k} C_k G_{n-k}$ đồ thị mà đỉnh gốc nằm trong một thành phần liên thông có $k$ đỉnh (có $\binom{n}{k}$ cách chọn $k$ đỉnh cho thành phần này, các đỉnh đó được nối theo một trong $C_k$ cách, đỉnh gốc có thể là đỉnh bất kỳ trong $k$ đỉnh, còn $n-k$ đỉnh còn lại có thể nối với nhau tùy ý, liên thông hay không đều được, cho ta thừa số $G_{n-k}$).
+Do đó số đồ thị không liên thông với $n$ đỉnh là:
 
 $$\frac{1}{n} \sum_{k=1}^{n-1} k \binom{n}{k} C_k G_{n-k}$$
 
-And finally the number of connected graphs is:
+Và cuối cùng, số đồ thị liên thông là:
 
 $$C_n = G_n - \frac{1}{n} \sum_{k=1}^{n-1} k \binom{n}{k} C_k G_{n-k}$$
 
-## Labeled graphs with $k$ connected components {data-toc-label="Labeled graphs with k connected components"}
+## Đồ thị có gán nhãn với $k$ thành phần liên thông { #labeled-graphs-with-k-connected-components data-toc-label="Đồ thị có gán nhãn với k thành phần liên thông" }
 
-Based on the formula from the previous section, we will learn how to count the number of labeled graphs with $n$ vertices and $k$ connected components.
+Dựa trên công thức ở mục trước, ta sẽ học cách đếm số đồ thị có gán nhãn với $n$ đỉnh và $k$ thành phần liên thông.
 
-This number can be computed using dynamic programming.
-We will compute $D[i][j]$ - the number of labeled graphs with $i$ vertices and $j$ components - for each $i \le n$ and $j \le k$.
+Số này có thể tính bằng quy hoạch động.
+Ta sẽ tính $D[i][j]$ - số đồ thị có gán nhãn với $i$ đỉnh và $j$ thành phần - với mọi $i \le n$ và $j \le k$.
 
-Let's discuss how to compute the next element $D[n][k]$ if we already know the previous values.
-We use a common approach, we take the last vertex (index $n$).
-This vertex belongs to some component.
-If the size of this component be $s$, then there are $\binom{n-1}{s-1}$ ways to choose such a set of vertices, and $C_s$ ways to connect them.After removing this component from the graph we have $n-s$ remaining vertices with $k-1$ connected components.
-Therefore we obtain the following recurrence relation:
+Ta bàn cách tính phần tử kế tiếp $D[n][k]$ khi đã biết các giá trị trước đó.
+Ta dùng một cách tiếp cận phổ biến: xét đỉnh cuối cùng (chỉ số $n$).
+Đỉnh này thuộc về một thành phần nào đó.
+Nếu kích thước của thành phần này là $s$ thì có $\binom{n-1}{s-1}$ cách chọn tập đỉnh như vậy, và $C_s$ cách nối chúng. Sau khi bỏ thành phần này khỏi đồ thị, ta còn lại $n-s$ đỉnh với $k-1$ thành phần liên thông.
+Do đó ta được hệ thức truy hồi sau:
 
 $$D[n][k] = \sum_{s=1}^{n} \binom{n-1}{s-1} C_s D[n-s][k-1]$$

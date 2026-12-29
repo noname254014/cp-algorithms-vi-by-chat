@@ -4,15 +4,15 @@ tags:
 e_maxx_link: bishops_arrangement
 ---
 
-# Placing Bishops on a Chessboard
+# Đặt quân tượng trên bàn cờ { #placing-bishops-on-a-chessboard }
 
-Find the number of ways to place $K$ bishops on an $N \times N$ chessboard so that no two bishops attack each other.
+Tìm số cách đặt $K$ quân tượng lên bàn cờ $N \times N$ sao cho không có hai quân tượng nào ăn nhau.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-This problem can be solved using dynamic programming.
+Bài toán này giải được bằng quy hoạch động.
 
-Let's enumerate the diagonals of the chessboard as follows: black diagonals have odd indices, white diagonals have even indices, and the diagonals are numbered in non-decreasing order of the number of squares in them. Here is an example for a $5 \times 5$ chessboard.
+Ta đánh số các đường chéo của bàn cờ như sau: đường chéo đen có chỉ số lẻ, đường chéo trắng có chỉ số chẵn, và các đường chéo được đánh số theo thứ tự không giảm của số ô trên chúng. Dưới đây là ví dụ cho bàn cờ $5 \times 5$.
 
 $$\begin{matrix}
 \bf{1} & 2 & \bf{5} & 6 & \bf{9} \\\
@@ -22,15 +22,15 @@ $$\begin{matrix}
 \bf{9} & 8 & \bf{7} & 4 & \bf{3} \\\
 \end{matrix}$$
 
-Let `D[i][j]` denote the number of ways to place `j` bishops on diagonals with indices up to `i` which have the same color as diagonal `i`.
-Then `i = 1...2N-1` and `j = 0...K`.
+Gọi `D[i][j]` là số cách đặt `j` quân tượng trên các đường chéo có chỉ số không quá `i` và cùng màu với đường chéo `i`.
+Khi đó `i = 1...2N-1` và `j = 0...K`.
 
-We can calculate `D[i][j]` using only values of `D[i-2]` (we subtract 2 because we only consider diagonals of the same color as $i$).
-There are two ways to get `D[i][j]`.
-Either we place all `j` bishops on previous diagonals: then there are `D[i-2][j]` ways to achieve this.
-Or we place one bishop on diagonal `i` and `j-1` bishops on previous diagonals.
-The number of ways to do this equals the number of squares in diagonal `i` minus `j-1`, because each of `j-1` bishops placed on previous diagonals will block one square on the current diagonal.
-The number of squares in diagonal `i` can be calculated as follows:
+Ta có thể tính `D[i][j]` chỉ bằng các giá trị của `D[i-2]` (ta trừ 2 vì chỉ xét các đường chéo cùng màu với $i$).
+Có hai cách để thu được `D[i][j]`.
+Hoặc ta đặt tất cả `j` quân tượng trên các đường chéo trước đó: có `D[i-2][j]` cách làm việc này.
+Hoặc ta đặt một quân tượng trên đường chéo `i` và `j-1` quân tượng trên các đường chéo trước đó.
+Số cách làm việc này bằng số ô trên đường chéo `i` trừ đi `j-1`, vì mỗi quân trong `j-1` quân tượng đặt trên các đường chéo trước sẽ khống chế một ô trên đường chéo hiện tại.
+Số ô trên đường chéo `i` có thể tính như sau:
 
 ```cpp
 int squares (int i) {
@@ -41,15 +41,23 @@ int squares (int i) {
 }
 ```
 
-The base case is simple: `D[i][0] = 1`, `D[1][1] = 1`.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Ở trên, "số cách" khi đặt quân trên đường chéo `i` là số cách ứng với mỗi cách đặt `j-1` quân trước đó. Tổng số cách của trường hợp này là tích của nó với `D[i-2][j-1]`, đúng như trong mã cài đặt bên dưới.
+<!-- /vi:them -->
 
-Once we have calculated all values of `D[i][j]`, the answer can be obtained as follows:
-consider all possible numbers of bishops placed on black diagonals `i=0...K`, with corresponding numbers of bishops on white diagonals `K-i`.
-The bishops placed on black and white diagonals never attack each other, so the placements can be done independently.
-The index of the last black diagonal is `2N-1`, the last white one is `2N-2`.
-For each `i` we add `D[2N-1][i] * D[2N-2][K-i]` to the answer.
+Trường hợp cơ sở rất đơn giản: `D[i][0] = 1`, `D[1][1] = 1`.
 
-## Implementation
+Khi đã tính được mọi giá trị `D[i][j]`, đáp số được tính như sau:
+xét mọi số lượng quân tượng có thể đặt trên các đường chéo đen `i=0...K`, tương ứng là `K-i` quân tượng trên các đường chéo trắng.
+Các quân tượng đặt trên đường chéo đen và đường chéo trắng không bao giờ ăn nhau, nên có thể đặt chúng độc lập với nhau.
+Chỉ số của đường chéo đen cuối cùng là `2N-1`, của đường chéo trắng cuối cùng là `2N-2`.
+Với mỗi `i`, ta cộng `D[2N-1][i] * D[2N-2][K-i]` vào đáp số.
+
+## Cài đặt { #implementation }
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Khi $K = 0$, mỗi hàng của `D` chỉ có một phần tử nên dòng `D[1][1] = 1;` ghi ra ngoài mảng. Cần xử lý riêng trường hợp này (đáp số là 1).
+<!-- /vi:them -->
 
 ```cpp
 int bishop_placements(int N, int K)

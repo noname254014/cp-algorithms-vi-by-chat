@@ -52,3 +52,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 19:01 | claude | DONE | P19 xong cả gói |
 | 2026-12-29 19:02 | claude | NOTE | Lỗi bản gốc (đã ghi chú trong bài, không tự sửa): determinant-kraut - mã Java trả 0 cho ma trận [[-1]] vì kiểm hàng 0 bằng >0, và cần định thức con chính dẫn đầu; linear-system-gauss - modulo p phải nguyên tố, hàng trụ lấy trong hàng chưa dùng; binomial-coefficients - min(i,2k) chỉ cần min(i,k); inclusion-exclusion - bỏ sót mẫu xung đột, đếm bộ ba chứa i sai; suffix-automaton - cận bộ nhớ, states/transitions, khẳng định nhân bản một lần sai; lyndon - xâu tuần hoàn; manacher - thứ tự chẵn lẻ, biến k; main_lorentz - ký hiệu f_n, v+#+u bị đảo. |
 | 2026-12-29 19:02 | claude | CLAIM | P20: Kỹ thuật, Bài toán |
+| 2026-12-29 19:04 | claude | SAVE | src/combinatorics/generating_combinations.md, src/combinatorics/bishops-on-chessboard.md, src/combinatorics/counting_labeled_graphs.md |
+| 2026-12-29 19:04 | claude | DONE | P20 xong cả gói |
