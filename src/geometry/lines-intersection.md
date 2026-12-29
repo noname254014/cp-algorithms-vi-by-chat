@@ -4,39 +4,39 @@ tags:
 e_maxx_link: lines_intersection
 ---
 
-# Intersection Point of Lines
+# Điểm giao của các đường thẳng { #intersection-point-of-lines }
 
-You are given two lines, described via the equations $a_1 x + b_1 y + c_1 = 0$ and  $a_2 x + b_2 y + c_2 = 0$.
-We have to find the intersection point of the lines, or determine that the lines are parallel.
+Cho hai đường thẳng, được mô tả bởi các phương trình $a_1 x + b_1 y + c_1 = 0$ và $a_2 x + b_2 y + c_2 = 0$.
+Ta phải tìm điểm giao của hai đường thẳng, hoặc xác định rằng hai đường thẳng song song.
 
-## Solution
+## Cách giải { #solution }
 
-If two lines are not parallel, they intersect.
-To find their intersection point, we need to solve the following system of linear equations:
+Nếu hai đường thẳng không song song, chúng sẽ cắt nhau.
+Để tìm điểm giao của chúng, ta cần giải hệ phương trình tuyến tính sau:
 
 $$\begin{cases} a_1 x + b_1 y + c_1 = 0 \\
 a_2 x + b_2 y + c_2 = 0
 \end{cases}$$
 
-Using Cramer's rule, we can immediately write down the solution for the system, which will give us the required intersection point of the lines:
+Sử dụng quy tắc Cramer, ta có thể viết ngay nghiệm của hệ, điều này sẽ cho ta điểm giao cần tìm của hai đường thẳng:
 
 $$x = - \frac{\begin{vmatrix}c_1 & b_1 \cr c_2 & b_2\end{vmatrix}}{\begin{vmatrix}a_1 & b_1 \cr a_2 & b_2\end{vmatrix} } = - \frac{c_1 b_2 - c_2 b_1}{a_1 b_2 - a_2 b_1},$$
 
 $$y = - \frac{\begin{vmatrix}a_1 & c_1 \cr a_2 & c_2\end{vmatrix}}{\begin{vmatrix}a_1 & b_1 \cr a_2 & b_2\end{vmatrix}} = - \frac{a_1 c_2 - a_2 c_1}{a_1 b_2 - a_2 b_1}.$$
 
-If the denominator equals $0$, i.e.
+Nếu mẫu số bằng $0$, tức là
 
 $$\begin{vmatrix}a_1 & b_1 \cr a_2 & b_2\end{vmatrix} = a_1 b_2 - a_2 b_1 = 0 $$
 
-then either the system has no solutions (the lines are parallel and distinct) or there are infinitely many solutions (the lines overlap).
-If we need to distinguish these two cases, we have to check if coefficients $c$ are proportional with the same ratio as the coefficients $a$ and $b$.
-To do that we only have to calculate the following determinants, and if they both equal $0$, the lines overlap:
+thì hoặc hệ không có nghiệm (hai đường thẳng song song và khác nhau), hoặc có vô số nghiệm (hai đường thẳng trùng nhau).
+Nếu ta cần phân biệt hai trường hợp này, ta phải kiểm tra xem các hệ số $c$ có tỉ lệ thuận với cùng tỉ số như các hệ số $a$ và $b$ hay không.
+Để làm điều đó, ta chỉ cần tính các định thức sau, và nếu cả hai đều bằng $0$ thì hai đường thẳng trùng nhau:
 
 $$\begin{vmatrix}a_1 & c_1 \cr a_2 & c_2\end{vmatrix}, \begin{vmatrix}b_1 & c_1 \cr b_2 & c_2\end{vmatrix} $$
 
-Notice, a different approach for computing the intersection point is explained in the article [Basic Geometry](basic-geometry.md).
+Lưu ý, một cách tiếp cận khác để tính điểm giao được giải thích trong bài [Hình học cơ bản](basic-geometry.md).
 
-## Implementation
+## Cài đặt { #implementation }
 
 ```{.cpp file=line_intersection}
 struct pt {
