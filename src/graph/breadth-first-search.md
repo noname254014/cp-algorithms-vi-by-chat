@@ -17,7 +17,7 @@ Thuật toán chạy trong thời gian $O(n + m)$, trong đó $n$ là số đỉ
 Thuật toán nhận đầu vào một đồ thị không trọng số và id của đỉnh nguồn $s$. Đồ thị đầu vào có thể có hướng hoặc vô hướng,
 điều đó không quan trọng đối với thuật toán.
 
-Thuật toán có thể được hiểu như một đám cháy lan trên đồ thị: ở bước thứ 0 chỉ có nguồn $s$ đang cháy. Ở mỗi bước, lửa đang cháy tại mỗi đỉnh lan sang tất cả các láng giềng của nó. Trong một vòng lặp của thuật toán, “vòng lửa” được mở rộng theo chiều rộng một đơn vị (vì vậy có tên của thuật toán).
+Thuật toán có thể được hiểu như một đám cháy lan trên đồ thị: ở bước thứ 0 chỉ có nguồn $s$ đang cháy. Ở mỗi bước, lửa đang cháy tại mỗi đỉnh lan sang tất cả các láng giềng của nó. Trong một vòng lặp của thuật toán, “vòng lửa” được mở rộng thêm một đơn vị theo chiều rộng (vì vậy có tên của thuật toán).
 
 Chính xác hơn, thuật toán có thể được phát biểu như sau: Tạo một hàng đợi $q$ sẽ chứa các đỉnh cần xử lý và một
 mảng Boolean $used[]$ cho biết với mỗi đỉnh, nó đã được thắp sáng (hay đã thăm) hay chưa.
@@ -151,10 +151,10 @@ Gọi $d_a []$ là mảng chứa các khoảng cách ngắn nhất thu được 
 Bây giờ với mỗi đỉnh dễ dàng kiểm tra xem nó có nằm trên bất kỳ đường đi ngắn nhất nào giữa $a$ và $b$ không:
 tiêu chí là điều kiện $d_a [v] + d_b [v] = d_a [b]$.
 
-* Tìm walk ngắn nhất có độ dài chẵn từ một đỉnh nguồn $s$ đến đỉnh đích $t$ trong một đồ thị không trọng số:
+* Tìm _walk_ ngắn nhất có độ dài chẵn từ một đỉnh nguồn $s$ đến đỉnh đích $t$ trong một đồ thị không trọng số:
 Cho việc này, ta phải xây dựng một đồ thị phụ trợ, có các đỉnh là trạng thái $(v, c)$, trong đó $v$ - nút hiện tại, $c = 0$ hoặc $c = 1$ - tính chẵn lẻ hiện tại.
 Bất kỳ cạnh $(u, v)$ của đồ thị gốc trong đồ thị mới này sẽ biến thành hai cạnh $((u, 0), (v, 1))$ và $((u, 1), (v, 0))$.
-Sau đó ta chạy một BFS để tìm đường đi ngắn nhất từ đỉnh bắt đầu $(s, 0)$ đến đỉnh kết thúc $(t, 0)$.<br>**Lưu ý**: Mục này dùng thuật ngữ "_walk_" thay vì "_path_" vì một lý do, vì các đỉnh có thể lặp lại trong walk tìm được để làm độ dài của nó chẵn. Bài toán tìm _path_ ngắn nhất có độ dài chẵn là NP-Complete trong các đồ thị có hướng, và [có thể giải trong thời gian tuyến tính](https://onlinelibrary.wiley.com/doi/abs/10.1002/net.3230140403) trong các đồ thị vô hướng, nhưng với cách tiếp cận phức tạp hơn nhiều.
+Sau đó ta chạy một BFS để tìm đường đi ngắn nhất từ đỉnh bắt đầu $(s, 0)$ đến đỉnh kết thúc $(t, 0)$.<br>**Lưu ý**: Mục này dùng thuật ngữ "_walk_" thay vì "_path_" vì một lý do, vì các đỉnh có thể lặp lại trong _walk_ tìm được để làm độ dài của nó chẵn. Bài toán tìm _path_ ngắn nhất có độ dài chẵn là NP-Complete trong các đồ thị có hướng, và [có thể giải trong thời gian tuyến tính](https://onlinelibrary.wiley.com/doi/abs/10.1002/net.3230140403) trong các đồ thị vô hướng, nhưng với cách tiếp cận phức tạp hơn nhiều.
 
 ## Bài tập { #practice-problems }
 
