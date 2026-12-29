@@ -3,121 +3,121 @@ tags:
   - Original
 ---
 
-# Centroid Decomposition
+# Phân rã trọng tâm (Centroid Decomposition) { #centroid-decomposition }
 
-Prerequisite knowledge: [Depth First Search (DFS)](./depth-first-search.md), [Divide and Conquer](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm), [Trees](<https://en.wikipedia.org/wiki/Tree_(graph_theory)>).
+Kiến thức tiên quyết: [Tìm kiếm theo chiều sâu (DFS)](./depth-first-search.md), [Chia để trị (Divide and Conquer)](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm), [Cây](<https://en.wikipedia.org/wiki/Tree_(graph_theory)>).
 
-## Introduction
+## Giới thiệu { #introduction }
 
-**Centroid Decomposition** is a divide-and-conquer technique on trees. It is used to solve various problems that involve paths in a tree, such as counting paths with certain properties, finding distances, or answering queries on tree paths.
+**Phân rã trọng tâm (Centroid Decomposition)** là một kỹ thuật chia để trị trên cây. Nó được dùng để giải nhiều bài toán liên quan đến đường đi trong cây, chẳng hạn đếm các đường đi có tính chất nhất định, tìm khoảng cách, hoặc trả lời truy vấn trên các đường đi của cây.
 
-The key idea is to recursively decompose a tree by finding its **centroid**. This special vertex when removed splits the tree into components, each containing at most half of the original tree's vertices. This guarantees a logarithmic depth of recursion, leading to efficient algorithms.
+Ý tưởng chính là đệ quy phân rã cây bằng cách tìm **trọng tâm (centroid)** của nó. Đỉnh đặc biệt này, khi bị xóa đi, chia cây thành các thành phần, mỗi thành phần chứa tối đa một nửa số đỉnh của cây ban đầu. Điều này đảm bảo độ sâu đệ quy là logarithm, dẫn đến các thuật toán hiệu quả.
 
-## Properties and Definition of a Centroid
+## Tính chất và định nghĩa của trọng tâm { #properties-and-definition-of-a-centroid }
 
-Let's first understand what a centroid is. A **centroid** of a tree is a vertex whose removal results in no subtree having more than $\frac{N}{2}$ vertices, where $N$ is the total number of vertices in the tree.
+Trước tiên hãy hiểu trọng tâm là gì. **Trọng tâm** của một cây là một đỉnh mà khi xóa nó đi, không có cây con nào chứa quá $\frac{N}{2}$ đỉnh, trong đó $N$ là tổng số đỉnh của cây.
 
 <div align="center">
     <img src="./centroid-definition.png" alt="Centroid Tree" />
 </div>
 
-For any given tree with $N$ vertices, either one or two centroids exist. If there are two centroids, they must, as well, be adjacent.
+Với một cây bất kỳ có $N$ đỉnh, tồn tại một hoặc hai trọng tâm. Nếu có hai trọng tâm, chúng cũng phải là hai đỉnh kề nhau.
 
-### Existence and Uniqueness
+### Sự tồn tại và duy nhất { #existence-and-uniqueness }
 
-**Theorem**: Every tree has at least one centroid, and at most two centroids. If there are two centroids, they must be adjacent.
+**Định lý**: Mọi cây đều có ít nhất một trọng tâm, và tối đa hai trọng tâm. Nếu có hai trọng tâm, chúng phải là hai đỉnh kề nhau.
 
-??? note "Proof"
+??? note "Chứng minh"
 
-    _Existence_: Start from any vertex and keep moving to the child with the largest subtree. Stop when no child has more than $\frac{N}{2}$ vertices. At this point, the current vertex $v$ is a centroid because (1) no child's subtree contains more than $\frac{N}{2}$ vertices (by stopping condition) (2) the "parent side" (all vertices except $v$'s subtree when $v$ was a child) contains at most $\frac{N}{2}$ vertices (otherwise we wouldn't have moved to $v$ from parent).
+    _Sự tồn tại_: Bắt đầu từ một đỉnh bất kỳ và liên tục di chuyển đến đứa con có cây con lớn nhất. Dừng lại khi không còn đứa con nào có cây con chứa quá $\frac{N}{2}$ đỉnh. Tại thời điểm này, đỉnh hiện tại $v$ là một trọng tâm vì (1) không có cây con của đứa con nào chứa quá $\frac{N}{2}$ đỉnh (theo điều kiện dừng) (2) phía "cha" (tất cả các đỉnh trừ cây con của $v$ tại thời điểm $v$ còn là đứa con) chứa tối đa $\frac{N}{2}$ đỉnh (nếu không ta đã không di chuyển đến $v$ từ cha).
 
-    It is easy to see that this process always terminates, proving at least one centroid exists.
+    Dễ thấy quá trình này luôn kết thúc, chứng minh tồn tại ít nhất một trọng tâm.
 
-    _Uniqueness_: Suppose there are two centroids $u$ and $v$. Consider the path between them. When we remove $u$, vertex $v$ must be in a component with at most $\frac{N}{2}$ vertices. Similarly, when we remove $v$, vertex $u$ must be in a component with at most $\frac{N}{2}$ vertices. This is only possible if $u$ and $v$ are adjacent; otherwise, removing either would place the other in a component with more than $\frac{N}{2}$ vertices. This contradicts our initial statement of both centroids being in a component with at most $\frac{N}{2}$ vertices. Furthermore, if two centroids exist, they must split the tree into two components of exactly $\frac{N}{2}$ vertices each, which is only possible when $N$ is even.
+    _Tính duy nhất_: Giả sử có hai trọng tâm $u$ và $v$. Xét đường đi giữa chúng. Khi xóa $u$, đỉnh $v$ phải nằm trong một thành phần có tối đa $\frac{N}{2}$ đỉnh. Tương tự, khi xóa $v$, đỉnh $u$ phải nằm trong một thành phần có tối đa $\frac{N}{2}$ đỉnh. Điều này chỉ có thể xảy ra nếu $u$ và $v$ kề nhau; nếu không, xóa một trong hai sẽ đặt đỉnh kia vào một thành phần có quá $\frac{N}{2}$ đỉnh. Điều này mâu thuẫn với phát biểu ban đầu rằng cả hai trọng tâm đều nằm trong một thành phần có tối đa $\frac{N}{2}$ đỉnh. Hơn nữa, nếu tồn tại hai trọng tâm, chúng phải chia cây thành hai thành phần, mỗi thành phần đúng $\frac{N}{2}$ đỉnh, điều chỉ có thể xảy ra khi $N$ là số chẵn.
 
-## Properties and Definition of Centroid Decomposition
+## Tính chất và định nghĩa của phân rã trọng tâm { #properties-and-definition-of-centroid-decomposition }
 
-"Decomposing" the tree then essentially means recursively finding centroids and breaking the tree into subtrees based on the centroid's components. Such a recursive decomposition of the tree into its components creates a unique set of properties:
+"Phân rã" cây về bản chất nghĩa là đệ quy tìm các trọng tâm và tách cây thành các cây con dựa trên các thành phần của trọng tâm. Phép phân rã đệ quy cây thành các thành phần như vậy tạo ra một tập hợp tính chất duy nhất:
 
-1. **Decomposition depth**: The depth is $O(\log N)$ because each level at least halves the component size.
-2. **Path coverage**: Every path in the tree passes through the centroid of some component in the decomposition.
+1. **Độ sâu phân rã**: Độ sâu là $O(\log N)$ vì mỗi mức ít nhất chia đôi kích thước thành phần.
+2. **Bao phủ đường đi**: Mọi đường đi trong cây đều đi qua trọng tâm của một số thành phần trong phân rã.
 
-### Decomposition Depth
+### Độ sâu phân rã { #decomposition-depth }
 
-**Theorem**: The depth, or number of steps, when using centroid decomposition on any given tree is $O(\log N)$.
+**Định lý**: Độ sâu, hay số bước, khi dùng phân rã trọng tâm trên một cây bất kỳ là $O(\log N)$.
 
-??? note "Proof"
+??? note "Chứng minh"
 
-    Consider any vertex $v$ in the original tree. We track how many times $v$ can be part of a component during the decomposition process.
+    Xét một đỉnh $v$ bất kỳ trong cây ban đầu. Ta theo dõi số lần $v$ có thể thuộc một thành phần trong quá trình phân rã.
 
-    At the first level, $v$ is in a component of size $N$. When we remove the centroid of this component, $v$ ends up in a component of size at most $\frac{N}{2}$ (by the balance property).
+    Ở mức thứ nhất, $v$ nằm trong một thành phần có kích thước $N$. Khi ta xóa trọng tâm của thành phần này, $v$ kết thúc trong một thành phần có kích thước tối đa $\frac{N}{2}$ (theo tính chất cân bằng).
 
-    At the second level, $v$ is in a component of size at most $\frac{N}{2}$. Removing this component's centroid places $v$ in a component of size at most $\frac{N}{4}$.
+    Ở mức thứ hai, $v$ nằm trong một thành phần có kích thước tối đa $\frac{N}{2}$. Xóa trọng tâm của thành phần này đưa $v$ vào một thành phần có kích thước tối đa $\frac{N}{4}$.
 
-    Continuing this pattern, at the $k$-th level, $v$ is in a component of size at most $\frac{N}{2^{k-1}}$.
+    Tiếp tục mô thức này, ở mức thứ $k$, $v$ nằm trong một thành phần có kích thước tối đa $\frac{N}{2^{k-1}}$.
 
-    The decomposition stops when component sizes reach 1. This happens when $\frac{N}{2^{k-1}} \leq 1$, which gives us $k \leq \log_2 N + 1$.
+    Quá trình phân rã dừng lại khi kích thước thành phần đạt 1. Điều này xảy ra khi $\frac{N}{2^{k-1}} \leq 1$, cho ta $k \leq \log_2 N + 1$.
 
-    Therefore, the maximum depth of the centroid decomposition tree is $O(\log N)$.
+    Do đó, độ sâu tối đa của cây phân rã trọng tâm là $O(\log N)$.
 
-**Consequence**: Since each vertex participates in at most $O(\log N)$ levels of decomposition, and we process each vertex once at each level, algorithms using centroid decomposition typically have a time complexity factor of $O(\log N)$ multiplied by the work done per vertex per level.
+**Hệ quả**: Vì mỗi đỉnh tham gia tối đa $O(\log N)$ mức phân rã, và ta xử lý mỗi đỉnh một lần ở mỗi mức, các thuật toán dùng phân rã trọng tâm thường có độ phức tạp thời gian là nhân tố $O(\log N)$ với công việc thực hiện trên mỗi đỉnh ở mỗi mức.
 
-### Path Coverage
+### Bao phủ đường đi { #path-coverage }
 
-**Theorem**: Every path in the original tree passes through the centroid of some component in the decomposition.
+**Định lý**: Mọi đường đi trong cây ban đầu đều đi qua trọng tâm của một số thành phần trong phân rã.
 
-??? note "Proof"
+??? note "Chứng minh"
 
-    Consider any path $P$ from vertex $u$ to vertex $v$ in the original tree. We need to show that this path passes through at least one centroid chosen during the decomposition process.
+    Xét một đường đi $P$ bất kỳ từ đỉnh $u$ đến đỉnh $v$ trong cây ban đầu. Ta cần chứng minh đường đi này đi qua ít nhất một trọng tâm được chọn trong quá trình phân rã.
 
-    We prove this by induction on the decomposition process.
+    Ta chứng minh bằng quy nạp trên quá trình phân rã.
 
-    _Base case_: At the first level of decomposition, we select the centroid $c_1$ of the entire tree. If the path $P$ passes through $c_1$, we are done.
+    _Trường hợp cơ sở_: Ở mức phân rã thứ nhất, ta chọn trọng tâm $c_1$ của toàn bộ cây. Nếu đường đi $P$ đi qua $c_1$, ta xong.
 
-    _Inductive case_: Suppose path $P$ does not pass through $c_1$. When we remove $c_1$, the tree splits into multiple components. Since $P$ is a connected path, both $u$ and $v$ must lie in the same component $C$ after removing $c_1$ (otherwise, $P$ would have to pass through $c_1$ to connect them, which contradicts our assumption).
+    _Trường hợp quy nạp_: Giả sử đường đi $P$ không đi qua $c_1$. Khi xóa $c_1$, cây tách thành nhiều thành phần. Vì $P$ là một đường đi liên thông, cả $u$ lẫn $v$ phải nằm trong cùng một thành phần $C$ sau khi xóa $c_1$ (nếu không, $P$ buộc phải đi qua $c_1$ để nối chúng, mâu thuẫn với giả thiết).
 
-    Now we recursively decompose component $C$. By the inductive hypothesis applied to component $C$, the path $P$ (which is entirely contained in $C$) must pass through the centroid of some component in the decomposition of $C$.
+    Giờ ta đệ quy phân rã thành phần $C$. Theo giả thiết quy nạp áp dụng cho thành phần $C$, đường đi $P$ (nằm trọn trong $C$) phải đi qua trọng tâm của một số thành phần trong phân rã của $C$.
 
-    This process continues until we find a centroid through which $P$ passes. The process must terminate because at each level, the component containing $P$ gets strictly smaller (by the balance property), and eventually reduces to a single edge or vertex.
+    Quá trình này tiếp tục cho đến khi ta tìm được một trọng tâm mà $P$ đi qua. Quá trình phải kết thúc vì ở mỗi mức, thành phần chứa $P$ nhỏ đi nghiêm ngặt (theo tính chất cân bằng), và cuối cùng thu về một cạnh hoặc một đỉnh đơn lẻ.
 
-**Consequence**: This property is fundamental to the correctness of centroid decomposition algorithms. It ensures that when we process all paths through each centroid, we cover all possible paths in the tree exactly once at some level of the decomposition. This is why centroid decomposition can solve path-related problems efficiently: every path is considered exactly once, at the level where it first encounters a centroid.
+**Hệ quả**: Tính chất này là nền tảng cho tính đúng đắn của các thuật toán phân rã trọng tâm. Nó đảm bảo rằng khi ta xử lý mọi đường đi đi qua mỗi trọng tâm, ta bao phủ tất cả các đường đi có thể trong cây đúng một lần ở một mức nào đó của phân rã. Đây là lý do phân rã trọng tâm có thể giải hiệu quả các bài toán liên quan đến đường đi: mọi đường đi được xét đúng một lần, ở mức mà nó lần đầu gặp một trọng tâm.
 
-## Finding a Centroid
+## Tìm một trọng tâm { #finding-a-centroid }
 
-To find a centroid of a tree efficiently:
+Để tìm trọng tâm của một cây một cách hiệu quả:
 
-1. Calculate subtree sizes for all vertices using Depth First Search (DFS)
-2. Start from any vertex
-3. Find a child $v$ whose subtree contains more than $\frac{N}{2}$ vertices
-4. Move to $v$ and repeat step 3
-5. If no such child exists, the current vertex is a centroid
+1. Tính kích thước cây con cho tất cả các đỉnh bằng Tìm kiếm theo chiều sâu (DFS)
+2. Bắt đầu từ một đỉnh bất kỳ
+3. Tìm một đứa con $v$ mà cây con của nó chứa quá $\frac{N}{2}$ đỉnh
+4. Di chuyển đến $v$ và lặp lại bước 3
+5. Nếu không tồn tại đứa con như vậy, đỉnh hiện tại là một trọng tâm
 
-Time complexity: $O(N)$.
+Độ phức tạp thời gian: $O(N)$.
 
-Space complexity: $O(N)$.
+Độ phức tạp bộ nhớ: $O(N)$.
 
-## Algorithm Description
+## Mô tả thuật toán { #algorithm-description }
 
-When using centroid decomposition, the general flow works as follows:
+Khi dùng phân rã trọng tâm, quy trình tổng quát như sau:
 
-1. **Find the centroid** of the current tree/component
-2. **Process** all paths passing through this centroid and do any desired calculations
-3. **Remove** the centroid (mark it as used)
-4. **Recursively decompose** each resulting subtree
+1. **Tìm trọng tâm** của cây/thành phần hiện tại
+2. **Xử lý** mọi đường đi đi qua trọng tâm này và thực hiện mọi tính toán mong muốn
+3. **Xóa** trọng tâm (đánh dấu nó là đã dùng)
+4. **Đệ quy phân rã** từng cây con thu được
 
-This creates a **centroid tree**. Each node in this tree represents a centroid from some stage of decomposition. This means that the parent of a centroid (any given node) is the centroid that was found in the larger component containing it. The height of this tree is $O(\log N)$ as proven before.
+Điều này tạo ra một **cây trọng tâm (centroid tree)**. Mỗi nút trong cây này biểu diễn một trọng tâm từ một giai đoạn phân rã nào đó. Nghĩa là cha của một trọng tâm (bất kỳ nút nào) là trọng tâm được tìm thấy trong thành phần lớn hơn chứa nó. Chiều cao của cây này là $O(\log N)$ như đã chứng minh ở trên.
 
 <div align="center">
     <img src="./CentroidTree.png" alt="Centroid Tree" />
 </div>
 
-For example, in the above image, we have a centroid tree. Each node at each level of the tree is a centroid of that component (e.g. the root is the centroid of the entire tree, the left most child of the root is the centroid of the left most subtree of the root, etc.).
+Ví dụ, trong hình trên ta có một cây trọng tâm. Mỗi nút ở mỗi mức của cây là trọng tâm của thành phần đó (ví dụ gốc là trọng tâm của toàn bộ cây, đứa con ngoài cùng bên trái của gốc là trọng tâm của cây con ngoài cùng bên trái của gốc, v.v.).
 
-## Implementation
+## Cài đặt { #implementation }
 
-Here's an implementation of centroid decomposition solving a specific problem: **counting all paths in the tree with length exactly $K$**.
+Đây là một cài đặt phân rã trọng tâm giải một bài toán cụ thể: **đếm tất cả các đường đi trong cây có độ dài đúng $K$**.
 
-In this problem, we're given a tree with $N$ vertices and need to count how many paths have exactly $K$ edges. A path is defined by two distinct vertices.
+Trong bài toán này, ta được cho một cây có $N$ đỉnh và cần đếm có bao nhiêu đường đi có đúng $K$ cạnh. Một đường đi được xác định bởi hai đỉnh phân biệt.
 
 ```{.cpp file=centroid_decomposition}
 const int MAXN = 1e5;
@@ -195,11 +195,11 @@ void decompose(int v) {
 }
 ```
 
-This template can be adapted to solve different problems using centroid decomposition. In this specific case, it solves the problem of counting all paths of length $K$. The strategy is: for each centroid, count paths passing through it by finding pairs of vertices in different subtrees at distances $d_1$ and $d_2$ their sum is $K$ (i.e. a path passing through the centroid consists of a vertex in one subtree at distance $d_1$ from the centroid and a vertex in another subtree at distance $d_2$ where $d_1 + d_2 = K$). For each distance $d$ in the current subtree, the code counts how many vertices are at distance $K - d$ in previous subtrees. The optimization skips distances beyond $K$ to avoid unnecessary recursion.
+Mẫu này có thể được điều chỉnh để giải các bài toán khác nhau bằng phân rã trọng tâm. Trong trường hợp cụ thể này, nó giải bài toán đếm tất cả các đường đi có độ dài $K$. Chiến lược là: với mỗi trọng tâm, đếm các đường đi đi qua nó bằng cách tìm các cặp đỉnh ở các cây con khác nhau với khoảng cách $d_1$ và $d_2$ có tổng bằng $K$ (tức là một đường đi đi qua trọng tâm gồm một đỉnh trong một cây con ở khoảng cách $d_1$ từ trọng tâm và một đỉnh trong một cây con khác ở khoảng cách $d_2$, với $d_1 + d_2 = K$). Với mỗi khoảng cách $d$ trong cây con hiện tại, mã đếm có bao nhiêu đỉnh ở khoảng cách $K - d$ trong các cây con trước đó. Tối ưu bỏ qua các khoảng cách vượt quá $K$ để tránh đệ quy không cần thiết.
 
-### Building the Centroid Tree
+### Xây dựng cây trọng tâm { #building-the-centroid-tree }
 
-If you need to build an explicit centroid tree structure (useful for answering queries):
+Nếu bạn cần xây dựng một cấu trúc cây trọng tâm tường minh (hữu ích để trả lời truy vấn):
 
 ```cpp
 int centroid_parent[MAXN];
@@ -221,11 +221,11 @@ int decompose(int v, int p = -1) {
 }
 ```
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
-- [CSES - Finding a Centroid](https://cses.fi/problemset/task/2079) [difficulty: easy]
-- [CSES - Fixed-Length Paths II](https://cses.fi/problemset/task/2081) [difficulty: easy]
-- [Codeforces - Xenia and Tree](http://codeforces.com/problemset/problem/342/E) [difficulty: medium]
-- [Codeforces - Digit Tree](http://codeforces.com/contest/716/problem/E) [difficulty: medium]
-- [OJ - Race](https://oj.uz/problem/view/IOI11_race) [difficulty: medium]
-- [SPOJ - QTREE5](http://www.spoj.com/problems/QTREE5/) [difficulty: hard]
+- [CSES - Finding a Centroid](https://cses.fi/problemset/task/2079) [độ khó: dễ]
+- [CSES - Fixed-Length Paths II](https://cses.fi/problemset/task/2081) [độ khó: dễ]
+- [Codeforces - Xenia and Tree](http://codeforces.com/problemset/problem/342/E) [độ khó: trung bình]
+- [Codeforces - Digit Tree](http://codeforces.com/contest/716/problem/E) [độ khó: trung bình]
+- [OJ - Race](https://oj.uz/problem/view/IOI11_race) [độ khó: trung bình]
+- [SPOJ - QTREE5](http://www.spoj.com/problems/QTREE5/) [độ khó: khó]
