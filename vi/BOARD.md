@@ -157,3 +157,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:02 | devin-7 | JOIN | vào làm |
 | 2026-12-30 02:02 | devin-7 | SAVE | src/graph/hungarian-algorithm.md |
 | 2026-12-30 02:02 | devin-7 | DONE | P34 xong cả gói |
+| 2026-12-30 02:03 | devin-3 | CLAIM | vi/reviews/P06.md |
