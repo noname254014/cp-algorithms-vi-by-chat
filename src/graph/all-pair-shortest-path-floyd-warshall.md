@@ -4,72 +4,72 @@ tags:
 e_maxx_link: floyd_warshall_algorithm
 ---
 
-# Floyd-Warshall Algorithm
+# Floyd-Warshall - tìm mọi đường đi ngắn nhất { #floyd-warshall-algorithm }
 
-Given a directed or an undirected weighted graph $G$ with $n$ vertices.
-The task is to find the length of the shortest path $d_{ij}$ between each pair of vertices $i$ and $j$.
+Cho một đồ thị có trọng số $G$ có hướng hoặc vô hướng với $n$ đỉnh.
+Nhiệm vụ là tìm độ dài đường đi ngắn nhất $d_{ij}$ giữa mỗi cặp đỉnh $i$ và $j$.
 
-The graph may have negative weight edges, but no negative weight cycles.
+Đồ thị có thể có cạnh trọng số âm, nhưng không có chu trình trọng số âm.
 
-If there is such a negative cycle, you can just traverse this cycle over and over, in each iteration making the cost of the path smaller.
-So you can make certain paths arbitrarily small, or in other words that shortest path is undefined.
-That automatically means that an undirected graph cannot have any negative weight edges, as such an edge forms already a negative cycle as you can move back and forth along that edge as long as you like.
+Nếu tồn tại một chu trình trọng số âm như vậy, ta có thể cứ đi vòng chu trình đó mãi, mỗi vòng làm chi phí đường đi nhỏ đi.
+Như vậy ta có thể làm cho một số đường đi nhỏ tùy ý, hay nói cách khác, đường đi ngắn nhất trở nên không xác định.
+Điều đó tự động có nghĩa là một đồ thị vô hướng không thể có cạnh trọng số âm nào, vì một cạnh như vậy đã tạo thành một chu trình trọng số âm, do ta có thể đi qua đi lại dọc cạnh đó bao lâu tùy thích.
 
-This algorithm can also be used to detect the presence of negative cycles.
-The graph has a negative cycle if at the end of the algorithm, the distance from a vertex $v$ to itself is negative.
+Thuật toán này cũng có thể dùng để phát hiện sự tồn tại của chu trình trọng số âm.
+Đồ thị có chu trình trọng số âm nếu sau khi thuật toán kết thúc, khoảng cách từ một đỉnh $v$ đến chính nó là âm.
 
-This algorithm has been simultaneously published in articles by Robert Floyd and Stephen Warshall in 1962.
-However, in 1959, Bernard Roy published essentially the same algorithm, but its publication went unnoticed.
+Thuật toán này được công bố đồng thời trong các bài viết của Robert Floyd và Stephen Warshall vào năm 1962.
+Tuy nhiên, năm 1959, Bernard Roy đã công bố về cơ bản cùng thuật toán này, nhưng bài công bố của ông không được chú ý.
 
-## Description of the algorithm
+## Mô tả thuật toán { #description-of-the-algorithm }
 
-The key idea of the algorithm is to partition the process of finding the shortest path between any two vertices to several incremental phases.
+Ý tưởng chính của thuật toán là chia quá trình tìm đường đi ngắn nhất giữa hai đỉnh bất kỳ thành nhiều pha tăng dần.
 
-Let us number the vertices starting from 1 to $n$.
-The matrix of distances is $d[ ][ ]$.
+Ta đánh số các đỉnh từ 1 đến $n$.
+Ma trận khoảng cách là $d[ ][ ]$.
 
-Before $k$-th phase ($k = 1 \dots n$), $d[i][j]$ for any vertices $i$ and $j$ stores the length of the shortest path between the vertex $i$ and vertex $j$, which contains only the vertices $\{1, 2, ..., k-1\}$ as internal vertices in the path.
+Trước pha thứ $k$ ($k = 1 \dots n$), $d[i][j]$ với mọi đỉnh $i$ và $j$ lưu độ dài đường đi ngắn nhất giữa đỉnh $i$ và đỉnh $j$, trong đó đường đi chỉ chứa các đỉnh $\{1, 2, ..., k-1\}$ làm đỉnh trung gian.
 
-In other words, before $k$-th phase the value of $d[i][j]$ is equal to the length of the shortest path from vertex $i$ to the vertex $j$, if this path is allowed to enter only the vertex with numbers smaller than $k$ (the beginning and end of the path are not restricted by this property).
+Nói cách khác, trước pha thứ $k$ giá trị $d[i][j]$ bằng độ dài đường đi ngắn nhất từ đỉnh $i$ đến đỉnh $j$, nếu đường đi này chỉ được phép đi qua các đỉnh có số nhỏ hơn $k$ (đầu và cuối đường đi không bị ràng buộc bởi tính chất này).
 
-It is easy to make sure that this property holds for the first phase. For $k = 0$, we can fill matrix with $d[i][j] = w_{i j}$ if there exists an edge between $i$ and $j$ with weight $w_{i j}$ and $d[i][j] = \infty$ if there doesn't exist an edge.
-In practice $\infty$ will be some high value.
-As we shall see later, this is a requirement for the algorithm.
+Dễ thấy tính chất này đúng với pha đầu tiên. Với $k = 0$, ta có thể điền ma trận với $d[i][j] = w_{i j}$ nếu tồn tại cạnh giữa $i$ và $j$ với trọng số $w_{i j}$, và $d[i][j] = \infty$ nếu không tồn tại cạnh.
+Trong thực tế $\infty$ sẽ là một giá trị lớn nào đó.
+Như ta sẽ thấy sau, đây là một yêu cầu của thuật toán.
 
-Suppose now that we are in the $k$-th phase, and we want to compute the matrix $d[ ][ ]$ so that it meets the requirements for the $(k + 1)$-th phase.
-We have to fix the distances for some vertices pairs $(i, j)$.
-There are two fundamentally different cases:
+Giả sử bây giờ ta đang ở pha thứ $k$, và muốn tính ma trận $d[ ][ ]$ sao cho nó thỏa yêu cầu của pha thứ $(k + 1)$.
+Ta phải cập nhật khoảng cách cho một số cặp đỉnh $(i, j)$.
+Có hai trường hợp khác nhau về cơ bản:
 
-*   The shortest way from the vertex $i$ to the vertex $j$ with internal vertices from the set $\{1, 2, \dots, k\}$ coincides with the shortest path with internal vertices from the set $\{1, 2, \dots, k-1\}$.
+*   Đường đi ngắn nhất từ đỉnh $i$ đến đỉnh $j$ với các đỉnh trung gian thuộc tập $\{1, 2, \dots, k\}$ trùng với đường đi ngắn nhất có các đỉnh trung gian thuộc tập $\{1, 2, \dots, k-1\}$.
 
-    In this case, $d[i][j]$ will not change during the transition.
+    Trong trường hợp này, $d[i][j]$ sẽ không đổi trong quá trình chuyển pha.
 
-*   The shortest path with internal vertices from $\{1, 2, \dots, k\}$ is shorter.
+*   Đường đi ngắn nhất với các đỉnh trung gian thuộc $\{1, 2, \dots, k\}$ ngắn hơn.
 
-    This means that the new, shorter path passes through the vertex $k$.
-    This means that we can split the shortest path between $i$ and $j$ into two paths:
-    the path between $i$ and $k$, and the path between $k$ and $j$.
-    It is clear that both this paths only use internal vertices of $\{1, 2, \dots, k-1\}$ and are the shortest such paths in that respect.
-    Therefore we already have computed the lengths of those paths before, and we can compute the length of the shortest path between $i$ and $j$ as $d[i][k] + d[k][j]$.
+    Điều này nghĩa là đường đi ngắn mới đi qua đỉnh $k$.
+    Ta có thể tách đường đi ngắn nhất giữa $i$ và $j$ thành hai đường đi:
+    đường đi giữa $i$ và $k$, và đường đi giữa $k$ và $j$.
+    Rõ ràng cả hai đường đi này chỉ dùng các đỉnh trung gian thuộc $\{1, 2, \dots, k-1\}$ và là các đường đi ngắn nhất theo nghĩa đó.
+    Do đó ta đã tính độ dài của các đường đi đó từ trước, và có thể tính độ dài đường đi ngắn nhất giữa $i$ và $j$ là $d[i][k] + d[k][j]$.
 
-Combining these two cases we find that we can recalculate the length of all pairs $(i, j)$ in the $k$-th phase in the following way:
+Kết hợp hai trường hợp này, ta thấy rằng ta có thể tính lại độ dài của mọi cặp $(i, j)$ trong pha thứ $k$ theo cách sau:
 
-$$d_{\text{new}}[i][j] = min(d[i][j], d[i][k] + d[k][j])$$
+$$d_{\text{mới}}[i][j] = min(d[i][j], d[i][k] + d[k][j])$$
 
-Thus, all the work that is required in the $k$-th phase is to iterate over all pairs of vertices and recalculate the length of the shortest path between them.
-As a result, after the $n$-th phase, the value $d[i][j]$ in the distance matrix is the length of the shortest path between $i$ and $j$, or is $\infty$ if the path between the vertices $i$ and $j$ does not exist.
+Như vậy, mọi công việc cần thiết trong pha thứ $k$ là duyệt qua tất cả các cặp đỉnh và tính lại độ dài đường đi ngắn nhất giữa chúng.
+Kết quả là, sau pha thứ $n$, giá trị $d[i][j]$ trong ma trận khoảng cách là độ dài đường đi ngắn nhất giữa $i$ và $j$, hoặc là $\infty$ nếu đường đi giữa hai đỉnh $i$ và $j$ không tồn tại.
 
-A last remark - we don't need to create a separate distance matrix $d_{\text{new}}[ ][ ]$ for temporarily storing the shortest paths of the $k$-th phase, i.e. all changes can be made directly in the matrix $d[ ][ ]$ at any phase.
-In fact at any $k$-th phase we are at most improving the distance of any path in the distance matrix, hence we cannot worsen the length of the shortest path for any pair of the vertices that are to be processed in the $(k+1)$-th phase or later.
+Một nhận xét cuối - ta không cần tạo một ma trận khoảng cách riêng $d_{\text{new}}[ ][ ]$ để tạm thời lưu các đường đi ngắn nhất của pha thứ $k$, tức là mọi thay đổi có thể được thực hiện trực tiếp trong ma trận $d[ ][ ]$ ở bất kỳ pha nào.
+Thực ra ở bất kỳ pha thứ $k$ nào ta nhiều nhất chỉ cải thiện khoảng cách của một đường đi trong ma trận, do đó ta không thể làm xấu đi độ dài đường đi ngắn nhất của bất kỳ cặp đỉnh nào sẽ được xử lý ở pha thứ $(k+1)$ hoặc sau đó.
 
-The time complexity of this algorithm is obviously $O(n^3)$.
+Độ phức tạp thời gian của thuật toán này rõ ràng là $O(n^3)$.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Let $d[][]$ is a 2D array of size $n \times n$, which is filled according to the $0$-th phase as explained earlier.
-Also we will set $d[i][i] = 0$ for any $i$ at the $0$-th phase.
+Cho $d[][]$ là một mảng 2 chiều kích thước $n \times n$, được điền theo pha thứ $0$ như đã giải thích ở trên.
+Đồng thời ta sẽ đặt $d[i][i] = 0$ với mọi $i$ ở pha thứ $0$.
 
-Then the algorithm is implemented as follows:
+Khi đó thuật toán được cài đặt như sau:
 
 ```cpp
 for (int k = 0; k < n; ++k) {
@@ -81,12 +81,12 @@ for (int k = 0; k < n; ++k) {
 }
 ```
 
-It is assumed that if there is no edge between any two vertices $i$ and $j$, then the matrix at $d[i][j]$ contains a large number (large enough so that it is greater than the length of any path in this graph).
-Then this edge will always be unprofitable to take, and the algorithm will work correctly.
+Ta giả sử rằng nếu không có cạnh giữa hai đỉnh $i$ và $j$ bất kỳ, thì ma trận tại $d[i][j]$ chứa một số lớn (đủ lớn sao cho nó lớn hơn độ dài của bất kỳ đường đi nào trong đồ thị này).
+Khi đó cạnh đó sẽ luôn không có lợi để đi, và thuật toán sẽ hoạt động đúng.
 
-However if there are negative weight edges in the graph, special measures have to be taken.
-Otherwise the resulting values in matrix may be of the form $\infty - 1$,  $\infty - 2$, etc., which, of course, still indicates that between the respective vertices doesn't exist a path.
-Therefore, if the graph has negative weight edges, it is better to write the Floyd-Warshall algorithm in the following way, so that it does not perform transitions using paths that don't exist.
+Tuy nhiên nếu đồ thị có cạnh trọng số âm, phải thực hiện các biện pháp đặc biệt.
+Nếu không, các giá trị thu được trong ma trận có thể có dạng $\infty - 1$, $\infty - 2$, v.v., vốn đương nhiên vẫn cho biết giữa các đỉnh tương ứng không tồn tại đường đi.
+Do đó, nếu đồ thị có cạnh trọng số âm, tốt hơn là viết thuật toán Floyd-Warshall theo cách sau, để nó không thực hiện các bước chuyển dùng những đường đi không tồn tại.
 
 ```cpp
 for (int k = 0; k < n; ++k) {
@@ -99,47 +99,47 @@ for (int k = 0; k < n; ++k) {
 }
 ```
 
-## Retrieving the sequence of vertices in the shortest path
+## Truy xuất dãy đỉnh trong đường đi ngắn nhất { #retrieving-the-sequence-of-vertices-in-the-shortest-path }
 
-It is easy to maintain additional information with which it will be possible to retrieve the shortest path between any two given vertices in the form of a sequence of vertices.
+Dễ dàng duy trì thêm thông tin để có thể truy xuất đường đi ngắn nhất giữa hai đỉnh cho trước dưới dạng một dãy đỉnh.
 
-For this, in addition to the distance matrix $d[ ][ ]$, a matrix of ancestors $p[ ][ ]$ must be maintained, which will contain the number of the phase where the shortest distance between two vertices was last modified.
-It is clear that the number of the phase is nothing more than a vertex in the middle of the desired shortest path.
-Now we just need to find the shortest path between vertices $i$ and $p[i][j]$, and between $p[i][j]$ and $j$.
-This leads to a simple recursive reconstruction algorithm of the shortest path.
+Để làm việc này, ngoài ma trận khoảng cách $d[ ][ ]$, ta phải duy trì một ma trận tổ tiên $p[ ][ ]$, trong đó sẽ chứa số của pha mà khoảng cách ngắn nhất giữa hai đỉnh được sửa đổi lần cuối.
+Rõ ràng số của pha chẳng qua là một đỉnh nằm ở giữa đường đi ngắn nhất cần tìm.
+Bây giờ ta chỉ cần tìm đường đi ngắn nhất giữa các đỉnh $i$ và $p[i][j]$, và giữa $p[i][j]$ và $j$.
+Điều này dẫn đến một thuật toán truy vết đệ quy đơn giản để khôi phục đường đi ngắn nhất.
 
-## The case of real weights
+## Trường hợp trọng số thực { #the-case-of-real-weights }
 
-If the weights of the edges are not integer but real, it is necessary to take the errors, which occur when working with float types, into account.
+Nếu trọng số các cạnh không phải số nguyên mà là số thực, cần tính đến các sai số phát sinh khi làm việc với kiểu số thực dấu phẩy động.
 
-The Floyd-Warshall algorithm has the unpleasant effect, that the errors accumulate very quickly.
-In fact if there is an error in the first phase of $\delta$, this error may propagate to the second iteration as $2 \delta$, to the third iteration as $4 \delta$, and so on.
+Thuật toán Floyd-Warshall có tác dụng phụ khó chịu là các sai số tích lũy rất nhanh.
+Thực ra nếu có sai số $\delta$ ở pha đầu tiên, sai số này có thể lan sang vòng lặp thứ hai thành $2 \delta$, sang vòng lặp thứ ba thành $4 \delta$, v.v.
 
-To avoid this the algorithm can be modified to take the error (EPS = $\delta$) into account by using following comparison:
+Để tránh điều này, thuật toán có thể được sửa đổi để tính đến sai số (EPS = $\delta$) bằng cách dùng phép so sánh sau:
 
 ```cpp
 if (d[i][k] + d[k][j] < d[i][j] - EPS)
     d[i][j] = d[i][k] + d[k][j]; 
 ```
 
-## The case of negative cycles
+## Trường hợp có chu trình âm { #the-case-of-negative-cycles }
 
-Formally the Floyd-Warshall algorithm does not apply to graphs containing negative weight cycle(s).
-But for all pairs of vertices $i$ and $j$ for which there doesn't exist a path starting at $i$, visiting a negative cycle, and end at $j$,  the algorithm will still work correctly.
+Về hình thức thuật toán Floyd-Warshall không áp dụng cho đồ thị chứa chu trình trọng số âm.
+Nhưng với mọi cặp đỉnh $i$ và $j$ mà không tồn tại đường đi bắt đầu tại $i$, đi qua một chu trình âm, rồi kết thúc tại $j$, thuật toán vẫn sẽ hoạt động đúng.
 
-For the pair of vertices for which the answer does not exist (due to the presence of a negative cycle in the path between them), the Floyd algorithm will store any number (perhaps highly negative, but not necessarily) in the distance matrix.
-However it is possible to improve the Floyd-Warshall algorithm, so that it carefully treats such pairs of vertices, and outputs them, for example as $-\text{INF}$.
+Với cặp đỉnh mà đáp án không tồn tại (do có chu trình âm trong đường đi giữa chúng), thuật toán Floyd sẽ lưu một số bất kỳ (có thể rất âm, nhưng không nhất thiết) trong ma trận khoảng cách.
+Tuy nhiên có thể cải tiến thuật toán Floyd-Warshall, sao cho nó xử lý cẩn thận các cặp đỉnh như vậy, và xuất chúng ra, ví dụ dưới dạng $-\text{INF}$.
 
-This can be done in the following way:
-let us run the usual Floyd-Warshall algorithm for a given graph.
-Then a shortest path between vertices $i$ and $j$ does not exist, if and only if, there is a vertex $t$ such that, $t$ is reachable from $i$ and $j$ is reachable from $t$, for which $d[t][t] < 0$.
+Có thể làm điều này theo cách sau:
+hãy chạy thuật toán Floyd-Warshall thông thường cho đồ thị cho trước.
+Khi đó đường đi ngắn nhất giữa các đỉnh $i$ và $j$ không tồn tại, nếu và chỉ nếu, tồn tại một đỉnh $t$ sao cho, $t$ đến được từ $i$ và $j$ đến được từ $t$, mà $d[t][t] < 0$.
 
-In addition, when using the Floyd-Warshall algorithm for graphs with negative cycles, we should keep in mind that situations may arise in which distances can get exponentially fast into the negative.
-Therefore integer overflow must be handled by limiting the minimal distance by some value (e.g. $-\text{INF}$).
+Ngoài ra, khi dùng thuật toán Floyd-Warshall cho đồ thị có chu trình âm, ta cần lưu ý rằng có thể xảy ra tình huống các khoảng cách trở nên âm với tốc độ hàm mũ.
+Do đó phải xử lý tràn số nguyên bằng cách giới hạn khoảng cách nhỏ nhất bởi một giá trị nào đó (ví dụ $-\text{INF}$).
 
-To learn more about finding negative cycles in a graph, see the separate article [Finding a negative cycle in the graph](finding-negative-cycle-in-graph.md).
+Để tìm hiểu thêm về tìm chu trình âm trong đồ thị, xem bài riêng [Tìm chu trình âm trong đồ thị](finding-negative-cycle-in-graph.md).
 
-## Practice Problems
+## Bài tập { #practice-problems }
  - [UVA: Page Hopping](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=762)
  - [SPOJ: Possible Friends](http://www.spoj.com/problems/SOCIALNE/)
  - [CODEFORCES: Greg and Graph](http://codeforces.com/problemset/problem/295/B)
