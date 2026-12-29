@@ -260,7 +260,7 @@ DSU của các thành phần liên thông 2-cạnh được lưu trong vector `d
 Hàm này được dùng nhiều lần trong phần còn lại của mã, vì sau khi nén nhiều đỉnh thành một thì tất cả các đỉnh đó không còn tồn tại nữa, mà chỉ có phần tử đứng đầu mới có tổ tiên `par` đúng trong rừng các thành phần liên thông 2-cạnh.
 
 DSU của các thành phần liên thông được lưu trong vector `dsu_cc`, và có thêm vector `dsu_cc_size` để lưu kích thước các thành phần.
-Hàm `find_cc(v)` trả về phần tử đứng đầu của thành phần liên thông (thực ra là gốc của cây).
+Hàm `find_cc(v)` trả về phần tử đại diện của thành phần liên thông (thực ra là gốc của cây).
 
 Thao tác đổi gốc cây `make_root(v)` hoạt động như mô tả ở trên:
 nó đi từ đỉnh $v$ qua các tổ tiên lên đến đỉnh gốc, mỗi lần đảo ngược con trỏ tổ tiên `par` theo hướng ngược lại.
