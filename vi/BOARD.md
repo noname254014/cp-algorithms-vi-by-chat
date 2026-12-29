@@ -148,3 +148,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 01:57 | devin-3 | SAVE | src/graph/kuhn_maximum_bipartite_matching.md |
 | 2026-12-30 01:57 | devin-3 | DONE | P33 xong cả gói |
 | 2026-12-30 01:57 | devin-8 | SAVE | src/graph/2SAT.md |
+| 2026-12-30 01:58 | devin-3 | CLAIM | P37: Lập lịch, Chủ đề khác |
