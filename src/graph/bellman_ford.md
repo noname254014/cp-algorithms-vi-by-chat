@@ -4,33 +4,33 @@ tags:
 e_maxx_link: ford_bellman
 ---
 
-# Bellman-Ford Algorithm
+# Thuật toán Bellman-Ford { #bellman-ford-algorithm }
 
-**Single source shortest path with negative weight edges**
+**Đường đi ngắn nhất một nguồn với các cạnh trọng số âm**
 
-Suppose that we are given a weighted directed graph $G$ with $n$ vertices and $m$ edges, and some specified vertex $v$. You want to find the length of shortest paths from vertex $v$ to every other vertex.
+Giả sử ta được cho một đồ thị có hướng có trọng số $G$ với $n$ đỉnh và $m$ cạnh, và một đỉnh $v$ cho trước. Ta muốn tìm độ dài của các đường đi ngắn nhất từ đỉnh $v$ tới mọi đỉnh khác.
 
-Unlike the Dijkstra algorithm, this algorithm can also be applied to graphs containing negative weight edges . However, if the graph contains a negative cycle, then, clearly, the shortest path to some vertices may not exist (due to the fact that the weight of the shortest path must be equal to minus infinity); however, this algorithm can be modified to signal the presence of a cycle of negative weight, or even deduce this cycle.
+Không giống thuật toán Dijkstra, thuật toán này cũng có thể áp dụng cho các đồ thị chứa cạnh trọng số âm. Tuy nhiên, nếu đồ thị chứa một chu trình trọng số âm, thì rõ ràng đường đi ngắn nhất tới một số đỉnh có thể không tồn tại (do việc độ dài của đường đi ngắn nhất phải bằng âm vô cực); tuy nhiên, thuật toán này có thể được sửa đổi để báo hiệu sự tồn tại của một chu trình trọng số âm, hoặc thậm chí suy ra chính chu trình đó.
 
-The algorithm bears the name of two American scientists: Richard Bellman and Lester Ford. Ford actually invented this algorithm in 1956 during the study of another mathematical problem, which eventually reduced to a subproblem of finding the shortest paths in the graph, and Ford gave an outline of the algorithm to solve this problem. Bellman in 1958 published an article devoted specifically to the problem of finding the shortest path, and in this article he clearly formulated the algorithm in the form in which it is known to us now.
+Thuật toán mang tên hai nhà khoa học người Mỹ: Richard Bellman và Lester Ford. Ford thực ra đã phát minh thuật toán này năm 1956 trong quá trình nghiên cứu một bài toán toán học khác, bài toán cuối cùng quy về một bài toán con là tìm các đường đi ngắn nhất trong đồ thị, và Ford đã đưa ra phác thảo thuật toán để giải bài toán này. Bellman năm 1958 đã công bố một bài báo chuyên về bài toán tìm đường đi ngắn nhất, và trong bài báo đó ông đã phát biểu rõ ràng thuật toán dưới dạng mà ta biết đến ngày nay.
 
-## Description of the algorithm
+## Mô tả thuật toán { #description-of-the-algorithm }
 
-Let us assume that the graph contains no negative weight cycle. The case of presence of a negative weight cycle will be discussed below in a separate section.
+Giả sử đồ thị không chứa chu trình trọng số âm nào. Trường hợp có chu trình trọng số âm sẽ được bàn ở mục riêng bên dưới.
 
-We will create an array of distances $d[0 \ldots n-1]$, which after execution of the algorithm will contain the answer to the problem. In the beginning we fill it as follows: $d[v] = 0$, and all other elements $d[ ]$ equal to infinity $\infty$.
+Ta sẽ tạo một mảng khoảng cách $d[0 \ldots n-1]$, sau khi thực thi thuật toán sẽ chứa đáp án của bài toán. Ban đầu ta điền nó như sau: $d[v] = 0$, và mọi phần tử khác của $d[ ]$ bằng vô cực $\infty$.
 
-The algorithm consists of several phases. Each phase scans through all edges of the graph, and the algorithm tries to produce **relaxation** along each edge $(a,b)$ having weight $c$. Relaxation along the edges is an attempt to improve the value $d[b]$ using value $d[a] + c$. In fact, it means that we are trying to improve the answer for this vertex using edge $(a,b)$ and current answer for vertex $a$.
+Thuật toán gồm nhiều pha. Mỗi pha quét qua tất cả các cạnh của đồ thị, và thuật toán cố thực hiện **thư giãn** dọc theo mỗi cạnh $(a,b)$ có trọng số $c$. Thư giãn dọc theo các cạnh là một nỗ lực cải thiện giá trị $d[b]$ dùng giá trị $d[a] + c$. Thực tế, điều đó nghĩa là ta đang cố cải thiện đáp án cho đỉnh này dùng cạnh $(a,b)$ và đáp án hiện tại cho đỉnh $a$.
 
-It is claimed that $n-1$ phases of the algorithm are sufficient to correctly calculate the lengths of all shortest paths in the graph (again, we believe that the cycles of negative weight do not exist). For unreachable vertices the distance $d[ ]$ will remain equal to infinity $\infty$.
+Người ta khẳng định rằng $n-1$ pha của thuật toán là đủ để tính đúng độ dài của tất cả các đường đi ngắn nhất trong đồ thị (một lần nữa, ta tin rằng không tồn tại chu trình trọng số âm). Với các đỉnh không đến được, khoảng cách $d[ ]$ sẽ vẫn bằng vô cực $\infty$.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Unlike many other graph algorithms, for Bellman-Ford algorithm, it is more convenient to represent the graph using a single list of all edges (instead of $n$ lists of edges - edges from each vertex). We start the implementation with a structure $\rm edge$ for representing the edges. The input to the algorithm are numbers $n$, $m$, list $e$ of edges and the starting vertex $v$. All the vertices are numbered $0$ to $n - 1$.
+Không giống nhiều thuật toán đồ thị khác, với thuật toán Bellman-Ford, tiện lợi hơn khi biểu diễn đồ thị bằng một danh sách duy nhất gồm tất cả các cạnh (thay vì $n$ danh sách các cạnh — các cạnh từ mỗi đỉnh). Ta bắt đầu cài đặt với một cấu trúc $\rm edge$ để biểu diễn các cạnh. Đầu vào của thuật toán là các số $n$, $m$, danh sách $e$ các cạnh và đỉnh bắt đầu $v$. Tất cả các đỉnh được đánh số từ $0$ tới $n - 1$.
 
-### The simplest implementation
+### Cài đặt đơn giản nhất { #the-simplest-implementation }
 
-The constant $\rm INF$ denotes the number "infinity" — it should be selected in such a way that it is greater than all possible path lengths.
+Hằng số $\rm INF$ ký hiệu số "vô cực" — nó nên được chọn sao cho lớn hơn mọi độ dài đường đi có thể.
 
 ```cpp
 struct Edge {
@@ -53,13 +53,13 @@ void solve()
 }
 ```
 
-The check `if (d[e.a] < INF)` is needed only if the graph contains negative weight edges: no such verification would result in relaxation from the vertices to which paths have not yet found, and incorrect distance, of the type $\infty - 1$, $\infty - 2$ etc. would appear.
+Phép kiểm tra `if (d[e.a] < INF)` chỉ cần thiết nếu đồ thị chứa cạnh trọng số âm: không có kiểm tra đó sẽ dẫn tới thư giãn từ các đỉnh mà đường đi tới chúng chưa được tìm thấy, và khoảng cách không đúng, kiểu $\infty - 1$, $\infty - 2$ v.v. sẽ xuất hiện.
 
-### A better implementation
+### Cài đặt tốt hơn { #a-better-implementation }
 
-This algorithm can be somewhat speeded up: often we already get the answer in a few phases and no useful work is done in remaining phases, just a waste visiting all edges. So, let's keep the flag, to tell whether something changed in the current phase or not, and if any phase, nothing changed, the algorithm can be stopped. (This optimization does not improve the asymptotic behavior, i.e., some graphs will still need all $n-1$ phases, but significantly accelerates the behavior of the algorithm "on an average", i.e., on random graphs.)
+Thuật toán này có thể được tăng tốc phần nào: thường ta đã có đáp án sau vài pha và không có công việc hữu ích nào trong các pha còn lại, chỉ phí công thăm mọi cạnh. Vậy, hãy giữ một cờ để cho biết có gì đó thay đổi trong pha hiện tại hay không, và nếu ở một pha nào đó không có gì thay đổi, thuật toán có thể dừng. (Tối ưu này không cải thiện hành vi tiệm cận, tức là một số đồ thị vẫn sẽ cần đủ $n-1$ pha, nhưng tăng tốc đáng kể hành vi của thuật toán "trung bình", tức trên các đồ thị ngẫu nhiên.)
 
-With this optimization, it is generally unnecessary to restrict manually the number of phases of the algorithm to $n-1$ — the algorithm will stop after the desired number of phases.
+Với tối ưu này, nhìn chung không cần thiết phải giới hạn thủ công số pha của thuật toán ở $n-1$ — thuật toán sẽ dừng sau số pha mong muốn.
 
 ```cpp
 void solve()
@@ -83,15 +83,15 @@ void solve()
 }
 ```
 
-### Retrieving Path
+### Truy xuất đường đi { #retrieving-path }
 
-Let us now consider how to modify the algorithm so that it not only finds the length of shortest paths, but also allows to reconstruct the shortest paths.
+Bây giờ hãy xét cách sửa đổi thuật toán để nó không chỉ tìm độ dài của các đường đi ngắn nhất, mà còn cho phép tái dựng các đường đi ngắn nhất.
 
-For that, let's create another array $p[0 \ldots n-1]$, where for each vertex we store its "predecessor", i.e. the penultimate vertex in the shortest path leading to it. In fact, the shortest path to any vertex $a$ is a shortest path to some vertex $p[a]$, to which we added $a$ at the end of the path.
+Để làm việc đó, hãy tạo một mảng khác $p[0 \ldots n-1]$, trong đó với mỗi đỉnh ta lưu "đỉnh trước" của nó, tức là đỉnh áp chót trong đường đi ngắn nhất dẫn tới nó. Thực tế, đường đi ngắn nhất tới bất kỳ đỉnh $a$ nào là một đường đi ngắn nhất tới một đỉnh $p[a]$ nào đó, mà ta thêm $a$ vào cuối đường đi.
 
-Note that the algorithm works on the same logic: it assumes that the shortest distance to one vertex is already calculated, and, tries to improve the shortest distance to other vertices from that vertex. Therefore, at the time of improvement we just need to remember $p[ ]$, i.e,  the vertex from which this improvement has occurred.
+Lưu ý rằng thuật toán hoạt động trên cùng một logic: nó giả định rằng khoảng cách ngắn nhất tới một đỉnh đã được tính, và cố cải thiện khoảng cách ngắn nhất tới các đỉnh khác từ đỉnh đó. Vì vậy, tại thời điểm cải thiện ta chỉ cần ghi nhớ $p[ ]$, tức là đỉnh mà từ đó sự cải thiện này xảy ra.
 
-Following is an implementation of the Bellman-Ford with the retrieval of shortest path to a given node $t$:
+Dưới đây là cài đặt Bellman-Ford kèm truy xuất đường đi ngắn nhất tới một đỉnh $t$ cho trước:
 
 ```cpp
 void solve()
@@ -128,32 +128,32 @@ void solve()
 }
 ```
 
-Here starting from the vertex $t$, we go through the predecessors till we reach starting vertex with no predecessor, and store all the vertices in the path in the list $\rm path$. This list is a shortest path from $v$ to $t$, but in reverse order, so we call $\rm reverse()$ function over $\rm path$ and then output the path.
+Ở đây bắt đầu từ đỉnh $t$, ta đi qua các đỉnh trước cho tới khi đạt tới đỉnh bắt đầu không có đỉnh trước, và lưu tất cả các đỉnh trên đường đi vào danh sách $\rm path$. Danh sách này là một đường đi ngắn nhất từ $v$ tới $t$, nhưng theo thứ tự ngược, nên ta gọi hàm $\rm reverse()$ trên $\rm path$ rồi xuất đường đi.
 
-## The proof of the algorithm
+## Chứng minh thuật toán { #the-proof-of-the-algorithm }
 
-First, note that for all unreachable vertices $u$ the algorithm will work correctly, the label $d[u]$ will remain equal to infinity (because the algorithm Bellman-Ford will find some way to all reachable vertices from the start vertex $v$, and relaxation for all other  remaining vertices will never happen).
+Trước tiên, lưu ý rằng với mọi đỉnh $u$ không đến được thuật toán sẽ hoạt động đúng, nhãn $d[u]$ sẽ vẫn bằng vô cực (vì thuật toán Bellman-Ford sẽ tìm được một đường nào đó tới tất cả các đỉnh đến được từ đỉnh bắt đầu $v$, và phép thư giãn cho tất cả các đỉnh còn lại sẽ không bao giờ xảy ra).
 
-Let us now prove the following assertion: After the execution of $i_{th}$ phase, the Bellman-Ford algorithm correctly finds all shortest paths whose number of edges does not exceed $i$.
+Bây giờ hãy chứng minh khẳng định sau: Sau khi thực thi pha thứ $i_{th}$, thuật toán Bellman-Ford tìm đúng tất cả các đường đi ngắn nhất mà số cạnh không vượt quá $i$.
 
-In other words, for any vertex $a$ let us denote the $k$ number of edges in the shortest path to it (if there are several such paths, you can take any). According to this statement, the algorithm guarantees that after $k_{th}$ phase the shortest path for vertex $a$ will be found.
+Nói cách khác, với bất kỳ đỉnh $a$ nào hãy ký hiệu $k$ là số cạnh trong đường đi ngắn nhất tới nó (nếu có nhiều đường đi như vậy, có thể lấy bất kỳ). Theo phát biểu này, thuật toán đảm bảo rằng sau pha thứ $k_{th}$ đường đi ngắn nhất cho đỉnh $a$ sẽ được tìm thấy.
 
-**Proof**:
-Consider an arbitrary vertex $a$ to which there is a path from the starting vertex $v$, and consider a shortest path to it $(p_0=v, p_1, \ldots, p_k=a)$. Before the first phase, the shortest path to the vertex $p_0 = v$ was found correctly. During the first phase, the edge $(p_0,p_1)$ has been checked by the algorithm, and therefore, the distance to the vertex $p_1$ was correctly calculated after the first phase. Repeating this statement $k$ times, we see that after $k_{th}$ phase the distance to the vertex $p_k = a$ gets calculated correctly, which we wanted to prove.
+**Chứng minh**:
+Xét một đỉnh $a$ tùy ý mà có đường đi từ đỉnh bắt đầu $v$, và xét một đường đi ngắn nhất tới nó $(p_0=v, p_1, \ldots, p_k=a)$. Trước pha đầu tiên, đường đi ngắn nhất tới đỉnh $p_0 = v$ đã được tìm đúng. Trong pha đầu tiên, cạnh $(p_0,p_1)$ đã được thuật toán kiểm tra, và do đó, khoảng cách tới đỉnh $p_1$ đã được tính đúng sau pha đầu tiên. Lặp lại phát biểu này $k$ lần, ta thấy rằng sau pha thứ $k_{th}$ khoảng cách tới đỉnh $p_k = a$ được tính đúng, điều ta muốn chứng minh.
 
-The last thing to notice is that any shortest path cannot have more than $n - 1$ edges. Therefore, the algorithm sufficiently goes up to the $(n-1)_{th}$ phase. After that, it is guaranteed that no relaxation will improve the distance to some vertex.
+Điều cuối cùng cần lưu ý là bất kỳ đường đi ngắn nhất nào cũng không thể có quá $n - 1$ cạnh. Vì vậy, thuật toán đi tới đủ pha thứ $(n-1)_{th}$. Sau đó, được đảm bảo rằng không phép thư giãn nào sẽ cải thiện khoảng cách tới một đỉnh nào đó.
 
-## The case of a negative cycle
+## Trường hợp có chu trình âm { #the-case-of-a-negative-cycle }
 
-Everywhere above we considered that there is no negative cycle in the graph (precisely, we are interested in a negative cycle that is reachable from the starting vertex $v$, and, for an unreachable cycles nothing in the above algorithm changes). In the presence of a negative cycle(s), there are further complications associated with the fact that distances to all vertices in this cycle, as well as the distances to the vertices reachable from this cycle is not defined — they should be equal to minus infinity $(- \infty)$.
+Ở mọi nơi phía trên ta xét rằng không có chu trình âm trong đồ thị (chính xác hơn, ta quan tâm tới chu trình âm đến được từ đỉnh bắt đầu $v$, và với các chu trình không đến được thì không có gì trong thuật toán trên thay đổi). Khi có (các) chu trình âm, có thêm các phức tạp liên quan tới việc khoảng cách tới tất cả các đỉnh trong chu trình này, cũng như khoảng cách tới các đỉnh đến được từ chu trình này, không được định nghĩa — chúng phải bằng âm vô cực $(- \infty)$.
 
-It is easy to see that the Bellman-Ford algorithm can endlessly do the relaxation among all vertices of this cycle and the vertices reachable from it. Therefore, if you do not limit the number of phases to $n - 1$, the algorithm will run indefinitely, constantly improving the distance from these vertices.
+Dễ thấy rằng thuật toán Bellman-Ford có thể thư giãn vô hạn giữa tất cả các đỉnh của chu trình này và các đỉnh đến được từ nó. Vì vậy, nếu không giới hạn số pha ở $n - 1$, thuật toán sẽ chạy vô hạn, liên tục cải thiện khoảng cách từ các đỉnh này.
 
-Hence we obtain the **criterion for presence of a cycle of negative weights reachable for source vertex $v$**: after $(n-1)_{th}$ phase, if we run algorithm for one more phase, and it performs at least one more relaxation, then the graph contains a negative weight cycle that is reachable from $v$; otherwise, such a cycle does not exist.
+Do đó ta thu được **tiêu chí cho sự tồn tại của một chu trình trọng số âm đến được từ đỉnh nguồn $v$**: sau pha thứ $(n-1)_{th}$, nếu ta chạy thuật toán thêm một pha nữa, và nó thực hiện ít nhất một phép thư giãn nữa, thì đồ thị chứa một chu trình trọng số âm đến được từ $v$; ngược lại, chu trình như vậy không tồn tại.
 
-Moreover, if such a cycle is found, the Bellman-Ford algorithm can be modified so that it retrieves this cycle as a sequence of vertices contained in it. For this, it is sufficient to remember the last vertex $x$ for which there was a relaxation in $n_{th}$ phase. This vertex will either lie on a negative weight cycle, or is reachable from it. To get the vertices that are guaranteed to lie on a negative cycle, starting from the vertex $x$, pass through to the predecessors $n$ times. In this way, we will get to the vertex $y$, which is guaranteed to lie on a negative cycle. We have to go from this vertex, through the predecessors, until we get back to the same vertex $y$ (and it will happen, because relaxation in a negative weight cycle occur in a circular manner).
+Hơn nữa, nếu tìm thấy chu trình như vậy, thuật toán Bellman-Ford có thể được sửa đổi để nó truy xuất chu trình này dưới dạng chuỗi các đỉnh chứa trong nó. Để làm việc đó, chỉ cần ghi nhớ đỉnh cuối cùng $x$ mà có phép thư giãn trong pha thứ $n_{th}$. Đỉnh này hoặc nằm trên một chu trình trọng số âm, hoặc đến được từ nó. Để lấy các đỉnh được đảm bảo nằm trên chu trình âm, bắt đầu từ đỉnh $x$, đi qua các đỉnh trước $n$ lần. Bằng cách này, ta sẽ tới đỉnh $y$, đỉnh được đảm bảo nằm trên chu trình âm. Ta phải đi từ đỉnh này, qua các đỉnh trước, cho tới khi quay lại chính đỉnh $y$ (và điều đó sẽ xảy ra, vì phép thư giãn trong chu trình trọng số âm diễn ra theo vòng tròn).
 
-### Implementation:
+### Cài đặt: { #implementation_1 }
 
 ```cpp
 void solve()
@@ -195,27 +195,27 @@ void solve()
 }
 ```
 
-Due to the presence of a negative cycle, for $n$ iterations of the algorithm, the distances may go far in the negative range (to negative numbers of the order of $-n m W$, where $W$ is the maximum absolute value of any weight in the graph). Hence in the code, we adopted additional measures against the integer overflow as follows:
+Do sự tồn tại của chu trình âm, với $n$ vòng lặp của thuật toán, các khoảng cách có thể đi xa vào miền âm (tới các số âm cỡ $-n m W$, trong đó $W$ là giá trị tuyệt đối lớn nhất của bất kỳ trọng số nào trong đồ thị). Vì vậy trong mã, ta đã áp dụng các biện pháp bổ sung chống tràn số nguyên như sau:
 
 ```cpp
 d[e.b] = max(-INF, d[e.a] + e.cost);
 ```
 
-The above implementation looks for a negative cycle reachable from some starting vertex $v$; however, the algorithm can be modified to just look for any negative cycle in the graph. For this we need to put all the distance $d[i]$ to zero and not infinity — as if we are looking for the shortest path from all vertices simultaneously; the validity of the detection of a negative cycle is not affected.
+Cài đặt trên tìm một chu trình âm đến được từ một đỉnh bắt đầu $v$ nào đó; tuy nhiên, thuật toán có thể được sửa đổi để chỉ tìm bất kỳ chu trình âm nào trong đồ thị. Để làm việc đó ta cần đặt tất cả các khoảng cách $d[i]$ về không chứ không phải vô cực — như thể ta đang tìm đường đi ngắn nhất từ tất cả các đỉnh đồng thời; tính hợp lệ của việc phát hiện chu trình âm không bị ảnh hưởng.
 
-For more on this topic — see separate article, [Finding a negative cycle in the graph](finding-negative-cycle-in-graph.md).
+Để biết thêm về chủ đề này — xem bài viết riêng, [Tìm chu trình âm trong đồ thị](finding-negative-cycle-in-graph.md).
 
-## Shortest Path Faster Algorithm (SPFA)
+## Thuật toán đường đi ngắn nhất nhanh hơn (SPFA) { #shortest-path-faster-algorithm-spfa }
 
-SPFA is a improvement of the Bellman-Ford algorithm which takes advantage of the fact that not all attempts at relaxation will work.
-The main idea is to create a queue containing only the vertices that were relaxed but that still could further relax their neighbors.
-And whenever you can relax some neighbor, you should put him in the queue. This algorithm can also be used to detect negative cycles as the Bellman-Ford.
+SPFA là một cải tiến của thuật toán Bellman-Ford tận dụng việc không phải mọi nỗ lực thư giãn đều thành công.
+Ý tưởng chính là tạo một hàng đợi chỉ chứa các đỉnh đã được thư giãn nhưng vẫn có thể thư giãn tiếp các hàng xóm của chúng.
+Và bất cứ khi nào có thể thư giãn một hàng xóm nào đó, ta nên đưa nó vào hàng đợi. Thuật toán này cũng có thể được dùng để phát hiện chu trình âm như Bellman-Ford.
 
-The worst case of this algorithm is equal to the $O(n m)$ of the Bellman-Ford, but in practice it works much faster and some [people claim that it works even in $O(m)$ on average](https://en.wikipedia.org/wiki/Shortest_Path_Faster_Algorithm#Average-case_performance). However be careful, because this algorithm is deterministic and it is easy to create counterexamples that make the algorithm run in $O(n m)$.
+Trường hợp xấu nhất của thuật toán này bằng $O(n m)$ của Bellman-Ford, nhưng trong thực tế nó chạy nhanh hơn nhiều và [một số người khẳng định rằng nó chạy thậm chí trong $O(m)$ trung bình](https://en.wikipedia.org/wiki/Shortest_Path_Faster_Algorithm#Average-case_performance). Tuy nhiên hãy cẩn thận, vì thuật toán này là tất định và rất dễ tạo các phản ví dụ khiến thuật toán chạy trong $O(n m)$.
 
-There are some care to be taken in the implementation, such as the fact that the algorithm continues forever if there is a negative cycle.
-To avoid this, it is possible to create a counter that stores how many times a vertex has been relaxed and stop the algorithm as soon as some vertex got relaxed for the $n$-th time.
-Note, also there is no reason to put a vertex in the queue if it is already in.
+Có một số điều cần lưu ý trong cài đặt, chẳng hạn việc thuật toán chạy mãi nếu có chu trình âm.
+Để tránh điều này, có thể tạo một bộ đếm lưu số lần một đỉnh đã được thư giãn và dừng thuật toán ngay khi một đỉnh nào đó được thư giãn lần thứ $n$.
+Lưu ý, cũng không có lý do gì để đưa một đỉnh vào hàng đợi nếu nó đã ở trong đó.
 
 ```{.cpp file=spfa}
 const int INF = 1000000000;
@@ -257,9 +257,9 @@ bool spfa(int s, vector<int>& d) {
 ```
 
 
-## Related problems in online judges
+## Các bài toán liên quan trên các trang chấm { #related-problems-in-online-judges }
 
-A list of tasks that can be solved using the Bellman-Ford algorithm:
+Danh sách các bài có thể giải bằng thuật toán Bellman-Ford:
 
 * [E-OLYMP #1453 "Ford-Bellman" [difficulty: low]](https://www.e-olymp.com/en/problems/1453)
 * [UVA #423 "MPI Maelstrom" [difficulty: low]](http://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=364)
@@ -268,6 +268,6 @@ A list of tasks that can be solved using the Bellman-Ford algorithm:
 * [UVA #515 "King" [difficulty: medium]](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=456)
 * [UVA 12519 - The Farnsworth Parabox](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3964)
 
-See also the problem list in the article [Finding the negative cycle in a graph](finding-negative-cycle-in-graph.md).
+Xem thêm danh sách bài trong bài viết [Tìm chu trình âm trong đồ thị](finding-negative-cycle-in-graph.md).
 * [CSES - High Score](https://cses.fi/problemset/task/1673)
 * [CSES - Cycle Finding](https://cses.fi/problemset/task/1197)
