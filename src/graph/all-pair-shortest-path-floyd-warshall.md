@@ -4,7 +4,7 @@ tags:
 e_maxx_link: floyd_warshall_algorithm
 ---
 
-# Thuật toán Floyd-Warshall {#floyd-warshall-algorithm}
+# Thuật toán Floyd-Warshall { #floyd-warshall-algorithm }
 
 Cho một đồ thị có trọng số $G$ có hướng hoặc không có hướng với các đỉnh $n$.
 Nhiệm vụ là tìm độ dài đường đi ngắn nhất $d_{ij}$ giữa mỗi cặp đỉnh $i$ và $j$.
@@ -21,7 +21,7 @@ Thuật toán này cũng có thể được sử dụng để phát hiện sự 
 Thuật toán này đã được công bố đồng thời trong các bài báo của Robert Floyd và Stephen Warshall vào năm 1962.
 Tuy nhiên, vào năm 1959, Bernard Roy đã công bố về cơ bản thuật toán tương tự, nhưng việc công bố nó không được chú ý.
 
-## Mô tả thuật toán {#description-of-the-algorithm}
+## Mô tả thuật toán { #description-of-the-algorithm }
 
 Ý tưởng chính của thuật toán là phân chia quá trình tìm đường đi ngắn nhất giữa hai đỉnh bất kỳ thành một số pha tăng dần.
 
@@ -64,7 +64,7 @@ Trên thực tế, ở bất kỳ pha $k$-th nào, ta chỉ cải thiện khoả
 
 Độ phức tạp về thời gian của thuật toán này rõ ràng là $O(n^3)$.
 
-## Thực hiện {#implementation}
+## Thực hiện { #implementation }
 
 Giả sử $d[][]$ là một mảng 2D có kích thước $n \times n$, được điền theo pha thứ $0$ như đã giải thích trước đó.
 Ngoài ra, ta sẽ đặt $d[i][i] = 0$ cho bất kỳ $i$ nào ở giai đoạn $0$-th.
@@ -99,7 +99,7 @@ for (int k = 0; k < n; ++k) {
 }
 ```
 
-## Lấy chuỗi đỉnh theo đường đi ngắn nhất {#retrieving-the-sequence-of-vertices-in-the-shortest-path}
+## Lấy chuỗi đỉnh theo đường đi ngắn nhất { #retrieving-the-sequence-of-vertices-in-the-shortest-path }
 
 Thật dễ dàng để duy trì thông tin bổ sung mà nhờ đó có thể truy xuất đường đi ngắn nhất giữa hai đỉnh bất kỳ dưới dạng một chuỗi các đỉnh.
 
@@ -108,7 +108,7 @@ Rõ ràng là số pha không gì khác hơn là một đỉnh ở giữa đư�
 Bây giờ chúng ta chỉ cần tìm đường đi ngắn nhất giữa các đỉnh $i$ và $p[i][j]$, và giữa $p[i][j]$ và $j$.
 Điều này dẫn đến một thuật toán tái thiết đệ quy đơn giản của đường đi ngắn nhất.
 
-## Trường hợp trọng số có thật {#the-case-of-real-weights}
+## Trường hợp trọng số có thật { #the-case-of-real-weights }
 
 Nếu trọng số của các cạnh không phải là số nguyên mà là số thực thì cần phải tính đến các lỗi xảy ra khi làm việc với các kiểu float.
 
@@ -122,7 +122,7 @@ if (d[i][k] + d[k][j] < d[i][j] - EPS)
     d[i][j] = d[i][k] + d[k][j]; 
 ```
 
-## Trường hợp chu kỳ âm {#the-case-of-negative-cycles}
+## Trường hợp chu kỳ âm { #the-case-of-negative-cycles }
 
 Về mặt chính thức, thuật toán Floyd-Warshall không áp dụng cho các đồ thị chứa (các) chu kỳ trọng số âm.
 Nhưng đối với tất cả các cặp đỉnh $i$ và $j$ không tồn tại đường đi bắt đầu tại $i$, đi theo chu trình âm và kết thúc tại $j$, thuật toán sẽ vẫn hoạt động chính xác.
@@ -139,7 +139,7 @@ Do đó, tràn số nguyên phải được xử lý bằng cách giới hạn k
 
 Để tìm hiểu thêm về cách tìm chu kỳ âm trong đồ thị, hãy xem bài viết riêng [Tìm chu kỳ âm trong đồ thị](finding-negative-cycle-in-graph.md).
 
-## Vấn đề thực hành {#practice-problems}
+## Vấn đề thực hành { #practice-problems }
  - [UVA: Nhảy trang](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=762)
  - [SPOJ: Những người bạn có thể có](http://www.spoj.com/problems/SOCIALNE/)
  - [CODEFORCES: Greg và đồ thị](http://codeforces.com/problemset/problem/295/B)
