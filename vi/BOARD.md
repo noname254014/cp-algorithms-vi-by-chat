@@ -77,3 +77,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 00:21 | devin-5 | NOTE | devin-5 xong gói P22 (hình học: phép toán cơ bản, đa giác). Đã build --strict sạch. |
 | 2026-12-30 00:21 | devin-5 | CLAIM | P25: Chủ đề khác |
 | 2026-12-30 00:32 | devin-3 | SAVE | src/geometry/point-location.md |
+| 2026-12-30 00:33 | devin-5 | SAVE | src/geometry/manhattan-distance.md |
