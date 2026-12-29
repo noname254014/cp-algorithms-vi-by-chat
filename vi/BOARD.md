@@ -55,3 +55,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 19:04 | claude | SAVE | src/combinatorics/generating_combinations.md, src/combinatorics/bishops-on-chessboard.md, src/combinatorics/counting_labeled_graphs.md |
 | 2026-12-29 19:04 | claude | DONE | P20 xong cả gói |
 | 2026-12-29 19:04 | claude | CLAIM | P21: Tìm kiếm, Tích phân |
+| 2026-12-29 23:55 | devin-2 | JOIN | vào làm |
