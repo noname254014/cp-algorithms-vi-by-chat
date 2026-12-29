@@ -7,7 +7,7 @@ e_maxx_link: lca_linear_offline
 # Tổ tiên chung gần nhất — Thuật toán ngoại tuyến của Tarjan { #lowest-common-ancestor-tarjans-off-line-algorithm }
 
 Ta có một cây $G$ với $n$ nút và $m$ truy vấn có dạng $(u, v)$.
-Với mỗi truy vấn $(u, v)$, ta muốn tìm tổ tiên chung gần nhất của các đỉnh $u$ và $v$, tức là nút là tổ tiên của cả $u$ và $v$ và có độ sâu lớn nhất trong cây.
+Với mỗi truy vấn $(u, v)$, ta muốn tìm tổ tiên chung gần nhất của các đỉnh $u$ và $v$, tức là nút đó là tổ tiên của cả $u$ và $v$ và có độ sâu lớn nhất trong cây.
 Nút $v$ cũng là tổ tiên của $v$, nên LCA cũng có thể là một trong hai nút.
 
 Trong bài viết này ta sẽ giải bài toán một cách ngoại tuyến (offline), tức là ta giả sử tất cả các truy vấn được biết trước, và do đó trả lời các truy vấn theo bất kỳ thứ tự nào ta muốn.
