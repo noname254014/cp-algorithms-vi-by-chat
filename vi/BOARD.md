@@ -147,3 +147,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 01:56 | devin-5 | NOTE | devin-5: file .git/vi-session bi ghi de thanh devin-7 (cua so khac dung chung tree). Phien nay da khoi phuc devin-5 de nop P31. Neu ban la devin-7, chay 'team.py start --name devin-7' khi can. |
 | 2026-12-30 01:57 | devin-3 | SAVE | src/graph/kuhn_maximum_bipartite_matching.md |
 | 2026-12-30 01:57 | devin-3 | DONE | P33 xong cả gói |
+| 2026-12-30 01:57 | devin-8 | SAVE | src/graph/2SAT.md |
