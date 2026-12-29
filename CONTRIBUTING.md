@@ -3,56 +3,56 @@ search:
   exclude: true
 ---
 
-# How to Contribute
+# Cách đóng góp
 
-Anyone with a [GitHub account](https://github.com) can contribute. You can fix a typo, improve an article or add a new one. Send your changes as a pull request to the [cp-algorithms repository](https://github.com/cp-algorithms/cp-algorithms).
+Bất kỳ ai có [tài khoản GitHub](https://github.com) đều có thể đóng góp. Bạn có thể sửa lỗi chính tả, cải thiện một bài viết hoặc thêm bài viết mới. Gửi thay đổi của bạn dưới dạng pull request tới [kho lưu trữ cp-algorithms](https://github.com/cp-algorithms/cp-algorithms).
 
-The pages are compiled and published at [https://cp-algorithms.com](https://cp-algorithms.com).
+Các trang được biên dịch và xuất bản tại [https://cp-algorithms.com](https://cp-algorithms.com).
 
-## Steps to Contribute
+## Các bước đóng góp
 
-Follow these steps to start contributing:
+Làm theo các bước sau để bắt đầu đóng góp:
 
-1. **Find the article you want to improve**. Click the pencil icon (:material-pencil:) next to the article title.
-2. **Fork the repository** if prompted. This creates a copy of the repository in your GitHub account.
-3. **Make your changes** directly in the GitHub editor or clone the repository to work locally.
-4. **Preview your changes** using the [preview page](preview.md) to ensure they look correct.
-5. **Commit your changes** by clicking the _Propose changes_ button.
-6. **Create a Pull Request (PR)** by clicking _Compare & pull request_.
-7. **Wait for review**. A maintainer reviews each pull request. Review can take from a few days to a few weeks.
+1. **Tìm bài viết bạn muốn cải thiện**. Nhấp vào biểu tượng bút chì (:material-pencil:) bên cạnh tiêu đề bài viết.
+2. **Fork kho lưu trữ** nếu được yêu cầu. Việc này tạo một bản sao của kho lưu trữ trong tài khoản GitHub của bạn.
+3. **Thực hiện thay đổi** trực tiếp trong trình soạn thảo GitHub hoặc clone kho lưu trữ về để làm việc cục bộ.
+4. **Xem trước thay đổi** bằng [trang xem trước](preview.md) để đảm bảo chúng hiển thị đúng.
+5. **Commit thay đổi** bằng cách nhấp nút _Propose changes_.
+6. **Tạo Pull Request (PR)** bằng cách nhấp _Compare & pull request_.
+7. **Chờ duyệt**. Một maintainer xem xét từng pull request. Việc duyệt có thể mất từ vài ngày đến vài tuần.
 
-### Making Larger Changes
+### Thực hiện thay đổi lớn hơn
 
-If you’re planning to make more significant changes, such as adding new articles or modifying multiple files:
+Nếu bạn dự định thực hiện các thay đổi đáng kể hơn, chẳng hạn thêm bài viết mới hoặc sửa nhiều file:
 
-- **Fork the project** using the traditional Git workflow (create a branch for your changes).
-- **Edit files locally or in the GitHub UI**.
-- **Submit a pull request** with your updates.
+- **Fork dự án** bằng quy trình Git truyền thống (tạo một nhánh cho thay đổi của bạn).
+- **Chỉnh sửa file cục bộ hoặc trong giao diện GitHub**.
+- **Gửi pull request** với các cập nhật của bạn.
 
-New to pull requests? Read [How to Contribute to Open Source](https://opensource.guide/how-to-contribute/).
+Mới với pull request? Đọc [Cách đóng góp cho mã nguồn mở](https://opensource.guide/how-to-contribute/).
 
-### Updating Indexes
+### Cập nhật các chỉ mục
 
-When you add new articles or reorganize existing ones, be sure to update the following files:
+Khi bạn thêm bài viết mới hoặc sắp xếp lại các bài viết hiện có, hãy nhớ cập nhật các file sau:
 
-- **[navigation.md](https://github.com/cp-algorithms/cp-algorithms/blob/main/src/navigation.md)**: Update the list of all articles.
-- **[README.md](https://github.com/cp-algorithms/cp-algorithms/blob/main/README.md)**: Update the list of new articles on the main page.
+- **[navigation.md](https://github.com/cp-algorithms/cp-algorithms/blob/main/src/navigation.md)**: Cập nhật danh sách tất cả các bài viết.
+- **[README.md](https://github.com/cp-algorithms/cp-algorithms/blob/main/README.md)**: Cập nhật danh sách các bài viết mới trên trang chính.
 
-## Article Syntax
+## Cú pháp bài viết
 
-We use [Markdown](https://daringfireball.net/projects/markdown) to format articles. Articles are rendered using [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), which provides a lot of flexibility. Here are some key features:
+Ta dùng [Markdown](https://daringfireball.net/projects/markdown) để định dạng bài viết. Các bài viết được render bằng [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), cung cấp nhiều tính linh hoạt. Dưới đây là một số tính năng chính:
 
-- **Math formulas**: Use [MathJax](https://squidfunk.github.io/mkdocs-material/reference/mathjax/#usage) for equations. Make sure to leave an empty line before and after any `$$` math blocks.
-- **Code blocks**: [Code blocks](https://squidfunk.github.io/mkdocs-material/reference/code-blocks/#usage) are great for adding code snippets in articles.
-- **Admonitions**: Use [admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/#usage) for special content, such as theorems or examples.
-- **Tabs**: Organize content with [content tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/#usage).
-- **Tables**: Use [data tables](https://squidfunk.github.io/mkdocs-material/reference/data-tables/#usage) for organizing information.
+- **Công thức toán**: Dùng [MathJax](https://squidfunk.github.io/mkdocs-material/reference/mathjax/#usage) cho các phương trình. Nhớ để một dòng trống trước và sau mọi khối toán `$$`.
+- **Khối mã**: [Khối mã](https://squidfunk.github.io/mkdocs-material/reference/code-blocks/#usage) rất tốt để thêm đoạn mã vào bài viết.
+- **Admonition**: Dùng [admonition](https://squidfunk.github.io/mkdocs-material/reference/admonitions/#usage) cho nội dung đặc biệt, chẳng hạn định lý hoặc ví dụ.
+- **Tab**: Tổ chức nội dung bằng [content tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/#usage).
+- **Bảng**: Dùng [bảng dữ liệu](https://squidfunk.github.io/mkdocs-material/reference/data-tables/#usage) để tổ chức thông tin.
 
-Not every Material for MkDocs feature is enabled on this site. Check your page in the [preview](preview.md) before you submit it.
+Không phải mọi tính năng của Material for MkDocs đều được bật trên trang này. Hãy kiểm tra trang của bạn trong [xem trước](preview.md) trước khi gửi.
 
-### Setting the HTML Title
+### Đặt tiêu đề HTML
 
-By default, the first header (`# header`) of your article will be used as the HTML title. If your header contains a formula or complex text, you can manually set the title:
+Theo mặc định, tiêu đề đầu tiên (`# header`) của bài viết sẽ được dùng làm tiêu đề HTML. Nếu tiêu đề của bạn chứa công thức hoặc văn bản phức tạp, bạn có thể đặt tiêu đề thủ công:
 
 ```markdown
 ---
@@ -61,9 +61,9 @@ title: Alternative HTML Title
 # Proof of $a^2 + b^2 = c^2$
 ```
 
-### Handling Redirects
+### Xử lý chuyển hướng
 
-If you move or rename an article, make sure to set up a redirect. A redirect file should look like this:
+Nếu bạn di chuyển hoặc đổi tên một bài viết, hãy nhớ thiết lập chuyển hướng. Một file chuyển hướng sẽ trông như sau:
 
 ```md
 <meta http-equiv="refresh" content="0; url=../new-section/new-article.html">
@@ -71,21 +71,21 @@ If you move or rename an article, make sure to set up a redirect. A redirect fil
 This article has been moved to a [new location](new-section/new-article.md).
 ```
 
-### Maintaining Anchor Links
+### Duy trì liên kết anchor
 
-If you rename a section, links to its old anchor (`/article.html#old-section-title`) stop working. To keep them working, add the old anchor by hand:
+Nếu bạn đổi tên một mục, các liên kết đến anchor cũ của nó (`/article.html#old-section-title`) sẽ ngừng hoạt động. Để giữ chúng hoạt động, hãy thêm anchor cũ bằng tay:
 
 ```html
 <div id="old-section-title"></div>
 ```
 
-Existing links then keep working after the section title changes.
+Các liên kết hiện có sẽ tiếp tục hoạt động sau khi tiêu đề mục thay đổi.
 
-### Article Tags
+### Thẻ bài viết
 
-We use tags to differentiate between original content and translated articles. Add the appropriate tag at the top of your article:
+Ta dùng thẻ để phân biệt nội dung gốc và các bài viết đã dịch. Thêm thẻ phù hợp ở đầu bài viết của bạn:
 
-- **For original articles**:
+- **Đối với bài viết gốc**:
 
     ```md
     ---
@@ -94,7 +94,7 @@ We use tags to differentiate between original content and translated articles. A
     ---
     ```
 
-- **For translated articles**:
+- **Đối với bài viết đã dịch**:
 
     ```md
     ---
@@ -104,27 +104,27 @@ We use tags to differentiate between original content and translated articles. A
     ---
     ```
 
-    Replace `<original-link>` with the last part of the URL (e.g., for `http://e-maxx.ru/algo/euler_function`, use `euler_function`).
+    Thay `<original-link>` bằng phần cuối của URL (ví dụ, với `http://e-maxx.ru/algo/euler_function`, dùng `euler_function`).
 
-## Conventions
+## Quy ước
 
-We follow certain conventions across the project. For example, we agreed to use the `\binom{n}{k}` notation for binomial coefficients instead of `C_n^k` as outlined in [issue #83](https://github.com/cp-algorithms/cp-algorithms/issues/83). The first one renders as $\binom{n}{k}$ and is a more universal convention. The second would render as $C_n^k$.
+Ta tuân theo một số quy ước trên toàn dự án. Ví dụ, ta đã thống nhất dùng ký hiệu `\binom{n}{k}` cho hệ số nhị thức thay vì `C_n^k` như nêu trong [issue #83](https://github.com/cp-algorithms/cp-algorithms/issues/83). Cách thứ nhất render thành $\binom{n}{k}$ và là quy ước phổ quát hơn. Cách thứ hai sẽ render thành $C_n^k$.
 
-## Adding Problems
+## Thêm bài toán
 
-Before you add a problem, check that the article's technique is a useful part of its solution. Check that the list does not already teach the same idea. Place the problem by difficulty if you can. If you cannot, add it anyway, and a maintainer can reorder the list later.
+Trước khi thêm một bài toán, hãy kiểm tra xem kỹ thuật của bài viết có phải là một phần hữu ích trong lời giải của nó không. Kiểm tra rằng danh sách chưa dạy cùng ý tưởng đó. Xếp bài toán theo độ khó nếu có thể. Nếu không thể, cứ thêm nó, và một maintainer có thể sắp xếp lại danh sách sau.
 
-## Local Development Setup
+## Thiết lập phát triển cục bộ
 
-You can preview changes locally before pushing them to GitHub. To do this:
+Bạn có thể xem trước thay đổi cục bộ trước khi đẩy lên GitHub. Để làm điều này:
 
-1. Clone the repository:
+1. Clone kho lưu trữ:
 
     ```console
     git clone https://github.com/cp-algorithms/cp-algorithms.git && cd cp-algorithms
     ```
 
-2. Install dependencies and serve the site:
+2. Cài đặt phụ thuộc và phục vụ trang:
 
     ```console
     scripts/install-zensical.sh # requires pip
@@ -132,36 +132,36 @@ You can preview changes locally before pushing them to GitHub. To do this:
     zensical serve
     ```
 
-   This will run the site locally so you can preview your changes.
+   Việc này sẽ chạy trang cục bộ để bạn có thể xem trước thay đổi của mình.
 
-### Page dates and contributors
+### Ngày trang và người đóng góp
 
-The build adds each article's "Last update" and "Created" dates and its contributor list after Zensical has rendered the site. The same step dates the RSS feeds. To see them locally, run this after `zensical build`:
+Bản build thêm ngày "Last update" và "Created" của mỗi bài viết cùng danh sách người đóng góp sau khi Zensical đã render trang. Cùng bước đó cũng đặt ngày cho các feed RSS. Để xem chúng cục bộ, chạy lệnh này sau `zensical build`:
 
 ```console
 python3 scripts/page_meta.py public
 ```
 
-Set `GITHUB_TOKEN` to show GitHub accounts for authors who are not yet in `authors.json`. Without it, those authors are shown by their git name.
+Đặt `GITHUB_TOKEN` để hiển thị tài khoản GitHub cho các tác giả chưa có trong `authors.json`. Không có nó, các tác giả đó được hiển thị bằng tên git của họ.
 
-## Testing Code Snippets
+## Kiểm thử đoạn mã
 
-Each new or changed executable snippet needs a test in the `test` directory.
+Mỗi đoạn mã thực thi mới hoặc thay đổi cần một bài kiểm thử trong thư mục `test`.
 
-1. Name the code snippet:
+1. Đặt tên cho đoạn mã:
 ````
 ```{.cpp file=snippet-name}
 // code here
 ```
 ````
-2. Run `extract_snippets.py` from the `test` directory. It extracts the named snippets into header files.
-3. Create a test file that includes these headers and checks their behavior.
-4. Run the C++ tests with the `test.sh` script:
+2. Chạy `extract_snippets.py` từ thư mục `test`. Nó trích xuất các đoạn mã có tên thành các file header.
+3. Tạo một file kiểm thử include các header này và kiểm tra hành vi của chúng.
+4. Chạy các bài kiểm thử C++ bằng script `test.sh`:
     ```console
     cd test
     ./test.sh
     ```
-    **Example Output:**
+    **Ví dụ kết quả:**
     ```
     Running test_aho_corasick.cpp - Passed in 635 ms
     Running test_balanced_brackets.cpp - Passed in 1390 ms
@@ -170,4 +170,4 @@ Each new or changed executable snippet needs a test in the `test` directory.
     67 PASSED in 49.00 seconds
     ```
 
-Additionally, all pull requests will be automatically tested via [GitHub Actions](https://github.com/cp-algorithms/cp-algorithms/actions).
+Ngoài ra, tất cả các pull request sẽ được kiểm thử tự động qua [GitHub Actions](https://github.com/cp-algorithms/cp-algorithms/actions).

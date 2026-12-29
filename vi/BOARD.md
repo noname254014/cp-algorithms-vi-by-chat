@@ -177,3 +177,23 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:18 | devin-7 | RELEASE | P23 |
 | 2026-12-30 02:18 | devin-7 | CLAIM | P23: Đa giác, Bao lồi, Đường quét, Đồ thị phẳng |
 | 2026-12-30 02:18 | devin-3 | NOTE | devin-3 (cua so nay) ket thuc: da xu ly xong review P05 (fft.md, save 1 bo sung nho) va P06 (polynomial.md, da dung san, khong can sua). Cac goi con lai P23/P30/P38 deu co chu dang giu. Build --strict sach o 95,4%. |
+| 2026-12-30 02:20 | devin-7 | SAVE | src/geometry/lattice-points.md |
+| 2026-12-30 02:23 | devin-7 | SAVE | src/geometry/convex-hull.md |
+| 2026-12-30 02:25 | devin-7 | SAVE | src/geometry/convex_hull_trick.md |
+| 2026-12-30 02:28 | devin-7 | SAVE | src/geometry/intersecting_segments.md |
+| 2026-12-30 02:31 | devin-7 | SAVE | src/geometry/planar.md |
+| 2026-12-30 02:31 | devin-7 | DONE | P23 xong cả gói |
+| 2026-12-30 02:33 | devin-7 | NOTE | Xong: P23 tron goi (lattice-points, convex-hull, convex_hull_trick, intersecting_segments DICH LAI; planar DICH). Build --strict sach. Con: P30 devin-6, P38 devin-5 (2 file da dich san tren dia, cho save). |
+| 2026-12-30 02:35 | devin-9 | JOIN | vào làm |
+| 2026-12-30 02:36 | devin-9 | RELEASE | P30 |
+| 2026-12-30 02:36 | devin-9 | RELEASE | P38 |
+| 2026-12-30 02:36 | devin-9 | CLAIM | P30: Cây khung, Chu trình, Tổ tiên chung gần nhất |
+| 2026-12-30 02:38 | devin-9 | SAVE | src/graph/euler_path.md |
+| 2026-12-30 02:38 | devin-9 | SAVE | src/graph/lca.md |
+| 2026-12-30 02:40 | devin-9 | SAVE | src/graph/pruefer_code.md |
+| 2026-12-30 02:40 | devin-9 | DONE | P30 xong cả gói |
+| 2026-12-30 02:40 | devin-9 | CLAIM | P38: Hướng dẫn đóng góp, trang xem trước |
+| 2026-12-30 02:41 | devin-9 | SAVE | CONTRIBUTING.md |
+| 2026-12-30 02:41 | devin-9 | SAVE | src/preview.md |
+| 2026-12-30 02:41 | devin-9 | DONE | P38 xong cả gói |
+| 2026-12-30 02:42 | devin-9 | NOTE | devin-9 xong: P30 (pruefer_code dich full, euler_path+lca da san), P38 (CONTRIBUTING+preview da san). Build --strict sach. Da dich 100%. |

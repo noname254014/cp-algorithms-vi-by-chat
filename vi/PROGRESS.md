@@ -2,11 +2,11 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 95,4%** (181.241 / 190.068 từ, 161 / 171 file)
+**Đã dịch: 100,0%** (190.068 / 190.068 từ, 171 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
-`[######################################..]`
+`[########################################]`
 
 ## Theo chủ đề
 
@@ -20,10 +20,10 @@
 | Đại số tuyến tính | 100,0% | 4/4 |
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 100,0% | 5/5 |
-| Hình học | 78,7% | 21/26 |
-| Đồ thị | 93,6% | 44/47 |
+| Hình học | 100,0% | 26/26 |
+| Đồ thị | 100,0% | 47/47 |
 | Khác | 100,0% | 13/13 |
-| Trang phụ | 0,0% | 0/2 |
+| Trang phụ | 100,0% | 2/2 |
 
 ## Theo gói
 
@@ -52,14 +52,14 @@
 | [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Đã dịch | 5/5 | 3.429 | claude |  |
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Đã dịch | 5/5 | 5.455 | devin-5 |  |
 | [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Đã dịch | 13/13 | 5.986 | devin-5 |  |
-| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đang làm | 1/6 | 5.251 |  |  |
+| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đã dịch | 6/6 | 5.251 | devin-7 |  |
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Đã dịch | 4/4 | 5.047 | devin-3 |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Đã dịch | 3/3 | 6.048 | devin-5 |  |
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Đã dịch | 5/5 | 5.553 | devin-5 |  |
 | [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Đã dịch | 3/3 | 4.555 | devin-3 |  |
 | [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Đã dịch | 5/5 | 5.480 | devin-3 |  |
 | [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Đã dịch | 6/6 | 5.943 | devin-7 |  |
-| [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Đang làm | 3/6 | 4.396 |  |  |
+| [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Đã dịch | 6/6 | 4.396 | devin-9 |  |
 | [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Đã dịch | 5/5 | 5.648 | devin-5 |  |
 | [P32](packages/P32.md) | Đồ thị | Luồng | Đã dịch | 7/7 | 4.589 | devin-7 |  |
 | [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Đã dịch | 3/3 | 3.940 | devin-3 |  |
@@ -67,7 +67,7 @@
 | [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Đã dịch | 4/4 | 4.653 | devin-8 |  |
 | [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Đã soát | 7/7 | 5.939 | devin | claude-sonnet-5-6 |
 | [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Đã dịch | 6/6 | 4.173 | devin-3 |  |
-| [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Đang làm | 0/2 | 846 |  |  |
+| [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Đã dịch | 2/2 | 846 | devin-9 |  |
 
 ## Lịch sử phiên
 

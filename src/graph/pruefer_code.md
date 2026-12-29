@@ -4,34 +4,34 @@ tags:
 e_maxx_link: prufer_code_cayley_formula
 ---
 
-# Prüfer code
+# Prüfer code { #prufer-code }
 
-In this article we will look at the so-called **Prüfer code** (or Prüfer sequence), which is a way of encoding a labeled tree into a sequence of numbers in a unique way.
+Trong bài viết này ta sẽ xem xét cái gọi là **Prüfer code** (hay dãy Prüfer), một cách mã hóa cây có nhãn thành một dãy số một cách duy nhất.
 
-With the help of the Prüfer code we will prove **Cayley's formula** (which specified the number of spanning trees in a complete graph).
-Also we show the solution to the problem of counting the number of ways of adding edges to a graph to make it connected.
+Nhờ Prüfer code, ta sẽ chứng minh **công thức Cayley** (cho biết số cây khung của đồ thị đầy đủ).
+Đồng thời ta cũng trình bày lời giải cho bài toán đếm số cách thêm cạnh vào một đồ thị để làm nó liên thông.
 
-**Note**, we will not consider trees consisting of a single vertex - this is a special case in which multiple statements clash.
+**Lưu ý:** ta sẽ không xét các cây chỉ gồm một đỉnh — đây là trường hợp đặc biệt khiến nhiều khẳng định bị xung đột.
 
-## Prüfer code
+## Prüfer code { #prufer-code_1 }
 
-The Prüfer code is a way of encoding a labeled tree with $n$ vertices using a sequence of $n - 2$ integers in the interval $[0; n-1]$.
-This encoding also acts as a **bijection** between all spanning trees of a complete graph and the numerical sequences.
+Prüfer code là cách mã hóa một cây có nhãn gồm $n$ đỉnh bằng một dãy gồm $n - 2$ số nguyên trong khoảng $[0; n-1]$.
+Phép mã hóa này cũng là một **song ánh** giữa mọi cây khung của đồ thị đầy đủ và các dãy số.
 
-Although using the Prüfer code for storing and operating on tree is impractical due the specification of the representation, the Prüfer codes are used frequently: mostly in solving combinatorial problems.
+Tuy việc dùng Prüfer code để lưu trữ và thao tác trên cây là không thực tế do dạng biểu diễn của nó, Prüfer code vẫn được dùng thường xuyên: chủ yếu trong các bài toán tổ hợp.
 
-The inventor - Heinz Prüfer - proposed this code in 1918 as a proof for Cayley's formula.
+Người đề xuất — Heinz Prüfer — đưa ra mã này năm 1918 như một chứng minh cho công thức Cayley.
 
-### Building the Prüfer code for a given tree
+### Dựng Prüfer code cho một cây cho trước { #building-the-prufer-code-for-a-given-tree }
 
-The Prüfer code is constructed as follows.
-We will repeat the following procedure $n - 2$ times:
-we select the leaf of the tree with the smallest number, remove it from the tree, and write down the number of the vertex that was connected to it.
-After $n - 2$ iterations there will only remain $2$ vertices, and the algorithm ends.
+Prüfer code được dựng như sau.
+Ta lặp lại thủ tục sau $n - 2$ lần:
+chọn lá của cây có số nhỏ nhất, xóa nó khỏi cây, và ghi lại số của đỉnh đã nối với nó.
+Sau $n - 2$ lần lặp chỉ còn lại $2$ đỉnh, và thuật toán kết thúc.
 
-Thus the Prüfer code for a given tree is a sequence of $n - 2$ numbers, where each number is the number of the connected vertex, i.e. this number is in the interval $[0, n-1]$.
+Như vậy, Prüfer code của một cây cho trước là một dãy $n - 2$ số, trong đó mỗi số là số của đỉnh kề, tức số đó nằm trong khoảng $[0, n-1]$.
 
-The algorithm for computing the Prüfer code can be implemented easily with $O(n \log n)$ time complexity, simply by using a data structure to extract the minimum (for instance `set` or `priority_queue` in C++), which contains a list of all the current leafs.
+Thuật toán tính Prüfer code có thể cài đặt dễ dàng với độ phức tạp $O(n \log n)$, chỉ cần dùng một cấu trúc dữ liệu để lấy phần tử nhỏ nhất (chẳng hạn `set` hoặc `priority_queue` trong C++), chứa danh sách tất cả các lá hiện tại.
 
 ```{.cpp file=pruefer_code_slow}
 vector<vector<int>> adj;
@@ -68,32 +68,32 @@ vector<int> pruefer_code() {
 }
 ```
 
-However the construction can also be implemented in linear time.
-Such an approach is described in the next section.
+Tuy nhiên cách dựng này cũng có thể cài đặt trong thời gian tuyến tính.
+Cách tiếp cận đó được mô tả ở mục tiếp theo.
 
-### Building the Prüfer code for a given tree in linear time
+### Dựng Prüfer code cho một cây cho trước trong thời gian tuyến tính { #building-the-prufer-code-for-a-given-tree-in-linear-time }
 
-The essence of the algorithm is to use a **moving pointer**, which will always point to the current leaf vertex that we want to remove.
+Bản chất của thuật toán là dùng một **con trỏ di chuyển**, luôn trỏ tới đỉnh lá hiện tại mà ta muốn xóa.
 
-At first glance this seems impossible, because during the process of constructing the Prüfer code the leaf number can increase and decrease.
-However after a closer look, this is actually not true.
-The number of leafs will not increase. Either the number decreases by one (we remove one leaf vertex and don't gain a new one), or it stay the same (we remove one leaf vertex and gain another one).
-In the first case there is no other way than searching for the next smallest leaf vertex.
-In the second case, however, we can decide in $O(1)$ time, if we can continue using the vertex that became a new leaf vertex, or if we have to search for the next smallest leaf vertex.
-And in quite a lot of times we can continue with the new leaf vertex.
+Thoạt nhìn có vẻ không thể, vì trong quá trình dựng Prüfer code, số của lá có thể tăng rồi giảm.
+Nhưng nhìn kỹ hơn thì thực ra không đúng.
+Số lượng lá sẽ không tăng. Hoặc nó giảm đi một (ta xóa một đỉnh lá và không có lá mới), hoặc giữ nguyên (ta xóa một đỉnh lá và có một lá khác thay thế).
+Trong trường hợp thứ nhất, không còn cách nào khác ngoài tìm đỉnh lá nhỏ nhất tiếp theo.
+Trong trường hợp thứ hai, ta có thể quyết định trong $O(1)$ xem có thể tiếp tục dùng đỉnh vừa trở thành lá mới hay phải tìm đỉnh lá nhỏ nhất tiếp theo.
+Và khá nhiều lần ta có thể tiếp tục với đỉnh lá mới.
 
-To do this we will use a variable $\text{ptr}$, which will indicate that in the set of vertices between $0$ and $\text{ptr}$ is at most one leaf vertex, namely the current one.
-All other vertices in that range are either already removed from the tree, or have still more than one adjacent vertices.
-At the same time we say, that we haven't removed any leaf vertices bigger than $\text{ptr}$ yet.
+Để làm việc này, ta dùng một biến $\text{ptr}$, cho biết trong tập các đỉnh từ $0$ đến $\text{ptr}$ có tối đa một đỉnh lá, chính là đỉnh hiện tại.
+Mọi đỉnh khác trong khoảng đó hoặc đã bị xóa khỏi cây, hoặc vẫn còn nhiều hơn một đỉnh kề.
+Đồng thời ta nói rằng, ta chưa xóa đỉnh lá nào lớn hơn $\text{ptr}$.
 
-This variable is already very helpful in the first case.
-After removing the current leaf node, we know that there cannot be a leaf node between $0$ and $\text{ptr}$, therefore we can start the search for the next one directly at $\text{ptr} + 1$, and we don't have to start the search back at vertex $0$.
-And in the second case, we can further distinguish two cases:
-Either the newly gained leaf vertex is smaller than $\text{ptr}$, then this must be the next leaf vertex, since we know that there are no other vertices smaller than $\text{ptr}$.
-Or the newly gained leaf vertex is bigger.
-But then we also know that it has to be bigger than $\text{ptr}$, and can start the search again at $\text{ptr} + 1$.
+Biến này đã rất hữu ích trong trường hợp thứ nhất.
+Sau khi xóa đỉnh lá hiện tại, ta biết rằng không thể có đỉnh lá nào trong khoảng từ $0$ đến $\text{ptr}$, nên ta có thể bắt đầu tìm đỉnh tiếp theo ngay tại $\text{ptr} + 1$, không cần quay lại tìm từ đỉnh $0$.
+Còn trong trường hợp thứ hai, ta lại phân biệt thêm hai trường hợp:
+Hoặc đỉnh lá mới có được nhỏ hơn $\text{ptr}$, khi đó nó chính là đỉnh lá tiếp theo, vì ta biết không còn đỉnh nào nhỏ hơn $\text{ptr}$ khác.
+Hoặc đỉnh lá mới có được lớn hơn.
+Nhưng khi đó ta cũng biết nó phải lớn hơn $\text{ptr}$, và có thể bắt đầu tìm lại từ $\text{ptr} + 1$.
 
-Even though we might have to perform multiple linear searches for the next leaf vertex, the pointer $\text{ptr}$ only increases and therefore the time complexity in total is $O(n)$.
+Tuy ta có thể phải thực hiện nhiều lần tìm kiếm tuyến tính cho đỉnh lá tiếp theo, con trỏ $\text{ptr}$ chỉ tăng và do đó độ phức tạp tổng thể là $O(n)$.
 
 ```{.cpp file=pruefer_code_fast}
 vector<vector<int>> adj;
@@ -141,44 +141,44 @@ vector<int> pruefer_code() {
 }
 ```
 
-In the code we first find for each its ancestor `parent[i]`, i.e. the ancestor that this vertex will have once we remove it from the tree.
-We can find this ancestor by rooting the tree at the vertex $n-1$.
-This is possible because the vertex $n-1$ will never be removed from the tree.
-We also compute the degree for each vertex.
-`ptr` is the pointer that indicates the minimum size of the remaining leaf vertices (except the current one `leaf`).
-We will either assign the current leaf vertex with `next`, if this one is also a leaf vertex and it is smaller than `ptr`, or we start a linear search for the smallest leaf vertex by increasing the pointer.
+Trong code, trước tiên ta tìm cho mỗi đỉnh tổ tiên `parent[i]` của nó, tức tổ tiên mà đỉnh đó sẽ có sau khi ta xóa nó khỏi cây.
+Ta có thể tìm tổ tiên này bằng cách lấy gốc cây tại đỉnh $n-1$.
+Điều này khả thi vì đỉnh $n-1$ sẽ không bao giờ bị xóa khỏi cây.
+Ta cũng tính bậc của từng đỉnh.
+`ptr` là con trỏ chỉ ra kích thước nhỏ nhất còn lại của các đỉnh lá (ngoại trừ đỉnh hiện tại `leaf`).
+Ta sẽ gán cho đỉnh lá hiện tại giá trị `next`, nếu đỉnh đó cũng là lá và nhỏ hơn `ptr`, hoặc bắt đầu tìm kiếm tuyến tính đỉnh lá nhỏ nhất bằng cách tăng con trỏ.
 
-It can be easily seen, that this code has the complexity $O(n)$.
+Dễ thấy code này có độ phức tạp $O(n)$.
 
-### Some properties of the Prüfer code
+### Một số tính chất của Prüfer code { #some-properties-of-the-prufer-code }
 
-- After constructing the Prüfer code two vertices will remain.
-  One of them is the highest vertex $n-1$, but nothing else can be said about the other one.
-- Each vertex appears in the Prüfer code exactly a fixed number of times - its degree minus one.
-  This can be easily checked, since the degree will get smaller every time we record its label in the code, and we remove it once the degree is $1$.
-  For the two remaining vertices this fact is also true.
+- Sau khi dựng Prüfer code sẽ còn lại hai đỉnh.
+  Một trong số đó là đỉnh lớn nhất $n-1$, nhưng không thể nói gì thêm về đỉnh còn lại.
+- Mỗi đỉnh xuất hiện trong Prüfer code đúng một số lần cố định — bằng bậc của nó trừ đi một.
+  Điều này dễ kiểm tra, vì bậc sẽ giảm đi mỗi lần ta ghi nhãn của nó vào code, và ta xóa nó khi bậc bằng $1$.
+  Với hai đỉnh còn lại, khẳng định này cũng đúng.
 
-### Restoring the tree using the Prüfer code
+### Khôi phục cây từ Prüfer code { #restoring-the-tree-using-the-prufer-code }
 
-To restore the tree it suffice to only focus on the property discussed in the last section.
-We already know the degree of all the vertices in the desired tree.
-Therefore we can find all leaf vertices, and also the first leaf that was removed in the first step (it has to be the smallest leaf).
-This leaf vertex was connected to the vertex corresponding to the number in the first cell of the Prüfer code.
+Để khôi phục cây, ta chỉ cần tập trung vào tính chất đã bàn ở mục trước.
+Ta đã biết bậc của mọi đỉnh trong cây mong muốn.
+Do đó ta có thể tìm tất cả các đỉnh lá, và cả đỉnh lá đầu tiên bị xóa ở bước đầu (nó phải là lá nhỏ nhất).
+Đỉnh lá này đã nối với đỉnh tương ứng với số ở ô đầu tiên của Prüfer code.
 
-Thus we found the first edge removed by when then the Prüfer code was generated.
-We can add this edge to the answer and reduce the degrees at both ends of the edge.
+Như vậy ta đã tìm được cạnh đầu tiên bị xóa khi Prüfer code được tạo ra.
+Ta có thể thêm cạnh này vào đáp án và giảm bậc ở cả hai đầu mút của cạnh.
 
-We will repeat this operation until we have used all numbers of the Prüfer code:
-we look for the minimum vertex with degree equal to $1$, connect it with the next vertex from the Prüfer code, and reduce the degree.
+Ta lặp lại thao tác này cho đến khi dùng hết mọi số của Prüfer code:
+tìm đỉnh nhỏ nhất có bậc bằng $1$, nối nó với đỉnh tiếp theo trong Prüfer code, và giảm bậc.
 
-In the end we only have two vertices left with degree equal to $1$.
-These are the vertices that didn't got removed by the Prüfer code process.
-We connect them to get the last edge of the tree.
-One of them will always be the vertex $n-1$.
+Cuối cùng chỉ còn hai đỉnh có bậc bằng $1$.
+Đây là các đỉnh không bị quá trình Prüfer code xóa.
+Ta nối chúng để có cạnh cuối cùng của cây.
+Một trong hai sẽ luôn là đỉnh $n-1$.
 
-This algorithm can be **implemented** easily in $O(n \log n)$: we use a data structure that supports extracting the minimum (for example `set<>` or `priority_queue<>` in C++) to store all the leaf vertices.
+Thuật toán này có thể **cài đặt** dễ dàng trong $O(n \log n)$: ta dùng cấu trúc dữ liệu hỗ trợ lấy phần tử nhỏ nhất (chẳng hạn `set<>` hoặc `priority_queue<>` trong C++) để lưu tất cả các đỉnh lá.
 
-The following implementation returns the list of edges corresponding to the tree.
+Cài đặt sau trả về danh sách các cạnh tương ứng với cây.
 
 ```{.cpp file=pruefer_decode_slow}
 vector<pair<int, int>> pruefer_decode(vector<int> const& code) {
@@ -207,13 +207,13 @@ vector<pair<int, int>> pruefer_decode(vector<int> const& code) {
 }
 ```
 
-### Restoring the tree using the Prüfer code in linear time
+### Khôi phục cây từ Prüfer code trong thời gian tuyến tính { #restoring-the-tree-using-the-prufer-code-in-linear-time }
 
-To obtain the tree in linear time we can apply the same technique used to obtain the Prüfer code in linear time.
+Để có được cây trong thời gian tuyến tính, ta có thể áp dụng cùng kỹ thuật đã dùng để có Prüfer code trong thời gian tuyến tính.
 
-We don't need a data structure to extract the minimum.
-Instead we can notice that, after processing the current edge, only one vertex becomes a leaf.
-Therefore we can either continue with this vertex, or we find a smaller one with a linear search by moving a pointer.
+Ta không cần cấu trúc dữ liệu để lấy phần tử nhỏ nhất.
+Thay vào đó ta nhận ra rằng, sau khi xử lý cạnh hiện tại, chỉ có một đỉnh trở thành lá.
+Do đó ta có thể tiếp tục với đỉnh đó, hoặc tìm một đỉnh nhỏ hơn bằng tìm kiếm tuyến tính với con trỏ di chuyển.
 
 ```{.cpp file=pruefer_decode_fast}
 vector<pair<int, int>> pruefer_decode(vector<int> const& code) {
@@ -244,82 +244,82 @@ vector<pair<int, int>> pruefer_decode(vector<int> const& code) {
 }
 ```
 
-### Bijection between trees and Prüfer codes
+### Song ánh giữa cây và Prüfer code { #bijection-between-trees-and-prufer-codes }
 
-For each tree there exists a Prüfer code corresponding to it.
-And for each Prüfer code we can restore the original tree.
+Với mỗi cây tồn tại một Prüfer code tương ứng.
+Và với mỗi Prüfer code ta có thể khôi phục cây ban đầu.
 
-It follows that also every Prüfer code (i.e. a sequence of $n-2$ numbers in the range $[0; n - 1]$) corresponds to a tree.
+Suy ra rằng mọi Prüfer code (tức một dãy $n-2$ số trong khoảng $[0; n - 1]$) cũng tương ứng với một cây.
 
-Therefore all trees and all Prüfer codes form a bijection (a **one-to-one correspondence**).
+Do đó tất cả các cây và tất cả các Prüfer code tạo thành một song ánh (tương ứng **một-một**).
 
-## Cayley's formula
+## Công thức Cayley { #cayleys-formula }
 
-Cayley's formula states that the **number of spanning trees in a complete labeled graph** with $n$ vertices is equal to:
+Công thức Cayley khẳng định rằng **số cây khung của đồ thị đầy đủ có nhãn** với $n$ đỉnh bằng:
 
 $$n^{n-2}$$
 
-There are multiple proofs for this formula.
-Using the Prüfer code concept this statement comes without any surprise.
+Có nhiều chứng minh cho công thức này.
+Nhờ khái niệm Prüfer code, khẳng định này trở nên không có gì bất ngờ.
 
-In fact any Prüfer code with $n-2$ numbers from the interval $[0; n-1]$ corresponds to some tree with $n$ vertices.
-So we have $n^{n-2}$ different such Prüfer codes.
-Since each such tree is a spanning tree of a complete graph with $n$ vertices, the number of such spanning trees is also $n^{n-2}$.
+Thật vậy, bất kỳ Prüfer code nào gồm $n-2$ số trong khoảng $[0; n-1]$ đều tương ứng với một cây nào đó có $n$ đỉnh.
+Vậy ta có $n^{n-2}$ Prüfer code khác nhau như vậy.
+Vì mỗi cây như vậy là một cây khung của đồ thị đầy đủ $n$ đỉnh, số cây khung như vậy cũng là $n^{n-2}$.
 
-## Number of ways to make a graph connected
+## Số cách làm cho đồ thị liên thông { #number-of-ways-to-make-a-graph-connected }
 
-The concept of Prüfer codes are even more powerful.
-It allows to create a lot more general formulas than Cayley's formula.
+Khái niệm Prüfer code còn mạnh hơn nữa.
+Nó cho phép tạo ra nhiều công thức tổng quát hơn hẳn công thức Cayley.
 
-In this problem we are given a graph with $n$ vertices and $m$ edges.
-The graph currently has $k$ components.
-We want to compute the number of ways of adding $k-1$ edges so that the graph becomes connected (obviously $k-1$ is the minimum number necessary to make the graph connected).
+Trong bài toán này, ta được cho một đồ thị có $n$ đỉnh và $m$ cạnh.
+Đồ thị hiện có $k$ thành phần liên thông.
+Ta muốn tính số cách thêm $k-1$ cạnh để đồ thị trở nên liên thông (hiển nhiên $k-1$ là số tối thiểu cần thiết để đồ thị liên thông).
 
-Let us derive a formula for solving this problem.
+Hãy lập công thức cho bài toán này.
 
-We use $s_1, \dots, s_k$ for the sizes of the connected components in the graph.
-We cannot add edges within a connected component.
-Therefore it turns out that this problem is very similar to the search for the number of spanning trees of a complete graph with $k$ vertices.
-The only difference is that each vertex has actually the size $s_i$: each edge connecting the vertex $i$, actually multiplies the answer by $s_i$.
+Ta dùng $s_1, \dots, s_k$ cho kích thước của các thành phần liên thông trong đồ thị.
+Ta không thể thêm cạnh bên trong một thành phần liên thông.
+Do đó hóa ra bài toán này rất giống với bài toán tìm số cây khung của đồ thị đầy đủ có $k$ đỉnh.
+Khác biệt duy nhất là mỗi đỉnh thực chất có kích thước $s_i$: mỗi cạnh nối với đỉnh $i$ thực tế nhân đáp án với $s_i$.
 
-Thus in order to calculate the number of possible ways it is important to count how often each of the $k$ vertices is used in the connecting tree.
-To obtain a formula for the problem it is necessary to sum the answer over all possible degrees.
+Vậy để tính số cách có thể, điều quan trọng là đếm xem mỗi đỉnh trong $k$ đỉnh được dùng bao nhiêu lần trong cây nối.
+Để có công thức cho bài toán, ta cần tổng đáp án trên mọi cách chọn bậc có thể.
 
-Let $d_1, \dots, d_k$ be the degrees of the vertices in the tree after connecting the vertices.
-The sum of the degrees is twice the number of edges:
+Gọi $d_1, \dots, d_k$ là bậc của các đỉnh trong cây sau khi nối các đỉnh.
+Tổng các bậc bằng hai lần số cạnh:
 
 $$\sum_{i=1}^k d_i = 2k - 2$$
 
-If the vertex $i$ has degree $d_i$, then it appears $d_i - 1$ times in the Prüfer code.
-The Prüfer code for a tree with $k$ vertices has length $k-2$.
-So the number of ways to choose a code with $k-2$ numbers where the number $i$ appears exactly $d_i - 1$ times is equal to the **multinomial coefficient**
+Nếu đỉnh $i$ có bậc $d_i$, thì nó xuất hiện $d_i - 1$ lần trong Prüfer code.
+Prüfer code của cây có $k$ đỉnh có độ dài $k-2$.
+Vậy số cách chọn một code gồm $k-2$ số mà số $i$ xuất hiện đúng $d_i - 1$ lần bằng **hệ số đa thức**
 
 $$\binom{k-2}{d_1-1, d_2-1, \dots, d_k-1} = \frac{(k-2)!}{(d_1-1)! (d_2-1)! \cdots (d_k-1)!}.$$
 
-The fact that each edge adjacent to the vertex $i$ multiplies the answer by $s_i$ we receive the answer, assuming that the degrees of the vertices are $d_1, \dots, d_k$:
+Vì mỗi cạnh kề với đỉnh $i$ nhân đáp án với $s_i$, ta nhận được đáp án, giả sử các đỉnh có bậc $d_1, \dots, d_k$:
 
 $$s_1^{d_1} \cdot s_2^{d_2} \cdots s_k^{d_k} \cdot \binom{k-2}{d_1-1, d_2-1, \dots, d_k-1}$$
 
-To get the final answer we need to sum this for all possible ways to choose the degrees:
+Để có đáp án cuối cùng, ta cần tổng biểu thức này trên mọi cách chọn bậc có thể:
 
 $$\sum_{\substack{d_i \ge 1 \\\\ \sum_{i=1}^k d_i = 2k -2}} s_1^{d_1} \cdot s_2^{d_2} \cdots s_k^{d_k} \cdot \binom{k-2}{d_1-1, d_2-1, \dots, d_k-1}$$
 
-Currently this looks like a really horrible answer, however we can use the **multinomial theorem**, which says:
+Hiện tại đáp án này trông khá kinh khủng, tuy nhiên ta có thể dùng **định lý đa thức**, phát biểu rằng:
 
 $$(x_1 + \dots + x_m)^p = \sum_{\substack{c_i \ge 0 \\\\ \sum_{i=1}^m c_i = p}} x_1^{c_1} \cdot x_2^{c_2} \cdots x_m^{c_m} \cdot \binom{p}{c_1, c_2, \dots c_m}$$
 
-This look already pretty similar.
-To use it we only need to substitute with $e_i = d_i - 1$:
+Biểu thức này trông đã khá giống.
+Để dùng nó, ta chỉ cần thay $e_i = d_i - 1$:
 
 $$\sum_{\substack{e_i \ge 0 \\\\ \sum_{i=1}^k e_i = k - 2}} s_1^{e_1+1} \cdot s_2^{e_2+1} \cdots s_k^{e_k+1} \cdot \binom{k-2}{e_1, e_2, \dots, e_k}$$
 
-After applying the multinomial theorem we get the **answer to the problem**:
+Sau khi áp dụng định lý đa thức, ta có được **đáp án của bài toán**:
 
 $$s_1 \cdot s_2 \cdots s_k \cdot (s_1 + s_2 + \dots + s_k)^{k-2} = s_1 \cdot s_2 \cdots s_k \cdot n^{k-2}$$
 
-By accident this formula also holds for $k = 1$.
+Tình cờ công thức này cũng đúng với $k = 1$.
 
-## Practice problems
+## Bài tập luyện tập { #practice-problems }
 
 - [UVA #10843 - Anne's game](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=20&page=show_problem&problem=1784)
 - [Timus #1069 - Prufer Code](http://acm.timus.ru/problem.aspx?space=1&num=1069)

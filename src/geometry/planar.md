@@ -1,67 +1,67 @@
 ---
-title: Finding faces of a planar graph
+title: Tìm các miền của đồ thị phẳng
 tags:
   - Translated
 e_maxx_link: facets
 ---
-# Finding faces of a planar graph
+# Tìm các miền của đồ thị phẳng { #finding-faces-of-a-planar-graph }
 
-Consider a graph $G$ with $n$ vertices and $m$ edges, which can be drawn on a plane in such a way that two edges intersect only at a common vertex (if it exists).
-Such graphs are called **planar**. Now suppose that we are given a planar graph together with its straight-line embedding, which means that for each vertex $v$ we have a corresponding point $(x, y)$ and all edges are drawn as line segments between these points without intersection (such embedding always exists). These line segments split the plane into several regions, which are called faces. Exactly one of the faces is unbounded. This face is called **outer**, while the other faces are called **inner**.
+Xét một đồ thị $G$ có $n$ đỉnh và $m$ cạnh, có thể vẽ trên mặt phẳng sao cho hai cạnh chỉ cắt nhau tại một đỉnh chung (nếu có).
+Các đồ thị như vậy được gọi là **phẳng**. Giờ giả sử ta được cho một đồ thị phẳng cùng với phép nhúng đường thẳng của nó, nghĩa là với mỗi đỉnh $v$ ta có một điểm tương ứng $(x, y)$ và tất cả các cạnh được vẽ thành các đoạn thẳng giữa các điểm này mà không cắt nhau (phép nhúng như vậy luôn tồn tại). Các đoạn thẳng này chia mặt phẳng thành một số miền, được gọi là các miền mặt (face). Đúng một trong các miền mặt là không bị chặn. Miền này được gọi là **ngoài**, còn các miền còn lại được gọi là **trong**.
 
-In this article we will deal with finding both inner and outer faces of a planar graph. We will assume that the graph is connected.
+Trong bài viết này, ta sẽ xử lý việc tìm cả các miền mặt trong và ngoài của một đồ thị phẳng. Ta sẽ giả sử đồ thị là liên thông.
 
-## Some facts about planar graphs
+## Một số sự thật về đồ thị phẳng { #some-facts-about-planar-graphs }
 
-In this section we present several facts about planar graphs without proof. Readers who are interested in proofs should refer to [Graph Theory by R. Diestel](https://www.math.uni-hamburg.de/home/diestel/books/graph.theory/preview/Ch4.pdf) (see also [video lectures on planarity](https://www.youtube.com/@DiestelGraphTheory) based on this book) or some other book.
+Trong mục này, ta trình bày một số sự thật về đồ thị phẳng mà không chứng minh. Bạn đọc quan tâm đến chứng minh nên tham khảo [Graph Theory của R. Diestel](https://www.math.uni-hamburg.de/home/diestel/books/graph.theory/preview/Ch4.pdf) (xem thêm [bài giảng video về planarity](https://www.youtube.com/@DiestelGraphTheory) dựa trên cuốn sách này) hoặc một cuốn sách khác.
 
-### Euler's theorem
-Euler's theorem states that any correct embedding of a connected planar graph with $n$ vertices, $m$ edges and $f$ faces satisfies:
+### Định lý Euler { #eulers-theorem }
+Định lý Euler phát biểu rằng mọi phép nhúng đúng của một đồ thị phẳng liên thông có $n$ đỉnh, $m$ cạnh và $f$ miền mặt thỏa mãn:
 
 $$n - m + f = 2$$
 
-And more generally, every planar graph with $k$ connected components satisfies:
+Và tổng quát hơn, mọi đồ thị phẳng có $k$ thành phần liên thông thỏa mãn:
 
 $$n - m + f = 1 + k$$
 
-### Number of edges of a planar graph.
-If $n \ge 3$ then the maximum number of edges of a planar graph with $n$ vertices is $3n - 6$. This number is achieved by any connected planar graph where each face is bounded by a triangle. In terms of complexity this fact means that $m = O(n)$ for any planar graph.
+### Số cạnh của đồ thị phẳng. { #number-of-edges-of-a-planar-graph }
+Nếu $n \ge 3$ thì số cạnh tối đa của một đồ thị phẳng có $n$ đỉnh là $3n - 6$. Số này đạt được bởi bất kỳ đồ thị phẳng liên thông nào mà mỗi miền mặt bị chặn bởi một tam giác. Xét về độ phức tạp, sự thật này nghĩa là $m = O(n)$ với mọi đồ thị phẳng.
 
-### Number of faces of a planar graph.
-As a direct consequence of the above fact, if $n \ge 3$ then the maximum number of faces of a planar graph with $n$ vertices is $2n - 4$.
+### Số miền mặt của đồ thị phẳng. { #number-of-faces-of-a-planar-graph }
+Như hệ quả trực tiếp của sự thật trên, nếu $n \ge 3$ thì số miền mặt tối đa của một đồ thị phẳng có $n$ đỉnh là $2n - 4$.
 
-### Minimum vertex degree in a planar graph.
-Every planar graph has a vertex of degree 5 or less.
+### Bậc đỉnh nhỏ nhất trong đồ thị phẳng. { #minimum-vertex-degree-in-a-planar-graph }
+Mọi đồ thị phẳng đều có một đỉnh có bậc 5 hoặc nhỏ hơn.
 
-## The algorithm
+## Thuật toán { #the-algorithm }
 
-Firstly, sort the adjacent edges for each vertex by polar angle.
-Now let's traverse the graph in the following way. Suppose that we entered vertex $u$ through the edge $(v, u)$ and $(u, w)$ is the next edge after $(v, u)$ in the sorted adjacency list of $u$. Then the next vertex will be $w$. It turns out that if we start this traversal at some edge $(v, u)$, we will traverse exactly one of the faces adjacent to $(v, u)$, the exact face depending on whether our first step is from $u$ to $v$ or from $v$ to $u$.
+Trước tiên, sắp xếp các cạnh kề nhau của mỗi đỉnh theo góc cực.
+Bây giờ ta duyệt đồ thị theo cách sau. Giả sử ta đi vào đỉnh $u$ qua cạnh $(v, u)$ và $(u, w)$ là cạnh tiếp theo sau $(v, u)$ trong danh sách kề đã sắp xếp của $u$. Khi đó đỉnh tiếp theo sẽ là $w$. Ta có thể thấy rằng nếu bắt đầu duyệt này từ một cạnh $(v, u)$ nào đó, ta sẽ duyệt chính xác một trong các miền mặt kề với $(v, u)$, miền cụ thể phụ thuộc vào việc bước đầu tiên của ta là từ $u$ đến $v$ hay từ $v$ đến $u$.
 
-Now the algorithm is quite obvious. We must iterate over all edges of the graph and start the traversal for each edge that wasn't visited by one of the previous traversals. This way we will find each face exactly once, and each edge will be traversed twice (once in each direction).
+Giờ thuật toán khá rõ ràng. Ta phải duyệt qua tất cả các cạnh của đồ thị và bắt đầu duyệt cho mỗi cạnh chưa được duyệt bởi một trong các lần duyệt trước. Bằng cách này ta sẽ tìm mỗi miền mặt đúng một lần, và mỗi cạnh sẽ được duyệt hai lần (mỗi lần một hướng).
 
-### Finding the next edge
-During the traversal we have to find the next edge in counter-clockwise order. The most obvious way to find the next edge is binary search by angle. However, given the counter-clockwise order of adjacent edges for each vertex, we can precompute the next edges and store them in a hash table. If the edges are already sorted by angle, the complexity of finding all faces in this case becomes linear.
+### Tìm cạnh tiếp theo { #finding-the-next-edge }
+Trong quá trình duyệt, ta phải tìm cạnh tiếp theo theo thứ tự nghịch chiều kim đồng hồ. Cách hiển nhiên nhất để tìm cạnh tiếp theo là tìm kiếm nhị phân theo góc. Tuy nhiên, với thứ tự nghịch chiều kim đồng hồ của các cạnh kề cho mỗi đỉnh, ta có thể tính trước các cạnh tiếp theo và lưu chúng trong bảng băm. Nếu các cạnh đã được sắp xếp theo góc, độ phức tạp của việc tìm tất cả các miền mặt trong trường hợp này trở thành tuyến tính.
 
-### Finding the outer face
-It's not hard to see that the algorithm traverses each inner face in a clockwise order and the outer face in the counter-clockwise order, so the outer face can be found by checking the order of each face.
+### Tìm miền mặt ngoài { #finding-the-outer-face }
+Không khó để thấy rằng thuật toán duyệt mỗi miền mặt trong theo thứ tự kim đồng hồ và miền mặt ngoài theo thứ tự nghịch chiều kim đồng hồ, nên miền mặt ngoài có thể được tìm bằng cách kiểm tra thứ tự của từng miền mặt.
 
-### Complexity
-It's quite clear that the complexity of the algorithm is $O(m \log m)$ because of sorting, and since $m = O(n)$, it's actually $O(n \log n)$. As mentioned before, without sorting the complexity becomes $O(n)$.
+### Độ phức tạp { #complexity }
+Khá rõ ràng rằng độ phức tạp của thuật toán là $O(m \log m)$ do việc sắp xếp, và vì $m = O(n)$, nó thực sự là $O(n \log n)$. Như đã đề cập, không sắp xếp thì độ phức tạp trở thành $O(n)$.
 
-## What if the graph isn't connected?
+## Còn nếu đồ thị không liên thông thì sao? { #what-if-the-graph-isnt-connected }
 
-At the first glance it may seem that finding faces of a disconnected graph is not much harder because we can run the same algorithm for each connected component. However, the components may be drawn in a nested way, forming **holes** (see the image below). In this case the inner face of some component becomes the outer face of some other components and has a complex disconnected border. Dealing with such cases is quite hard, one possible approach is to identify nested components with [point location](point-location.md) algorithms. 
+Thoạt nhìn, có vẻ việc tìm các miền mặt của một đồ thị không liên thông không khó hơn nhiều vì ta có thể chạy cùng thuật toán cho từng thành phần liên thông. Tuy nhiên, các thành phần có thể được vẽ lồng nhau, tạo thành các **lỗ** (xem hình dưới). Trong trường hợp này, miền mặt trong của một số thành phần trở thành miền mặt ngoài của một số thành phần khác và có biên không liên thông phức tạp. Xử lý các trường hợp như vậy khá khó; một cách tiếp cận khả thi là nhận diện các thành phần lồng nhau bằng các thuật toán [định vị điểm](point-location.md).
 
 <div style="text-align: center;">
   <img src="planar_hole.png" alt="Planar graph with holes">
 </div>
 
-## Implementation
-The following implementation returns a vector of vertices for each face, outer face goes first.
-Inner faces are returned in counter-clockwise orders and the outer face is returned in clockwise order.
+## Cài đặt { #implementation }
+Cài đặt sau trả về một vector các đỉnh cho mỗi miền mặt, miền mặt ngoài đứng đầu.
+Các miền mặt trong được trả về theo thứ tự nghịch chiều kim đồng hồ và miền mặt ngoài được trả về theo thứ tự kim đồng hồ.
 
-For simplicity we find the next edge by doing binary search by angle.
+Để đơn giản, ta tìm cạnh tiếp theo bằng cách tìm kiếm nhị phân theo góc.
 ```{.cpp file=planar}
 struct Point {
     int64_t x, y;
@@ -145,15 +145,15 @@ std::vector<std::vector<size_t>> find_faces(std::vector<Point> vertices, std::ve
 }
 ```
 
-## Building planar graph from line segments
+## Dựng đồ thị phẳng từ các đoạn thẳng { #building-planar-graph-from-line-segments }
 
-Sometimes you are not given a graph explicitly, but rather as a set of line segments on a plane, and the actual graph is formed by intersecting those segments, as shown in the picture below. In this case you have to build the graph manually. The easiest way to do so is as follows. Fix a segment and intersect it with all other segments. Then sort all intersection points together with the two endpoints of the segment lexicographically and add them to the graph as vertices. Also link each two adjacent vertices in lexicographical order by an edge. After doing this procedure for all edges we will obtain the graph. Of course, we should ensure that two equal intersection points will always correspond to the same vertex. The easiest way to do this is to store the points in a map by their coordinates, regarding points whose coordinates differ by a small number (say, less than $10^{-9}$) as equal. This algorithm works in $O(n^2 \log n)$.
+Đôi khi bạn không được cho đồ thị một cách tường minh, mà dưới dạng một tập các đoạn thẳng trên mặt phẳng, và đồ thị thực sự được tạo thành bởi các đoạn thẳng cắt nhau đó, như trong hình dưới đây. Trong trường hợp này bạn phải tự dựng đồ thị. Cách dễ nhất là như sau. Cố định một đoạn thẳng và tính giao của nó với tất cả các đoạn thẳng khác. Sau đó sắp xếp tất cả các điểm giao cùng với hai đầu mút của đoạn thẳng theo thứ tự từ điển và thêm chúng vào đồ thị như các đỉnh. Đồng thời nối mỗi cặp hai đỉnh kề nhau theo thứ tự từ điển bằng một cạnh. Sau khi thực hiện thủ tục này cho tất cả các cạnh, ta sẽ thu được đồ thị. Tất nhiên, ta phải đảm bảo rằng hai điểm giao bằng nhau luôn tương ứng với cùng một đỉnh. Cách dễ nhất để làm điều này là lưu các điểm vào một map theo tọa độ của chúng, coi các điểm có tọa độ khác nhau một số nhỏ (chẳng hạn nhỏ hơn $10^{-9}$) là bằng nhau. Thuật toán này hoạt động trong $O(n^2 \log n)$.
 
 <div style="text-align: center;">
   <img src="planar_implicit.png" alt="Implicitly defined graph">
 </div>
 
-## Implementation
+## Cài đặt { #implementation_1 }
 ```{.cpp file=planar_implicit}
 using dbl = long double;
 
@@ -344,6 +344,6 @@ std::pair<std::vector<Point>, std::vector<std::vector<size_t>>> build_graph(std:
 }
 ```
 
-## Problems
+## Bài toán { #problems }
  * [TIMUS 1664 Pipeline Transportation](https://acm.timus.ru/problem.aspx?space=1&num=1664)
  * [TIMUS 1681 Brother Bear's Garden](https://acm.timus.ru/problem.aspx?space=1&num=1681)

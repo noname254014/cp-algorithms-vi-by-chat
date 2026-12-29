@@ -1,28 +1,28 @@
 ---
-title: Finding the Eulerian path in O(M)
+title: Tìm đường Euler trong $O(M)$
 tags:
   - Translated
 e_maxx_link: euler_path
 ---
-# Finding the Eulerian path in $O(M)$
+# Tìm đường Euler trong $O(M)$ { #finding-the-eulerian-path-in-om }
 
-An Eulerian path is a path in a graph that passes through all of its edges exactly once.
-An Eulerian cycle is an Eulerian path that is a cycle.
+Một đường Euler là một đường đi trong đồ thị đi qua tất cả các cạnh của nó đúng một lần.
+Một chu trình Euler là một đường Euler là một chu trình.
 
-The problem is to find the Eulerian path in an **undirected multigraph with loops**.
+Bài toán là tìm đường Euler trong một **đa đồ thị vô hướng có khuyên**.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-First we can check if there is an Eulerian path.
-We can use the following theorem. An Eulerian cycle exists if and only if the degrees of all vertices are even.
-And an Eulerian path exists if and only if the number of vertices with odd degrees is two (or zero, in the case of the existence of an Eulerian cycle).
-In addition, of course, the graph must be sufficiently connected (i.e., if you remove all isolated vertices from it, you should get a connected graph).
+Trước tiên ta có thể kiểm tra xem có đường Euler không.
+Ta có thể dùng định lý sau. Một chu trình Euler tồn tại nếu và chỉ nếu bậc của tất cả các đỉnh là chẵn.
+Và một đường Euler tồn tại nếu và chỉ nếu số đỉnh có bậc lẻ là hai (hoặc không, trong trường hợp tồn tại chu trình Euler).
+Ngoài ra, tất nhiên, đồ thị phải đủ liên thông (tức là, nếu bạn xóa tất cả các đỉnh cô lập khỏi nó, bạn sẽ thu được một đồ thị liên thông).
 
-To find the Eulerian path / Eulerian cycle we can use the following strategy:
-We find all simple cycles and combine them into one - this will be the Eulerian cycle.
-If the graph is such that the Eulerian path is not a cycle, then add the missing edge, find the Eulerian cycle, then remove the extra edge.
+Để tìm đường Euler / chu trình Euler, ta có thể dùng chiến lược sau:
+Ta tìm tất cả các chu trình đơn và kết hợp chúng thành một — đây sẽ là chu trình Euler.
+Nếu đồ thị sao cho đường Euler không phải là chu trình, thì thêm cạnh còn thiếu, tìm chu trình Euler, rồi xóa cạnh thừa.
 
-Looking for all cycles and combining them can be done with a simple recursive procedure:
+Tìm tất cả các chu trình và kết hợp chúng có thể được thực hiện bằng một thủ tục đệ quy đơn giản:
 
 ```nohighlight
 procedure FindEulerPath(V)
@@ -32,9 +32,9 @@ procedure FindEulerPath(V)
   2. add vertex V to the answer.
 ```
 
-The complexity of this algorithm is obviously linear with respect to the number of edges.
+Độ phức tạp của thuật toán này hiển nhiên là tuyến tính theo số cạnh.
 
-But we can write the same algorithm in the non-recursive version:
+Nhưng ta có thể viết cùng thuật toán dưới dạng không đệ quy:
 
 ```nohighlight
 stack St;
@@ -50,36 +50,36 @@ until St is empty
     put the second end of this edge in St;
 ```
 
-It is easy to check the equivalence of these two forms of the algorithm. However, the second form is obviously faster, and the code will be much more efficient.
+Dễ dàng kiểm tra sự tương đương của hai dạng thuật toán này. Tuy nhiên, dạng thứ hai hiển nhiên nhanh hơn, và mã sẽ hiệu quả hơn nhiều.
 
-## The Domino problem
+## Bài toán Domino { #the-domino-problem }
 
-We give here a classical Eulerian cycle problem - the Domino problem.
+Ta đưa ra ở đây một bài toán chu trình Euler cổ điển — bài toán Domino.
 
-There are $N$ dominoes, as it is known, on both ends of the domino one number is written (usually from 1 to 6, but in our case it is not important). You want to put all the dominoes in a row so that the numbers on any two adjacent dominoes, written on their common side, coincide. Dominoes are allowed to turn.
+Có $N$ quân domino, như đã biết, ở cả hai đầu domino một số được ghi (thường từ 1 đến 6, nhưng trong trường hợp của chúng ta điều đó không quan trọng). Bạn muốn xếp tất cả các quân domino thành một hàng sao cho các số trên bất kỳ hai quân domino kề nào, ghi ở hai đầu giáp nhau, trùng nhau. Các quân domino được phép lật.
 
-Reformulate the problem. Let the numbers written on the bottoms be the vertices of the graph, and the dominoes be the edges of this graph (each domino with numbers $(a,b)$ are the edges $(a,b)$ and $(b,a)$). Then our problem is reduced to the problem of finding the Eulerian path in this graph.
+Tái phát biểu bài toán. Cho các số được ghi ở hai đầu là các đỉnh của đồ thị, và các quân domino là các cạnh của đồ thị này (mỗi domino với các số $(a,b)$ là các cạnh $(a,b)$ và $(b,a)$). Khi đó bài toán của chúng ta quy về bài toán tìm đường Euler trong đồ thị này.
 
-## Implementation
+## Cài đặt { #implementation }
 
-The program below searches for and outputs an Eulerian cycle or path in a graph, or outputs $-1$ if it does not exist.
+Chương trình dưới đây tìm và xuất ra một chu trình hoặc đường Euler trong một đồ thị, hoặc xuất $-1$ nếu nó không tồn tại.
 
-First, the program checks the degree of vertices: if there are no vertices with an odd degree, then the graph has an Euler cycle, if there are $2$ vertices with an odd degree, then in the graph there is only an Euler path (but no Euler cycle), if there are more than $2$ such vertices, then in the graph there is no Euler cycle or Euler path.
-To find the Euler path (not a cycle), let's do this: if $V1$ and $V2$ are two vertices of odd degree, then just add an edge $(V1, V2)$, in the resulting graph we find the Euler cycle (it will obviously exist), and then remove the "fictitious" edge $(V1, V2)$ from the answer.
-We will look for the Euler cycle exactly as described above (non-recursive version), and at the same time at the end of this algorithm we will check whether the graph was connected or not (if the graph was not connected, then at the end of the algorithm some edges will remain in the graph, and in this case we need to print $-1$).
-Finally, the program takes into account that there can be isolated vertices in the graph.
+Trước tiên, chương trình kiểm tra bậc của các đỉnh: nếu không có đỉnh nào có bậc lẻ, thì đồ thị có chu trình Euler, nếu có $2$ đỉnh có bậc lẻ, thì trong đồ thị chỉ có đường Euler (nhưng không có chu trình Euler), nếu có nhiều hơn $2$ đỉnh như vậy, thì trong đồ thị không có chu trình Euler hay đường Euler.
+Để tìm đường Euler (không phải chu trình), hãy làm như sau: nếu $V1$ và $V2$ là hai đỉnh có bậc lẻ, thì chỉ cần thêm một cạnh $(V1, V2)$, trong đồ thị kết quả ta tìm chu trình Euler (nó hiển nhiên sẽ tồn tại), rồi xóa cạnh “giả” $(V1, V2)$ khỏi đáp án.
+Ta sẽ tìm chu trình Euler chính xác như mô tả ở trên (dạng không đệ quy), và đồng thời ở cuối thuật toán này ta sẽ kiểm tra xem đồ thị có liên thông không (nếu đồ thị không liên thông, thì ở cuối thuật toán một số cạnh sẽ còn lại trong đồ thị, và trong trường hợp này ta cần in $-1$).
+Cuối cùng, chương trình tính đến việc có thể có các đỉnh cô lập trong đồ thị.
 
-Notice that we use an adjacency matrix in this problem.
-Also this implementation handles finding the next with brute-force, which requires to iterate over the complete row in the matrix over and over.
-A better way would be to store the graph as an adjacency list, and remove edges in $O(1)$ and mark the reversed edges in separate list.
-This way we can achieve an $O(M)$ algorithm.
+Lưu ý rằng ta dùng ma trận kề trong bài toán này.
+Cũng lưu ý cài đặt này tìm cạnh tiếp theo bằng cách vét cạn, yêu cầu duyệt qua toàn bộ hàng trong ma trận lặp đi lặp lại.
+Cách tốt hơn sẽ là lưu đồ thị dưới dạng danh sách kề, và xóa các cạnh trong $O(1)$ và đánh dấu các cạnh ngược trong một danh sách riêng.
+Bằng cách này ta có thể đạt được thuật toán $O(M)$.
 
 ```cpp
 int main() {
     int n;
     cin >> n;
     vector<vector<int>> g(n, vector<int>(n));
-    // reading the graph in the adjacency matrix
+    // đọc đồ thị trong ma trận kề
 
     vector<int> deg(n);
     for (int i = 0; i < n; ++i) {
@@ -160,7 +160,7 @@ int main() {
     }
 }
 ```
-### Practice problems:
+### Bài tập: { #practice-problems }
 
 - [CSES : Mail Delivery](https://cses.fi/problemset/task/1691)
 - [CSES : Teleporters Path](https://cses.fi/problemset/task/1693)
