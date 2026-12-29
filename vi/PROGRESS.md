@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 90,6%** (172.278 / 190.068 từ, 158 / 171 file)
+**Đã dịch: 90,9%** (172.702 / 190.068 từ, 159 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -21,7 +21,7 @@
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 14,9% | 2/5 |
 | Hình học | 93,7% | 25/26 |
-| Đồ thị | 81,9% | 42/47 |
+| Đồ thị | 82,8% | 43/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
 
@@ -61,7 +61,7 @@
 | [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Đã dịch | 6/6 | 5.943 | devin-1 |  |
 | [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Đã dịch | 6/6 | 4.396 | devin-1 |  |
 | [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Đã dịch | 5/5 | 5.648 | devin-1 |  |
-| [P32](packages/P32.md) | Đồ thị | Luồng | Đang làm | 6/7 | 4.589 |  |  |
+| [P32](packages/P32.md) | Đồ thị | Luồng | Đã dịch | 7/7 | 4.589 | devin-1 |  |
 | [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Chưa làm | 2/3 | 3.940 |  |  |
 | [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Chưa làm | 2/3 | 5.740 |  |  |
 | [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Chưa làm | 2/4 | 4.653 |  |  |
@@ -96,3 +96,4 @@
 | 2026-12-30 02:17 | devin-1 | P29 | 86,8% | 14,9% | [2026-12-30-0217-devin-1.md](log/2026-12-30-0217-devin-1.md) |
 | 2026-12-30 02:26 | devin-1 | P30 | 88,5% | 14,9% | [2026-12-30-0226-devin-1.md](log/2026-12-30-0226-devin-1.md) |
 | 2026-12-30 02:35 | devin-1 | P31 | 90,6% | 14,9% | [2026-12-30-0235-devin-1.md](log/2026-12-30-0235-devin-1.md) |
+| 2026-12-30 02:39 | devin-1 | P32 | 90,9% | 14,9% | [2026-12-30-0239-devin-1.md](log/2026-12-30-0239-devin-1.md) |
