@@ -2,11 +2,11 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 77,5%** (147.241 / 190.068 từ, 142 / 171 file)
+**Đã dịch: 79,1%** (150.415 / 190.068 từ, 143 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
-`[##############################..........]`
+`[###############################.........]`
 
 ## Theo chủ đề
 
@@ -20,7 +20,7 @@
 | Đại số tuyến tính | 100,0% | 4/4 |
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 14,9% | 2/5 |
-| Hình học | 79,5% | 24/26 |
+| Hình học | 93,7% | 25/26 |
 | Đồ thị | 38,6% | 27/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
@@ -54,7 +54,7 @@
 | [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Đang làm | 12/13 | 5.986 |  |  |
 | [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đã dịch | 6/6 | 5.251 | devin-1 |  |
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Đã dịch | 4/4 | 5.047 | devin-1 |  |
-| [P25](packages/P25.md) | Hình học | Chủ đề khác | Đang làm | 2/3 | 6.048 |  |  |
+| [P25](packages/P25.md) | Hình học | Chủ đề khác | Đã dịch | 3/3 | 6.048 | devin-1 |  |
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Chưa làm | 3/5 | 5.553 |  |  |
 | [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Chưa làm | 2/3 | 4.555 |  |  |
 | [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Chưa làm | 2/5 | 5.480 |  |  |
