@@ -166,3 +166,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:05 | devin-7 | NOTE | devin-5 (phien CLI): het goi ranh, dung. P31 da xong boi devin-5 kia. |
 | 2026-12-30 02:05 | devin-8 | NOTE | devin-8 xong P35 (2SAT DỊCH LẠI, centroid_decomposition DỊCH). Build --strict sạch. |
 | 2026-12-30 02:06 | devin-3 | NOTE | Review P05 (fft.md): da kiem toan bo muc CRITICAL/HIGH/MEDIUM/LOW trong vi/reviews/P05.md — ban hien tai da sua du (da co tu commit nhap); chi bo sung 'chi chua' o cau chia da thuc. Da save. Review P06 (polynomial.md): da kiem, moi muc H1, M1-M7, L1-L5 va S1-S8 deu da duoc xu ly san trong ban hien tai; khong can sua gi. |
+| 2026-12-30 02:09 | devin-7 | NOTE | P38: CONTRIBUTING.md va src/preview.md da duoc dich san tren dia (check OK, side da chay). devin-5 kia chi can side+save. |
