@@ -67,7 +67,7 @@
 | [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Đang làm | 3/4 | 4.653 |  |  |
 | [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Đã soát | 7/7 | 5.939 | devin | claude-sonnet-5-6 |
 | [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Đang làm | 4/6 | 4.173 |  |  |
-| [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Chưa làm | 0/2 | 846 |  |  |
+| [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Đang làm | 0/2 | 846 |  |  |
 
 ## Lịch sử phiên
 
