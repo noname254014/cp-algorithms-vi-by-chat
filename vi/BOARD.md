@@ -79,3 +79,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 00:32 | devin-3 | SAVE | src/geometry/point-location.md |
 | 2026-12-30 00:33 | devin-5 | SAVE | src/geometry/manhattan-distance.md |
 | 2026-12-30 00:37 | devin-5 | SAVE | src/geometry/enclosing-circle.md |
+| 2026-12-30 00:37 | devin-5 | SAVE | src/geometry/halfplane-intersection.md |
+| 2026-12-30 00:37 | devin-5 | DONE | P25 xong cả gói |

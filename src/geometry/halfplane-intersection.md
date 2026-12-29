@@ -3,82 +3,82 @@ tags:
   - Original
 ---
 
-# Half-plane intersection
+# Giao của các nửa mặt phẳng { #half-plane-intersection }
 
-In this article we will discuss the problem of computing the intersection of a set of half-planes. Such an intersection can be conveniently represented as a convex region/polygon, where every point inside of it is also inside all of the half-planes, and it is this polygon that we're trying to find or construct. We give some initial intuition for the problem, describe a $O(N \log N)$ approach known as the Sort-and-Incremental algorithm and give some sample applications of this technique.
+Trong bài viết này ta sẽ bàn về bài toán tính giao của một tập các nửa mặt phẳng. Giao như vậy có thể được biểu diễn thuận tiện dưới dạng một miền/hình đa giác lồi, trong đó mọi điểm nằm bên trong nó cũng nằm trong tất cả các nửa mặt phẳng, và chính hình đa giác này là thứ ta đang cố tìm hoặc dựng. Ta đưa ra một chút trực giác ban đầu cho bài toán, mô tả cách tiếp cận $O(N \log N)$ được biết đến với tên gọi thuật toán Sort-and-Incremental, và nêu một số ứng dụng mẫu của kỹ thuật này.
 
-It is strongly recommended for the reader to be familiar with basic geometrical primitives and operations (points, vectors, intersection of lines). Additionally, knowledge about [Convex Hulls](../geometry/convex-hull.md) or the [Convex Hull Trick](../geometry/convex_hull_trick.md) may help to better understand the concepts in this article, but they are not a prerequisite by any means.
+Người đọc được khuyến khích mạnh nên quen thuộc với các khái niệm và phép toán hình học cơ bản (điểm, vectơ, giao điểm của các đường thẳng). Ngoài ra, kiến thức về [Bao lồi](../geometry/convex-hull.md) hoặc [Convex Hull Trick](../geometry/convex_hull_trick.md) có thể giúp hiểu rõ hơn các khái niệm trong bài này, nhưng chúng hoàn toàn không phải điều kiện tiên quyết.
 
-## Initial clarifications and definitions
+## Làm rõ và định nghĩa ban đầu { #initial-clarifications-and-definitions }
 
-For the entire article, we will make some assumptions (unless specified otherwise):
+Trong toàn bộ bài viết, ta sẽ đặt một số giả định (trừ khi có quy định khác):
 
-1. We define $N$ to be the quantity of half-planes in the given set.
-2. We will represent lines and half-planes by one point and one vector (any point that lies on the given line, and the direction vector of the line). In the case of half-planes, we assume that every half-plane allows the region to the left side of its direction vector. Additionally, we define the angle of a half-plane to be the polar angle of its direction vector. See image below for example.
-3. We will assume that the resulting intersection is always either bounded or empty. If we need to handle the unbounded case, we can simply add 4 half-planes that define a large-enough bounding box. 
-4. We will assume, for simplicity, that there are no parallel half-planes in the given set. Towards the end of the article we will discuss how to deal with such cases.
+1. Ta định nghĩa $N$ là số lượng nửa mặt phẳng trong tập đã cho.
+2. Ta sẽ biểu diễn đường thẳng và nửa mặt phẳng bằng một điểm và một vectơ (bất kỳ điểm nào nằm trên đường thẳng đã cho, và vectơ chỉ phương của đường thẳng). Trong trường hợp nửa mặt phẳng, ta giả sử mỗi nửa mặt phẳng cho phép miền nằm về phía bên trái vectơ chỉ phương của nó. Ngoài ra, ta định nghĩa góc của một nửa mặt phẳng là góc cực của vectơ chỉ phương của nó. Xem hình bên dưới để có ví dụ.
+3. Ta sẽ giả sử giao thu được luôn hoặc bị chặn (bounded) hoặc rỗng. Nếu cần xử lý trường hợp không bị chặn, ta chỉ cần thêm 4 nửa mặt phẳng xác định một hình hộp bao đủ lớn. 
+4. Để đơn giản, ta giả sử không có các nửa mặt phẳng song song trong tập đã cho. Về cuối bài viết ta sẽ bàn cách xử lý các trường hợp như vậy.
 
 ![](halfplanes_rep.png) 
 
-The half-plane $y \geq 2x - 2$ can be represented as the point $P = (1, 0)$ with direction vector $PQ = Q - P = (1, 2)$
+Nửa mặt phẳng $y \geq 2x - 2$ có thể được biểu diễn bởi điểm $P = (1, 0)$ với vectơ chỉ phương $PQ = Q - P = (1, 2)$
 
-## Brute force approach - $O(N^3)$ {data-toc-label="Brute force approach - O(N^3)"}
+## Cách vét cạn - $O(N^3)$ { #brute-force-approach-on3 data-toc-label="Cách vét cạn - O(N^3)" }
 
-One of the most straightforward and obvious solutions would be to compute the intersection point of the lines of all pairs of half-planes and, for each point, check if it is inside all of the other half-planes. Since there are $O(N^2)$ intersection points, and for each of them we have to check $O(N)$ half-planes, the total time complexity is $O(N^3)$. The actual region of the intersection can then be reconstructed using, for example, a Convex Hull algorithm on the set of intersection points that were included in all the half-planes. 
+Một trong những lời giải trực tiếp và hiển nhiên nhất là tính điểm giao của các đường thẳng của mọi cặp nửa mặt phẳng, và với mỗi điểm, kiểm tra xem nó có nằm trong tất cả các nửa mặt phẳng còn lại hay không. Vì có $O(N^2)$ điểm giao, và với mỗi điểm ta phải kiểm tra $O(N)$ nửa mặt phẳng, độ phức tạp thời gian tổng là $O(N^3)$. Miền giao thực sự sau đó có thể được dựng lại, ví dụ bằng thuật toán Bao lồi trên tập các điểm giao nằm trong tất cả các nửa mặt phẳng. 
 
-It is fairly easy to see why this works: the vertices of the resulting convex polygon are all intersection points of the half-plane lines, and each of those vertices is obviously part of all the half-planes. The main advantage of this method is that its easy to understand, remember and code on-the-fly if you just need to check if the intersection is empty or not. However, it is awfully slow and unfit for most problems, so we need something faster.
+Khá dễ thấy vì sao cách này đúng: các đỉnh của hình đa giác lồi thu được đều là điểm giao của các đường thẳng của nửa mặt phẳng, và mỗi đỉnh đó hiển nhiên thuộc tất cả các nửa mặt phẳng. Ưu điểm chính của phương pháp này là dễ hiểu, dễ nhớ và dễ cài đặt ngay nếu bạn chỉ cần kiểm tra giao có rỗng hay không. Tuy nhiên, nó chậm một cách khủng khiếp và không phù hợp với hầu hết các bài toán, nên ta cần thứ nhanh hơn.
 
-## Incremental approach - $O(N^2)$ {data-toc-label="Incremental approach - O(N^2)"}
+## Cách tiếp cận tăng dần - $O(N^2)$ { #incremental-approach-on2 data-toc-label="Cách tiếp cận tăng dần - O(N^2)" }
 
-Another fairly straightforward approach is to incrementally construct the intersection of the half-planes, one at a time. This method is basically equivalent to cutting a convex polygon by a line $N$ times, and removing the redundant half-planes at every step. To do this, we can represent the convex polygon as a list of line segments, and to cut it with a half-plane we simply find the intersection points of the segments with the half-plane line (there will only be two intersection points if the line properly intersects the polygon), and replace all the line segments in-between with the new segment corresponding to the half-plane. Since such procedure can be implemented in linear time, we can simply start with a big bounding box and cut it down with each one of the half-planes, obtaining a total time complexity of $O(N^2)$.
+Một cách tiếp cận khá trực tiếp khác là dựng giao của các nửa mặt phẳng một cách tăng dần, từng cái một. Phương pháp này về cơ bản tương đương với việc cắt một hình đa giác lồi bằng một đường thẳng $N$ lần, và loại bỏ các nửa mặt phẳng thừa ở mỗi bước. Để làm vậy, ta có thể biểu diễn hình đa giác lồi bằng một danh sách các đoạn thẳng, và để cắt nó bằng một nửa mặt phẳng, ta chỉ cần tìm các điểm giao của các đoạn với đường thẳng của nửa mặt phẳng (sẽ chỉ có hai điểm giao nếu đường thẳng cắt hình đa giác một cách đàng hoàng), rồi thay tất cả các đoạn thẳng ở giữa bằng đoạn mới tương ứng với nửa mặt phẳng. Vì thủ tục như vậy có thể cài đặt trong thời gian tuyến tính, ta chỉ cần bắt đầu với một hình hộp bao lớn và cắt dần bằng từng nửa mặt phẳng, thu được độ phức tạp thời gian tổng là $O(N^2)$.
 
-This method is a big step in the right direction, but it does feel wasteful to have to iterate over $O(N)$ half-planes at every step. We will see next that, by making some clever observations, the ideas behind this incremental approach can be recycled to create a $O(N \log N)$ algorithm.
+Phương pháp này là một bước tiến lớn theo đúng hướng, nhưng thật phí khi phải duyệt qua $O(N)$ nửa mặt phẳng ở mỗi bước. Tiếp theo ta sẽ thấy rằng, nhờ một số quan sát khéo léo, ý tưởng đằng sau cách tiếp cận tăng dần này có thể được tái chế để tạo ra một thuật toán $O(N \log N)$.
 
-## Sort-and-Incremental algorithm - $O(N \log N)$ {data-toc-label="Sort-and-Incremental algorithm - O(N log N)"}
+## Thuật toán Sort-and-Incremental - $O(N \log N)$ { #sort-and-incremental-algorithm-on-log-n data-toc-label="Thuật toán Sort-and-Incremental - O(N log N)" }
 
-The first properly-documented source of this algorithm we could find was Zeyuan Zhu's thesis for Chinese Team Selecting Contest titled [New Algorithm for Half-plane Intersection and its Practical Value](http://people.csail.mit.edu/zeyuan/publications.htm), from the year 2006. The approach we'll describe next is based on this same algorithm, but instead of computing two separate intersections for the lower and upper halves of the intersections, we'll construct it all at once in one pass with a deque (double-ended queue).
+Nguồn tài liệu đầu tiên đàng hoàng về thuật toán này mà ta tìm được là luận văn của Zeyuan Zhu cho kỳ tuyển chọn đội tuyển Trung Quốc, tựa đề [New Algorithm for Half-plane Intersection and its Practical Value](http://people.csail.mit.edu/zeyuan/publications.htm), năm 2006. Cách tiếp cận ta sẽ mô tả tiếp theo dựa trên chính thuật toán đó, nhưng thay vì tính hai giao riêng biệt cho nửa dưới và nửa trên của giao, ta sẽ dựng toàn bộ trong một lượt duy nhất bằng một deque (hàng đợi hai đầu).
 
-The algorithm itself, as the name may spoil, takes advantage of the fact that the resulting region from the intersection of half-planes is convex, and thus it will consist of some segments of half-planes in order sorted by their angles. This leads to a crucial observation: if we incrementally intersect the half-planes in their order sorted by angle (as they would appear in the final, resulting shape of the intersection) and store them in a double-ended queue, then we will only ever need to remove half-planes from the front and the back of the deque.
+Bản thân thuật toán, như cái tên có thể đoán, tận dụng sự thật rằng miền thu được từ giao của các nửa mặt phẳng là lồi, nên nó sẽ gồm một số đoạn của các nửa mặt phẳng theo thứ tự sắp xếp theo góc. Điều này dẫn đến một quan sát then chốt: nếu ta giao tăng dần các nửa mặt phẳng theo thứ tự sắp xếp theo góc (như chúng sẽ xuất hiện trong hình dạng cuối cùng của giao) và lưu chúng trong một hàng đợi hai đầu, thì ta sẽ chỉ bao giờ cần loại bỏ nửa mặt phẳng từ phía trước và phía sau của deque.
 
-To better visualize this fact, suppose we're performing the incremental approach described previously on a set of half-planes that is sorted by angle (in this case, we'll assume they're sorted from $-\pi$ to $\pi$), and suppose that we're about to start some arbitrary $k$'th step. This means we have already constructed the intersection of the first $k-1$ half-planes. Now, because the half-planes are sorted by angle, whatever the $k$'th half-plane is, we can be sure that it will form a convex turn with the $(K-1)$'th half-plane. For that reason, a few things may happen:
+Để hình dung rõ hơn sự thật này, giả sử ta đang thực hiện cách tiếp cận tăng dần đã mô tả ở trên trên một tập nửa mặt phẳng đã được sắp xếp theo góc (trong trường hợp này, ta giả sử chúng được sắp từ $-\pi$ đến $\pi$), và giả sử ta sắp bắt đầu một bước thứ $k$ bất kỳ. Điều này nghĩa là ta đã dựng xong giao của $k-1$ nửa mặt phẳng đầu tiên. Bây giờ, vì các nửa mặt phẳng được sắp theo góc, bất kể nửa mặt phẳng thứ $k$ là gì, ta có thể chắc chắn rằng nó sẽ tạo thành một góc lồi với nửa mặt phẳng thứ $(K-1)$. Vì lý do đó, một vài điều có thể xảy ra:
 
-1. Some (possibly none) of the half-planes in the back of the intersection may become *redundant*. In this case, we need to pop these now-useless half-planes from the back of the deque. 
-2. Some (possibly none) of the half-planes at the front may become *redundant*. Analogous to case 1, we just pop them from the front of the deque.
-3. The intersection may become empty (after handling cases 1 and/or 2). In this case, we just report the intersection is empty and terminate the algorithm.
+1. Một số (có thể không có) nửa mặt phẳng ở phía sau của giao có thể trở nên *thừa*. Trong trường hợp này, ta cần pop các nửa mặt phẳng giờ vô dụng này khỏi phía sau của deque. 
+2. Một số (có thể không có) nửa mặt phẳng ở phía trước có thể trở nên *thừa*. Tương tự trường hợp 1, ta chỉ cần pop chúng khỏi phía trước của deque.
+3. Giao có thể trở nên rỗng (sau khi xử lý trường hợp 1 và/hoặc 2). Trong trường hợp này, ta chỉ cần báo giao rỗng và kết thúc thuật toán.
 
-*We say a half-plane is "redundant" if it does not contribute anything to the intersection. Such a half-plane could be removed and the resulting intersection would not change at all.*
+*Ta nói một nửa mặt phẳng là "thừa" nếu nó không đóng góp gì vào giao. Nửa mặt phẳng như vậy có thể bị loại bỏ mà giao thu được không hề thay đổi.*
 
-Here's a small example with an illustration:
+Đây là một ví dụ nhỏ kèm hình minh họa:
 
-Let $H = \{ A, B, C, D, E \}$ be the set of half-planes currently present in the intersection. Additionally, let $P = \{ p, q, r, s \}$ be the set of intersection points of adjacent half-planes in H. Now, suppose we wish to intersect it with the half-plane $F$, as seen in the illustration below:
+Gọi $H = \{ A, B, C, D, E \}$ là tập các nửa mặt phẳng hiện có trong giao. Ngoài ra, gọi $P = \{ p, q, r, s \}$ là tập các điểm giao của các nửa mặt phẳng kề nhau trong H. Bây giờ, giả sử ta muốn giao nó với nửa mặt phẳng $F$, như thấy trong hình minh họa dưới đây:
 
 ![](halfplanes_hp1.png)
 
-Notice the half-plane $F$ makes $A$ and $E$ redundant in the intersection. So we remove both $A$ and $E$ from the front and back of the intersection, respectively, and add $F$ at the end. And we finally obtain the new intersection $H = \{ B, C, D, F\}$ with $P = \{ q, r, t, u \}$.
+Lưu ý nửa mặt phẳng $F$ khiến $A$ và $E$ trở nên thừa trong giao. Vậy ta loại $A$ khỏi phía trước và $E$ khỏi phía sau của giao, và thêm $F$ vào cuối. Cuối cùng ta thu được giao mới $H = \{ B, C, D, F\}$ với $P = \{ q, r, t, u \}$.
 
 ![](halfplanes_hp2.png)
 
-With all of this in mind, we have almost everything we need to actually implement the algorithm, but we still need to talk about some special cases. At the beginning of the article we said we would add a bounding box to take care of the cases where the intersection could be unbounded, so the only tricky case we actually need to handle is parallel half-planes. We can have two sub-cases: two half-planes can be parallel with the same direction or with opposite direction. The reason this case needs to be handled separately is because we will need to compute intersection points of half-plane lines to be able to check if a half-plane is redundant or not, and two parallel lines have no intersection point, so we need a special way to deal with them.
+Với tất cả những điều này, ta gần như đã có mọi thứ cần thiết để thực sự cài đặt thuật toán, nhưng vẫn cần bàn về một số trường hợp đặc biệt. Ở đầu bài viết ta đã nói sẽ thêm một hình hộp bao để xử lý các trường hợp giao có thể không bị chặn, nên trường hợp khó xử lý duy nhất ta thực sự cần quan tâm là các nửa mặt phẳng song song. Ta có thể có hai trường hợp con: hai nửa mặt phẳng có thể song song với cùng chiều hoặc ngược chiều. Lý do trường hợp này cần xử lý riêng là vì ta sẽ cần tính các điểm giao của các đường thẳng của nửa mặt phẳng để kiểm tra một nửa mặt phẳng có thừa hay không, và hai đường thẳng song song không có điểm giao, nên ta cần một cách riêng để xử lý chúng.
 
-For the case of parallel half-planes of opposite orientation: Notice that, because we're adding the bounding box to deal with the unbounded case, this also deals with the case where we have two adjacent parallel half-planes with opposite directions after sorting, since there will have to be at least one of the bounding-box half-planes in between these two (remember they are sorted by angle). 
+Đối với trường hợp các nửa mặt phẳng song song ngược chiều: Lưu ý rằng, vì ta thêm hình hộp bao để xử lý trường hợp không bị chặn, điều này cũng xử lý luôn trường hợp ta có hai nửa mặt phẳng kề nhau song song ngược chiều sau khi sắp xếp, vì giữa hai nửa mặt phẳng đó bắt buộc phải có ít nhất một nửa mặt phẳng của hình hộp bao (hãy nhớ chúng được sắp theo góc). 
 
- * However, it is possible that, after removing some half-planes from the back of the deque, two parallel half-planes of opposite direction end up together. This case only happens, specifically, when these two half-planes form an empty intersection, as this last half-plane will cause everything to be removed from the deque. To avoid this problem, we have to manually check for parallel half-planes, and if they have opposite direction, we just instantly stop the algorithm and return an empty intersection.
+ * Tuy nhiên, có thể xảy ra rằng, sau khi loại bỏ một số nửa mặt phẳng khỏi phía sau của deque, hai nửa mặt phẳng song song ngược chiều trở nên kề nhau. Trường hợp này chỉ xảy ra, cụ thể, khi hai nửa mặt phẳng này tạo thành giao rỗng, vì nửa mặt phẳng cuối cùng này sẽ khiến mọi thứ bị loại khỏi deque. Để tránh vấn đề này, ta phải kiểm tra thủ công các nửa mặt phẳng song song, và nếu chúng ngược chiều, ta chỉ cần dừng thuật toán ngay lập tức và trả về giao rỗng.
 
 
-Thus the only case we actually need to handle is having multiple half-planes with the same angle, and it turns out this case is fairly easy to handle: we only have keep the leftmost half-plane and erase the rest, since they will be completely redundant anyways.
-To sum up, the full algorithm will roughly look as follows:
+Vậy trường hợp duy nhất ta thực sự cần xử lý là có nhiều nửa mặt phẳng cùng góc, và hóa ra trường hợp này khá dễ xử lý: ta chỉ cần giữ nửa mặt phẳng bên trái nhất và xóa phần còn lại, vì chúng dù sao cũng hoàn toàn thừa.
+Tóm lại, thuật toán đầy đủ sẽ đại khái như sau:
 
-1. We begin by sorting the set of half-planes by angle, which takes $O(N \log N)$ time.
-2. We will iterate over the set of half-planes, and for each one, we will perform the incremental procedure, popping from the front and the back of the double-ended queue as necessary. This will take linear time in total, as every half-plane can only be added or removed once.
-3. At the end, the convex polygon resulting from the intersection can be simply obtained by computing the intersection points of adjacent half-planes in the deque at the end of the procedure. This will take linear time as well. It is also possible to store such points during step 2 and skip this step entirely, but we believe it is slightly easier (in terms of implementation) to compute them on-the-fly.
+1. Ta bắt đầu bằng việc sắp xếp tập các nửa mặt phẳng theo góc, mất $O(N \log N)$ thời gian.
+2. Ta sẽ duyệt qua tập các nửa mặt phẳng, và với mỗi nửa mặt phẳng, thực hiện thủ tục tăng dần, pop từ phía trước và phía sau của hàng đợi hai đầu khi cần. Việc này mất thời gian tuyến tính tổng cộng, vì mỗi nửa mặt phẳng chỉ có thể được thêm hoặc loại bỏ một lần.
+3. Cuối cùng, hình đa giác lồi thu được từ giao có thể đơn giản thu được bằng cách tính các điểm giao của các nửa mặt phẳng kề nhau trong deque ở cuối thủ tục. Việc này cũng mất thời gian tuyến tính. Cũng có thể lưu các điểm đó trong lúc thực hiện bước 2 và bỏ qua hoàn toàn bước này, nhưng ta tin rằng hơi dễ hơn (xét về cài đặt) khi tính chúng ngay trong quá trình.
 
-In total, we have achieved a time complexity of $O(N \log N)$. Since sorting is clearly the bottleneck, the algorithm can be made to run in linear time in the special case where we are given half-planes sorted in advance by their angles (an example of such a case would be obtaining the half-planes that define a convex polygon). 
+Tổng cộng, ta đạt được độ phức tạp thời gian $O(N \log N)$. Vì sắp xếp rõ ràng là nút thắt, thuật toán có thể được làm chạy trong thời gian tuyến tính trong trường hợp đặc biệt khi ta được cho các nửa mặt phẳng đã được sắp xếp sẵn theo góc (một ví dụ của trường hợp như vậy là thu được các nửa mặt phẳng xác định một hình đa giác lồi). 
 
-### Direct implementation
+### Cài đặt trực tiếp { #direct-implementation }
 
-Here is a sample, direct implementation of the algorithm, with comments explaining most parts: 
+Đây là một cài đặt mẫu, trực tiếp của thuật toán, kèm chú thích giải thích hầu hết các phần: 
 
-Simple point/vector and half-plane structs:
+Các struct điểm/vectơ và nửa mặt phẳng đơn giản:
 
 ```cpp
 // Redefine epsilon and infinity as necessary. Be mindful of precision errors.
@@ -144,7 +144,7 @@ struct Halfplane {
 };
 ```
 
-Algorithm: 
+Thuật toán: 
 
 ```cpp
 // Actual algorithm
@@ -224,48 +224,48 @@ vector<Point> hp_intersect(vector<Halfplane>& H) {
 ```
 
 
-### Implementation discussion
+### Bàn về cài đặt { #implementation-discussion }
 
-A special thing to note is that, in case there multiple half-planes that intersect at the same point, then this algorithm could return repeated adjacent points in the final polygon. However, this should not have any impact on judging correctly whether the intersection is empty or not, and it does not affect the polygon area at all either. You may want to remove these duplicates depending on what tasks you need to do after. You can do this very easily with std::unique. We want to keep the repeat points during the execution of the algorithm so that the intersections with area equal to zero can be computed correctly (for example, intersections that consist of a single point, line or line-segment). I encourage the reader to test some small hand-made cases where the intersection results in a single point or line.
+Một điểm đặc biệt cần lưu ý là, trong trường hợp có nhiều nửa mặt phẳng giao nhau tại cùng một điểm, thuật toán này có thể trả về các điểm kề nhau bị lặp trong hình đa giác cuối cùng. Tuy nhiên, điều này không ảnh hưởng gì đến việc phán đoán đúng giao có rỗng hay không, và cũng không ảnh hưởng gì đến diện tích hình đa giác. Bạn có thể muốn loại bỏ các điểm trùng lặp này tùy theo những gì bạn cần làm sau đó. Bạn có thể làm điều này rất dễ dàng bằng std::unique. Ta muốn giữ các điểm lặp trong lúc chạy thuật toán để các giao có diện tích bằng không được tính đúng (ví dụ, các giao chỉ gồm một điểm, một đường thẳng hoặc một đoạn thẳng). Ta khuyến khích người đọc thử một số trường hợp nhỏ tự làm, trong đó giao thu được là một điểm hoặc một đường thẳng.
 
-One more thing that should be talked about is what to do if we are given half-planes in the form of a linear constraint (for example, $ax + by + c \leq 0$). In such case, there are two options. You can either implement the algorithm with the corresponding modifications to work with such representation (essentially create your own half-plane struct, should be fairly straightforward if you're familiar with the convex hull trick), or you can transform the lines into the representation we used in this article by taking any 2 points of each line. In general, it is recommended to work with the representation that you're given in the problem to avoid additional precision issues.
+Một điều nữa cần bàn là phải làm gì nếu ta được cho các nửa mặt phẳng dưới dạng một ràng buộc tuyến tính (ví dụ, $ax + by + c \leq 0$). Trong trường hợp đó, có hai lựa chọn. Bạn có thể cài đặt thuật toán với các sửa đổi tương ứng để làm việc với biểu diễn như vậy (về cơ bản là tự tạo struct nửa mặt phẳng của riêng mình, sẽ khá trực tiếp nếu bạn quen với convex hull trick), hoặc bạn có thể biến đổi các đường thẳng sang biểu diễn ta đã dùng trong bài viết này bằng cách lấy bất kỳ 2 điểm nào của mỗi đường thẳng. Nhìn chung, khuyến nghị làm việc với biểu diễn mà đề bài cho để tránh các vấn đề độ chính xác bổ sung.
 
-## Problems, tasks and applications
+## Bài toán, nhiệm vụ và ứng dụng { #problems-tasks-and-applications }
 
-Many problems that can be solved with half-plane intersection can also be solved without it, but with (usually) more complicated or uncommon approaches. Generally, half-plane intersection can appear when dealing with problems related to polygons (mostly convex), visibility in the plane and two-dimensional linear programming. Here are some sample tasks that can be solved with this technique: 
+Nhiều bài toán có thể giải bằng giao nửa mặt phẳng cũng có thể giải mà không cần nó, nhưng bằng các cách (thường) phức tạp hơn hoặc ít phổ biến hơn. Nhìn chung, giao nửa mặt phẳng có thể xuất hiện khi xử lý các bài toán liên quan đến hình đa giác (chủ yếu là lồi), tính khả kiến trong mặt phẳng và quy hoạch tuyến tính hai chiều. Đây là một số bài tập mẫu có thể giải bằng kỹ thuật này: 
 
-### Convex polygon intersection 
+### Giao của các hình đa giác lồi { #convex-polygon-intersection } 
 
-One of the classical applications of half-plane intersection: Given $N$ polygons, compute the region that is included inside all of the polygons. 
+Một trong những ứng dụng kinh điển của giao nửa mặt phẳng: Cho $N$ hình đa giác, tính miền nằm bên trong tất cả các hình đa giác. 
 
-Since the intersection of a set of half-planes is a convex polygon, we can also represent a convex polygon as a set of half-planes (every edge of the polygon is a segment of a half-plane). Generate these half-planes for every polygon and compute the intersection of the whole set. The total time complexity is $O(S \log S)$, where S is the total number of sides of all the polygons. The problem can also theoretically be solved in $O(S \log N)$ by merging the $N$ sets of half-planes using a heap and then running the algorithm without the sorting step, but such solution has much worse constant factor than straightforward sorting and only provides minor speed gains for very small $N$.
+Vì giao của một tập các nửa mặt phẳng là một hình đa giác lồi, ta cũng có thể biểu diễn một hình đa giác lồi bằng một tập các nửa mặt phẳng (mỗi cạnh của hình đa giác là một đoạn của một nửa mặt phẳng). Sinh các nửa mặt phẳng này cho mỗi hình đa giác và tính giao của toàn bộ tập. Độ phức tạp thời gian tổng là $O(S \log S)$, trong đó S là tổng số cạnh của tất cả các hình đa giác. Bài toán cũng về mặt lý thuyết có thể giải trong $O(S \log N)$ bằng cách gộp $N$ tập nửa mặt phẳng bằng một heap rồi chạy thuật toán bỏ qua bước sắp xếp, nhưng lời giải như vậy có hệ số hằng tệ hơn nhiều so với sắp xếp trực tiếp và chỉ mang lại tăng tốc nhẹ cho $N$ rất nhỏ.
 
-### Visibility in the plane
+### Khả kiến trong mặt phẳng { #visibility-in-the-plane }
 
-Problems that require something among the lines of "determine if some line segments are visible from some point(s) in the plane" can usually be formulated as half-plane intersection problems. Take, for example, the following task: Given some simple polygon (not necessarily convex), determine if there's any point inside the polygon such that the whole boundary of the polygon can be observed from that point. This is also known as finding the [kernel of a polygon](https://en.wikipedia.org/wiki/Star-shaped_polygon) and can be solved by simple half-plane intersection, taking each edge of the polygon as a half-plane and then computing its intersection.
+Các bài toán đòi hỏi một dạng "xác định xem một số đoạn thẳng có nhìn thấy được từ một số điểm trong mặt phẳng hay không" thường có thể được phát biểu thành bài toán giao nửa mặt phẳng. Lấy ví dụ bài toán sau: Cho một đa giác đơn giản (không nhất thiết lồi), xác định xem có điểm nào bên trong đa giác sao cho toàn bộ biên của đa giác đều có thể quan sát được từ điểm đó. Đây cũng được biết đến là bài toán tìm [kernel của một đa giác](https://en.wikipedia.org/wiki/Star-shaped_polygon) và có thể giải bằng giao nửa mặt phẳng đơn giản, lấy mỗi cạnh của đa giác làm một nửa mặt phẳng rồi tính giao của chúng.
 
-Here's a related, more interesting problem that was presented by Artem Vasilyev in one of his [Brazilian ICPC Summer School lectures](https://youtu.be/WKyZSitpm6M?t=6463): 
-Given a set $p$ of points $p_1, p_2\ \dots \ p_n$ in the plane, determine if there's any point $q$ you can stand at such that you can see all the points of $p$ from left to right in increasing order of their index.
+Đây là một bài toán liên quan, thú vị hơn, do Artem Vasilyev trình bày trong một trong các [bài giảng Brazil ICPC Summer School](https://youtu.be/WKyZSitpm6M?t=6463) của ông: 
+Cho một tập $p$ gồm các điểm $p_1, p_2\ \dots \ p_n$ trong mặt phẳng, xác định xem có điểm $q$ nào mà bạn có thể đứng ở đó để nhìn thấy tất cả các điểm của $p$ từ trái sang phải theo thứ tự tăng dần của chỉ số.
 
-Such problem can be solved by noticing that being able to see some point $p_i$ to the left of $p_j$ is the same as being able to see the right side of the line segment from $p_i$ to $p_j$ (or equivalently, being able to see the left side of the segment from $p_j$ to $p_i$). With that in mind, we can simply create a half-plane for every line segment $p_i p_{i+1}$ (or $p_{i+1} p_i$ depending on the orientation you choose) and check if the intersection of the whole set is empty or not.
+Bài toán như vậy có thể giải bằng cách nhận ra rằng có thể nhìn thấy điểm $p_i$ ở bên trái $p_j$ cũng giống như có thể nhìn thấy phía bên phải của đoạn thẳng từ $p_i$ đến $p_j$ (hoặc tương đương, có thể nhìn thấy phía bên trái của đoạn từ $p_j$ đến $p_i$). Với điều đó trong đầu, ta chỉ cần tạo một nửa mặt phẳng cho mỗi đoạn thẳng $p_i p_{i+1}$ (hoặc $p_{i+1} p_i$ tùy theo chiều bạn chọn) và kiểm tra giao của toàn bộ tập có rỗng hay không.
 
-### Half-plane intersection with binary search
+### Giao nửa mặt phẳng kết hợp tìm kiếm nhị phân { #half-plane-intersection-with-binary-search }
 
-Another common application is utilizing half-plane intersection as a tool to validate the predicate of a binary search procedure. Here's an example of such a problem, also presented by Artem Vasilyev in the same lecture that was previously mentioned: Given a **convex** polygon $P$, find the biggest circumference that can be inscribed inside of it.
+Một ứng dụng phổ biến khác là dùng giao nửa mặt phẳng như một công cụ để kiểm chứng vị từ của một thủ tục tìm kiếm nhị phân. Đây là ví dụ của một bài toán như vậy, cũng do Artem Vasilyev trình bày trong bài giảng đã nhắc đến trước: Cho một đa giác **lồi** $P$, tìm chu vi lớn nhất có thể nội tiếp trong nó.
 
-Instead of looking for some sort of closed-form solution, annoying formulas or obscure algorithmic solutions, lets instead try to binary search on the answer. Notice that, for some fixed $r$, a circle with radius $r$ can be inscribed inside $P$ only if there exists some point inside $P$ that has distance greater or equal than $r$ to all the points of the boundary of $P$. This condition can be validated by "shrinking" the polygon inwards by a distance of $r$ and checking that the polygon remains non-degenerate (or is a point/segment itself). Such procedure can be simulated by taking the half-planes of the polygon sides in counter-clockwise order, translating each of them by a distance of $r$ in the direction of the region they allow (that is, orthogonal to the direction vector of the half-plane), and checking if the intersection is not empty.
+Thay vì tìm kiếm một dạng nghiệm đóng nào đó, các công thức phiền phức hay các lời giải thuật toán khó hiểu, hãy thử tìm kiếm nhị phân trên đáp án. Lưu ý rằng, với một $r$ cố định, một đường tròn bán kính $r$ chỉ có thể nội tiếp trong $P$ nếu tồn tại một điểm bên trong $P$ có khoảng cách lớn hơn hoặc bằng $r$ đến mọi điểm trên biên của $P$. Điều kiện này có thể được kiểm chứng bằng cách "co" đa giác vào trong một khoảng cách $r$ và kiểm tra rằng đa giác vẫn không suy biến (hoặc bản thân nó là một điểm/đoạn thẳng). Thủ tục như vậy có thể được mô phỏng bằng cách lấy các nửa mặt phẳng của các cạnh đa giác theo thứ tự ngược chiều kim đồng hồ, tịnh tiến mỗi nửa mặt phẳng một khoảng cách $r$ theo hướng của miền chúng cho phép (tức là vuông góc với vectơ chỉ phương của nửa mặt phẳng), và kiểm tra xem giao có rỗng hay không.
 
-Clearly, if we can inscribe a circle of radius $r$, we can also inscribe any other circle of radius smaller than $r$. So we can perform a binary search on the radius $r$ and validate every step using half-plane intersection. Also, note that the half-planes of a convex polygon are already sorted by angle, so the sorting step can be skipped in the algorithm. Thus we obtain a total time complexity of $O(NK)$, where $N$ is the number of polygon vertices and $K$ is the number of iterations of the binary search (the actual value will depend on the range of possible answers and the desired precision).
+Rõ ràng, nếu ta có thể nội tiếp một đường tròn bán kính $r$, ta cũng có thể nội tiếp bất kỳ đường tròn nào bán kính nhỏ hơn $r$. Vậy ta có thể thực hiện tìm kiếm nhị phân trên bán kính $r$ và kiểm chứng mỗi bước bằng giao nửa mặt phẳng. Ngoài ra, lưu ý rằng các nửa mặt phẳng của một đa giác lồi đã được sắp theo góc, nên bước sắp xếp có thể bỏ qua trong thuật toán. Như vậy ta thu được độ phức tạp thời gian tổng là $O(NK)$, trong đó $N$ là số đỉnh của đa giác và $K$ là số lần lặp của tìm kiếm nhị phân (giá trị thực tế sẽ phụ thuộc vào miền giá trị đáp án có thể và độ chính xác mong muốn).
 
-### Two-dimensional linear programming
+### Quy hoạch tuyến tính hai chiều { #two-dimensional-linear-programming }
 
-One more application of half-plane intersection is linear programming in two variables. All linear constraints for two variables can be expressed in the form of $Ax + By + C \leq 0$ (inequality comparator may vary). Clearly, these are just half-planes, so checking if a feasible solution exists for a set of linear constraints can be done with half-plane intersection. Additionally, for a given set of linear constraints, it is possible to compute the region of feasible solutions (i.e. the intersection of the half-planes) and then answer multiple queries of maximizing/minimizing some linear function $f(x, y)$ subject to the constraints in $O(\log N)$ per query using binary search (very similar to the convex hull trick).
+Một ứng dụng nữa của giao nửa mặt phẳng là quy hoạch tuyến tính hai biến. Mọi ràng buộc tuyến tính cho hai biến đều có thể biểu diễn dưới dạng $Ax + By + C \leq 0$ (dấu so sánh của bất đẳng thức có thể khác). Rõ ràng, đây chỉ là các nửa mặt phẳng, nên việc kiểm tra có nghiệm khả thi cho một tập ràng buộc tuyến tính có thể làm bằng giao nửa mặt phẳng. Ngoài ra, với một tập ràng buộc tuyến tính cho trước, có thể tính miền các nghiệm khả thi (tức là giao của các nửa mặt phẳng) rồi trả lời nhiều truy vấn cực đại/cực tiểu một hàm tuyến tính $f(x, y)$ chịu các ràng buộc trong $O(\log N)$ mỗi truy vấn bằng tìm kiếm nhị phân (rất giống convex hull trick).
 
-It is worth mentioning that there also exists a fairly simple randomized algorithm that can check whether a set of linear constraints has a feasible solution or not, and maximize/minimize some linear function subject to the given constraints. This randomized algorithm was also explained nicely by Artem Vasilyev in the lecture mentioned earlier. Here are some additional resources on it, should the reader be interested: [CG - Lecture 4, parts 4 and 5](https://youtu.be/5dfc355t2y4) and [Petr Mitrichev's blog (which includes the solution to the hardest problem in the practice problems list below)](https://petr-mitrichev.blogspot.com/2016/07/a-half-plane-week.html).
+Đáng nói là cũng tồn tại một thuật toán ngẫu nhiên khá đơn giản có thể kiểm tra xem một tập ràng buộc tuyến tính có nghiệm khả thi hay không, và cực đại/cực tiểu một hàm tuyến tính chịu các ràng buộc đã cho. Thuật toán ngẫu nhiên này cũng được Artem Vasilyev giải thích hay trong bài giảng đã nhắc đến trước. Đây là một số tài liệu bổ sung về nó, nếu người đọc quan tâm: [CG - Lecture 4, parts 4 and 5](https://youtu.be/5dfc355t2y4) và [blog của Petr Mitrichev (bao gồm lời giải cho bài khó nhất trong danh sách bài tập luyện tập bên dưới)](https://petr-mitrichev.blogspot.com/2016/07/a-half-plane-week.html).
 
-## Practice problems
+## Bài tập luyện tập { #practice-problems }
 
-### Classic problems, direct application
+### Bài toán kinh điển, áp dụng trực tiếp { #classic-problems-direct-application }
 
 * [Codechef - Animesh decides to settle down](https://www.codechef.com/problems/CHN02)
 * [POJ - How I mathematician Wonder What You Are!](http://poj.org/problem?id=3130)
@@ -274,7 +274,7 @@ It is worth mentioning that there also exists a fairly simple randomized algorit
 * [POJ - Art Gallery](http://poj.org/problem?id=1279)
 * [POJ - Uyuw's Concert](http://poj.org/problem?id=2451)
 
-### Harder problems
+### Bài toán khó hơn { #harder-problems }
 
 * [POJ - Most Distant Point from the Sea - Medium](http://poj.org/problem?id=3525)
 * [Baekjoon - Jeju's Island - Same as above but seemingly stronger test cases](https://www.acmicpc.net/problem/3903)
@@ -285,25 +285,25 @@ It is worth mentioning that there also exists a fairly simple randomized algorit
 * [Codeforces - Jungle Outpost (alternative link, problem J) - Hard](https://codeforces.com/gym/101309/attachments?mobile=false) 
 * [Yandex - Asymmetry Value (need virtual contest to see, problem F) - Very Hard](https://contest.yandex.com/contest/2540/enter/)
 
-### Additional problems
+### Bài toán bổ sung { #additional-problems }
 
-* 40th Petrozavodsk Programming Camp, Winter 2021 - Day 1: Jagiellonian U Contest, Grand Prix of Krakow - Problem B: (Almost) Fair Cake-Cutting. At the time of writing the article, this problem was private and only accessible by participants of the Programming Camp.
+* 40th Petrozavodsk Programming Camp, Winter 2021 - Day 1: Jagiellonian U Contest, Grand Prix of Krakow - Problem B: (Almost) Fair Cake-Cutting. Tại thời điểm viết bài viết này, bài toán này còn private và chỉ truy cập được bởi người tham gia Programming Camp.
 
-## References, bibliography and other sources
+## Tài liệu tham khảo, thư mục và các nguồn khác { #references-bibliography-and-other-sources }
 
-### Main sources
+### Nguồn chính { #main-sources }
 
-* [New Algorithm for Half-plane Intersection and its Practical Value.](http://people.csail.mit.edu/zeyuan/publications.htm) Original paper of the algorithm.
-* [Artem Vasilyev's Brazilian ICPC Summer School 2020 lecture.](https://youtu.be/WKyZSitpm6M?t=6463) Amazing lecture on half-plane intersection. Also covers other geometry topics.
+* [New Algorithm for Half-plane Intersection and its Practical Value.](http://people.csail.mit.edu/zeyuan/publications.htm) Bài báo gốc của thuật toán.
+* [Artem Vasilyev's Brazilian ICPC Summer School 2020 lecture.](https://youtu.be/WKyZSitpm6M?t=6463) Bài giảng tuyệt vời về giao nửa mặt phẳng. Cũng bao gồm các chủ đề hình học khác.
 
-### Good blogs (Chinese)
+### Blog hay (tiếng Trung) { #good-blogs-chinese }
 
 * [Fundamentals of Computational Geometry - Intersection of Half-planes.](https://zhuanlan.zhihu.com/p/83499723)
 * [Detailed introduction to the half-plane intersection algorithm.](https://blog.csdn.net/qq_40861916/article/details/83541403)
 * [Summary of Half-plane intersection problems.](https://blog.csdn.net/qq_40482358/article/details/87921815)
 * [Sorting incremental method of half-plane intersection.](https://blog.csdn.net/u012061345/article/details/23872929)
 
-### Randomized algorithm
+### Thuật toán ngẫu nhiên { #randomized-algorithm }
 
 * [Linear Programming and Half-Plane intersection - Parts 4 and 5.](https://youtu.be/5dfc355t2y4)
 * [Petr Mitrichev's Blog: A half-plane week.](https://petr-mitrichev.blogspot.com/2016/07/a-half-plane-week.html)
