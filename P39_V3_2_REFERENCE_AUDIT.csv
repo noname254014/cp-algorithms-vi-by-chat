@@ -1,0 +1,299 @@
+line,context,kind,url,host,scheme,http_status,final_url,check,decoded_query
+371,P39.01,canonical_candidate,https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/,mitpress.mit.edu,https,403,https://mitpress.mit.edu/9780262046305/introduction-to-algorithms,live_checked_metadata_only,
+372,P39.01,canonical_candidate,https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/,ocw.mit.edu,https,200,,live_checked_metadata_only,
+373,P39.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dcell-probe%2Bcomplexity%2Bdynamic%2Bdata%2Bstructures,www.google.com,https,,,not_checked_network_discovery_wrapper,cell-probe complexity dynamic data structures
+378,P39.02,canonical_candidate,https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/,mitpress.mit.edu,https,403,https://mitpress.mit.edu/9780262046305/introduction-to-algorithms,live_checked_metadata_only,
+379,P39.02,canonical_candidate,https://www-cs-faculty.stanford.edu/~knuth/taocp.html,www-cs-faculty.stanford.edu,https,200,,live_checked_metadata_only,
+380,P39.02,canonical_candidate,https://doi.org/10.4230/LIPIcs.ICDT.2018.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2018.1,live_checked_metadata_only,
+381,P39.02,canonical_candidate,https://doi.org/10.1017/CBO9780511804090,doi.org,https,200,https://www.cambridge.org/core/books/computational-complexity/3453CAFDEB0B4820B186FE69A64E1086,live_checked_metadata_only,
+386,P39.03,canonical_candidate,https://doi.org/10.1137/0606031,doi.org,https,403,,live_checked_metadata_only,
+387,P39.03,canonical_candidate,https://doi.org/10.1137/0214014,doi.org,https,403,,live_checked_metadata_only,
+388,P39.03,canonical_candidate,https://doi.org/10.1145/28869.28874,doi.org,https,403,,live_checked_metadata_only,
+389,P39.03,canonical_candidate,https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/,mitpress.mit.edu,https,403,https://mitpress.mit.edu/9780262046305/introduction-to-algorithms,live_checked_metadata_only,
+394,P39.04,canonical_candidate,https://www.cambridge.org/core/books/randomized-algorithms/,www.cambridge.org,https,404,https://www.cambridge.org/core/books/randomized-algorithms,live_checked_metadata_only,
+395,P39.04,canonical_candidate,https://onlinelibrary.wiley.com/doi/book/10.1002/9781119061953,onlinelibrary.wiley.com,https,403,,live_checked_metadata_only,
+396,P39.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DYao%2BThe%2BPower%2Bof%2BLinear-Time%2BCoin-Flipping%2B1982,www.google.com,https,,,not_checked_network_discovery_wrapper,Yao The Power of Linear-Time Coin-Flipping 1982
+397,P39.04,canonical_candidate,https://www.cs.princeton.edu/courses/archive/spr06/cos423/,www.cs.princeton.edu,https,200,,live_checked_metadata_only,
+402,P39.05,canonical_candidate,https://doi.org/10.1017/CBO9780511843747,doi.org,https,200,https://www.cambridge.org/core/books/guide-to-experimental-algorithmics/CDB0CB718F6250E0806C909E1D3D1082,live_checked_metadata_only,
+403,P39.05,canonical_candidate,https://www.cs.amherst.edu/~ccm/,www.cs.amherst.edu,https,405,https://www.cs.amherst.edu/~ccm,live_checked_metadata_only,
+404,P39.05,canonical_candidate,https://github.com/google/benchmark,github.com,https,200,,live_checked_metadata_only,
+405,P39.05,canonical_candidate,https://www.acm.org/publications/policies/artifact-review-and-badging-current,www.acm.org,https,403,,live_checked_metadata_only,
+410,P39.06,canonical_candidate,https://www.dagstuhl.de/,www.dagstuhl.de,https,200,https://www.dagstuhl.de,live_checked_metadata_only,
+411,P39.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dengineering%2Bexternal%2Bmemory%2Balgorithms,www.google.com,https,,,not_checked_network_discovery_wrapper,engineering external memory algorithms
+412,P39.06,canonical_candidate,https://doi.org/10.4230/LIPIcs.SAND.2022.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAND.2022.1,live_checked_metadata_only,
+421,P40.01,canonical_candidate,https://doi.org/10.4230/LIPIcs.ICDT.2018.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2018.1,live_checked_metadata_only,
+422,P40.01,canonical_candidate,https://doi.org/10.1145/1806689.1806765,doi.org,https,403,,live_checked_metadata_only,
+423,P40.01,canonical_candidate,https://dspace.mit.edu/entities/publication/86183351-7134-4504-997f-cd592cac75a9,dspace.mit.edu,https,200,,live_checked_metadata_only,
+424,P40.01,canonical_candidate,https://doi.org/10.1145/2591796.2591818,doi.org,https,403,,live_checked_metadata_only,
+429,P40.02,canonical_candidate,https://doi.org/10.4230/LIPIcs.ICDT.2018.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2018.1,live_checked_metadata_only,
+430,P40.02,canonical_candidate,https://dspace.mit.edu/entities/publication/86183351-7134-4504-997f-cd592cac75a9,dspace.mit.edu,https,200,,live_checked_metadata_only,
+431,P40.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3D3SUM%2Bfine%2Bgrained%2Bcomplexity%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,3SUM fine grained complexity survey
+436,P40.03,canonical_candidate,https://doi.org/10.1007/978-3-319-21275-3,doi.org,https,200,https://link.springer.com/10.1007/978-3-319-21275-3,live_checked_metadata_only,
+437,P40.03,canonical_candidate,https://doi.org/10.1007/978-1-4471-5559-1,doi.org,https,200,https://link.springer.com/10.1007/978-1-4471-5559-1,live_checked_metadata_only,
+438,P40.03,canonical_candidate,https://doi.org/10.1007/978-1-4612-0515-9,doi.org,https,200,https://link.springer.com/10.1007/978-1-4612-0515-9,live_checked_metadata_only,
+443,P40.04,canonical_candidate,https://doi.org/10.1007/978-3-319-21275-3,doi.org,https,200,https://link.springer.com/10.1007/978-3-319-21275-3,live_checked_metadata_only,
+444,P40.04,canonical_candidate,https://doi.org/10.1007/978-1-4471-5559-1,doi.org,https,200,https://link.springer.com/10.1007/978-1-4471-5559-1,live_checked_metadata_only,
+445,P40.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DA%2BFramework%2Bfor%2BKernelization%2BLower%2BBounds%2BBodlaender,www.google.com,https,,,not_checked_network_discovery_wrapper,A Framework for Kernelization Lower Bounds Bodlaender
+450,P40.05,canonical_candidate,https://doi.org/10.1137/S0097539793251219,doi.org,https,403,,live_checked_metadata_only,
+451,P40.05,canonical_candidate,https://doi.org/10.1006/jagm.1996.0049,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S0196677496900498,live_checked_metadata_only,
+452,P40.05,canonical_candidate,https://doi.org/10.1007/978-3-319-21275-3,doi.org,https,200,https://link.springer.com/10.1007/978-3-319-21275-3,live_checked_metadata_only,
+457,P40.06,canonical_candidate,https://doi.org/10.1007/978-3-642-16533-7,doi.org,https,200,https://link.springer.com/10.1007/978-3-642-16533-7,live_checked_metadata_only,
+458,P40.06,canonical_candidate,https://doi.org/10.1007/978-3-319-21275-3,doi.org,https,200,https://link.springer.com/10.1007/978-3-319-21275-3,live_checked_metadata_only,
+459,P40.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DImpagliazzo%2BPaturi%2BExponential%2BTime%2BHypothesis,www.google.com,https,,,not_checked_network_discovery_wrapper,Impagliazzo Paturi Exponential Time Hypothesis
+468,P41.01,canonical_candidate,https://doi.org/10.1145/502090.502095,doi.org,https,403,,live_checked_metadata_only,
+469,P41.01,canonical_candidate,https://u.cs.biu.ac.il/~rodittl/p723-holm.pdf,u.cs.biu.ac.il,https,200,,live_checked_metadata_only,
+470,P41.01,canonical_candidate,https://doi.org/10.4230/LIPIcs.SAND.2022.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAND.2022.1,live_checked_metadata_only,
+475,P41.02,canonical_candidate,https://doi.org/10.1145/502090.502095,doi.org,https,403,,live_checked_metadata_only,
+476,P41.02,canonical_candidate,https://doi.org/10.4230/LIPIcs.SAND.2022.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAND.2022.1,live_checked_metadata_only,
+477,P41.02,canonical_candidate,https://arxiv.org/abs/2102.11169,arxiv.org,https,200,,live_checked_metadata_only,
+482,P41.03,canonical_candidate,https://arxiv.org/abs/1709.00553,arxiv.org,https,200,,live_checked_metadata_only,
+483,P41.03,canonical_candidate,https://doi.org/10.1016/j.jda.2005.12.003,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S1570866705000602,live_checked_metadata_only,
+484,P41.03,canonical_candidate,https://doi.org/10.1137/1.9781611977912.108,doi.org,https,403,,live_checked_metadata_only,
+485,P41.03,canonical_candidate,https://doi.org/10.1137/1.9781611974782.28,doi.org,https,403,,live_checked_metadata_only,
+490,P41.04,canonical_candidate,https://arxiv.org/abs/1709.00553,arxiv.org,https,200,,live_checked_metadata_only,
+491,P41.04,canonical_candidate,https://doi.org/10.1016/j.jda.2005.12.003,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S1570866705000602,live_checked_metadata_only,
+492,P41.04,canonical_candidate,https://doi.org/10.4230/LIPIcs.ICDT.2018.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2018.1,live_checked_metadata_only,
+497,P41.05,canonical_candidate,https://arxiv.org/abs/1604.05765,arxiv.org,https,200,,live_checked_metadata_only,
+498,P41.05,canonical_candidate,https://arxiv.org/abs/2102.11169,arxiv.org,https,200,,live_checked_metadata_only,
+499,P41.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Ddynamic%2Bmatching%2Balgorithms%2Bapproximation,www.google.com,https,,,not_checked_network_discovery_wrapper,dynamic matching algorithms approximation
+504,P41.06,canonical_candidate,https://doi.org/10.1016/j.jcss.2021.09.008,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S002200002100091X,live_checked_metadata_only,
+505,P41.06,canonical_candidate,https://doi.org/10.1137/1.9781611974331.ch53,doi.org,https,403,,live_checked_metadata_only,
+506,P41.06,canonical_candidate,https://arxiv.org/abs/1709.00553,arxiv.org,https,200,,live_checked_metadata_only,
+515,P42.01,canonical_candidate,https://doi.org/10.1145/48014.61051,doi.org,https,403,,live_checked_metadata_only,
+516,P42.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DDinic%2BAlgorithm%2Bfor%2BSolution%2Bof%2Ba%2BProblem%2Bof%2BMaximum%2BFlow%2Bin%2BNetworks%2B1970,www.google.com,https,,,not_checked_network_discovery_wrapper,Dinic Algorithm for Solution of a Problem of Maximum Flow in Networks 1970
+517,P42.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DEdmonds%2BKarp%2BTheoretical%2BImprovements%2Bin%2BAlgorithmic%2BEfficiency%2Bfor%2BNetwork%2BFlow%2BProblems,www.google.com,https,,,not_checked_network_discovery_wrapper,Edmonds Karp Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems
+518,P42.01,canonical_candidate,https://ocw.mit.edu/search/?q=maximum%20flow,ocw.mit.edu,https,200,,live_checked_metadata_only,
+523,P42.02,canonical_candidate,https://doi.org/10.1137/0202019,doi.org,https,403,,live_checked_metadata_only,
+524,P42.02,canonical_candidate,https://doi.org/10.4153/CJM-1965-045-4,doi.org,https,200,https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/paths-trees-and-flowers/08B492B72322C4130AE800C0610E0E21,live_checked_metadata_only,
+525,P42.02,canonical_candidate,https://www.elsevier.com/books/matching-theory/lovasz/978-0-444-87916-9,www.elsevier.com,https,404,,live_checked_metadata_only,
+530,P42.03,canonical_candidate,https://www.pearson.com/en-us/subject-catalog/p/network-flows-theory-algorithms-and-applications/P200000003286,www.pearson.com,https,200,https://www.pearson.com/en-us/search/All-results?aq=network%20flows%20theory%20algorithms%20and%20applications,live_checked_metadata_only,
+531,P42.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DOrlin%2Bprimal%2Bnetwork%2Bsimplex%2Balgorithm,www.google.com,https,,,not_checked_network_discovery_wrapper,Orlin primal network simplex algorithm
+532,P42.03,canonical_candidate,https://athenasc.com/linoptbook.html,athenasc.com,https,ERR:URLError,,live_checked_metadata_only,
+537,P42.04,canonical_candidate,https://doi.org/10.1145/1039488.1039493,doi.org,https,403,,live_checked_metadata_only,
+538,P42.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dgraph%2Bspanners%2Bsurvey%2Bdistance%2Boracles,www.google.com,https,,,not_checked_network_discovery_wrapper,graph spanners survey distance oracles
+539,P42.04,canonical_candidate,https://www.cambridge.org/core/books/design-of-approximation-algorithms/,www.cambridge.org,https,404,https://www.cambridge.org/core/books/design-of-approximation-algorithms,live_checked_metadata_only,
+544,P42.05,canonical_candidate,https://arxiv.org/abs/cs/9812007,arxiv.org,https,200,,live_checked_metadata_only,
+545,P42.05,canonical_candidate,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SWAT.2020.12,drops.dagstuhl.de,https,200,,live_checked_metadata_only,
+546,P42.05,canonical_candidate,https://www.ams.org/books/cbms/92/,www.ams.org,https,403,https://www.ams.org/books/cbms/92,live_checked_metadata_only,
+547,P42.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dgraph%2Bsparsification%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,graph sparsification survey
+552,P42.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dmultiobjective%2Bshortest%2Bpath%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,multiobjective shortest path survey
+553,P42.06,canonical_candidate,https://doi.org/10.1007/978-3-662-04565-7,doi.org,https,200,https://link.springer.com/10.1007/978-3-662-04565-7,live_checked_metadata_only,
+554,P42.06,canonical_candidate,https://link.springer.com/book/10.1007/978-3-662-08994-8,link.springer.com,https,200,,live_checked_metadata_only,
+563,P43.01,canonical_candidate,https://doi.org/10.1016/0022-0000(89,doi.org,https,404,,live_checked_metadata_only,
+564,P43.01,canonical_candidate,https://www.cs.cmu.edu/~rwh/theses/okasaki.pdf,www.cs.cmu.edu,https,404,,live_checked_metadata_only,
+565,P43.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dpersistent%2Bdata%2Bstructures%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,persistent data structures survey
+570,P43.02,canonical_candidate,https://doi.org/10.1016/j.tcs.2007.06.002,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S0304397507004793,live_checked_metadata_only,
+571,P43.02,canonical_candidate,https://doi.org/10.1016/j.jda.2013.07.004,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S1570866713000610,live_checked_metadata_only,
+572,P43.02,canonical_candidate,https://doi.org/10.2298/CSIS110606004M,doi.org,https,ERR:URLError,,live_checked_metadata_only,
+577,P43.03,canonical_candidate,https://doi.org/10.1016/j.tcs.2011.12.002,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S0304397511009625,live_checked_metadata_only,
+578,P43.03,canonical_candidate,https://doi.org/10.1016/j.jda.2013.07.004,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S1570866713000610,live_checked_metadata_only,
+579,P43.03,canonical_candidate,https://doi.org/10.1016/j.ic.2020.104516,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S0890540120300031,live_checked_metadata_only,
+584,P43.04,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+585,P43.04,canonical_candidate,https://doi.org/10.1016/j.comgeo.2009.08.001,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S0925772113000254,live_checked_metadata_only,
+586,P43.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Drange%2Bsearching%2Bdata%2Bstructures%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,range searching data structures survey
+591,P43.05,canonical_candidate,https://doi.org/10.1145/73007.73040,doi.org,https,403,,live_checked_metadata_only,
+592,P43.05,canonical_candidate,https://epubs.siam.org/doi/10.1137/S0097539797322425,epubs.siam.org,https,403,,live_checked_metadata_only,
+593,P43.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dinteger%2Bpredecessor%2Bdata%2Bstructures%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,integer predecessor data structures survey
+598,P43.06,canonical_candidate,https://arxiv.org/abs/1712.01208,arxiv.org,https,200,,live_checked_metadata_only,
+599,P43.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dsurvey%2Blearned%2Bindex%2Bstructures,www.google.com,https,,,not_checked_network_discovery_wrapper,survey learned index structures
+600,P43.06,canonical_candidate,https://pgm.di.unipi.it/,pgm.di.unipi.it,https,200,https://pgm.di.unipi.it,live_checked_metadata_only,
+609,P44.01,canonical_candidate,https://doi.org/10.1007/BF01840359,doi.org,https,200,https://link.springer.com/10.1007/BF01840359,live_checked_metadata_only,
+610,P44.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DSMAWK%2Btotally%2Bmonotone%2Bmatrix%2Bsearching,www.google.com,https,,,not_checked_network_discovery_wrapper,SMAWK totally monotone matrix searching
+611,P44.01,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+616,P44.02,canonical_candidate,https://doi.org/10.1007/BF01840359,doi.org,https,200,https://link.springer.com/10.1007/BF01840359,live_checked_metadata_only,
+617,P44.02,canonical_candidate,https://cp-algorithms.com/dynamic_programming/divide-and-conquer-dp.html,cp-algorithms.com,https,200,,live_checked_metadata_only,
+618,P44.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DMonge%2Barrays%2Bdivide%2Band%2Bconquer%2Bdynamic%2Bprogramming,www.google.com,https,,,not_checked_network_discovery_wrapper,Monge arrays divide and conquer dynamic programming
+623,P44.03,canonical_candidate,https://doi.org/10.1007/BF00264289,doi.org,https,200,https://link.springer.com/10.1007/BF00264289,live_checked_metadata_only,
+624,P44.03,canonical_candidate,https://cp-algorithms.com/dynamic_programming/knuth-optimization.html,cp-algorithms.com,https,200,,live_checked_metadata_only,
+625,P44.03,canonical_candidate,https://www.athenasc.com/dpbook.html,www.athenasc.com,https,ERR:URLError,,live_checked_metadata_only,
+630,P44.04,canonical_candidate,https://cp-algorithms.com/geometry/convex_hull_trick.html,cp-algorithms.com,https,200,,live_checked_metadata_only,
+631,P44.04,canonical_candidate,https://usaco.guide/plat/convex-hull-trick,usaco.guide,https,200,,live_checked_metadata_only,
+632,P44.04,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+637,P44.05,canonical_candidate,https://doi.org/10.4230/LIPIcs.ICDT.2018.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2018.1,live_checked_metadata_only,
+638,P44.05,canonical_candidate,https://doi.org/10.1145/1806689.1806765,doi.org,https,403,,live_checked_metadata_only,
+639,P44.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dtropical%2Balgebra%2Bmin-plus%2Balgorithms%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,tropical algebra min-plus algorithms survey
+644,P44.06,canonical_candidate,https://doi.org/10.1016/0022-0000(83,doi.org,https,404,,live_checked_metadata_only,
+645,P44.06,canonical_candidate,https://www.athenasc.com/dpbook.html,www.athenasc.com,https,ERR:URLError,,live_checked_metadata_only,
+646,P44.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DLagrangian%2Brelaxation%2Bdynamic%2Bprogramming%2Boptimization,www.google.com,https,,,not_checked_network_discovery_wrapper,Lagrangian relaxation dynamic programming optimization
+655,P45.01,canonical_candidate,https://doi.org/10.1137/0222058,doi.org,https,403,,live_checked_metadata_only,
+656,P45.01,canonical_candidate,https://doi.org/10.1017/CBO9780511574931,doi.org,https,200,https://www.cambridge.org/core/books/algorithms-on-strings-trees-and-sequences/F0B095049C7E6EF5356F0A26686C20D3,live_checked_metadata_only,
+657,P45.01,canonical_candidate,https://cp-algorithms.com/string/suffix-array.html,cp-algorithms.com,https,200,,live_checked_metadata_only,
+662,P45.02,canonical_candidate,https://doi.org/10.1007/BF01206331,doi.org,https,200,https://link.springer.com/10.1007/BF01206331,live_checked_metadata_only,
+663,P45.02,canonical_candidate,https://doi.org/10.1017/CBO9780511574931,doi.org,https,200,https://www.cambridge.org/core/books/algorithms-on-strings-trees-and-sequences/F0B095049C7E6EF5356F0A26686C20D3,live_checked_metadata_only,
+664,P45.02,canonical_candidate,https://cp-algorithms.com/string/suffix-automaton.html,cp-algorithms.com,https,200,,live_checked_metadata_only,
+669,P45.03,canonical_candidate,https://doi.org/10.1109/SFCS.2000.892127,doi.org,https,202,https://ieeexplore.ieee.org/document/892127/,live_checked_metadata_only,
+670,P45.03,canonical_candidate,https://www.sciencedirect.com/science/article/abs/pii/S0020025501000986,www.sciencedirect.com,https,403,,live_checked_metadata_only,
+671,P45.03,canonical_candidate,https://doi.org/10.1016/j.jda.2013.07.004,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S1570866713000610,live_checked_metadata_only,
+672,P45.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DFM-index%2BFerragina%2BManzini%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,FM-index Ferragina Manzini survey
+677,P45.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dgrammar%2Bbased%2Bcompression%2Bstring%2Balgorithms%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,grammar based compression string algorithms survey
+678,P45.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DLempel%2BZiv%2Bcompressed%2Btext%2Bindexing%2Bpaper,www.google.com,https,,,not_checked_network_discovery_wrapper,Lempel Ziv compressed text indexing paper
+679,P45.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dstring%2Battractors%2Bcompressed%2Btext%2Bindexing,www.google.com,https,,,not_checked_network_discovery_wrapper,string attractors compressed text indexing
+684,P45.05,canonical_candidate,https://dspace.mit.edu/entities/publication/86183351-7134-4504-997f-cd592cac75a9,dspace.mit.edu,https,200,,live_checked_metadata_only,
+685,P45.05,canonical_candidate,https://doi.org/10.4230/LIPIcs.ICDT.2018.1,doi.org,https,200,https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2018.1,live_checked_metadata_only,
+686,P45.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dedit%2Bdistance%2Balgorithms%2Bsurvey%2Bfine%2Bgrained,www.google.com,https,,,not_checked_network_discovery_wrapper,edit distance algorithms survey fine grained
+691,P45.06,canonical_candidate,https://doi.org/10.1147/rd.312.0249,doi.org,https,202,https://ieeexplore.ieee.org/document/5390135/,live_checked_metadata_only,
+692,P45.06,canonical_candidate,https://cp-algorithms.com/string/string-hashing.html,cp-algorithms.com,https,200,,live_checked_metadata_only,
+693,P45.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Drandomized%2Bpattern%2Bmatching%2BKarp%2BRabin%2Bfingerprints,www.google.com,https,,,not_checked_network_discovery_wrapper,randomized pattern matching Karp Rabin fingerprints
+702,P46.01,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+703,P46.01,canonical_candidate,https://doc.cgal.org/latest/Manual/devman_robustness.html,doc.cgal.org,https,200,,live_checked_metadata_only,
+704,P46.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dexact%2Bgeometric%2Bcomputation%2Brobust%2Bpredicates%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,exact geometric computation robust predicates survey
+709,P46.02,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+710,P46.02,canonical_candidate,https://doi.org/10.1137/0212016,doi.org,https,403,,live_checked_metadata_only,
+711,P46.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Darrangements%2Bof%2Blines%2Bpoint%2Blocation%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,arrangements of lines point location survey
+716,P46.03,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+717,P46.03,canonical_candidate,https://doc.cgal.org/latest/Triangulation_2/index.html,doc.cgal.org,https,ERR:RemoteDisconnected,,live_checked_metadata_only,
+718,P46.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DVoronoi%2BDelaunay%2Btriangulation%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,Voronoi Delaunay triangulation survey
+723,P46.04,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+724,P46.04,canonical_candidate,https://doi.org/10.1016/j.comgeo.2009.08.001,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S0925772113000254,live_checked_metadata_only,
+725,P46.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dgeometric%2Brange%2Bsearching%2Bsurvey%2Bpartition%2Btrees,www.google.com,https,,,not_checked_network_discovery_wrapper,geometric range searching survey partition trees
+730,P46.05,canonical_candidate,https://doi.org/10.1109/5.163409,doi.org,https,202,https://ieeexplore.ieee.org/document/163409/,live_checked_metadata_only,
+731,P46.05,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+732,P46.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Ddynamic%2Bconvex%2Bhull%2BOvermars%2Bvan%2BLeeuwen,www.google.com,https,,,not_checked_network_discovery_wrapper,dynamic convex hull Overmars van Leeuwen
+737,P46.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DBasch%2BGuibas%2BHershberger%2BKinetic%2BData%2BStructures,www.google.com,https,,,not_checked_network_discovery_wrapper,Basch Guibas Hershberger Kinetic Data Structures
+738,P46.06,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-77974-2,link.springer.com,https,200,,live_checked_metadata_only,
+739,P46.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dkinetic%2Bdata%2Bstructures%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,kinetic data structures survey
+748,P47.01,canonical_candidate,https://doi.org/10.1145/201019.201027,doi.org,https,403,,live_checked_metadata_only,
+749,P47.01,canonical_candidate,https://arxiv.org/abs/cs/9812007,arxiv.org,https,200,,live_checked_metadata_only,
+750,P47.01,canonical_candidate,https://www.cambridge.org/core/books/randomized-algorithms/,www.cambridge.org,https,404,https://www.cambridge.org/core/books/randomized-algorithms,live_checked_metadata_only,
+755,P47.02,canonical_candidate,https://onlinelibrary.wiley.com/doi/book/10.1002/9781119061953,onlinelibrary.wiley.com,https,403,,live_checked_metadata_only,
+756,P47.02,canonical_candidate,https://www.cambridge.org/core/books/pseudorandomness/,www.cambridge.org,https,404,https://www.cambridge.org/core/books/pseudorandomness,live_checked_metadata_only,
+757,P47.02,canonical_candidate,https://www.cambridge.org/core/books/randomized-algorithms/,www.cambridge.org,https,404,https://www.cambridge.org/core/books/randomized-algorithms,live_checked_metadata_only,
+762,P47.03,canonical_candidate,https://doi.org/10.1145/285055.285059,doi.org,https,403,,live_checked_metadata_only,
+763,P47.03,canonical_candidate,https://doi.org/10.1007/978-3-662-04565-7,doi.org,https,200,https://link.springer.com/10.1007/978-3-662-04565-7,live_checked_metadata_only,
+764,P47.03,canonical_candidate,https://www.cambridge.org/core/books/design-of-approximation-algorithms/,www.cambridge.org,https,404,https://www.cambridge.org/core/books/design-of-approximation-algorithms,live_checked_metadata_only,
+769,P47.04,canonical_candidate,https://doi.org/10.1007/978-3-662-04565-7,doi.org,https,200,https://link.springer.com/10.1007/978-3-662-04565-7,live_checked_metadata_only,
+770,P47.04,canonical_candidate,https://www.cambridge.org/core/books/design-of-approximation-algorithms/,www.cambridge.org,https,404,https://www.cambridge.org/core/books/design-of-approximation-algorithms,live_checked_metadata_only,
+771,P47.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DPTAS%2BFPTAS%2Bapproximation%2Bschemes%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,PTAS FPTAS approximation schemes survey
+776,P47.05,canonical_candidate,https://doi.org/10.1016/j.jalgor.2003.12.001,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S0196677403001913,live_checked_metadata_only,
+777,P47.05,canonical_candidate,https://doi.org/10.1016/0022-0000(85,doi.org,https,404,,live_checked_metadata_only,
+778,P47.05,canonical_candidate,https://collaborate.princeton.edu/en/publications/the-space-complexity-of-approximating-the-frequency-moments-2/,collaborate.princeton.edu,https,403,https://collaborate.princeton.edu/en/publications/the-space-complexity-of-approximating-the-frequency-moments-2,live_checked_metadata_only,
+779,P47.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Ddata%2Bstream%2Balgorithms%2Bsurvey%2Bsketching,www.google.com,https,,,not_checked_network_discovery_wrapper,data stream algorithms survey sketching
+784,P47.06,canonical_candidate,https://eccc.weizmann.ac.il/report/1997/056/,eccc.weizmann.ac.il,https,200,https://eccc.weizmann.ac.il/report/1997/056,live_checked_metadata_only,
+785,P47.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dproperty%2Btesting%2Bgraphs%2Bsublinear%2Balgorithms%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,property testing graphs sublinear algorithms survey
+786,P47.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dsublinear%2Balgorithms%2Bsurvey%2Bgraph%2Bproperties,www.google.com,https,,,not_checked_network_discovery_wrapper,sublinear algorithms survey graph properties
+791,P47.07,canonical_candidate,https://doi.org/10.1007/BF01588971,doi.org,https,200,https://link.springer.com/10.1007/BF01588971,live_checked_metadata_only,
+792,P47.07,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dsubmodular%2Bfunction%2Bmaximization%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,submodular function maximization survey
+793,P47.07,canonical_candidate,https://doi.org/10.1007/978-3-662-04565-7,doi.org,https,200,https://link.springer.com/10.1007/978-3-662-04565-7,live_checked_metadata_only,
+802,P48.01,canonical_candidate,https://doi.org/10.1017/CBO9780511546892,doi.org,https,404,,live_checked_metadata_only,
+803,P48.01,canonical_candidate,https://doi.org/10.1017/9781009349178.003,doi.org,https,200,https://www.cambridge.org/core/books/abs/online-algorithms/skirental/E2C1D7248E39A4BBD055004818FDBB21,live_checked_metadata_only,
+804,P48.01,canonical_candidate,https://doi.org/10.1137/1.9781611977912.147,doi.org,https,403,,live_checked_metadata_only,
+809,P48.02,canonical_candidate,https://doi.org/10.1137/0214032,doi.org,https,403,,live_checked_metadata_only,
+810,P48.02,canonical_candidate,https://doi.org/10.1017/CBO9780511546892,doi.org,https,404,,live_checked_metadata_only,
+811,P48.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dpaging%2Balgorithms%2Bcompetitive%2Banalysis%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,paging algorithms competitive analysis survey
+816,P48.03,canonical_candidate,https://doi.org/10.1145/100216.100262,doi.org,https,403,,live_checked_metadata_only,
+817,P48.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Donline%2Bbipartite%2Bmatching%2Bad%2Ballocation%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,online bipartite matching ad allocation survey
+818,P48.03,canonical_candidate,https://doi.org/10.1017/CBO9780511546892,doi.org,https,404,,live_checked_metadata_only,
+823,P48.04,canonical_candidate,https://doi.org/10.1017/CBO9780511546892,doi.org,https,404,,live_checked_metadata_only,
+824,P48.04,canonical_candidate,https://www.nature.com/articles/s41586-023-06924-6,www.nature.com,https,200,,live_checked_metadata_only,
+825,P48.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Donline%2Bbin%2Bpacking%2Bsurvey%2Bcompetitive%2Bratio,www.google.com,https,,,not_checked_network_discovery_wrapper,online bin packing survey competitive ratio
+830,P48.05,canonical_candidate,https://doi.org/10.1007/978-3-540-45167-9_3,doi.org,https,200,https://link.springer.com/10.1007/978-3-540-45167-9_3,live_checked_metadata_only,
+831,P48.05,canonical_candidate,https://doi.org/10.1017/CBO9780511546921,doi.org,https,200,https://www.cambridge.org/core/books/prediction-learning-and-games/A05C9F6ABC752FAB8954C885D0065C8F,live_checked_metadata_only,
+832,P48.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Donline%2Bconvex%2Boptimization%2Bsurvey%2Bregret,www.google.com,https,,,not_checked_network_discovery_wrapper,online convex optimization survey regret
+837,P48.06,canonical_candidate,https://link.springer.com/book/10.1007/978-3-540-69516-5,link.springer.com,https,200,,live_checked_metadata_only,
+838,P48.06,canonical_candidate,https://doi.org/10.1017/CBO9780511546892,doi.org,https,404,,live_checked_metadata_only,
+839,P48.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Donline%2Bscheduling%2Bcompetitive%2Banalysis%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,online scheduling competitive analysis survey
+848,P49.01,canonical_candidate,https://doi.org/10.1145/321812.321815,doi.org,https,403,,live_checked_metadata_only,
+849,P49.01,canonical_candidate,https://www.cs.umd.edu/~jaja/BOOK.pdf,www.cs.umd.edu,https,404,,live_checked_metadata_only,
+850,P49.01,canonical_candidate,https://www.cs.cmu.edu/afs/cs/academic/class/15210-s17/www/,www.cs.cmu.edu,https,200,,live_checked_metadata_only,
+855,P49.02,canonical_candidate,https://doi.org/10.1109/SFFCS.1999.814600,doi.org,https,202,https://ieeexplore.ieee.org/document/814600/,live_checked_metadata_only,
+856,P49.02,canonical_candidate,https://www.fftw.org/~athena/abstracts/abstract12.html,www.fftw.org,https,200,,live_checked_metadata_only,
+857,P49.02,canonical_candidate,https://tc.computer.org/tcmf/test-time-1999-award/,tc.computer.org,https,200,,live_checked_metadata_only,
+862,P49.03,canonical_candidate,https://doi.org/10.1145/48529.48535,doi.org,https,403,,live_checked_metadata_only,
+863,P49.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dexternal%2Bmemory%2Balgorithms%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,external memory algorithms survey
+864,P49.03,canonical_candidate,https://doi.org/10.1109/SFFCS.1999.814600,doi.org,https,202,https://ieeexplore.ieee.org/document/814600/,live_checked_metadata_only,
+869,P49.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dparallel%2Bgraph%2Balgorithms%2Bsurvey%2BGPU,www.google.com,https,,,not_checked_network_discovery_wrapper,parallel graph algorithms survey GPU
+870,P49.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dparallel%2Bgraph%2Balgorithms%2Bconnectivity%2BBFS%2Bpaper,www.google.com,https,,,not_checked_network_discovery_wrapper,parallel graph algorithms connectivity BFS paper
+871,P49.04,canonical_candidate,https://graph500.org/,graph500.org,https,200,https://graph500.org,live_checked_metadata_only,
+876,P49.05,canonical_candidate,https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf,www.cs.cmu.edu,https,200,,live_checked_metadata_only,
+877,P49.05,canonical_candidate,https://www.cs.umd.edu/~jaja/BOOK.pdf,www.cs.umd.edu,https,404,,live_checked_metadata_only,
+878,P49.05,canonical_candidate,https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda,developer.nvidia.com,https,200,,live_checked_metadata_only,
+883,P49.06,canonical_candidate,https://docs.nvidia.com/cuda/cuda-c-programming-guide/,docs.nvidia.com,https,404,https://docs.nvidia.com/cuda/cuda-c-programming-guide,live_checked_metadata_only,
+884,P49.06,canonical_candidate,https://doi.org/10.1145/1498765.1498785,doi.org,https,403,,live_checked_metadata_only,
+885,P49.06,canonical_candidate,https://developer.nvidia.com/gpugems/gpugems3,developer.nvidia.com,https,200,https://developer.nvidia.com/gpugems/gpugems3/contributors,live_checked_metadata_only,
+894,P50.01,canonical_candidate,https://doi.org/10.1007/BF02165411,doi.org,https,200,https://link.springer.com/10.1007/BF02165411,live_checked_metadata_only,
+895,P50.01,canonical_candidate,https://doi.org/10.1145/2746539.2746554,doi.org,https,403,,live_checked_metadata_only,
+896,P50.01,canonical_candidate,https://www.nature.com/articles/s41586-022-05172-4,www.nature.com,https,200,,live_checked_metadata_only,
+897,P50.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fgoogle-deepmind%2Falphatensor,www.google.com,https,,,not_checked_network_discovery_wrapper,https://github.com/google-deepmind/alphatensor
+902,P50.02,canonical_candidate,https://www.nature.com/articles/s41586-022-05172-4,www.nature.com,https,200,,live_checked_metadata_only,
+903,P50.02,canonical_candidate,https://doi.org/10.1145/2746539.2746554,doi.org,https,403,,live_checked_metadata_only,
+904,P50.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dalgebraic%2Bcomplexity%2Btheory%2Btensor%2Brank%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,algebraic complexity theory tensor rank survey
+909,P50.03,canonical_candidate,https://doi.org/10.1090/S0025-5718-1965-0178586-1,doi.org,https,403,,live_checked_metadata_only,
+910,P50.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DCooley%2BTukey%2BFFT%2Bsurvey%2Bnumber%2Btheoretic%2Btransform,www.google.com,https,,,not_checked_network_discovery_wrapper,Cooley Tukey FFT survey number theoretic transform
+911,P50.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DSchonhage%2BStrassen%2Bfast%2Bmultiplication%2Balgorithm,www.google.com,https,,,not_checked_network_discovery_wrapper,Schonhage Strassen fast multiplication algorithm
+912,P50.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fcp-algorithms.com%2Falgebra%2Ffft.html,www.google.com,https,,,not_checked_network_discovery_wrapper,https://cp-algorithms.com/algebra/fft.html
+917,P50.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.cambridge.org%2Fcore%2Fbooks%2Fmodern-computer-algebra%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.cambridge.org/core/books/modern-computer-algebra/
+918,P50.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dfast%2Bpolynomial%2Barithmetic%2Bmultipoint%2Bevaluation%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,fast polynomial arithmetic multipoint evaluation survey
+919,P50.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fcp-algorithms.com%2Falgebra%2Ffft.html,www.google.com,https,,,not_checked_network_discovery_wrapper,https://cp-algorithms.com/algebra/fft.html
+924,P50.05,canonical_candidate,https://doi.org/10.1137/0907047,doi.org,https,403,,live_checked_metadata_only,
+925,P50.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Drandomized%2Balgorithms%2Bmatrix%2Bcomputations%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,randomized algorithms matrix computations survey
+926,P50.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.cs.ox.ac.uk%2Fpeople%2Fnick.trefethen%2Ftext.html,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.cs.ox.ac.uk/people/nick.trefethen/text.html
+931,P50.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dalgebraic%2Balgorithms%2Bgraph%2Bmatching%2BTutte%2Bmatrix%2Bsurvey,www.google.com,https,,,not_checked_network_discovery_wrapper,algebraic algorithms graph matching Tutte matrix survey
+932,P50.06,canonical_candidate,https://www.cambridge.org/core/books/randomized-algorithms/,www.cambridge.org,https,404,https://www.cambridge.org/core/books/randomized-algorithms,live_checked_metadata_only,
+933,P50.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dalgebraic%2Bcomplexity%2Bcombinatorial%2Balgorithms,www.google.com,https,,,not_checked_network_discovery_wrapper,algebraic complexity combinatorial algorithms
+942,P51.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DGRASP%2BA%2BSearch%2BAlgorithm%2Bfor%2BPropositional%2BSatisfiability,www.google.com,https,,,not_checked_network_discovery_wrapper,GRASP A Search Algorithm for Propositional Satisfiability
+943,P51.01,canonical_candidate,https://doi.org/10.1145/378239.379017,doi.org,https,403,,live_checked_metadata_only,
+944,P51.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fniklasso%2Fminisat,www.google.com,https,,,not_checked_network_discovery_wrapper,https://github.com/niklasso/minisat
+949,P51.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.cs.nyu.edu%2F%7Ebarrett%2Fpubs%2FBT18.pdf,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.cs.nyu.edu/~barrett/pubs/BT18.pdf
+950,P51.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fsmt-lib.org%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://smt-lib.org/
+951,P51.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FZ3Prover%2Fz3,www.google.com,https,,,not_checked_network_discovery_wrapper,https://github.com/Z3Prover/z3
+956,P51.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.elsevier.com%2Fbooks%2Fhandbook-of-constraint-programming%2Frossi%2F978-0-444-52726-4,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.elsevier.com/books/handbook-of-constraint-programming/rossi/978-0-444-52726-4
+957,P51.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.minizinc.org%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.minizinc.org/
+958,P51.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Foptimization%2Fcp%2Fcp_solver,www.google.com,https,,,not_checked_network_discovery_wrapper,https://developers.google.com/optimization/cp/cp_solver
+963,P51.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fmarijnheule%2Fdrat-trim,www.google.com,https,,,not_checked_network_discovery_wrapper,https://github.com/marijnheule/drat-trim
+964,P51.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3DDRAT%2Bproof%2Bformat%2BSAT%2Bsolvers,www.google.com,https,,,not_checked_network_discovery_wrapper,DRAT proof format SAT solvers
+965,P51.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.satcompetition.org%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.satcompetition.org/
+970,P51.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Focs.aaai.org%2FLibrary%2FJAIR%2FVol32%2Fjair32-014.php,www.google.com,https,,,not_checked_network_discovery_wrapper,https://ocs.aaai.org/Library/JAIR/Vol32/jair32-014.php
+971,P51.05,canonical_candidate,https://arxiv.org/abs/1401.3492,arxiv.org,https,200,,live_checked_metadata_only,
+972,P51.05,canonical_candidate,https://arxiv.org/abs/1107.0268,arxiv.org,https,200,,live_checked_metadata_only,
+973,P51.05,canonical_candidate,https://doi.org/10.1016/j.artint.2016.05.004,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S0004370216300625,live_checked_metadata_only,
+978,P51.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.isa-afp.org%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.isa-afp.org/
+979,P51.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fsoftwarefoundations.cis.upenn.edu%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://softwarefoundations.cis.upenn.edu/
+980,P51.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Flean-lang.org%2Fdocumentation%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://lean-lang.org/documentation/
+981,P51.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fdafny.org%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://dafny.org/
+990,P52.01,canonical_candidate,https://www.nature.com/articles/s41586-023-06924-6,www.nature.com,https,200,,live_checked_metadata_only,
+991,P52.01,canonical_candidate,https://arxiv.org/abs/2506.13131,arxiv.org,https,200,,live_checked_metadata_only,
+992,P52.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fpubmed.ncbi.nlm.nih.gov%2F38096900%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://pubmed.ncbi.nlm.nih.gov/38096900/
+993,P52.01,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fresearch.iaifi.org%2Fposts%2Fgenerative-modeling-for-mathematical-discovery%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://research.iaifi.org/posts/generative-modeling-for-mathematical-discovery/
+998,P52.02,canonical_candidate,https://www.nature.com/articles/s41586-022-05172-4,www.nature.com,https,200,,live_checked_metadata_only,
+999,P52.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fdeepmind.google%2Fblog%2Fdiscovering-novel-algorithms-with-alphatensor%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://deepmind.google/blog/discovering-novel-algorithms-with-alphatensor/
+1000,P52.02,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fgoogle-deepmind%2Falphatensor,www.google.com,https,,,not_checked_network_discovery_wrapper,https://github.com/google-deepmind/alphatensor
+1005,P52.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41586-023-06004-9,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.nature.com/articles/s41586-023-06004-9
+1006,P52.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fdeepmind.google%2Fblog%2Falphadev-discovers-faster-sorting-algorithms%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://deepmind.google/blog/alphadev-discovers-faster-sorting-algorithms/
+1007,P52.03,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fllvm%2Fllvm-project%2Ftree%2Fmain%2Flibcxx,www.google.com,https,,,not_checked_network_discovery_wrapper,https://github.com/llvm/llvm-project/tree/main/libcxx
+1012,P52.04,canonical_candidate,https://arxiv.org/abs/2006.08381,arxiv.org,https,200,,live_checked_metadata_only,
+1013,P52.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fmitpress.mit.edu%2F9780262111706%2Fgenetic-programming%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://mitpress.mit.edu/9780262111706/genetic-programming/
+1014,P52.04,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fscholar.google.com%2Fscholar%3Fq%3Dprogram%2Bsynthesis%2Bsurvey%2Binductive%2Bprogram%2Bsynthesis,www.google.com,https,,,not_checked_network_discovery_wrapper,program synthesis survey inductive program synthesis
+1019,P52.05,canonical_candidate,https://arxiv.org/abs/1401.3492,arxiv.org,https,200,,live_checked_metadata_only,
+1020,P52.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Focs.aaai.org%2FLibrary%2FJAIR%2FVol32%2Fjair32-014.php,www.google.com,https,,,not_checked_network_discovery_wrapper,https://ocs.aaai.org/Library/JAIR/Vol32/jair32-014.php
+1021,P52.05,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.cs.ubc.ca%2Flabs%2Falgorithms%2FProjects%2FSMAC%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.cs.ubc.ca/labs/algorithms/Projects/SMAC/
+1026,P52.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fwww.isa-afp.org%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://www.isa-afp.org/
+1027,P52.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Flean-lang.org%2Fdocumentation%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://lean-lang.org/documentation/
+1028,P52.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fsoftwarefoundations.cis.upenn.edu%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://softwarefoundations.cis.upenn.edu/
+1029,P52.06,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Fhypothesis.readthedocs.io%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://hypothesis.readthedocs.io/
+1030,P52.06,canonical_candidate,https://www.nature.com/articles/s41586-022-05172-4,www.nature.com,https,200,,live_checked_metadata_only,
+1035,P52.07,canonical_candidate,https://arxiv.org/abs/2105.02761,arxiv.org,https,200,,live_checked_metadata_only,
+1036,P52.07,canonical_candidate,https://doi.org/10.1016/j.patter.2021.100273,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S2666389921000994,live_checked_metadata_only,
+1041,P52.08,canonical_candidate,https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/,deepmind.google,https,200,,live_checked_metadata_only,
+1042,P52.08,canonical_candidate,https://arxiv.org/abs/2506.13131,arxiv.org,https,200,,live_checked_metadata_only,
+1043,P52.08,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Flean-lang.org%2Fdocumentation%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://lean-lang.org/documentation/
+1076,P52.08,canonical_candidate,https://doi.org/10.1017/CBO9780511843747,doi.org,https,200,https://www.cambridge.org/core/books/guide-to-experimental-algorithmics/CDB0CB718F6250E0806C909E1D3D1082,live_checked_metadata_only,
+1077,P52.08,canonical_candidate,https://doi.org/10.1017/CBO9780511804090,doi.org,https,200,https://www.cambridge.org/core/books/computational-complexity/3453CAFDEB0B4820B186FE69A64E1086,live_checked_metadata_only,
+1078,P52.08,http_link,http://staff.ustc.edu.cn/~cgong821/Wiley.Interscience.Elements.of.Information.Theory.Jul.2006.eBook-DDU.pdf,staff.ustc.edu.cn,http,?,,live_checked_metadata_only,
+1079,P52.08,canonical_candidate,https://shop.elsevier.com/books/distributed-algorithms/lynch/978-1-55860-348-6,shop.elsevier.com,https,200,,live_checked_metadata_only,
+1080,P52.08,canonical_candidate,https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE,www.cambridge.org,https,200,,live_checked_metadata_only,
+1081,P52.08,canonical_candidate,https://doi.org/10.1017/CBO9780511574931,doi.org,https,200,https://www.cambridge.org/core/books/algorithms-on-strings-trees-and-sequences/F0B095049C7E6EF5356F0A26686C20D3,live_checked_metadata_only,
+1082,P52.08,canonical_candidate,https://doi.org/10.1017/CBO9780511800481,doi.org,https,200,https://www.cambridge.org/core/books/algorithmic-game-theory/0092C07CA8B724E1B1BE2238DDD66B38,live_checked_metadata_only,
+1083,P52.08,canonical_candidate,https://arxiv.org/abs/2105.02761,arxiv.org,https,200,,live_checked_metadata_only,
+1083,P52.08,canonical_candidate,https://doi.org/10.1016/j.patter.2021.100273,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S2666389921000994,live_checked_metadata_only,
+1084,P52.08,canonical_candidate,https://arxiv.org/abs/2506.13131,arxiv.org,https,200,,live_checked_metadata_only,
+1085,P52.08,canonical_candidate,https://doi.org/10.4153/CJM-1965-045-4,doi.org,https,200,https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/paths-trees-and-flowers/08B492B72322C4130AE800C0610E0E21,live_checked_metadata_only,
+1086,P52.08,canonical_candidate,https://arxiv.org/abs/cs/9812007,arxiv.org,https,200,,live_checked_metadata_only,
+1087,P52.08,canonical_candidate,https://arxiv.org/abs/1604.05765,arxiv.org,https,200,,live_checked_metadata_only,
+1694,P52.08,canonical_candidate,https://www.acm.org/publications/policies/artifact-review-and-badging-current,www.acm.org,https,403,,live_checked_metadata_only,
+1697,P52.08,canonical_candidate,https://doi.org/10.1136/bmj.n71,doi.org,https,403,,live_checked_metadata_only,
+1700,P52.08,canonical_candidate,https://doi.org/10.1038/sdata.2016.18,doi.org,https,200,https://www.nature.com/articles/sdata201618,live_checked_metadata_only,
+1703,P52.08,canonical_candidate,https://book.the-turing-way.org/reproducible-research/reproducible-research/,book.the-turing-way.org,https,200,,live_checked_metadata_only,
+1706,P52.08,canonical_candidate,https://book.the-turing-way.org/reproducible-research/vcs/,book.the-turing-way.org,https,200,,live_checked_metadata_only,
+1709,P52.08,canonical_candidate,https://doi.org/10.1038/s41586-022-05172-4,doi.org,https,200,https://www.nature.com/articles/s41586-022-05172-4,live_checked_metadata_only,
+1712,P52.08,canonical_candidate,https://doi.org/10.1016/j.patter.2021.100273,doi.org,https,200,https://linkinghub.elsevier.com/retrieve/pii/S2666389921000994,live_checked_metadata_only,
+1715,P52.08,canonical_candidate,https://arxiv.org/abs/2506.13131,arxiv.org,https,200,,live_checked_metadata_only,

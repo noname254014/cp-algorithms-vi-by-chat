@@ -1,0 +1,169 @@
+schema_version: '3.2'
+article_id: P41.03
+chapter_id: P41
+title:
+  vi: Đường đi ngắn nhất động và truy vấn khoảng cách
+  en: Dynamic Shortest Paths and Distance Queries
+track: Both
+study_type:
+  primary: theory
+  secondary: []
+content_origin: established
+contribution_class: not_applicable
+contribution_class_reason: Bài tham khảo tổng hợp, không tuyên bố đóng góp nghiên
+  cứu nguyên bản.
+contribution_maturity: not_applicable
+contribution_maturity_reason: Bài tham khảo, không có đóng góp nghiên cứu nguyên bản
+  cần đánh giá maturity.
+novelty:
+  status: not_applicable
+  not_applicable_reason: Bài không đưa ra claim về tính mới.
+  review_level: not_started
+  assessment_scope: null
+  protocol_path: null
+  last_search_date: null
+lifecycle:
+  development_stage: draft
+  validation_stage: not_assessed
+  review_verdict: not_reviewed
+  venue_decision: not_submitted
+rubric:
+  profile: track_b
+  score_0_100: null
+  applicable_weight_total: null
+  hard_gate_rollup: pending
+  gates:
+  - gate_id: G0
+    status: pending
+    not_applicable_reason: null
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: []
+    evidence_paths: []
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G1
+    status: pending
+    not_applicable_reason: null
+    owner_role: literature_researcher
+    approver_role: research_lead
+    claim_ids: []
+    evidence_paths: []
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G2
+    status: pending
+    not_applicable_reason: null
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: []
+    evidence_paths: []
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G3
+    status: pending
+    not_applicable_reason: null
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: []
+    evidence_paths: []
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G4
+    status: pending
+    not_applicable_reason: null
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: []
+    evidence_paths: []
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G5
+    status: pending
+    not_applicable_reason: null
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: []
+    evidence_paths: []
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G6
+    status: pending
+    not_applicable_reason: null
+    owner_role: proof_reviewer
+    approver_role: research_lead
+    claim_ids: []
+    evidence_paths: []
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G7
+    status: pending
+    not_applicable_reason: null
+    owner_role: release_owner
+    approver_role: research_lead
+    claim_ids: []
+    evidence_paths: []
+    reviewer: null
+    reviewed_at: null
+claims:
+- claim_id: C1
+  type: theoretical
+  content_origin: established
+  statement: Định nghĩa và phát biểu chuẩn về dynamic shortest paths trong mô hình
+    Word-RAM.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: unverified
+literature:
+  method: targeted_review
+  protocol_path: literature/literature_protocol.md
+  matrix_path: literature/literature_matrix.csv
+  last_search_date: null
+  sources: []
+problem:
+  model: Word-RAM
+  input_domain: Đồ thị có trọng số không âm, cập nhật xen kẽ truy vấn
+  objective: Duy trì ước lượng/đúng đắn khoảng cách ngắn nhất dưới cập nhật động
+  assumptions: []
+  adversary_model: not_applicable
+proof:
+  applicability: true
+  status: not_started
+  not_applicable_reason: null
+  artifact_paths: []
+  checked_by: []
+experiments:
+  applicable: false
+  not_applicable_reason: Bài lý thuyết thuần túy; không đưa ra claim hiệu năng thực
+    nghiệm.
+  protocol_path: null
+  dataset_manifest: null
+  baseline_commit_ids: []
+  raw_results_path: null
+  analysis_script: null
+reproducibility:
+  level: not_applicable
+  not_applicable_reason: Không có claim thực nghiệm hoặc artifact tính toán cần tái
+    lập.
+  environment: null
+  seed_policy: null
+  artifact_doi: null
+repo:
+  repository: noname254014/cp-algorithms-vi-by-chat
+  article_path: research/P41.03-dynamic-shortest-paths/
+  branch: null
+  commit_sha: null
+ai_use:
+  roles_used: []
+  runs: []
+  log_path: ai_use_log.md
+review:
+  reviewer_reports: []
+  unresolved_objections: []
+human_approver: null
+audit:
+  created_at: '2026-01-15'
+  updated_at: '2026-01-15'
+  schema_validated: false
+open_problems: []

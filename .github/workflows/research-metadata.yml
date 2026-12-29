@@ -1,0 +1,42 @@
+name: Research metadata (P39+)
+
+on:
+  push:
+    branches: [main, devin/vi]
+    paths:
+      - 'research/**'
+      - 'schemas/**'
+      - 'scripts/validate_research_metadata.py'
+      - 'tests/test_research_metadata_schema.py'
+      - 'tests/fixtures/**'
+      - '.github/workflows/research-metadata.yml'
+  pull_request:
+    paths:
+      - 'research/**'
+      - 'schemas/**'
+      - 'scripts/validate_research_metadata.py'
+      - 'tests/test_research_metadata_schema.py'
+      - 'tests/fixtures/**'
+      - '.github/workflows/research-metadata.yml'
+
+jobs:
+  validate-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install validator dependencies
+        run: pip install pyyaml jsonschema
+      - name: Run schema tests
+        run: python -m unittest tests.test_research_metadata_schema -v
+      - name: Validate all P39+ metadata.yaml files
+        run: |
+          files=$(find research -name metadata.yaml -type f 2>/dev/null || true)
+          if [ -z "$files" ]; then
+            echo "No research/**/metadata.yaml files in scope; skipping."
+            exit 0
+          fi
+          # shellcheck disable=SC2086
+          python scripts/validate_research_metadata.py $files

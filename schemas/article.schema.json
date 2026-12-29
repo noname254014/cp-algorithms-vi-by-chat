@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/noname254014/cp-algorithms-vi-by-chat/schemas/article.schema.json",
+  "title": "P39+ Article Metadata Schema v3.2",
+  "description": "Single canonical metadata schema for P39+ research articles. Replaces the deprecated v3.1 schema (see P39_Phong_nghien_cuu_thuat_toan_moi_v3_2.md section 19).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "article_id",
+    "chapter_id",
+    "title",
+    "track",
+    "study_type",
+    "content_origin",
+    "contribution_class",
+    "contribution_maturity",
+    "novelty",
+    "lifecycle",
+    "rubric",
+    "claims",
+    "literature",
+    "problem",
+    "proof",
+    "experiments",
+    "reproducibility",
+    "repo",
+    "ai_use",
+    "review",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.2",
+      "description": "Only schema version 3.2 is accepted."
+    },
+    "article_id": {
+      "type": "string",
+      "pattern": "^P(3[9]|4[0-9]|5[0-2])\\.[0-9]{2}$",
+      "description": "Article identifier, e.g. P41.03. chapter_id must equal the chapter prefix."
+    },
+    "chapter_id": {
+      "type": "string",
+      "pattern": "^P(3[9]|4[0-9]|5[0-2])$"
+    },
+    "title": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vi", "en"],
+      "properties": {
+        "vi": {"type": "string", "minLength": 1},
+        "en": {"type": "string", "minLength": 1}
+      }
+    },
+    "track": {
+      "enum": ["icpc", "research", "both"]
+    },
+    "study_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": {
+          "enum": ["theory", "algorithm_design", "empirical", "systems", "learning_based", "survey_synthesis", "application"]
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "enum": ["theory", "algorithm_design", "empirical", "systems", "learning_based", "survey_synthesis", "application"]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "content_origin": {
+      "enum": ["established", "synthesis", "candidate", "mixed"]
+    },
+    "contribution_class": {
+      "enum": ["not_applicable", "theoretical_result", "algorithmic_method", "empirical_improvement", "engineering_contribution", "synthesis", "replication", "negative_result", "educational_reference"]
+    },
+    "contribution_class_reason": {
+      "type": ["string", "null"]
+    },
+    "contribution_maturity": {
+      "enum": ["not_applicable", "idea", "supported", "technically_checked", "independently_assessed"]
+    },
+    "contribution_maturity_reason": {
+      "type": ["string", "null"]
+    },
+    "contribution_maturity_evidence": {
+      "type": ["string", "null"],
+      "description": "Required in practice when contribution_maturity is independently_assessed: reviewer/org and scope."
+    },
+    "novelty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "review_level"],
+      "properties": {
+        "status": {
+          "enum": ["not_applicable", "unassessed", "candidate", "partially_supported", "supported_within_scope", "not_novel", "contested"]
+        },
+        "not_applicable_reason": {"type": ["string", "null"]},
+        "review_level": {
+          "enum": ["not_started", "ai_internal", "human_independent"]
+        },
+        "assessment_scope": {"type": ["string", "null"]},
+        "protocol_path": {"type": ["string", "null"]},
+        "last_search_date": {"type": ["string", "null"], "format": "date"}
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["development_stage", "validation_stage", "review_verdict", "venue_decision"],
+      "properties": {
+        "development_stage": {
+          "enum": ["idea", "draft", "prototype", "complete_draft", "archived"]
+        },
+        "validation_stage": {
+          "enum": ["not_assessed", "partially_checked", "technically_checked", "independently_checked", "independently_reproduced"]
+        },
+        "review_verdict": {
+          "enum": ["not_reviewed", "major_revision", "minor_revision", "accepted_for_internal_release", "rejected"]
+        },
+        "venue_decision": {
+          "enum": ["not_submitted", "submitted", "under_review", "accepted", "rejected", "withdrawn"]
+        },
+        "venue_name": {"type": ["string", "null"]}
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "hard_gate_rollup", "gates"],
+      "properties": {
+        "profile": {"enum": ["track_a", "track_b"]},
+        "score_0_100": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "applicable_weight_total": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "hard_gate_rollup": {"enum": ["pending", "pass", "fail", "blocked"]},
+        "gates": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/gate"},
+          "minItems": 8,
+          "maxItems": 8
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/claim"}
+    },
+    "literature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "sources"],
+      "properties": {
+        "method": {"enum": ["targeted_review", "systematic_review", "none"]},
+        "protocol_path": {"type": ["string", "null"]},
+        "matrix_path": {"type": ["string", "null"]},
+        "last_search_date": {"type": ["string", "null"], "format": "date"},
+        "sources": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/reference"}
+        }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "input_domain", "objective", "assumptions", "adversary_model"],
+      "properties": {
+        "model": {"type": "string", "minLength": 1},
+        "input_domain": {"type": "string", "minLength": 1},
+        "objective": {"type": "string", "minLength": 1},
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "adversary_model": {"type": "string", "minLength": 1}
+      }
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicability", "status"],
+      "properties": {
+        "applicability": {"type": "boolean"},
+        "status": {"enum": ["not_started", "draft", "checked", "formalized"]},
+        "not_applicable_reason": {"type": ["string", "null"]},
+        "artifact_paths": {"type": "array", "items": {"type": "string"}},
+        "checked_by": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "experiments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicable"],
+      "properties": {
+        "applicable": {"type": "boolean"},
+        "not_applicable_reason": {"type": ["string", "null"]},
+        "protocol_path": {"type": ["string", "null"]},
+        "dataset_manifest": {"type": ["string", "null"]},
+        "baseline_commit_ids": {"type": "array", "items": {"type": "string"}},
+        "raw_results_path": {"type": ["string", "null"]},
+        "analysis_script": {"type": ["string", "null"]}
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level"],
+      "properties": {
+        "level": {"enum": ["not_applicable", "not_assessed", "partial", "runnable", "independently_reproduced"]},
+        "not_applicable_reason": {"type": ["string", "null"]},
+        "environment": {"type": ["string", "null"]},
+        "seed_policy": {"type": ["string", "null"]},
+        "artifact_doi": {"type": ["string", "null"]}
+      }
+    },
+    "repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "article_path"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "article_path": {"type": "string", "minLength": 1},
+        "branch": {"type": ["string", "null"]},
+        "commit_sha": {"type": ["string", "null"]}
+      }
+    },
+    "ai_use": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["roles_used", "runs", "log_path"],
+      "properties": {
+        "roles_used": {
+          "type": "array",
+          "items": {
+            "enum": ["research_architect", "literature_researcher", "technical_author", "proof_reviewer", "adversarial_reviewer", "human_expert_reviewer", "research_lead", "release_owner"]
+          },
+          "uniqueItems": true
+        },
+        "runs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/agent_run"}
+        },
+        "log_path": {"type": "string", "minLength": 1}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_reports", "unresolved_objections"],
+      "properties": {
+        "reviewer_reports": {"type": "array", "items": {"type": "string"}},
+        "unresolved_objections": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "updated_at"],
+      "properties": {
+        "created_at": {"type": "string", "format": "date"},
+        "updated_at": {"type": "string", "format": "date"},
+        "schema_validated": {"type": "boolean"}
+      }
+    },
+    "human_approver": {"type": ["string", "null"]},
+    "last_verified": {"type": ["string", "null"], "format": "date"},
+    "open_problems": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gate_id", "status", "owner_role", "approver_role"],
+      "properties": {
+        "gate_id": {"enum": ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7"]},
+        "status": {"enum": ["pending", "pass", "fail", "blocked", "not_applicable"]},
+        "not_applicable_reason": {"type": ["string", "null"]},
+        "owner_role": {
+          "enum": ["research_architect", "literature_researcher", "technical_author", "proof_reviewer", "adversarial_reviewer", "human_expert_reviewer", "research_lead", "release_owner"]
+        },
+        "approver_role": {
+          "enum": ["research_architect", "literature_researcher", "technical_author", "proof_reviewer", "adversarial_reviewer", "human_expert_reviewer", "research_lead", "release_owner"]
+        },
+        "claim_ids": {"type": "array", "items": {"type": "string"}},
+        "evidence_paths": {"type": "array", "items": {"type": "string"}},
+        "reviewer": {"type": ["string", "null"]},
+        "reviewed_at": {"type": ["string", "null"], "format": "date"}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_id", "type", "statement", "evidence_paths", "status"],
+      "properties": {
+        "claim_id": {"type": "string", "pattern": "^C[0-9]+$"},
+        "type": {"enum": ["definitional", "theoretical", "empirical", "interpretive", "engineering"]},
+        "content_origin": {"enum": ["established", "synthesis", "candidate"]},
+        "statement": {"type": "string", "minLength": 1},
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "evidence_paths": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["unverified", "supported", "disputed", "withdrawn"]}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["citation_key", "title", "source_type", "canonical_url", "version_status", "status", "verification_scope", "checked_at", "source_role"],
+      "properties": {
+        "citation_key": {"type": "string", "minLength": 1},
+        "work_id": {"type": ["string", "null"]},
+        "title": {"type": "string", "minLength": 1},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "year": {"type": ["integer", "null"]},
+        "source_type": {"enum": ["peer_reviewed_article", "preprint", "book", "official_docs", "dataset", "software", "standard", "other"]},
+        "canonical_url": {"type": ["string", "null"]},
+        "discovery_url": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]},
+        "arxiv_id": {"type": ["string", "null"]},
+        "version_status": {"enum": ["preprint_only", "published_version", "preprint_and_published_linked", "official_current_version", "not_applicable", "unknown"]},
+        "status": {"enum": ["unverified", "metadata_verified", "content_verified", "rejected"]},
+        "verification_scope": {"enum": ["metadata", "content", "metadata_and_content"]},
+        "verified_by": {"type": ["string", "null"]},
+        "checked_at": {"type": ["string", "null"], "format": "date"},
+        "source_role": {"enum": ["foundational", "closest_prior_work", "survey", "implementation", "dataset", "other"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    },
+    "agent_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "agent_role", "provider", "run_date", "output_artifact"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1},
+        "agent_role": {
+          "enum": ["research_architect", "literature_researcher", "technical_author", "proof_reviewer", "adversarial_reviewer", "human_expert_reviewer", "research_lead", "release_owner"]
+        },
+        "provider": {"type": "string", "minLength": 1},
+        "model_name": {"type": ["string", "null"]},
+        "model_id": {"type": ["string", "null"]},
+        "model_version": {"type": ["string", "null"]},
+        "run_date": {"type": "string", "format": "date"},
+        "input_commit": {"type": ["string", "null"]},
+        "configuration": {"type": ["string", "null"]},
+        "output_artifact": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
