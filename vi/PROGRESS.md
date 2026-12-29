@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 87,8%** (166.898 / 190.068 từ, 152 / 171 file)
+**Đã dịch: 88,0%** (167.322 / 190.068 từ, 153 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -21,7 +21,7 @@
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 100,0% | 5/5 |
 | Hình học | 78,7% | 21/26 |
-| Đồ thị | 68,7% | 37/47 |
+| Đồ thị | 69,6% | 38/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
 
@@ -61,7 +61,7 @@
 | [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Đã dịch | 6/6 | 5.943 | devin-7 |  |
 | [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Đang làm | 3/6 | 4.396 |  |  |
 | [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Đang làm | 3/5 | 5.648 |  |  |
-| [P32](packages/P32.md) | Đồ thị | Luồng | Đang làm | 6/7 | 4.589 |  |  |
+| [P32](packages/P32.md) | Đồ thị | Luồng | Đã dịch | 7/7 | 4.589 | devin-7 |  |
 | [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Chưa làm | 2/3 | 3.940 |  |  |
 | [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Chưa làm | 2/3 | 5.740 |  |  |
 | [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Chưa làm | 2/4 | 4.653 |  |  |
