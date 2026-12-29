@@ -99,3 +99,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 01:04 | devin-5 | SAVE | src/graph/bridge-searching-online.md |
 | 2026-12-30 01:04 | devin-5 | CLAIM | P21: Tìm kiếm, Tích phân (nhận lại của claude) |
 | 2026-12-30 01:04 | devin-5 | TERM | 2-edge-connected component = thành phần liên thông 2-cạnh |
+| 2026-12-30 01:05 | devin-5 | TERM | re-root = đổi gốc |
