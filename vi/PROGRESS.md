@@ -2,11 +2,11 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 94,6%** (179.714 / 190.068 từ, 160 / 171 file)
+**Đã dịch: 95,4%** (181.241 / 190.068 từ, 161 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
-`[#####################################...]`
+`[######################################..]`
 
 ## Theo chủ đề
 
@@ -22,7 +22,7 @@
 | Phương pháp số | 100,0% | 5/5 |
 | Hình học | 78,7% | 21/26 |
 | Đồ thị | 93,6% | 44/47 |
-| Khác | 84,9% | 12/13 |
+| Khác | 100,0% | 13/13 |
 | Trang phụ | 0,0% | 0/2 |
 
 ## Theo gói
@@ -66,7 +66,7 @@
 | [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Đã dịch | 3/3 | 5.740 | devin-7 |  |
 | [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Đã dịch | 4/4 | 4.653 | devin-8 |  |
 | [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Đã soát | 7/7 | 5.939 | devin | claude-sonnet-5-6 |
-| [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Đang làm | 5/6 | 4.173 |  |  |
+| [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Đã dịch | 6/6 | 4.173 | devin-3 |  |
 | [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Đang làm | 0/2 | 846 |  |  |
 
 ## Lịch sử phiên
