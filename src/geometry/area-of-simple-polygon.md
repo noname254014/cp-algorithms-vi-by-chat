@@ -1,20 +1,21 @@
 ---
-title: Finding area of simple polygon in O(N)
+title: Tính diện tích đa giác đơn trong O(N)
 tags:
   - Translated
 e_maxx_link: polygon_area
 ---
-# Finding area of simple polygon in $O(N)$
 
-Let a simple polygon (i.e. without self intersection, not necessarily convex) be given. It is required to calculate its area given its vertices.
+# Tìm diện tích đa giác đơn trong $O(N)$ { #finding-area-of-simple-polygon-in-on }
 
-## Method 1
+Cho một đa giác đơn (tức là không tự cắt nhau, không nhất thiết phải lồi). Ta phải tính diện tích của nó khi biết các đỉnh.
 
-This is easy to do if we go through all edges and add trapezoid areas bounded by each edge and x-axis. The area needs to be taken with sign so that the extra area will be reduced. Hence, the formula is as follows:
+## Cách 1 { #method-1 }
+
+Cách này dễ thực hiện nếu ta duyệt qua tất cả các cạnh và cộng diện tích các hình thang giới hạn bởi mỗi cạnh và trục x. Diện tích phải được lấy kèm dấu để phần diện tích thừa bị triệt tiêu. Vì vậy, công thức như sau:
 
 $$A = \sum_{(p,q)\in \text{edges}} \frac{(p_x - q_x) \cdot (p_y + q_y)}{2}$$
 
-Code:
+Mã:
 
 ```cpp
 double area(const vector<point>& fig) {
@@ -28,7 +29,7 @@ double area(const vector<point>& fig) {
 }
 ```
 
-## Method 2
-We can choose a point $O$ arbitrarily, iterate over all edges adding the oriented area of the triangle formed by the edge and point $O$. Again, due to the sign of area, extra area will be reduced.
+## Cách 2 { #method-2 }
+Ta có thể chọn một điểm $O$ tùy ý, duyệt qua tất cả các cạnh và cộng diện tích có hướng của tam giác tạo bởi cạnh đó và điểm $O$. Lại một lần nữa, nhờ dấu của diện tích, phần diện tích thừa sẽ bị triệt tiêu.
 
-This method is better as it can be generalized to more complex cases (such as when some sides are arcs instead of straight lines)
+Cách này tốt hơn vì có thể khái quát hóa cho các trường hợp phức tạp hơn (chẳng hạn khi một số cạnh là cung tròn thay vì đoạn thẳng)
