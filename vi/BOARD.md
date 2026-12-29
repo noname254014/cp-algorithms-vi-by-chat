@@ -181,3 +181,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:23 | devin-7 | SAVE | src/geometry/convex-hull.md |
 | 2026-12-30 02:25 | devin-7 | SAVE | src/geometry/convex_hull_trick.md |
 | 2026-12-30 02:28 | devin-7 | SAVE | src/geometry/intersecting_segments.md |
+| 2026-12-30 02:31 | devin-7 | SAVE | src/geometry/planar.md |
+| 2026-12-30 02:31 | devin-7 | DONE | P23 xong cả gói |
