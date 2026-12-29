@@ -202,7 +202,7 @@ Bây giờ ta tính hệ số nhị thức theo một modulo $m$ bất kỳ.
 Giả sử phân tích thừa số nguyên tố của $m$ là $m = p_1^{e_1} p_2^{e_2} \cdots p_h^{e_h}$.
 Ta có thể tính hệ số nhị thức theo modulo $p_i^{e_i}$ với mọi $i$.
 Điều này cho ta $h$ đồng dư thức khác nhau.
-Vì các modulo $p_i^{e_i}$ đôi một nguyên tố cùng nhau, ta có thể áp dụng [định lý số dư Trung Hoa](../algebra/chinese-remainder-theorem.md) để tính hệ số nhị thức theo modulo là tích của các modulo đó, và đó chính là hệ số nhị thức theo modulo $m$ cần tìm.
+Vì các modulo $p_i^{e_i}$ đôi một nguyên tố cùng nhau, ta có thể áp dụng [định lý thặng dư Trung Hoa](../algebra/chinese-remainder-theorem.md) để tính hệ số nhị thức theo modulo là tích của các modulo đó, và đó chính là hệ số nhị thức theo modulo $m$ cần tìm.
 
 ### Hệ số nhị thức với $n$ lớn và modulo nhỏ { #binomial-coefficient-for-large-n-and-small-modulo data-toc-label="Hệ số nhị thức với n lớn và modulo nhỏ" }
 
@@ -213,7 +213,7 @@ Khi modulo $m$ là số nguyên tố, có 2 lựa chọn:
 * Có thể áp dụng [định lý Lucas](https://en.wikipedia.org/wiki/Lucas's_theorem), định lý này tách bài toán tính $\binom{n}{k} \bmod m$ thành $\log_m n$ bài toán dạng $\binom{x_i}{y_i} \bmod m$ với $x_i, y_i < m$. Nếu mỗi hệ số thu gọn được tính bằng giai thừa và nghịch đảo giai thừa đã tính trước thì độ phức tạp là $\mathcal{O}(m + \log_m n)$.
 * Có thể dùng phương pháp tính [giai thừa modulo P](../algebra/factorial-modulo.md) để lấy các giá trị $g$ và $c$ cần thiết, rồi dùng chúng như mô tả ở mục [modulo lũy thừa nguyên tố](#mod-prime-pow). Cách này tốn $\mathcal{O}(m \log_m n)$.
 
-Khi $m$ không phải số nguyên tố nhưng không chia hết cho số chính phương nào lớn hơn 1 (square-free), ta có thể tìm các thừa số nguyên tố của $m$, tính hệ số theo modulo từng thừa số nguyên tố bằng một trong hai phương pháp trên, rồi thu được đáp số chung nhờ định lý số dư Trung Hoa.
+Khi $m$ không phải số nguyên tố nhưng không chia hết cho số chính phương nào lớn hơn 1 (square-free), ta có thể tìm các thừa số nguyên tố của $m$, tính hệ số theo modulo từng thừa số nguyên tố bằng một trong hai phương pháp trên, rồi thu được đáp số chung nhờ định lý thặng dư Trung Hoa.
 
 Khi $m$ không phải là square-free, có thể áp dụng [dạng tổng quát của định lý Lucas cho lũy thừa nguyên tố](https://web.archive.org/web/20170202003812/http://www.dms.umontreal.ca/~andrew/PDF/BinCoeff.pdf) thay cho định lý Lucas.
 
