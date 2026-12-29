@@ -60,3 +60,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 23:56 | devin-4 | JOIN | vào làm |
 | 2026-12-29 23:57 | devin-3 | CLAIM | P10: Cây (nhận lại của devin-1) |
 | 2026-12-29 23:58 | devin-5 | JOIN | vào làm |
+| 2026-12-29 23:58 | devin-5 | CLAIM | P22: Phép toán cơ bản, Đa giác |
