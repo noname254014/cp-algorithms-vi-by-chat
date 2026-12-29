@@ -257,7 +257,7 @@ void add_edge(int a, int b) {
 ```
 
 DSU của các thành phần liên thông 2-cạnh được lưu trong vector `dsu_2ecc`, và hàm trả về phần tử đại diện là `find_2ecc(v)`.
-Hàm này được dùng nhiều lần trong phần còn lại của mã, vì sau khi nén nhiều đỉnh thành một thì tất cả các đỉnh đó không còn tồn tại nữa, mà chỉ có phần tử đứng đầu mới có tổ tiên `par` đúng trong rừng các thành phần liên thông 2-cạnh.
+Hàm này được dùng nhiều lần trong phần còn lại của mã, vì sau khi nén nhiều đỉnh thành một thì tất cả các đỉnh đó không còn tồn tại nữa, mà chỉ có phần tử đại diện mới có tổ tiên `par` đúng trong rừng các thành phần liên thông 2-cạnh.
 
 DSU của các thành phần liên thông được lưu trong vector `dsu_cc`, và có thêm vector `dsu_cc_size` để lưu kích thước các thành phần.
 Hàm `find_cc(v)` trả về phần tử đại diện của thành phần liên thông (thực ra là gốc của cây).
@@ -269,7 +269,7 @@ Sau khi đổi gốc, ta phải gán cho gốc mới kích thước đúng của
 Đồng thời ta phải cẩn thận gọi `find_2ecc()` để lấy phần tử đại diện của thành phần liên thông 2-cạnh, chứ không phải một đỉnh khác nào đó đã bị nén.
 
 Hàm tìm và nén chu trình `merge_path(a, b)` cũng được cài đặt như mô tả ở trên.
-Nó tìm LCA của $a$ và $b$ bằng cách đưa hai đỉnh này lên song song, cho đến khi gặp một đỉnh lần thứ hai.
+Nó tìm LCA của $a$ và $b$ bằng cách đi lên từ hai đỉnh này song song, cho đến khi gặp một đỉnh lần thứ hai.
 Vì mục đích hiệu quả, ta chọn một định danh duy nhất cho mỗi lần gọi tìm LCA, và đánh dấu các đỉnh đã đi qua bằng nó.
 Cách này chạy trong $O(1)$, trong khi các cách khác như dùng $set$ thì kém hiệu quả hơn.
 Các đường đi đã đi qua được lưu trong hai vector `path_a` và `path_b`, và ta dùng chúng để đi qua lần thứ hai cho đến LCA, nhờ đó thu được tất cả các đỉnh của chu trình.
