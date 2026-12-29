@@ -2,11 +2,11 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 80,9%** (153.820 / 190.068 từ, 143 / 171 file)
+**Đã dịch: 82,8%** (157.339 / 190.068 từ, 144 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
-`[################################........]`
+`[#################################.......]`
 
 ## Theo chủ đề
 
@@ -21,7 +21,7 @@
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 80,7% | 4/5 |
 | Hình học | 78,7% | 21/26 |
-| Đồ thị | 44,9% | 29/47 |
+| Đồ thị | 51,9% | 30/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
 
@@ -56,7 +56,7 @@
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Đã dịch | 4/4 | 5.047 | devin-3 |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Đã dịch | 3/3 | 6.048 | devin-5 |  |
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Đã dịch | 5/5 | 5.553 | devin-5 |  |
-| [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Đang làm | 2/3 | 4.555 |  |  |
+| [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Đã dịch | 3/3 | 4.555 | devin-3 |  |
 | [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Chưa làm | 2/5 | 5.480 |  |  |
 | [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Chưa làm | 3/6 | 5.943 |  |  |
 | [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Chưa làm | 3/6 | 4.396 |  |  |
