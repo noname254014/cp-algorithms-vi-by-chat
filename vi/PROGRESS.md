@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 70,8%** (134.570 / 190.068 từ, 131 / 171 file)
+**Đã dịch: 71,3%** (135.548 / 190.068 từ, 132 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -20,7 +20,7 @@
 | Đại số tuyến tính | 100,0% | 4/4 |
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 14,9% | 2/5 |
-| Hình học | 22,8% | 13/26 |
+| Hình học | 27,2% | 14/26 |
 | Đồ thị | 38,6% | 27/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
@@ -52,7 +52,7 @@
 | [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Đã dịch | 5/5 | 3.429 | claude |  |
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Đang làm | 2/5 | 5.455 |  |  |
 | [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Đang làm | 12/13 | 5.986 |  |  |
-| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đang làm | 1/6 | 5.251 |  |  |
+| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đang làm | 2/6 | 5.251 |  |  |
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Chưa làm | 0/4 | 5.047 |  |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Chưa làm | 0/3 | 6.048 |  |  |
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Chưa làm | 3/5 | 5.553 |  |  |
