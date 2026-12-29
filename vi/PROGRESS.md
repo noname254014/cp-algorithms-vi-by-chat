@@ -52,7 +52,7 @@
 | [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Đã dịch | 5/5 | 3.429 | claude |  |
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Đã dịch | 5/5 | 5.455 | devin-5 |  |
 | [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Đã dịch | 13/13 | 5.986 | devin-5 |  |
-| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Chưa làm | 1/6 | 5.251 |  |  |
+| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đang làm | 1/6 | 5.251 |  |  |
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Đã dịch | 4/4 | 5.047 | devin-3 |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Đã dịch | 3/3 | 6.048 | devin-5 |  |
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Đã dịch | 5/5 | 5.553 | devin-5 |  |
