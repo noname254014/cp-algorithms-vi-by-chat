@@ -50,3 +50,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 19:00 | claude | SAVE | src/combinatorics/binomial-coefficients.md |
 | 2026-12-29 19:01 | claude | SAVE | src/combinatorics/inclusion-exclusion.md |
 | 2026-12-29 19:01 | claude | DONE | P19 xong cả gói |
+| 2026-12-29 19:02 | claude | NOTE | Lỗi bản gốc (đã ghi chú trong bài, không tự sửa): determinant-kraut - mã Java trả 0 cho ma trận [[-1]] vì kiểm hàng 0 bằng >0, và cần định thức con chính dẫn đầu; linear-system-gauss - modulo p phải nguyên tố, hàng trụ lấy trong hàng chưa dùng; binomial-coefficients - min(i,2k) chỉ cần min(i,k); inclusion-exclusion - bỏ sót mẫu xung đột, đếm bộ ba chứa i sai; suffix-automaton - cận bộ nhớ, states/transitions, khẳng định nhân bản một lần sai; lyndon - xâu tuần hoàn; manacher - thứ tự chẵn lẻ, biến k; main_lorentz - ký hiệu f_n, v+#+u bị đảo. |
