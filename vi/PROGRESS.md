@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 61,6%** (117.100 / 190.068 từ, 117 / 171 file)
+**Đã dịch: 61,7%** (117.307 / 190.068 từ, 118 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -18,7 +18,7 @@
 | Quy hoạch động | 100,0% | 7/7 |
 | Xử lý xâu | 100,0% | 12/12 |
 | Đại số tuyến tính | 100,0% | 4/4 |
-| Tổ hợp | 41,2% | 4/10 |
+| Tổ hợp | 43,0% | 5/10 |
 | Phương pháp số | 14,9% | 2/5 |
 | Hình học | 13,3% | 6/26 |
 | Đồ thị | 38,6% | 27/47 |
@@ -47,7 +47,7 @@
 | [P15](packages/P15.md) | Xử lý xâu | Nâng cao | Đã dịch | 1/1 | 6.548 | claude |  |
 | [P16](packages/P16.md) | Xử lý xâu | Nâng cao, Bài toán | Đã dịch | 4/4 | 4.230 | claude |  |
 | [P17](packages/P17.md) | Đại số tuyến tính | Ma trận | Đã dịch | 4/4 | 2.261 | claude |  |
-| [P18](packages/P18.md) | Tổ hợp | Nền tảng | Đang làm | 1/3 | 2.396 |  |  |
+| [P18](packages/P18.md) | Tổ hợp | Nền tảng | Đang làm | 2/3 | 2.396 |  |  |
 | [P19](packages/P19.md) | Tổ hợp | Kỹ thuật | Chưa làm | 1/2 | 5.732 |  |  |
 | [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Chưa làm | 2/5 | 3.429 |  |  |
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Chưa làm | 2/5 | 5.455 |  |  |

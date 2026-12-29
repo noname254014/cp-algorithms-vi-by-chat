@@ -4,30 +4,30 @@ tags:
 e_maxx_link: factorial_divisors
 ---
 
-# Finding Power of Factorial Divisor
+# Tìm số mũ của một ước trong giai thừa { #finding-power-of-factorial-divisor }
 
-You are given two numbers $n$ and $k$. Find the largest integer $x$ such that $k^x$ divides $n!$.
+Cho hai số $n$ và $k$. Hãy tìm số nguyên $x$ lớn nhất sao cho $k^x$ là ước của $n!$.
 
-## Prime $k$ {data-toc-label="Prime k"}
+## $k$ nguyên tố { #prime-k data-toc-label="k nguyên tố" }
 
-Let's first consider the case of prime $k$. The explicit expression for factorial
+Trước hết xét trường hợp $k$ nguyên tố. Biểu thức tường minh của giai thừa là
 
 $$n! = 1 \cdot 2 \cdot 3 \ldots (n-1) \cdot n$$
 
-Note that every $k$-th element of the product is divisible by $k$, i.e. adds $+1$ to the answer; the number of such elements is $\Bigl\lfloor\dfrac{n}{k}\Bigr\rfloor$.
+Để ý rằng trong tích này, mỗi phần tử thứ $k$ đều chia hết cho $k$, tức là đóng góp thêm $+1$ vào đáp số; số phần tử như vậy là $\Bigl\lfloor\dfrac{n}{k}\Bigr\rfloor$.
 
-Next, every $k^2$-th element is divisible by $k^2$, i.e. adds another $+1$ to the answer (the first power of $k$ has already been counted in the previous paragraph). The number of such elements is $\Bigl\lfloor\dfrac{n}{k^2}\Bigr\rfloor$.
+Tiếp theo, mỗi phần tử thứ $k^2$ đều chia hết cho $k^2$, tức là đóng góp thêm một $+1$ nữa vào đáp số (lũy thừa bậc nhất của $k$ đã được tính ở đoạn trước). Số phần tử như vậy là $\Bigl\lfloor\dfrac{n}{k^2}\Bigr\rfloor$.
 
-And so on, for every $i$ each $k^i$-th element adds another $+1$ to the answer, and there are $\Bigl\lfloor\dfrac{n}{k^i}\Bigr\rfloor$ such elements.
+Cứ tiếp tục như vậy, với mỗi $i$, mỗi phần tử thứ $k^i$ lại đóng góp thêm $+1$ vào đáp số, và có $\Bigl\lfloor\dfrac{n}{k^i}\Bigr\rfloor$ phần tử như vậy.
 
-The final answer is
+Đáp số cuối cùng là
 
 $$\Bigl\lfloor\dfrac{n}{k}\Bigr\rfloor + \Bigl\lfloor\dfrac{n}{k^2}\Bigr\rfloor + \ldots + \Bigl\lfloor\dfrac{n}{k^i}\Bigr\rfloor + \ldots$$
 
-This result is also known as [Legendre's formula](https://en.wikipedia.org/wiki/Legendre%27s_formula).
-The sum is of course finite, since only approximately the first $\log_k n$ elements are not zeros. Thus, the runtime of this algorithm is $O(\log_k n)$.
+Kết quả này còn được gọi là [công thức Legendre](https://en.wikipedia.org/wiki/Legendre%27s_formula).
+Tổng này dĩ nhiên là hữu hạn, vì chỉ có khoảng $\log_k n$ số hạng đầu tiên khác 0. Do đó thời gian chạy của thuật toán này là $O(\log_k n)$.
 
-### Implementation
+### Cài đặt { #implementation }
 
 ```cpp
 
@@ -42,8 +42,8 @@ int fact_pow (int n, int k) {
 
 ```
 
-## Composite $k$ {data-toc-label="Composite k"}
+## $k$ hợp số { #composite-k data-toc-label="k hợp số" }
 
-The same idea can't be applied directly. Instead we can factor $k$, representing it as $k = k_1^{p_1} \cdot \ldots \cdot k_m^{p_m}$. For each $k_i$, we find the number of times it is present in $n!$ using the algorithm described above - let's call this value $a_i$. The answer for composite $k$ will be
+Không thể áp dụng trực tiếp ý tưởng trên. Thay vào đó, ta phân tích $k$ ra thừa số, biểu diễn nó dưới dạng $k = k_1^{p_1} \cdot \ldots \cdot k_m^{p_m}$. Với mỗi $k_i$, ta tìm số lần nó xuất hiện trong $n!$ bằng thuật toán mô tả ở trên, và gọi giá trị này là $a_i$. Đáp số cho $k$ hợp số là
 
 $$\min_ {i=1 \ldots m} \left\lfloor \dfrac{a_i}{p_i} \right\rfloor$$
