@@ -48,3 +48,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 18:57 | claude | DONE | P18 xong cả gói |
 | 2026-12-29 18:57 | claude | CLAIM | P19: Kỹ thuật |
 | 2026-12-29 19:00 | claude | SAVE | src/combinatorics/binomial-coefficients.md |
+| 2026-12-29 19:01 | claude | SAVE | src/combinatorics/inclusion-exclusion.md |
+| 2026-12-29 19:01 | claude | DONE | P19 xong cả gói |

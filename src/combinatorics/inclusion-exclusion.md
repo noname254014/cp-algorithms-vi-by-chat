@@ -4,196 +4,200 @@ tags:
 e_maxx_link: inclusion_exclusion_principle
 ---
 
-# The Inclusion-Exclusion Principle
+# Nguyên lý bao hàm - loại trừ { #the-inclusion-exclusion-principle }
 
-The inclusion-exclusion principle is an important combinatorial way to compute the size of a set or the probability of complex events. It relates the sizes of individual sets with their union.
+Nguyên lý bao hàm - loại trừ là một phương pháp tổ hợp quan trọng để tính kích thước của một tập hợp hoặc xác suất của các biến cố phức tạp. Nó liên hệ kích thước của các tập riêng lẻ với hợp của chúng.
 
-## Statement
+## Phát biểu { #statement }
 
-### The verbal formula
+### Công thức bằng lời { #the-verbal-formula }
 
-The inclusion-exclusion principle can be expressed as follows:
+Nguyên lý bao hàm - loại trừ có thể phát biểu như sau:
 
-To compute the size of a union of multiple sets, it is necessary to sum the sizes of these sets **separately**, and then subtract the sizes of all **pairwise** intersections of the sets, then add back the size of the intersections of **triples** of the sets, subtract the size of **quadruples** of the sets, and so on, up to the intersection of **all** sets.
+Để tính kích thước hợp của nhiều tập, ta cần cộng kích thước của các tập đó **một cách riêng rẽ**, rồi trừ đi kích thước của mọi giao **từng đôi một** giữa các tập, sau đó cộng lại kích thước giao của các **bộ ba** tập, trừ đi kích thước giao của các **bộ bốn** tập, và cứ thế cho đến giao của **tất cả** các tập.
 
-### The formulation in terms of sets
+### Phát biểu theo ngôn ngữ tập hợp { #the-formulation-in-terms-of-sets }
 
-The above definition can be expressed mathematically as follows:
+Định nghĩa trên có thể biểu diễn bằng toán học như sau:
 
 $$\left| \bigcup_{i=1}^n A_i \right| = \sum_{i=1}^n|A_i| - \sum_{1\leq i<j\leq n} |A_i \cap A_j| + \sum _{1\leq i<j<k\leq n}|A_i \cap A_j \cap A_k| - \cdots + (-1)^{n-1} | A_1 \cap \cdots \cap A_n |$$
 
-And in a more compact way:
+Và viết gọn hơn:
 
 $$\left|\bigcup_{i=1}^n A_i \right| = \sum_{\emptyset \neq J\subseteq \{1,2,\ldots ,n\}} (-1)^{|J|-1}{\Biggl |}\bigcap_{j\in J}A_{j}{\Biggr |}$$
 
-### The formulation using Venn diagrams
+### Phát biểu bằng sơ đồ Venn { #the-formulation-using-venn-diagrams }
 
-Let the diagram show three sets $A$, $B$ and $C$:
+Giả sử sơ đồ biểu diễn ba tập $A$, $B$ và $C$:
 
-![Venn diagram](venn-inclusion-exclusion.png "Venn diagram")
+![Sơ đồ Venn](venn-inclusion-exclusion.png "Sơ đồ Venn")
 
-Then the area of their union $A \cup B \cup C$ is equal to the sum of the areas $A$, $B$ and $C$ less double-covered areas $A \cap B$, $A \cap C$, $B \cap C$, but with the addition of the area covered by three sets $A \cap B \cap C$:
+Khi đó diện tích của hợp $A \cup B \cup C$ bằng tổng diện tích $A$, $B$ và $C$ trừ đi các phần bị phủ hai lần $A \cap B$, $A \cap C$, $B \cap C$, nhưng cộng thêm diện tích phần bị cả ba tập phủ $A \cap B \cap C$:
 
 $$S(A \cup B \cup C) = S(A) + S(B) + S(C) - S(A \cap B) - S(A \cap C) - S(B \cap C) + S(A \cap B \cap C)$$
 
-It can also be generalized for an association of $n$ sets.
+Công thức này cũng có thể tổng quát hóa cho hợp của $n$ tập.
 
-### The formulation in terms of probability theory
+### Phát biểu theo ngôn ngữ lý thuyết xác suất { #the-formulation-in-terms-of-probability-theory }
 
-If $A_i$ $(i = 1,2...n)$ are events and ${\cal P}(A_i)$ the probability of an event from $A_i$ to occur, then the probability of their union (i.e. the probability that at least one of the events occur) is equal to:
+Nếu $A_i$ $(i = 1,2...n)$ là các biến cố và ${\cal P}(A_i)$ là xác suất để biến cố $A_i$ xảy ra, thì xác suất của hợp các biến cố đó (tức xác suất để ít nhất một biến cố xảy ra) bằng:
 
 $$\begin{eqnarray}
 {\cal P} \left( \bigcup_{i=1}^n A_i \right) &=& \sum_{i=1}^n{\cal P}(A_i)\ - \sum_{1\leq i<j\leq n} {\cal P}(A_i \cap A_j)\  + \\
 &+& \sum _{1\leq i<j<k\leq n}{\cal P}(A_i \cap A_j \cap A_k) - \cdots + (-1)^{n-1} {\cal P}( A_1 \cap \cdots \cap A_n )
 \end{eqnarray}$$
 
-And in a more compact way:
+Và viết gọn hơn:
 
 $${\cal P} \left(\bigcup_{i=1}^n A_i \right) = \sum_{\emptyset \neq J\subseteq \{1,2,\ldots ,n\}} (-1)^{|J|-1}\ {\cal P}{\Biggl (}\bigcap_{j\in J}A_{j}{\Biggr )}$$
 
-## Proof
+## Chứng minh { #proof }
 
-For the proof it is convenient to use the mathematical formulation in terms of set theory:
+Để chứng minh, thuận tiện nhất là dùng phát biểu toán học theo ngôn ngữ lý thuyết tập hợp:
 
 $$\left|\bigcup_{i=1}^n A_i \right| = \sum_{\emptyset \neq J\subseteq \{1,2,\ldots ,n\}} (-1)^{|J|-1}{\Biggl |}\bigcap_{j\in J}A_{j}{\Biggr |}$$
 
-We want to prove that any element contained in at least one of the sets $A_i$ will occur in the formula only once (note that elements which are not present in any of the sets $A_i$ will never be considered on the right part of the formula).
+Ta muốn chứng minh rằng mọi phần tử thuộc ít nhất một trong các tập $A_i$ chỉ xuất hiện trong công thức đúng một lần (lưu ý rằng các phần tử không thuộc tập $A_i$ nào sẽ không bao giờ được xét ở vế phải của công thức).
 
-Consider an element $x$ occurring in $k \geq 1$ sets $A_i$. We will show it is counted only once in the formula. Note that:
+Xét một phần tử $x$ thuộc $k \geq 1$ tập $A_i$. Ta sẽ chỉ ra rằng nó chỉ được đếm một lần trong công thức. Lưu ý rằng:
 
-* in terms which $|J| = 1$, the item $x$ will be counted **$+\ k$** times;
-* in terms which $|J| = 2$, the item $x$ will be counted **$-\ \binom{k}{2}$** times - because it will be counted in those terms that include two of the $k$ sets containing $x$;
-* in terms which $|J| = 3$, the item $x$ will be counted **$+\ \binom{k}{3}$** times;
+* trong các hạng tử có $|J| = 1$, phần tử $x$ được đếm **$+\ k$** lần;
+* trong các hạng tử có $|J| = 2$, phần tử $x$ được đếm **$-\ \binom{k}{2}$** lần, vì nó được đếm trong những hạng tử chứa hai trong số $k$ tập có chứa $x$;
+* trong các hạng tử có $|J| = 3$, phần tử $x$ được đếm **$+\ \binom{k}{3}$** lần;
 * $\cdots$
-* in terms which $|J| = k$, the item $x$ will be counted **$(-1)^{k-1}\cdot \binom{k}{k}$** times;
-* in terms which $|J| \gt k$, the item $x$ will be counted **zero** times;
+* trong các hạng tử có $|J| = k$, phần tử $x$ được đếm **$(-1)^{k-1}\cdot \binom{k}{k}$** lần;
+* trong các hạng tử có $|J| \gt k$, phần tử $x$ được đếm **0** lần;
 
-This leads us to the following sum of [binomial coefficients](binomial-coefficients.md):
+Điều này dẫn ta đến tổng các [hệ số nhị thức](binomial-coefficients.md) sau:
 
 $$ T = \binom{k}{1} - \binom{k}{2} + \binom{k}{3} - \cdots + (-1)^{i-1}\cdot \binom{k}{i} + \cdots + (-1)^{k-1}\cdot \binom{k}{k}$$
 
-This expression is very similar to the binomial expansion of $(1 - x)^k$:
+Biểu thức này rất giống khai triển nhị thức của $(1 - x)^k$:
 
 $$ (1 - x)^k = \binom{k}{0} - \binom{k}{1} \cdot x + \binom{k}{2} \cdot x^2 - \binom{k}{3} \cdot x^3 + \cdots + (-1)^k\cdot \binom{k}{k} \cdot x^k $$
 
-When $x = 1$, $(1 - x)^k$ looks a lot like $T$. However, the expression has an additional $\binom{k}{0} = 1$, and it is multiplied by $-1$. That leads us to $(1 - 1)^k = 1 - T$. Therefore $T = 1 - (1 - 1)^k = 1$, what was required to prove. The element is counted only once.
+Khi $x = 1$, $(1 - x)^k$ trông rất giống $T$. Tuy nhiên, biểu thức này có thêm số hạng $\binom{k}{0} = 1$, và phần còn lại bị nhân với $-1$. Điều đó dẫn ta đến $(1 - 1)^k = 1 - T$. Do đó $T = 1 - (1 - 1)^k = 1$, chính là điều phải chứng minh. Phần tử đó chỉ được đếm một lần.
 
-## Generalization for calculating number of elements in exactly $r$ sets {data-toc-label="Generalization for calculating number of elements in exactly r sets"}
+## Tổng quát hóa để tính số phần tử thuộc đúng $r$ tập { #generalization-for-calculating-number-of-elements-in-exactly-r-sets data-toc-label="Tổng quát hóa để tính số phần tử thuộc đúng r tập" }
 
-Inclusion-exclusion principle can be rewritten to calculate number of elements which are present in zero sets:
+Nguyên lý bao hàm - loại trừ có thể viết lại để tính số phần tử không thuộc tập nào:
 
 $$\left|\bigcap_{i=1}^n \overline{A_i}\right|=\sum_{m=0}^n (-1)^m \sum_{|X|=m} \left|\bigcap_{i\in X} A_{i}\right|$$
 
-Consider its generalization to calculate number of elements which are present in exactly $r$ sets:
+Xét dạng tổng quát của nó để tính số phần tử thuộc đúng $r$ tập:
 
 $$\left|\bigcup_{|B|=r}\left[\bigcap_{i \in B} A_i \cap \bigcap_{j \not\in B} \overline{A_j}\right]\right|=\sum_{m=r}^n (-1)^{m-r}\dbinom{m}{r} \sum_{|X|=m} \left|\bigcap_{i \in X} A_{i}\right|$$
 
-To prove this formula, consider some particular $B$. Due to basic inclusion-exclusion principle we can say about it that:
+Để chứng minh công thức này, xét một tập $B$ cụ thể nào đó. Theo nguyên lý bao hàm - loại trừ cơ bản, với nó ta có:
 
 $$\left|\bigcap_{i \in B} A_i \cap \bigcap_{j \not \in B} \overline{A_j}\right|=\sum_{m=r}^{n} (-1)^{m-r} \sum_{\substack{|X|=m \newline B \subset X}}\left|\bigcap_{i\in X} A_{i}\right|$$
 
-The sets on the left side do not intersect for different $B$, thus we can sum them up directly. Also one should note that any set $X$ will always have coefficient $(-1)^{m-r}$ if it occurs and it will occur for exactly $\dbinom{m}{r}$ sets $B$. 
+Các tập ở vế trái ứng với những $B$ khác nhau không giao nhau, do đó ta có thể cộng chúng trực tiếp. Cũng cần lưu ý rằng mọi tập $X$, nếu xuất hiện, luôn có hệ số $(-1)^{m-r}$, và nó xuất hiện ứng với đúng $\dbinom{m}{r}$ tập $B$.
 
-## Usage when solving problems
+## Ứng dụng khi giải bài toán { #usage-when-solving-problems }
 
-The inclusion-exclusion principle is hard to understand without studying its applications.
+Khó mà hiểu được nguyên lý bao hàm - loại trừ nếu không nghiên cứu các ứng dụng của nó.
 
-First, we will look at three simplest tasks "at paper", illustrating applications of the principle, and then consider more practical problems which are difficult to solve without inclusion-exclusion principle.
+Trước tiên, ta xem ba bài toán đơn giản nhất giải "trên giấy" để minh họa cách áp dụng nguyên lý, sau đó xét những bài toán thực tế hơn mà khó giải nếu không dùng nguyên lý bao hàm - loại trừ.
 
-Tasks asking to "find the **number** of ways" are worth of note, as they sometimes lead to polynomial solutions, not necessarily exponential.
+Đáng chú ý là các bài yêu cầu "tìm **số** cách", vì đôi khi chúng dẫn đến lời giải đa thức, không nhất thiết là hàm mũ.
 
-### A simple task on permutations
+### Một bài toán đơn giản về hoán vị { #a-simple-task-on-permutations }
 
-Task: count how many permutations of numbers from $0$ to $9$ exist such that the first element is greater than $1$ and the last one is less than $8$.
+Bài toán: đếm xem có bao nhiêu hoán vị của các số từ $0$ đến $9$ sao cho phần tử đầu tiên lớn hơn $1$ và phần tử cuối cùng nhỏ hơn $8$.
 
-Let's count the number of "bad" permutations, that is, permutations in which the first element is $\leq 1$ and/or the last is $\geq 8$.
+Ta đếm số hoán vị "xấu", tức là các hoán vị có phần tử đầu tiên $\leq 1$ và/hoặc phần tử cuối $\geq 8$.
 
-We will denote by $X$ the set of permutations in which the first element is $\leq 1$ and $Y$ the set of permutations in which the last element is $\geq 8$. Then the number of "bad" permutations, as on the inclusion-exclusion formula, will be:
+Gọi $X$ là tập các hoán vị có phần tử đầu tiên $\leq 1$ và $Y$ là tập các hoán vị có phần tử cuối $\geq 8$. Khi đó, theo công thức bao hàm - loại trừ, số hoán vị "xấu" là:
 
 $$ |X \cup Y| = |X| + |Y| - |X \cap Y| $$
 
-After a simple combinatorial calculation, we will get to:
+Sau một phép tính tổ hợp đơn giản, ta được:
 
 $$ 2 \cdot 9! + 2 \cdot 9! - 2 \cdot 2 \cdot 8! $$
 
-The only thing left is to subtract this number from the total of $10!$ to get the number of "good" permutations.
+Việc còn lại duy nhất là lấy tổng số $10!$ trừ đi số này để được số hoán vị "tốt".
 
-### A simple task on (0, 1, 2) sequences
+### Một bài toán đơn giản về dãy (0, 1, 2) { #a-simple-task-on-0-1-2-sequences }
 
-Task: count how many sequences of length $n$ exist consisting only of numbers $0,1,2$ such that each number occurs **at least once**.
+Bài toán: đếm xem có bao nhiêu dãy độ dài $n$ chỉ gồm các số $0,1,2$ sao cho mỗi số xuất hiện **ít nhất một lần**.
 
-Again let us turn to the inverse problem, i.e. we calculate the number of sequences which do **not** contain **at least one** of the numbers.
+Một lần nữa ta chuyển sang bài toán ngược, tức là đếm số dãy **không** chứa **ít nhất một** trong các số đó.
 
-Let's denote by $A_i (i = 0,1,2)$ the set of sequences in which the digit $i$ does **not** occur.
-The formula of inclusion-exclusion on the number of "bad" sequences will be:
+Gọi $A_i (i = 0,1,2)$ là tập các dãy mà chữ số $i$ **không** xuất hiện.
+Công thức bao hàm - loại trừ cho số dãy "xấu" là:
 
 $$ |A_0 \cup A_1 \cup A_2| = |A_0| + |A_1| + |A_2| - |A_0 \cap A_1| - |A_0 \cap A_2| - |A_1 \cap A_2| + |A_0 \cap A_1 \cap A_2| $$
 
-* The size of each $A_i$ is $2^n$, as each sequence can only contain two of the digits.
-* The size of each pairwise intersection $A_i \cap A_j$  is equal to $1$, as there will be only one digit to build the sequence.
-* The size of the intersection of all three sets is equal to $0$, as there will be no digits to build the sequence.
+* Kích thước mỗi $A_i$ là $2^n$, vì mỗi dãy như vậy chỉ chứa được hai trong ba chữ số.
+* Kích thước mỗi giao từng đôi $A_i \cap A_j$ bằng $1$, vì chỉ còn một chữ số để tạo dãy.
+* Kích thước giao của cả ba tập bằng $0$, vì không còn chữ số nào để tạo dãy.
 
-As we solved the inverse problem, we subtract it from the total of $3^n$ sequences:
+Vì ta đã giải bài toán ngược, ta lấy tổng số $3^n$ dãy trừ đi kết quả đó:
 
 $$3^n - (3 \cdot 2^n - 3 \cdot 1 + 0)$$
 
 <div id="the-number-of-integer-solutions-to-the-equation"></div>
-### Number of upper-bound integer sums {: #number-of-upper-bound-integer-sums }
+### Số nghiệm nguyên của phương trình tổng có chặn trên {: #number-of-upper-bound-integer-sums }
 
-Consider the following equation:
+Xét phương trình sau:
 
 $$x_1 + x_2 + x_3 + x_4 + x_5 + x_6 = 20$$
 
-where $0 \le x_i \le 8 ~ (i = 1,2,\ldots 6)$.
+trong đó $0 \le x_i \le 8 ~ (i = 1,2,\ldots 6)$.
 
-Task: count the number of solutions to the equation.
+Bài toán: đếm số nghiệm của phương trình.
 
-Forget the restriction on $x_i$ for a moment and just count the number of nonnegative solutions to this equation. This is easily done using [Stars and Bars](stars_and_bars.md):
-we want to break a sequence of $20$ units into $6$ groups, which is the same as arranging $5$ _bars_ and $20$ _stars_:
+Tạm quên ràng buộc trên $x_i$ và chỉ đếm số nghiệm không âm của phương trình này. Việc đó dễ thực hiện bằng [Stars and bars (chia kẹo Euler)](stars_and_bars.md):
+ta muốn chia một dãy $20$ đơn vị thành $6$ nhóm, cũng chính là sắp xếp $5$ _vạch ngăn_ và $20$ _ngôi sao_:
 
 $$N_0 = \binom{25}{5}$$
 
-We will now calculate the number of "bad" solutions with the inclusion-exclusion principle. The "bad" solutions will be those in which one or more $x_i$ are greater than or equal to $9$.
+Bây giờ ta tính số nghiệm "xấu" bằng nguyên lý bao hàm - loại trừ. Nghiệm "xấu" là nghiệm có ít nhất một $x_i$ lớn hơn hoặc bằng $9$.
 
-Denote by $A_k ~ (k = 1,2\ldots 6)$ the set of solutions where $x_k \ge 9$, and all other $x_i \ge 0 ~ (i \ne k)$ (they may be $\ge 9$ or not). To calculate the size of $A_k$, note that we have essentially the same combinatorial problem that was solved in the two paragraphs above, but now $9$ of the units are excluded from the slots and definitely belong to the first group. Thus:
+Gọi $A_k ~ (k = 1,2\ldots 6)$ là tập các nghiệm có $x_k \ge 9$, và mọi $x_i \ge 0 ~ (i \ne k)$ còn lại (chúng có thể $\ge 9$ hoặc không). Để tính kích thước của $A_k$, để ý rằng về cơ bản ta có cùng bài toán tổ hợp đã giải ở hai đoạn trên, nhưng giờ $9$ đơn vị bị loại ra khỏi các vị trí và chắc chắn thuộc về nhóm đầu tiên. Do đó:
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Chính xác hơn, với $A_k$ thì $9$ đơn vị này thuộc về nhóm thứ $k$.
+<!-- /vi:them -->
 
 $$ | A_k | = \binom{16}{5} $$
 
-Similarly, the size of the intersection between two sets $A_k$ and $A_p$ (for $k \ne p$) is equal to:
+Tương tự, kích thước giao của hai tập $A_k$ và $A_p$ (với $k \ne p$) bằng:
 
 $$ \left| A_k \cap A_p \right| = \binom{7}{5}$$
 
-The size of each intersection of three sets is zero, since $20$ units will not be enough for three or more variables greater than or equal to $9$.
+Kích thước giao của mọi bộ ba tập đều bằng 0, vì $20$ đơn vị không đủ cho ba biến trở lên cùng lớn hơn hoặc bằng $9$.
 
-Combining all this into the formula of inclusions-exceptions and given that we solved the inverse problem, we finally get the answer:
+Kết hợp tất cả vào công thức bao hàm - loại trừ, và lưu ý rằng ta đã giải bài toán ngược, cuối cùng ta được đáp số:
 
 $$\binom{25}{5} - \left(\binom{6}{1} \cdot \binom{16}{5} - \binom{6}{2} \cdot \binom{7}{5}\right) $$
 
-This easily generalizes to $d$ numbers that sum up to $s$ with the restriction $0 \le x_i \le b$:
+Điều này dễ dàng tổng quát hóa cho $d$ số có tổng bằng $s$ với ràng buộc $0 \le x_i \le b$:
 
 $$\sum_{i=0}^d (-1)^i \binom{d}{i} \binom{s+d-1-(b+1)i}{d-1}$$
 
-As above, we treat binomial coefficients with negative upper index as zero. 
+Như trên, ta coi các hệ số nhị thức có chỉ số trên âm là bằng 0.
 
-Note this problem could also be solved with dynamic programming or generating functions. The inclusion-exclusion answer is computed in $O(d)$ time (assuming math operations like binomial coefficient are constant time), while a simple DP approach would take $O(ds)$ time. 
+Lưu ý rằng bài này cũng giải được bằng quy hoạch động hoặc hàm sinh. Đáp số theo bao hàm - loại trừ được tính trong thời gian $O(d)$ (giả sử các phép toán như tính hệ số nhị thức tốn thời gian hằng số), trong khi cách quy hoạch động đơn giản tốn thời gian $O(ds)$.
 
-### The number of relative primes in a given interval
+### Số lượng số nguyên tố cùng nhau trong một đoạn cho trước { #the-number-of-relative-primes-in-a-given-interval }
 
-Task: given two numbers $n$ and $r$, count the number of integers in the interval $[1;r]$ that are relatively prime to n (their greatest common divisor is $1$).
+Bài toán: cho hai số $n$ và $r$, đếm số các số nguyên trong đoạn $[1;r]$ nguyên tố cùng nhau với n (ước chung lớn nhất của chúng là $1$).
 
-Let's solve the inverse problem - compute the number of not mutually primes with $n$.
+Ta giải bài toán ngược: đếm số các số không nguyên tố cùng nhau với $n$.
 
-We will denote the prime factors of $n$ as $p_i (i = 1\cdots k)$.
+Gọi các thừa số nguyên tố của $n$ là $p_i (i = 1\cdots k)$.
 
-How many numbers in the interval $[1;r]$ are divisible by $p_i$? The answer to this question is:
+Có bao nhiêu số trong đoạn $[1;r]$ chia hết cho $p_i$? Câu trả lời là:
 
 $$ \left\lfloor \frac{ r }{ p_i } \right\rfloor $$
 
-However, if we simply sum these numbers, some numbers will be summarized several times (those that share multiple $p_i$ as their factors). Therefore, it is necessary to use the inclusion-exclusion principle.
+Tuy nhiên, nếu chỉ đơn giản cộng các số này lại thì một số số sẽ được đếm nhiều lần (những số nhận nhiều $p_i$ làm thừa số). Vì vậy, cần dùng nguyên lý bao hàm - loại trừ.
 
-We will iterate over all $2^k$ subsets of $p_i$s, calculate their product and add or subtract the number of multiples of their product.
+Ta duyệt qua mọi $2^k$ tập con của các $p_i$, tính tích của chúng rồi cộng hoặc trừ số bội của tích đó.
 
-Here is a C++ implementation:
+Dưới đây là cài đặt C++:
 
 ```cpp
 int solve (int n, int r) {
@@ -228,140 +232,152 @@ int solve (int n, int r) {
 }
 ```
 
-Asymptotics of the solution is $O (\sqrt{n})$.
+Độ phức tạp tiệm cận của lời giải là $O (\sqrt{n})$.
 
-### The number of integers in a given interval which are multiple of at least one of the given numbers
+### Số các số nguyên trong một đoạn là bội của ít nhất một trong các số cho trước { #the-number-of-integers-in-a-given-interval-which-are-multiple-of-at-least-one-of-the-given-numbers }
 
-Given $n$ numbers $a_i$ and number $r$. You want to count the number of integers in the interval $[1; r]$ that are multiple of at least one of the $a_i$.
+Cho $n$ số $a_i$ và số $r$. Cần đếm số các số nguyên trong đoạn $[1; r]$ là bội của ít nhất một trong các $a_i$.
 
-The solution algorithm is almost identical to the one for previous task — construct the formula of inclusion-exclusion on the numbers $a_i$, i.e. each term in this formula is the number of numbers divisible by a given subset of numbers $a_i$ (in other words, divisible by their [least common multiple](../algebra/euclid-algorithm.md)).
+Thuật toán giải gần như giống hệt bài trước: lập công thức bao hàm - loại trừ trên các số $a_i$, tức là mỗi hạng tử trong công thức là số các số chia hết cho một tập con cho trước gồm các số $a_i$ (nói cách khác, chia hết cho [bội chung nhỏ nhất](../algebra/euclid-algorithm.md) của chúng).
 
-So we will now iterate over all $2^n$ subsets of integers $a_i$ with $O(n \log r)$ operations to find their least common multiple, adding or subtracting the number of multiples of it in the interval. Asymptotics is $O (2^n\cdot n\cdot \log r)$.
+Như vậy, ta duyệt mọi $2^n$ tập con của các số nguyên $a_i$, với $O(n \log r)$ phép toán để tìm bội chung nhỏ nhất của chúng, rồi cộng hoặc trừ số bội của nó trong đoạn. Độ phức tạp tiệm cận là $O (2^n\cdot n\cdot \log r)$.
 
-### The number of strings that satisfy a given pattern
+### Số xâu thỏa mãn một mẫu cho trước { #the-number-of-strings-that-satisfy-a-given-pattern }
 
-Consider $n$ patterns of strings of the same length, consisting only of letters ($a...z$) or question marks. You're also given a number $k$. A string matches a pattern if it has the same length as the pattern, and at each position, either the corresponding characters are equal or the character in the pattern is a question mark. The task is to count the number of strings that match exactly $k$ of the patterns (first problem) and at least $k$ of the patterns (second problem).
+Xét $n$ mẫu xâu có cùng độ dài, chỉ gồm các chữ cái ($a...z$) hoặc dấu hỏi. Ngoài ra còn cho một số $k$. Một xâu khớp với một mẫu nếu nó có cùng độ dài với mẫu, và tại mỗi vị trí, hoặc hai ký tự tương ứng bằng nhau, hoặc ký tự trong mẫu là dấu hỏi. Yêu cầu đếm số xâu khớp với đúng $k$ mẫu (bài toán thứ nhất) và số xâu khớp với ít nhất $k$ mẫu (bài toán thứ hai).
 
-Notice first that we can easily count the number of strings that satisfy at once all of the specified patterns. To do this, simply "cross" patterns: iterate though the positions ("slots") and look at a position over all patterns. If all patterns have a question mark in this position, the character can be any letter from $a$ to $z$. Otherwise, the character of this position is uniquely defined by the patterns that do not contain a question mark.
+Trước hết, để ý rằng ta dễ dàng đếm được số xâu thỏa mãn đồng thời tất cả các mẫu được chỉ định. Để làm vậy, chỉ cần "giao" các mẫu: duyệt qua các vị trí ("ô") và xét một vị trí trên tất cả các mẫu. Nếu mọi mẫu đều có dấu hỏi ở vị trí này thì ký tự có thể là chữ cái bất kỳ từ $a$ đến $z$. Ngược lại, ký tự ở vị trí này được xác định duy nhất bởi các mẫu không có dấu hỏi tại đó.
 
-Learn now to solve the first version of the problem: when the string must satisfy exactly $k$ of the patterns.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Bản gốc bỏ sót trường hợp xung đột: nếu hai mẫu có hai chữ cái khác nhau ở cùng một vị trí thì không xâu nào thỏa mãn đồng thời, tức là số xâu bằng 0.
+<!-- /vi:them -->
 
-To solve it, iterate and fix a specific subset $X$ from the set of patterns consisting of $k$ patterns. Then we have to count the number of strings that satisfy this set of patterns, and only matches it, that is, they don't match any other pattern. We will use the inclusion-exclusion principle in a slightly different manner: we sum on all supersets $Y$ (subsets from the original set of strings that contain $X$), and either add to the current answer or subtract it from the number of strings:
+Giờ ta học cách giải phiên bản thứ nhất của bài toán: khi xâu phải thỏa mãn đúng $k$ mẫu.
+
+Để giải, ta duyệt và cố định một tập con $X$ cụ thể gồm $k$ mẫu từ tập các mẫu. Sau đó ta phải đếm số xâu thỏa mãn tập mẫu này và chỉ khớp với nó, nghĩa là không khớp với bất kỳ mẫu nào khác. Ta dùng nguyên lý bao hàm - loại trừ theo cách hơi khác: lấy tổng trên mọi tập cha $Y$ (các tập con của tập xâu ban đầu có chứa $X$), và cộng vào đáp số hiện tại hoặc trừ đi số xâu tương ứng:
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** "Tập xâu ban đầu" ở đây phải hiểu là tập mẫu ban đầu.
+<!-- /vi:them -->
 
 $$ ans(X) = \sum_{Y \supseteq X} (-1)^{|Y|-k} \cdot f(Y) $$
 
-Where $f(Y)$ is the number of strings that match $Y$ (at least $Y$).
+Trong đó $f(Y)$ là số xâu khớp với $Y$ (ít nhất là khớp với $Y$).
 
-(If you have a hard time figuring out this, you can try drawing Venn Diagrams.)
+(Nếu thấy khó hiểu chỗ này, bạn có thể thử vẽ sơ đồ Venn.)
 
-If we sum up on all $ans(X)$, we will get the final answer:
+Nếu cộng tất cả các $ans(X)$, ta được đáp số cuối cùng:
 
 $$ ans = \sum_{X ~ : ~ |X| = k} ans(X) $$
 
-There are $\binom{n}{k}$ choices for $X$, and each one has $2^{n-k}$ supersets. If processing a set costs $O(n)$, this direct approach takes $O\left(\binom{n}{k} 2^{n-k} n\right)$ time. To improve it, notice that different $ans(X)$ computations very often share $Y$ sets.
+Có $\binom{n}{k}$ cách chọn $X$, và mỗi tập như vậy có $2^{n-k}$ tập cha. Nếu xử lý một tập tốn $O(n)$ thì cách làm trực tiếp này tốn thời gian $O\left(\binom{n}{k} 2^{n-k} n\right)$. Để cải thiện, để ý rằng các phép tính $ans(X)$ khác nhau thường xuyên dùng chung các tập $Y$.
 
-We will reverse the formula of inclusion-exclusion and sum in terms of $Y$ sets. Now it becomes clear that the same set $Y$ would be taken into account in the computation of $ans(X)$ of $\binom{|Y|}{k}$ sets with the same sign $(-1)^{|Y| - k}$.
+Ta đảo công thức bao hàm - loại trừ và lấy tổng theo các tập $Y$. Khi đó rõ ràng cùng một tập $Y$ sẽ được tính đến trong việc tính $ans(X)$ của $\binom{|Y|}{k}$ tập với cùng dấu $(-1)^{|Y| - k}$.
 
 $$ ans = \sum_{Y ~ : ~ |Y| \ge k} (-1)^{|Y|-k} \cdot \binom{|Y|}{k} \cdot f(Y) $$
 
-Now our solution has asymptotics $O(2^n \cdot n)$.
+Giờ lời giải của ta có độ phức tạp tiệm cận $O(2^n \cdot n)$.
 
-We will now solve the second version of the problem: find the number of strings that match **at least** $k$ of the patterns.
+Bây giờ ta giải phiên bản thứ hai của bài toán: tìm số xâu khớp với **ít nhất** $k$ mẫu.
 
-Of course, we can just use the solution to the first version of the problem and add the answers for sets with size greater than $k$. However, you may notice that in this problem, a set $Y$ of size $|Y|$ is considered in the formula for all sets with size $\ge k$ which are contained in $Y$. That said, we can write the part of the expression that is being multiplied by $f(Y)$ as:
+Dĩ nhiên, ta có thể chỉ dùng lời giải của phiên bản thứ nhất rồi cộng thêm đáp số cho các tập có kích thước lớn hơn $k$. Tuy nhiên, có thể nhận thấy rằng trong bài này, một tập $Y$ kích thước $|Y|$ được xét trong công thức của mọi tập con của $Y$ có kích thước $\ge k$. Vì vậy, ta có thể viết phần biểu thức được nhân với $f(Y)$ dưới dạng:
 
 
 $$ (-1)^{|Y|-k} \cdot \binom{|Y|}{k} + (-1)^{|Y|-k-1} \cdot \binom{|Y|}{k+1} + (-1)^{|Y|-k-2} \cdot \binom{|Y|}{k+2} + \cdots + (-1)^{|Y|-|Y|} \cdot \binom{|Y|}{|Y|} $$
 
-Looking at Graham's (Graham, Knuth, Patashnik. "Concrete mathematics" [1998] ), we see a well-known formula for [binomial coefficients](binomial-coefficients.md):
+Tra sách của Graham (Graham, Knuth, Patashnik. "Concrete mathematics" [1998]), ta thấy một công thức quen thuộc về [hệ số nhị thức](binomial-coefficients.md):
 
 $$ \sum_{k=0}^m (-1)^k \cdot \binom{n}{k} = (-1)^m \cdot \binom{n-1}{m} $$
 
-Applying it here, we find that the entire sum of binomial coefficients is minimized:
+Áp dụng vào đây, ta thấy toàn bộ tổng các hệ số nhị thức được rút gọn thành:
 
 $$ (-1)^{|Y|-k} \cdot \binom{|Y|-1}{|Y|-k} $$
 
-Thus, for this task, we also obtained a solution with the asymptotics $O(2^n \cdot n)$:
+Như vậy, với bài này ta cũng được lời giải có độ phức tạp tiệm cận $O(2^n \cdot n)$:
 
 $$ ans = \sum_{Y ~ : ~ |Y| \ge k} (-1)^{|Y|-k} \cdot \binom{|Y|-1}{|Y|-k} \cdot f(Y) $$
 
-### The number of ways of going from a cell to another
+### Số cách đi từ một ô đến ô khác { #the-number-of-ways-of-going-from-a-cell-to-another }
 
-There is a field $n \times m$, and $k$ of its cells are impassable walls. A robot is initially at the cell $(1,1)$ (bottom left). The robot can only move right or up, and eventually it needs to get into the cell $(n,m)$, avoiding all obstacles. You need to count the number of ways he can do it.
+Cho một bảng $n \times m$, trong đó có $k$ ô là tường không đi qua được. Ban đầu robot ở ô $(1,1)$ (góc dưới bên trái). Robot chỉ được đi sang phải hoặc đi lên, và cuối cùng phải đến ô $(n,m)$ mà tránh mọi chướng ngại vật. Cần đếm số cách để nó làm được điều đó.
 
-Assume that the sizes $n$ and $m$ are very large (say, $10^9$), and the number $k$ is small (around $100$).
+Giả sử kích thước $n$ và $m$ rất lớn (chẳng hạn $10^9$), còn số $k$ nhỏ (khoảng $100$).
 
-For now, sort the obstacles by their coordinate $x$, and in case of equality — coordinate $y$.
+Trước mắt, sắp xếp các chướng ngại vật theo tọa độ $x$, nếu bằng nhau thì theo tọa độ $y$.
 
-Also just learn how to solve a problem without obstacles: i.e. learn how to count the number of ways to get from one cell to another. In one axis, we need to go through $x$ cells, and on the other, $y$ cells. From simple combinatorics, we get a formula using [binomial coefficients](binomial-coefficients.md):
+Đồng thời, ta cũng học cách giải bài toán không có chướng ngại vật: tức là đếm số cách đi từ một ô đến ô khác. Theo một trục, ta cần đi qua $x$ ô, còn theo trục kia là $y$ ô. Từ tổ hợp đơn giản, ta được công thức dùng [hệ số nhị thức](binomial-coefficients.md):
 
 $$\binom{x+y}{x}$$
 
-Now to count the number of ways to get from one cell to another, avoiding all obstacles, you can use inclusion-exclusion to solve the inverse problem: count the number of ways to walk through the board stepping at a subset of obstacles (and subtract it from the total number of ways).
+Bây giờ, để đếm số cách đi từ một ô đến ô khác mà tránh mọi chướng ngại vật, ta có thể dùng bao hàm - loại trừ để giải bài toán ngược: đếm số cách đi qua bảng mà giẫm lên một tập con các chướng ngại vật (rồi trừ nó khỏi tổng số cách).
 
-When iterating over a subset of the obstacles that we'll step, to count the number of ways to do this simply multiply the number of all paths from starting cell to the first of the selected obstacles, a first obstacle to the second, and so on, and then add or subtract this number from the answer, in accordance with the standard formula of inclusion-exclusion.
+Khi duyệt qua một tập con các chướng ngại vật mà ta sẽ giẫm lên, để đếm số cách làm điều này, chỉ cần nhân số đường đi từ ô xuất phát đến chướng ngại vật đầu tiên được chọn, từ chướng ngại vật đầu tiên đến chướng ngại vật thứ hai, và cứ thế, rồi cộng số này vào đáp số hoặc trừ đi theo công thức bao hàm - loại trừ chuẩn.
 
-However, this will again be non-polynomial in complexity $O(2^k \cdot k)$.
+Tuy nhiên, cách này vẫn có độ phức tạp không đa thức $O(2^k \cdot k)$.
 
-Here goes a polynomial solution:
+Sau đây là lời giải đa thức:
 
-We will use dynamic programming. For convenience, push (1,1) to the beginning and (n,m) at the end of the obstacles array. Let's compute the numbers $d[i]$ — the number of ways to get from the starting point (index $0$) to index $i$, without stepping on any other obstacle (except for $i$, of course). We will compute this number for all the obstacle cells, and also for the ending one.
+Ta dùng quy hoạch động. Để tiện, thêm (1,1) vào đầu và (n,m) vào cuối mảng chướng ngại vật. Ta tính các số $d[i]$: số cách đi từ điểm xuất phát (chỉ số $0$) đến chỉ số $i$ mà không giẫm lên bất kỳ chướng ngại vật nào khác (tất nhiên trừ $i$). Ta tính số này cho mọi ô chướng ngại vật và cả ô kết thúc.
 
-Let's forget for a second the obstacles and just count the number of paths from cell $0$ to $i$. We need to consider some "bad" paths, the ones that pass through the obstacles, and subtract them from the total number of ways of going from $0$ to $i$.
+Tạm quên các chướng ngại vật và chỉ đếm số đường đi từ ô $0$ đến $i$. Ta cần xét một số đường đi "xấu", là những đường đi qua chướng ngại vật, và trừ chúng khỏi tổng số cách đi từ $0$ đến $i$.
 
-When considering an obstacle $t$ between $0$ and $i$ ($0 < t < i$), on which we can step, we see that the number of paths from $0$ to $i$ that pass through $t$ which have $t$ as the **first obstacle between start and $i$**. We can compute that as: $d[t]$ multiplied by the number of arbitrary paths from $t$ to $i$. We can count the number of "bad" ways summing this for all $t$ between $0$ and $i$.
+Khi xét một chướng ngại vật $t$ nằm giữa $0$ và $i$ ($0 < t < i$) mà ta có thể giẫm lên, ta xét các đường đi từ $0$ đến $i$ qua $t$ trong đó $t$ là **chướng ngại vật đầu tiên giữa điểm xuất phát và $i$**. Số đường đi này tính bằng $d[t]$ nhân với số đường đi bất kỳ từ $t$ đến $i$. Cộng lại theo mọi $t$ nằm giữa $0$ và $i$, ta được số cách đi "xấu".
 
-We can compute $d[i]$ in $O(k)$ for $O(k)$ obstacles, so this solution has complexity $O(k^2)$.
+Ta tính được $d[i]$ trong $O(k)$ với $O(k)$ chướng ngại vật, nên lời giải này có độ phức tạp $O(k^2)$.
 
-### The number of coprime quadruples
+### Số bộ bốn nguyên tố cùng nhau { #the-number-of-coprime-quadruples }
 
-You're given $n$ numbers: $a_1, a_2, \ldots, a_n$. You are required to count the number of ways to choose four numbers so that their combined greatest common divisor is equal to one.
+Cho $n$ số: $a_1, a_2, \ldots, a_n$. Cần đếm số cách chọn ra bốn số sao cho ước chung lớn nhất của cả bốn số bằng một.
 
-We will solve the inverse problem — compute the number of "bad" quadruples, i.e. quadruples in which all numbers are divisible by a number $d > 1$.
+Ta giải bài toán ngược: tính số bộ bốn "xấu", tức là các bộ bốn mà mọi số đều chia hết cho một số $d > 1$.
 
-We will use the inclusion-exclusion principle while summing over square-free divisors $d > 1$, i.e. products of distinct primes. Non-square-free divisors do not correspond to new intersections of the prime-divisibility conditions and must not be included separately.
+Ta dùng nguyên lý bao hàm - loại trừ, lấy tổng theo các ước không có nhân tử chính phương (square-free) $d > 1$, tức là tích của các số nguyên tố phân biệt. Các ước có nhân tử chính phương không ứng với giao mới nào của các điều kiện chia hết cho số nguyên tố, và không được tính riêng.
 
 $$ans = \sum_{\substack{d \ge 2 \\ d\text{ square-free}}} (-1)^{deg(d)-1} \cdot f(d)$$
 
-where $deg(d)$ is the number of distinct primes in the factorization of the number $d$ and $f(d)$ the number of quadruples divisible by $d$.
+trong đó $deg(d)$ là số các số nguyên tố phân biệt trong phân tích của số $d$, còn $f(d)$ là số bộ bốn chia hết cho $d$.
 
-To calculate the function $f(d)$, you just have to count the number of multiples of $d$ (as mentioned on a previous task) and use [binomial coefficients](binomial-coefficients.md) to count the number of ways to choose four of them.
+Để tính hàm $f(d)$, bạn chỉ cần đếm số bội của $d$ (như đã nêu ở một bài trước) rồi dùng [hệ số nhị thức](binomial-coefficients.md) để đếm số cách chọn bốn trong số đó.
 
-Thus, using the formula of inclusions-exclusions we sum the number of groups of four divisible by a prime number, then subtract the number of quadruples which are divisible by the product of two primes, add quadruples divisible by three primes, etc.
+Như vậy, dùng công thức bao hàm - loại trừ, ta cộng số nhóm bốn chia hết cho một số nguyên tố, rồi trừ đi số bộ bốn chia hết cho tích hai số nguyên tố, cộng số bộ bốn chia hết cho ba số nguyên tố, v.v.
 
 
-### The number of harmonic triplets
+### Số bộ ba điều hòa { #the-number-of-harmonic-triplets }
 
-You are given a number $n \le 10^6$. You are required to count the number of triples $2 \le a < b < c \le n$ that satisfy one of the following conditions:
+Cho một số $n \le 10^6$. Cần đếm số bộ ba $2 \le a < b < c \le n$ thỏa mãn một trong các điều kiện sau:
 
-* or ${\rm gcd}(a,b) = {\rm gcd}(a,c) = {\rm gcd}(b,c) = 1$,
-* or ${\rm gcd}(a,b) > 1, {\rm gcd}(a,c) > 1, {\rm gcd}(b,c) > 1$.
+* hoặc ${\rm gcd}(a,b) = {\rm gcd}(a,c) = {\rm gcd}(b,c) = 1$,
+* hoặc ${\rm gcd}(a,b) > 1, {\rm gcd}(a,c) > 1, {\rm gcd}(b,c) > 1$.
 
-First, go straight to the inverse problem — i.e. count the number of non-harmonic triples.
+Trước hết, chuyển ngay sang bài toán ngược, tức là đếm số bộ ba không điều hòa.
 
-Second, note that any non-harmonic triplet is made of a pair of coprimes and a third number that is not coprime with at least one from the pair.
+Thứ hai, để ý rằng mọi bộ ba không điều hòa đều gồm một cặp số nguyên tố cùng nhau và một số thứ ba không nguyên tố cùng nhau với ít nhất một số trong cặp đó.
 
-Thus, the number of non-harmonic triples that contain $i$ is equal the number of integers from $2$ to $n$ that are coprimes with $i$ multiplied by the number of integers that are not coprime with $i$.
+Do đó, số bộ ba không điều hòa chứa $i$ bằng số các số nguyên từ $2$ đến $n$ nguyên tố cùng nhau với $i$ nhân với số các số nguyên không nguyên tố cùng nhau với $i$.
 
-Either $gcd(a,b) = 1 \wedge gcd(a,c) > 1 \wedge gcd(b,c) > 1$
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Phát biểu trên chưa chính xác: tích này đếm các bộ ba không điều hòa trong đó $i$ nguyên tố cùng nhau với đúng một trong hai số còn lại, chứ không phải mọi bộ ba chứa $i$.
+<!-- /vi:them -->
 
-or $gcd(a,b) = 1 \wedge gcd(a,c) = 1 \wedge gcd(b,c) > 1$
+Hoặc $gcd(a,b) = 1 \wedge gcd(a,c) > 1 \wedge gcd(b,c) > 1$
 
-In both of these cases, it will be counted twice. The first case will be counted when $i = a$ and when $i = b$. The second case will be counted when $i = b$ and when $i = c$. Therefore, to compute the number of non-harmonic triples, we sum this calculation through all $i$ from $2$ to $n$ and divide it by $2$.
+hoặc $gcd(a,b) = 1 \wedge gcd(a,c) = 1 \wedge gcd(b,c) > 1$
 
-Now all we have left to solve is to learn to count the number of coprimes to $i$ in the interval $[2;n]$. Although this problem has already been mentioned, the above solution is not suitable here — it would require the factorization of each of the integers from $2$ to $n$, and then iterating through all subsets of these primes.
+Trong cả hai trường hợp này, bộ ba sẽ được đếm hai lần. Trường hợp thứ nhất được đếm khi $i = a$ và khi $i = b$. Trường hợp thứ hai được đếm khi $i = b$ và khi $i = c$. Vì vậy, để tính số bộ ba không điều hòa, ta lấy tổng phép tính này theo mọi $i$ từ $2$ đến $n$ rồi chia cho $2$.
 
-A faster solution is possible with such modification of the sieve of Eratosthenes:
+Giờ việc còn lại là học cách đếm số các số nguyên tố cùng nhau với $i$ trong đoạn $[2;n]$. Mặc dù bài này đã được nhắc đến, lời giải ở trên không phù hợp ở đây: nó đòi hỏi phân tích từng số nguyên từ $2$ đến $n$ ra thừa số nguyên tố, rồi duyệt mọi tập con của các số nguyên tố đó.
 
-1. First, we find all numbers in the interval $[2;n]$ such that its simple factorization does not include a prime factor twice. We will also need to know, for these numbers, how many factors it includes.
-    * To do this we will maintain an array $deg[i]$ to store the number of primes in the factorization of $i$, and an array $good[i]$, to mark either if $i$ contains each factor at most once ($good[i] = 1$) or not ($good[i] = 0$). When iterating from $2$ to $n$, if we reach a number that has $deg$ equal to $0$, then it is a prime and its $deg$ is $1$.
-    * During the sieve of Eratosthenes, we will iterate $i$ from $2$ to $n$. When processing a prime number we go through all of its multiples and increase their $deg[]$. If one of these multiples is multiple of the square of $i$, then we can put $good$ as false.
+Có thể làm nhanh hơn bằng cách cải biên sàng Eratosthenes như sau:
 
-2. Second, we need to calculate the answer for all $i$ from $2$ to $n$, i.e., the array $cnt[]$ — the number of integers not coprime with $i$.
-    * To do this, remember how the formula of inclusion-exclusion works — actually here we implement the same concept, but with inverted logic: we iterate over a component (a product of primes from the factorization) and add or subtract its term on the formula of inclusion-exclusion of each of its multiples.
-    * So, let's say we are processing a number $i$ such that $good[i] = true$, i.e., it is involved in the formula of inclusion-exclusion. Iterate through all numbers that are multiples of $i$, and either add or subtract $\lfloor n/i \rfloor$ from their $cnt[]$ (the signal depends on $deg[i]$: if $deg[i]$ is odd, then we must add, otherwise subtract).
+1. Trước tiên, ta tìm mọi số trong đoạn $[2;n]$ mà phân tích thừa số nguyên tố không chứa thừa số nào hai lần. Với các số này, ta cũng cần biết chúng có bao nhiêu thừa số.
+    * Để làm điều này, ta duy trì mảng $deg[i]$ lưu số các số nguyên tố trong phân tích của $i$, và mảng $good[i]$ đánh dấu xem $i$ có chứa mỗi thừa số nhiều nhất một lần ($good[i] = 1$) hay không ($good[i] = 0$). Khi duyệt từ $2$ đến $n$, nếu gặp một số có $deg$ bằng $0$ thì đó là số nguyên tố và $deg$ của nó là $1$.
+    * Trong sàng Eratosthenes, ta duyệt $i$ từ $2$ đến $n$. Khi xử lý một số nguyên tố, ta đi qua mọi bội của nó và tăng $deg[]$ của chúng. Nếu một trong các bội này là bội của bình phương của $i$ thì ta đặt $good$ thành false.
 
-Here's a C++ implementation:
+2. Thứ hai, ta cần tính đáp số cho mọi $i$ từ $2$ đến $n$, tức là mảng $cnt[]$: số các số nguyên không nguyên tố cùng nhau với $i$.
+    * Để làm điều này, hãy nhớ lại cách công thức bao hàm - loại trừ hoạt động. Thực ra ở đây ta cài đặt cùng ý tưởng đó, nhưng với logic đảo ngược: ta duyệt qua một thành phần (một tích các số nguyên tố trong phân tích) rồi cộng hoặc trừ hạng tử của nó trong công thức bao hàm - loại trừ cho từng bội của nó.
+    * Vậy giả sử ta đang xử lý một số $i$ có $good[i] = true$, tức là nó tham gia vào công thức bao hàm - loại trừ. Duyệt mọi số là bội của $i$, và cộng $\lfloor n/i \rfloor$ vào $cnt[]$ của chúng hoặc trừ đi (dấu phụ thuộc vào $deg[i]$: nếu $deg[i]$ lẻ thì phải cộng, ngược lại thì trừ).
+
+Dưới đây là cài đặt C++:
 
 ```cpp
 int n;
@@ -393,23 +409,23 @@ long long solve() {
 }
 ```
 
-The asymptotics of our solution is $O(n \log n)$, as for almost every number up to $n$ we make $n/i$ iterations on the nested loop.
+Độ phức tạp tiệm cận của lời giải là $O(n \log n)$, vì với hầu hết mọi số đến $n$, ta thực hiện $n/i$ lần lặp trong vòng lặp lồng.
 
-### The number of permutations without fixed points (derangements)
+### Số hoán vị không có điểm bất động (hoán vị xáo trộn) { #the-number-of-permutations-without-fixed-points-derangements }
 
-Prove that the number of permutations of length $n$ without fixed points (i.e. no number $i$ is in position $i$ - also called a derangement) is equal to the following number:
+Chứng minh rằng số hoán vị độ dài $n$ không có điểm bất động (tức không có số $i$ nào ở vị trí $i$, còn gọi là hoán vị xáo trộn, derangement) bằng số sau:
 
 $$n! - \binom{n}{1} \cdot (n-1)! + \binom{n}{2} \cdot (n-2)! - \binom{n}{3} \cdot (n-3)! + \cdots \pm \binom{n}{n} \cdot (n-n)! $$
 
-and approximately equal to:
+và xấp xỉ bằng:
 
 $$ \frac{ n! }{ e } $$
 
-(if you round this expression to the nearest whole number — you get exactly the number of permutations without fixed points)
+(nếu làm tròn biểu thức này đến số nguyên gần nhất, bạn sẽ được đúng số hoán vị không có điểm bất động)
 
-Denote by $A_k$ the set of permutations of length $n$ with a fixed point at position $k$ ($1 \le k \le n$) (i.e. element $k$ is at position $k$).
+Gọi $A_k$ là tập các hoán vị độ dài $n$ có điểm bất động tại vị trí $k$ ($1 \le k \le n$) (tức là phần tử $k$ nằm ở vị trí $k$).
 
-We now use the formula of inclusion-exclusion to count the number of permutations with at least one fixed point. For this we need to learn to count sizes of an intersection of sets $A_i$, as follows:
+Giờ ta dùng công thức bao hàm - loại trừ để đếm số hoán vị có ít nhất một điểm bất động. Muốn vậy, ta cần học cách đếm kích thước giao của các tập $A_i$, như sau:
 
 $$\begin{eqnarray}
 \left| A_p \right| &=& (n-1)!\ , \\
@@ -418,44 +434,48 @@ $$\begin{eqnarray}
 \cdots ,
 \end{eqnarray}$$
 
-because if we know that the number of fixed points is equal $x$, then we know the position of $x$ elements of the permutation, and all other $(n-x)$ elements can be placed anywhere.
+vì nếu biết số điểm bất động bằng $x$ thì ta đã biết vị trí của $x$ phần tử trong hoán vị, còn tất cả $(n-x)$ phần tử khác có thể đặt ở bất kỳ đâu.
 
-Substituting this into the formula of inclusion-exclusion, and given that the number of ways to choose a subset of size $x$ from the set of $n$ elements is equal to $\binom{n}{x}$, we obtain a formula for the number of permutations with at least one fixed point:
+Thay vào công thức bao hàm - loại trừ, và lưu ý rằng số cách chọn một tập con kích thước $x$ từ tập $n$ phần tử bằng $\binom{n}{x}$, ta được công thức tính số hoán vị có ít nhất một điểm bất động:
 
 $$\binom{n}{1} \cdot (n-1)! - \binom{n}{2} \cdot (n-2)! + \binom{n}{3} \cdot (n-3)! - \cdots \pm \binom{n}{n} \cdot (n-n)! $$
 
-Then the number of permutations without fixed points is equal to:
+Khi đó số hoán vị không có điểm bất động bằng:
 
 $$n! - \binom{n}{1} \cdot (n-1)! + \binom{n}{2} \cdot (n-2)! - \binom{n}{3} \cdot (n-3)! + \cdots \pm \binom{n}{n} \cdot (n-n)! $$
 
-Simplifying this expression, we obtain **exact and approximate expressions for the number of permutations without fixed points**:
+Rút gọn biểu thức này, ta được **biểu thức chính xác và xấp xỉ cho số hoán vị không có điểm bất động**:
 
 $$ n! \left( 1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \cdots \pm \frac{1}{n!} \right ) \approx \frac{n!}{e} $$
 
-(because the sum in brackets are the first $n+1$ terms of the expansion in Taylor series $e^{-1}$)
+(vì tổng trong ngoặc là $n+1$ số hạng đầu trong khai triển chuỗi Taylor của $e^{-1}$)
 
-It is worth noting that a similar problem can be solved this way: when you need the fixed points were not among the $m$ first elements of permutations (and not among all, as we just solved). The formula obtained is as the given above accurate formula, but it will go up to the sum of $m$, instead of $n$.
+Đáng lưu ý là một bài toán tương tự cũng giải được theo cách này: khi bạn cần các điểm bất động không nằm trong $m$ phần tử đầu tiên của hoán vị (chứ không phải trong tất cả, như bài ta vừa giải). Công thức thu được giống công thức chính xác ở trên, nhưng chỉ lấy tổng đến $m$ thay vì $n$.
 
-## Practice Problems
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Cụ thể, đáp số là $\sum_{x=0}^{m} (-1)^x \binom{m}{x} (n-x)!$. Không thể chỉ cắt biểu thức rút gọn $n! \left( 1 - \frac{1}{1!} + \cdots \right)$ ở số hạng $\frac{1}{m!}$.
+<!-- /vi:them -->
 
-A list of tasks that can be solved using the principle of inclusions-exclusions:
+## Bài tập luyện tập { #practice-problems }
 
-* [UVA #10325 "The Lottery" [difficulty: low]](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1266)
-* [UVA #11806 "Cheerleaders" [difficulty: low]](http://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2906)
-* [TopCoder SRM 477 "CarelessSecretary" [difficulty: low]](http://www.topcoder.com/stat?c=problem_statement&pm=10875)
-* [TopCoder TCHS 16 "Divisibility" [difficulty: low]](http://community.topcoder.com/stat?c=problem_statement&pm=6658&rd=10068)
-* [SPOJ #6285 NGM2 , "Another Game With Numbers" [difficulty: low]](http://www.spoj.com/problems/NGM2/)
-* [TopCoder SRM 382 "CharmingTicketsEasy" [difficulty: medium]](http://community.topcoder.com/stat?c=problem_statement&pm=8470)
-* [TopCoder SRM 390 "SetOfPatterns" [difficulty: medium]](http://www.topcoder.com/stat?c=problem_statement&pm=8307)
-* [TopCoder SRM 176 "Deranged" [difficulty: medium]](http://community.topcoder.com/stat?c=problem_statement&pm=2013)
-* [TopCoder SRM 457 "TheHexagonsDivOne" [difficulty: medium]](http://community.topcoder.com/stat?c=problem_statement&pm=10702&rd=14144&rm=303184&cr=22697599)
-* [SPOJ #4191 MSKYCODE "Sky Code" [difficulty: medium]](http://www.spoj.com/problems/MSKYCODE/)
-* [SPOJ #4168 SQFREE "Square-free integers" [difficulty: medium]](http://www.spoj.com/problems/SQFREE/)
-* [CodeChef "Count Relations" [difficulty: medium]](http://www.codechef.com/JAN11/problems/COUNTREL/)
+Danh sách các bài có thể giải bằng nguyên lý bao hàm - loại trừ:
+
+* [UVA #10325 "The Lottery" [độ khó: thấp]](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1266)
+* [UVA #11806 "Cheerleaders" [độ khó: thấp]](http://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2906)
+* [TopCoder SRM 477 "CarelessSecretary" [độ khó: thấp]](http://www.topcoder.com/stat?c=problem_statement&pm=10875)
+* [TopCoder TCHS 16 "Divisibility" [độ khó: thấp]](http://community.topcoder.com/stat?c=problem_statement&pm=6658&rd=10068)
+* [SPOJ #6285 NGM2 , "Another Game With Numbers" [độ khó: thấp]](http://www.spoj.com/problems/NGM2/)
+* [TopCoder SRM 382 "CharmingTicketsEasy" [độ khó: trung bình]](http://community.topcoder.com/stat?c=problem_statement&pm=8470)
+* [TopCoder SRM 390 "SetOfPatterns" [độ khó: trung bình]](http://www.topcoder.com/stat?c=problem_statement&pm=8307)
+* [TopCoder SRM 176 "Deranged" [độ khó: trung bình]](http://community.topcoder.com/stat?c=problem_statement&pm=2013)
+* [TopCoder SRM 457 "TheHexagonsDivOne" [độ khó: trung bình]](http://community.topcoder.com/stat?c=problem_statement&pm=10702&rd=14144&rm=303184&cr=22697599)
+* [SPOJ #4191 MSKYCODE "Sky Code" [độ khó: trung bình]](http://www.spoj.com/problems/MSKYCODE/)
+* [SPOJ #4168 SQFREE "Square-free integers" [độ khó: trung bình]](http://www.spoj.com/problems/SQFREE/)
+* [CodeChef "Count Relations" [độ khó: trung bình]](http://www.codechef.com/JAN11/problems/COUNTREL/)
 * [SPOJ - Almost Prime Numbers Again](http://www.spoj.com/problems/KPRIMESB/)
 * [SPOJ - Find number of Pair of Friends](http://www.spoj.com/problems/IITKWPCH/)
 * [SPOJ - Balanced Cow Subsets](http://www.spoj.com/problems/SUBSET/)
-* [SPOJ - EASY MATH [difficulty: medium]](http://www.spoj.com/problems/EASYMATH/)
-* [SPOJ - MOMOS - FEASTOFPIGS [difficulty: easy]](https://www.spoj.com/problems/MOMOS/)
-* [Atcoder - Grid 2 [difficulty: easy]](https://atcoder.jp/contests/dp/tasks/dp_y/)
+* [SPOJ - EASY MATH [độ khó: trung bình]](http://www.spoj.com/problems/EASYMATH/)
+* [SPOJ - MOMOS - FEASTOFPIGS [độ khó: dễ]](https://www.spoj.com/problems/MOMOS/)
+* [Atcoder - Grid 2 [độ khó: dễ]](https://atcoder.jp/contests/dp/tasks/dp_y/)
 * [Codeforces - Count GCD](https://codeforces.com/contest/1750/problem/D)
