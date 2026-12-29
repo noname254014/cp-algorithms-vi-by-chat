@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 88,5%** (168.206 / 190.068 từ, 155 / 171 file)
+**Đã dịch: 88,8%** (168.839 / 190.068 từ, 156 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -21,7 +21,7 @@
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 14,9% | 2/5 |
 | Hình học | 93,7% | 25/26 |
-| Đồ thị | 73,9% | 39/47 |
+| Đồ thị | 75,1% | 40/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
 
@@ -60,7 +60,7 @@
 | [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Đã dịch | 5/5 | 5.480 | devin-1 |  |
 | [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Đã dịch | 6/6 | 5.943 | devin-1 |  |
 | [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Đã dịch | 6/6 | 4.396 | devin-1 |  |
-| [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Đang làm | 2/5 | 5.648 |  |  |
+| [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Đang làm | 3/5 | 5.648 |  |  |
 | [P32](packages/P32.md) | Đồ thị | Luồng | Chưa làm | 6/7 | 4.589 |  |  |
 | [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Chưa làm | 2/3 | 3.940 |  |  |
 | [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Chưa làm | 2/3 | 5.740 |  |  |
