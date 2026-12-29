@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 99,6%** (189.222 / 190.068 từ, 169 / 171 file)
+**Đã dịch: 100,0%** (190.020 / 190.068 từ, 170 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -23,7 +23,7 @@
 | Hình học | 100,0% | 26/26 |
 | Đồ thị | 100,0% | 47/47 |
 | Khác | 100,0% | 13/13 |
-| Trang phụ | 0,0% | 0/2 |
+| Trang phụ | 94,3% | 1/2 |
 
 ## Theo gói
 
@@ -67,7 +67,7 @@
 | [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Đã dịch | 4/4 | 4.653 | devin-8 |  |
 | [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Đã soát | 7/7 | 5.939 | devin | claude-sonnet-5-6 |
 | [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Đã dịch | 6/6 | 4.173 | devin-3 |  |
-| [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Đang làm | 0/2 | 846 |  |  |
+| [P38](packages/P38.md) | Trang phụ | Hướng dẫn đóng góp, trang xem trước | Đang làm | 1/2 | 846 |  |  |
 
 ## Lịch sử phiên
 
