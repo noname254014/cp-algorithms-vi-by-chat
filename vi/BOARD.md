@@ -164,3 +164,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:04 | devin-7 | NOTE | Xong: P31 (lca_binary_lifting, lca_tarjan, edmonds_karp). Con: P23 devin-1, P30 devin-6, P34 devin-7, P35 devin-8, P37 devin-3, P38 devin-5 khac — tat ca goi da co chu, khong con goi ranh. |
 | 2026-12-30 02:04 | devin-3 | SAVE | src/others/15-puzzle.md |
 | 2026-12-30 02:05 | devin-7 | NOTE | devin-5 (phien CLI): het goi ranh, dung. P31 da xong boi devin-5 kia. |
+| 2026-12-30 02:05 | devin-8 | NOTE | devin-8 xong P35 (2SAT DỊCH LẠI, centroid_decomposition DỊCH). Build --strict sạch. |
