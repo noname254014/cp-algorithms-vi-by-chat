@@ -2,80 +2,76 @@
 tags:
   - Original
 ---
+# Cây khung nhỏ nhất tốt thứ hai { #second-best-minimum-spanning-tree }
 
-# Second Best Minimum Spanning Tree
+Một Cây khung Nhỏ nhất $T$ là một cây cho đồ thị $G$ cho trước nối trên tất cả các đỉnh của đồ thị cho trước và có tổng trọng số các cạnh là tối thiểu, trong số tất cả các cây khung có thể.
+Một MST tốt thứ hai $T'$ là một cây khung, có tổng trọng số các cạnh nhỏ thứ hai, trong số tất cả các cây khung có thể của đồ thị $G$.
 
-A Minimum Spanning Tree $T$ is a tree for the given graph $G$ which spans over all vertices of the given graph and has the minimum weight sum of all the edges, from all the possible spanning trees.
-A second best MST $T'$ is a spanning tree, that has the second minimum weight sum of all the edges, from all the possible spanning trees of the graph $G$.
+## Nhận xét { #observation }
 
-## Observation
+Gọi $T$ là Cây khung Nhỏ nhất của một đồ thị $G$.
+Có thể nhận thấy rằng, Cây khung Nhỏ nhất tốt thứ hai khác với $T$ chỉ bởi một phép thay thế cạnh. (Đối với chứng minh của phát biểu này, tham khảo bài 23-1 [tại đây](http://www-bcf.usc.edu/~shanghua/teaching/Spring2010/public_html/files/HW2_Solutions_A.pdf)).
 
-Let $T$ be the Minimum Spanning Tree of a graph $G$.
-It can be observed, that the second best Minimum Spanning Tree differs from $T$ by only one edge replacement. (For a proof of this statement refer to problem 23-1 [here](http://www-bcf.usc.edu/~shanghua/teaching/Spring2010/public_html/files/HW2_Solutions_A.pdf)).
+Vậy ta cần tìm một cạnh $e_{new}$ không nằm trong $T$, và thay nó bằng một cạnh trong $T$ (gọi nó là $e_{old}$) sao cho đồ thị mới $T' = (T \cup \{e_{new}\}) \setminus \{e_{old}\}$ là một cây khung và hiệu trọng số ($e_{new} - e_{old}$) là tối thiểu.
 
-So we need to find an edge $e_{new}$ which is in not in $T$, and replace it with an edge in $T$ (let it be $e_{old}$) such that the new graph $T' = (T \cup \{e_{new}\}) \setminus \{e_{old}\}$ is a spanning tree and the weight difference ($e_{new} - e_{old}$) is minimum.
+## Dùng thuật toán Kruskal { #using-kruskals-algorithm }
 
+Ta có thể dùng thuật toán Kruskal để tìm MST trước, sau đó chỉ cần thử xóa một cạnh duy nhất khỏi nó và thay bằng một cạnh khác.
 
-## Using Kruskal's Algorithm
+1. Sắp xếp các cạnh trong $O(E \log E)$, sau đó tìm MST bằng Kruskal trong $O(E)$.
+2. Với mỗi cạnh trong MST (ta sẽ có $V-1$ cạnh trong đó) tạm thời loại nó khỏi danh sách cạnh để nó không thể được chọn.
+3. Sau đó, lại thử tìm MST trong $O(E)$ bằng các cạnh còn lại.
+4. Làm điều này cho tất cả các cạnh trong MST, và lấy kết quả tốt nhất trong tất cả.
 
-We can use Kruskal's algorithm to find the MST first, and then just try to remove a single edge from it and replace it with another.
+Lưu ý: ta không cần sắp xếp lại các cạnh cho Bước 3.
 
-1. Sort the edges in $O(E \log E)$, then find a MST using Kruskal in $O(E)$.
-2. For each edge in the MST (we will have $V-1$ edges in it) temporarily exclude it from the edge list so that it cannot be chosen.
-3. Then, again try to find a MST in $O(E)$ using the remaining edges.
-4. Do this for all the edges in MST, and take the best of all.
+Vậy, độ phức tạp thời gian tổng sẽ là $O(E \log V + E + V E)$ = $O(V E)$.
 
-Note: we don’t need to sort the edges again in for Step 3.
+## Mô hình hóa thành bài toán Tổ tiên Chung Gần nhất (LCA) { #modeling-into-a-lowest-common-ancestor-lca-problem }
 
-So, the overall time complexity will be $O(E \log V + E + V E)$ = $O(V E)$.
+Trong cách tiếp cận trước ta đã thử tất cả các khả năng xóa một cạnh của MST.
+Ở đây ta sẽ làm chính xác điều ngược lại.
+Ta thử thêm mọi cạnh chưa nằm trong MST.
 
+1. Sắp xếp các cạnh trong $O(E \log E)$, sau đó tìm MST bằng Kruskal trong $O(E)$.
+2. Với mỗi cạnh $e$ chưa nằm trong MST, tạm thời thêm nó vào MST, tạo ra một chu trình. Chu trình sẽ đi qua LCA.
+3. Tìm cạnh $k$ có trọng số lớn nhất trong chu trình mà không bằng $e$, bằng cách theo các đỉnh cha của các đỉnh của cạnh $e$, lên đến LCA.
+4. Xóa $k$ tạm thời, tạo ra một cây khung mới.
+5. Tính hiệu trọng số $\delta = weight(e) - weight(k)$, và ghi nhớ nó cùng với cạnh đã thay đổi.
+6. Lặp lại bước 2 cho tất cả các cạnh khác, và trả về cây khung có hiệu trọng số nhỏ nhất so với MST.
 
-## Modeling into a Lowest Common Ancestor (LCA) problem
+Độ phức tạp thời gian của thuật toán phụ thuộc vào cách ta tính các $k$, là các cạnh trọng số lớn nhất ở bước 2 của thuật toán này.
+Một cách tính chúng hiệu quả trong $O(E \log V)$ là chuyển bài toán thành bài toán Tổ tiên Chung Gần nhất (LCA).
 
-In the previous approach we tried all possibilities of removing one edge of the MST.
-Here we will do the exact opposite.
-We try to add every edge that is not already in the MST.
+Ta sẽ tiền xử lý LCA bằng cách lấy gốc MST và cũng tính các trọng số cạnh tối đa cho mỗi đỉnh trên các đường đi đến các tổ tiên của chúng.
+Điều này có thể được thực hiện bằng cách dùng [Binary Lifting](lca_binary_lifting.md) cho LCA.
 
-1. Sort the edges in $O(E \log E)$, then find a MST using Kruskal in $O(E)$.
-2. For each edge $e$ not already in the MST, temporarily add it to the MST, creating a cycle. The cycle will pass through the LCA.
-3. Find the edge $k$ with maximal weight in the cycle that is not equal to $e$, by following the parents of the nodes of edge $e$, up to the LCA.
-4. Remove $k$ temporarily, creating a new spanning tree.
-5. Compute the weight difference $\delta = weight(e) - weight(k)$, and remember it together with the changed edge.
-6. Repeat step 2 for all other edges, and return the spanning tree with the smallest weight difference to the MST.
+Độ phức tạp thời gian cuối cùng của cách tiếp cận này là $O(E \log V)$.
 
-The time complexity of the algorithm depends on how we compute the $k$s, which are the maximum weight edges in step 2 of this algorithm.
-One way to compute them efficiently in $O(E \log V)$ is to transform the problem into a Lowest Common Ancestor (LCA) problem.
-
-We will preprocess the LCA by rooting the MST and will also compute the maximum edge weights for each node on the paths to their ancestors. 
-This can be done using [Binary Lifting](lca_binary_lifting.md) for LCA.
-
-The final time complexity of this approach is $O(E \log V)$.
-
-For example:
+Ví dụ:
 
 <div style="text-align: center;">
   <img src="second_best_mst_1.png" alt="MST">
-  <img src="second_best_mst_2.png" alt="Second best MST">
+  <img src="second_best_mst_2.png" alt="MST tốt thứ hai">
   <br />
 
-*In the image left is the MST and right is the second best MST.*
+*Trong hình bên trái là MST và bên phải là MST tốt thứ hai.*
 </div>
 
+Trong đồ thị cho trước, giả sử ta lấy gốc MST tại đỉnh xanh ở trên cùng, và sau đó chạy thuật toán của ta bằng cách bắt đầu chọn các cạnh không nằm trong MST.
+Gọi cạnh được chọn đầu tiên là cạnh $(u, v)$ với trọng số 36.
+Thêm cạnh này vào cây tạo thành một chu trình 36 - 7 - 2 - 34.
 
-In the given graph suppose we root the MST at the blue vertex on the top, and then run our algorithm by start picking the edges not in MST.
-Let the edge picked first be the edge $(u, v)$ with weight 36.
-Adding this edge to the tree forms a cycle 36 - 7 - 2 - 34.
+Bây giờ ta sẽ tìm cạnh có trọng số lớn nhất trong chu trình này bằng cách tìm $\text{LCA}(u, v) = p$.
+Ta tính cạnh có trọng số lớn nhất trên các đường đi từ $u$ đến $p$ và từ $v$ đến $p$.
+Lưu ý: $\text{LCA}(u, v)$ cũng có thể bằng $u$ hoặc $v$ trong một số trường hợp.
+Trong ví dụ này ta sẽ thu được cạnh có trọng số 34 là trọng số cạnh lớn nhất trong chu trình.
+Bằng cách xóa cạnh ta thu được một cây khung mới, có hiệu trọng số chỉ là 2.
 
-Now we will find the maximum weight edge in this cycle by finding the $\text{LCA}(u, v) = p$.
-We compute the maximum weight edge on the paths from $u$ to $p$ and from $v$ to $p$.
-Note: the $\text{LCA}(u, v)$ can also be equal to $u$ or $v$ in some case.
-In this example we will get the edge with weight 34 as maximum edge weight in the cycle.
-By removing the edge we get a new spanning tree, that has a weight difference of only 2.
+Sau khi làm điều này cũng với tất cả các cạnh khác không thuộc MST ban đầu, ta có thể thấy rằng cây khung này cũng là cây khung tốt thứ hai tổng thể.
+Chọn cạnh có trọng số 14 sẽ tăng trọng số của cây thêm 7, chọn cạnh có trọng số 27 tăng nó thêm 14, chọn cạnh có trọng số 28 tăng nó thêm 21, và chọn cạnh có trọng số 39 sẽ tăng cây thêm 5.
 
-After doing this also with all other edges that are not part of the initial MST, we can see that this spanning tree was also the second best spanning tree overall.
-Choosing the edge with weight 14 will increase the weight of the tree by 7, choosing the edge with weight 27 increases it by 14, choosing the edge with weight 28 increases it by 21, and choosing the edge with weight 39 will increase the tree by 5.
-
-## Implementation
+## Cài đặt { #implementation }
 ```cpp
 struct edge {
     int s, e, w, id;
@@ -195,10 +191,10 @@ int main(void) {
 }
 ```
 
-## References
+## Tài liệu tham khảo { #references }
 
 1. Competitive Programming-3, by Steven Halim
 2. [web.mit.edu](http://web.mit.edu/6.263/www/quiz1-f05-sol.pdf)
 
-## Problems
+## Bài tập { #problems }
 * [Codeforces - Minimum spanning tree for each edge](https://codeforces.com/problemset/problem/609/E)
