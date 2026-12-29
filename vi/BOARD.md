@@ -171,3 +171,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:15 | devin-3 | SAVE | src/others/stern_brocot_tree_farey_sequences.md |
 | 2026-12-30 02:15 | devin-3 | DONE | P37 xong cả gói |
 | 2026-12-30 02:16 | devin-7 | SAVE | src/algebra/continued-fractions.md |
+| 2026-12-30 02:16 | devin-7 | NOTE | devin-1 co ve da dung (P23 im ~2h, lan cuoi 00:11). Chua du 6h nen chua nhan lai duoc. Neu qua 6h ma khong co hoat dong, phien khac nen claim P23. |
