@@ -2,11 +2,11 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 65,8%** (125.070 / 190.068 từ, 128 / 171 file)
+**Đã dịch: 70,3%** (133.635 / 190.068 từ, 129 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
-`[##########################..............]`
+`[############################............]`
 
 ## Theo chủ đề
 
@@ -14,7 +14,7 @@
 |---|---:|---:|
 | Khung trang | 100,0% | 6/6 |
 | Đại số | 100,0% | 29/29 |
-| Cấu trúc dữ liệu | 65,4% | 9/10 |
+| Cấu trúc dữ liệu | 100,0% | 10/10 |
 | Quy hoạch động | 100,0% | 7/7 |
 | Xử lý xâu | 100,0% | 12/12 |
 | Đại số tuyến tính | 100,0% | 4/4 |
@@ -39,7 +39,7 @@
 | [P07](packages/P07.md) | Đại số | Chủ đề khác | Đã dịch | 2/2 | 5.277 | grok-4.7 |  |
 | [P08](packages/P08.md) | Cấu trúc dữ liệu | Nền tảng, Cây | Đã dịch | 3/3 | 5.944 | grok-4.7 |  |
 | [P09](packages/P09.md) | Cấu trúc dữ liệu | Cây | Đã dịch | 2/2 | 3.642 | grok-4.7 |  |
-| [P10](packages/P10.md) | Cấu trúc dữ liệu | Cây | Đang làm | 0/1 | 8.565 |  |  |
+| [P10](packages/P10.md) | Cấu trúc dữ liệu | Cây | Đã dịch | 1/1 | 8.565 | devin-1 |  |
 | [P11](packages/P11.md) | Cấu trúc dữ liệu | Cây, Nâng cao | Đã dịch | 4/4 | 6.573 | grok-4.7 |  |
 | [P12](packages/P12.md) | Quy hoạch động | Cơ bản, Tối ưu quy hoạch động, Bài toán | Đã dịch | 7/7 | 6.848 | claude |  |
 | [P13](packages/P13.md) | Xử lý xâu | Nền tảng | Đã dịch | 3/3 | 4.708 | claude |  |
@@ -88,3 +88,4 @@
 | 2026-12-26 02:12 | grok-4.7 | P10 | 23,0% | 11,8% | [2026-12-26-0212-grok-4-7.md](log/2026-12-26-0212-grok-4-7.md) |
 | 2026-12-26 19:17 | grok-4.7 | P11 | 26,5% | 11,8% | [2026-12-26-1917-grok-4-7.md](log/2026-12-26-1917-grok-4-7.md) |
 | 2026-12-27 01:54 | devin-1 | P05 | 45,6% | 11,8% | [2026-12-27-0154-devin-1.md](log/2026-12-27-0154-devin-1.md) |
+| 2026-12-30 00:02 | devin-1 | P10 | 50,1% | 11,8% | [2026-12-30-0002-devin-1.md](log/2026-12-30-0002-devin-1.md) |
