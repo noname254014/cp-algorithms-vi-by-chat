@@ -28,7 +28,7 @@
 
 ## 3. HTTP links (cần canonical replacement)
 
-- line 1078 (P52.08): `http://staff.ustc.edu.cn/~cgong821/Wiley.Interscience.Elements.of.Information.Theory.Jul.2006.eBook-DDU.pdf` → status ?
+- line 1078 (P52.08): `http://staff.ustc.edu.cn/~cgong821/Wiley.Interscience.Elements.of.Information.Theory.Jul.2006.eBook-DDU.pdf` → status 200 (third-party PDF copy; vẫn unverified — cần canonical publisher/Wiley thay thế)
 
 ## 4. Quy tắc áp dụng
 

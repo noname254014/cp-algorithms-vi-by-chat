@@ -278,7 +278,7 @@ line,context,kind,url,host,scheme,http_status,final_url,check,decoded_query
 1043,P52.08,discovery_wrapper,https://www.google.com/search?q=https%3A%2F%2Flean-lang.org%2Fdocumentation%2F,www.google.com,https,,,not_checked_network_discovery_wrapper,https://lean-lang.org/documentation/
 1076,P52.08,canonical_candidate,https://doi.org/10.1017/CBO9780511843747,doi.org,https,200,https://www.cambridge.org/core/books/guide-to-experimental-algorithmics/CDB0CB718F6250E0806C909E1D3D1082,live_checked_metadata_only,
 1077,P52.08,canonical_candidate,https://doi.org/10.1017/CBO9780511804090,doi.org,https,200,https://www.cambridge.org/core/books/computational-complexity/3453CAFDEB0B4820B186FE69A64E1086,live_checked_metadata_only,
-1078,P52.08,http_link,http://staff.ustc.edu.cn/~cgong821/Wiley.Interscience.Elements.of.Information.Theory.Jul.2006.eBook-DDU.pdf,staff.ustc.edu.cn,http,?,,live_checked_metadata_only,
+1078,P52.08,http_link,http://staff.ustc.edu.cn/~cgong821/Wiley.Interscience.Elements.of.Information.Theory.Jul.2006.eBook-DDU.pdf,staff.ustc.edu.cn,http,200,,live_checked_metadata_only,
 1079,P52.08,canonical_candidate,https://shop.elsevier.com/books/distributed-algorithms/lynch/978-1-55860-348-6,shop.elsevier.com,https,200,,live_checked_metadata_only,
 1080,P52.08,canonical_candidate,https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE,www.cambridge.org,https,200,,live_checked_metadata_only,
 1081,P52.08,canonical_candidate,https://doi.org/10.1017/CBO9780511574931,doi.org,https,200,https://www.cambridge.org/core/books/algorithms-on-strings-trees-and-sequences/F0B095049C7E6EF5356F0A26686C20D3,live_checked_metadata_only,
