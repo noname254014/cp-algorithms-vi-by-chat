@@ -3,27 +3,39 @@ title: Calculating the determinant using Kraut method
 tags:
   - Original
 ---
-# Calculating the determinant using Kraut method in $O(N^3)$
+# Tính định thức bằng phương pháp Kraut trong $O(N^3)$ { #calculating-the-determinant-using-kraut-method-in-on3 }
 
-In this article, we'll describe how to find the determinant of the matrix using Kraut method, which works in $O(N^3)$.
+Bài này mô tả cách tìm định thức của ma trận bằng phương pháp Kraut, chạy trong $O(N^3)$.
 
-The Kraut algorithm finds decomposition of matrix $A$ as $A = L U$ where $L$ is lower triangular and $U$ is upper triangular matrix. Without loss of generality, we can assume that all the diagonal elements of $L$ are equal to 1. Once we know these matrices, it is easy to calculate the determinant of $A$: it is equal to the product of all the elements on the main diagonal of the matrix $U$.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** "Kraut" là cách bản gốc viết tên phương pháp Crout.
+<!-- /vi:them -->
 
-There is a theorem stating that any invertible matrix has a LU-decomposition, and it is unique, if and only if all its principle minors are non-zero. We consider only such decomposition in which the diagonal of matrix $L$ consists of ones.
+Thuật toán Kraut tìm một phân rã của ma trận $A$ dưới dạng $A = L U$, trong đó $L$ là ma trận tam giác dưới và $U$ là ma trận tam giác trên. Không mất tính tổng quát, ta có thể giả sử mọi phần tử trên đường chéo của $L$ đều bằng 1. Khi đã biết hai ma trận này, việc tính định thức của $A$ rất dễ: nó bằng tích tất cả các phần tử trên đường chéo chính của ma trận $U$.
 
-Let $A$ be the matrix and $N$ - its size. We will find the elements of the matrices $L$ and $U$ using the following steps:
+Có một định lý nói rằng mọi ma trận khả nghịch đều có phân rã LU, và phân rã đó là duy nhất, khi và chỉ khi tất cả các định thức con chính của nó đều khác 0. Ta chỉ xét phân rã mà đường chéo của ma trận $L$ gồm toàn số 1.
 
- 1. Let $L_{i i} = 1$ for $i = 1, 2, ..., N$.
- 2. For each $j = 1, 2, ..., N$ perform:
-      - For $i = 1, 2, ..., j$ find values 
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Phát biểu chính xác là: ma trận khả nghịch có phân rã LU như vậy (và duy nhất) khi và chỉ khi mọi định thức con chính *dẫn đầu* (leading principal minor, lấy ở góc trên bên trái, cấp từ 1 đến $N$) đều khác 0. Không cần mọi định thức con chính khác 0.
+<!-- /vi:them -->
+
+Gọi $A$ là ma trận và $N$ là kích thước của nó. Ta tìm các phần tử của hai ma trận $L$ và $U$ theo các bước sau:
+
+ 1. Đặt $L_{i i} = 1$ với $i = 1, 2, ..., N$.
+ 2. Với mỗi $j = 1, 2, ..., N$, thực hiện:
+      - Với $i = 1, 2, ..., j$, tìm các giá trị
         
         \[U_{ij} = A_{ij} - \sum_{k=1}^{i-1} L_{ik} \cdot U_{kj}\]
  
-      - Next, for $i = j+1, j+2, ..., N$ find values
+      - Tiếp theo, với $i = j+1, j+2, ..., N$, tìm các giá trị
  
         \[L_{ij} = \frac{1}{U_{jj}} \left(A_{ij} - \sum_{k=1}^{j-1} L_{ik} \cdot U_{kj} \right).\]
 
-## Implementation
+## Cài đặt { #implementation }
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** So với mô tả ở trên, mã bên dưới còn đổi chỗ hàng để chọn phần tử trụ (có chuẩn hóa theo tỉ lệ) và đổi dấu tương ứng. Lưu ý: bước kiểm tra hàng toàn số 0 ở đầu hàm dùng `> 0`, nên một hàng không có số dương nào cũng bị coi là hàng 0. Ví dụ, với ma trận `[[-1]]` hàm trả về 0 thay vì -1. Điều kiện đúng phải là `!= 0`.
+<!-- /vi:them -->
 
 ```java
 static BigInteger det (BigDecimal a [][], int n) {

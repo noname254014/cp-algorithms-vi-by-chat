@@ -4,25 +4,25 @@ tags:
 e_maxx_link: matrix_rank
 ---
 
-# Finding the rank of a matrix
+# Tìm hạng của ma trận { #finding-the-rank-of-a-matrix }
 
-**The rank of a matrix** is the largest number of linearly independent rows/columns of the matrix. The rank is not only defined  for square matrices.
+**Hạng của ma trận** là số lớn nhất các hàng/cột độc lập tuyến tính của ma trận. Hạng không chỉ được định nghĩa cho ma trận vuông.
 
-The rank of a matrix can also be defined as the largest order of any non-zero minor in the matrix.
+Cũng có thể định nghĩa hạng của ma trận là cấp lớn nhất của một định thức con khác 0 của ma trận.
 
-Let the matrix be rectangular and have size $N \times M$.
-Note that if the matrix is square and its determinant is non-zero, then the rank is $N$ ($=M$); otherwise it will be less. Generally, the rank of a matrix does not exceed $\min (N, M)$.
+Giả sử ma trận là ma trận chữ nhật, kích thước $N \times M$.
+Lưu ý rằng nếu ma trận vuông và định thức của nó khác 0 thì hạng bằng $N$ ($=M$); ngược lại hạng sẽ nhỏ hơn. Tổng quát, hạng của ma trận không vượt quá $\min (N, M)$.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-You can search for the rank using [Gaussian elimination](linear-system-gauss.md). We will perform the same operations as when solving the system or finding its determinant. But if at any step in the $i$-th column there are no rows with an non-empty entry among those that we didn't selected already, then we skip this step.
-Otherwise, if we have found a row with a non-zero element in the $i$-th column during the $i$-th step, then we mark this row as a selected one, increase the rank by one (initially the rank is set equal to $0$), and perform the usual operations of taking this row away from the rest.
+Ta có thể tìm hạng bằng [phép khử Gauss](linear-system-gauss.md). Ta thực hiện các phép biến đổi giống như khi giải hệ phương trình hoặc tìm định thức. Nhưng nếu ở một bước nào đó, trong cột thứ $i$ không có hàng nào chưa được chọn mà có phần tử khác 0, thì ta bỏ qua bước này.
+Ngược lại, nếu ở bước thứ $i$ ta tìm được một hàng có phần tử khác 0 trong cột thứ $i$, ta đánh dấu hàng đó là đã chọn, tăng hạng thêm 1 (ban đầu hạng được đặt bằng $0$), rồi thực hiện các phép biến đổi quen thuộc để trừ hàng này khỏi các hàng còn lại.
 
-## Complexity
+## Độ phức tạp { #complexity }
 
-This algorithm runs in $\mathcal{O}(n^3)$.
+Thuật toán này chạy trong $\mathcal{O}(n^3)$.
 
-## Implementation
+## Cài đặt { #implementation }
 
 ```{.cpp file=matrix-rank}
 const double EPS = 1E-9;
@@ -56,5 +56,5 @@ int compute_rank(vector<vector<double>> A) {
     return rank;
 }
 ```
-## Problems
+## Bài tập { #problems }
  * [TIMUS1041 Nikifor](http://acm.timus.ru/problem.aspx?space=1&num=1041)

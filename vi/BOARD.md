@@ -39,3 +39,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 06:37 | claude | SAVE | src/string/manacher.md, src/string/main_lorentz.md |
 | 2026-12-29 06:37 | claude | DONE | P16 xong cả gói |
 | 2026-12-29 06:37 | claude | CLAIM | P17: Ma trận |
+| 2026-12-29 13:04 | claude | SAVE | src/linear_algebra/determinant-gauss.md, src/linear_algebra/determinant-kraut.md, src/linear_algebra/rank-matrix.md |

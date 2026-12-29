@@ -4,21 +4,25 @@ tags:
 e_maxx_link: determinant_gauss
 ---
 
-# Calculating the determinant of a matrix by Gauss
+# Tính định thức ma trận bằng phương pháp Gauss { #calculating-the-determinant-of-a-matrix-by-gauss }
 
-Problem: Given a matrix $A$ of size $N \times N$. Compute its determinant.
+Bài toán: cho ma trận $A$ kích thước $N \times N$. Hãy tính định thức của nó.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-We use the ideas of [Gauss method for solving systems of linear equations](linear-system-gauss.md)
+Ta dùng các ý tưởng của [phương pháp Gauss để giải hệ phương trình tuyến tính](linear-system-gauss.md)
 
-We will perform the same steps as in the solution of systems of linear equations, excluding only the division of the current line to $a_{ij}$. These operations will not change the absolute value of the determinant of the matrix. When we exchange two lines of the matrix, however, the sign of the determinant can change.
+Ta thực hiện các bước giống như khi giải hệ phương trình tuyến tính, chỉ bỏ bước chia hàng hiện tại cho $a_{ij}$. Các phép biến đổi này không làm thay đổi giá trị tuyệt đối của định thức ma trận. Tuy nhiên, khi đổi chỗ hai hàng của ma trận, dấu của định thức có thể thay đổi.
 
-After applying Gauss on the matrix, we receive a diagonal matrix, whose determinant is just the product of the elements on the diagonal. The sign, as previously mentioned, can be determined by the number of exchanged rows (if odd, then the sign of the determinant should be reversed). Thus, we can use the Gauss algorithm to compute the determinant of the matrix in complexity $O(N^3)$.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Mã cài đặt bên dưới vẫn chia hàng hiện tại cho phần tử trụ (pivot), nhưng đã nhân phần tử đó vào `det` trước khi chia, nên kết quả vẫn đúng.
+<!-- /vi:them -->
 
-It should be noted that if at some point, we do not find non-zero cell in current column, the algorithm should stop and returns 0.
+Sau khi áp dụng Gauss lên ma trận, ta thu được một ma trận đường chéo, mà định thức của nó đơn giản là tích các phần tử trên đường chéo. Như đã nói ở trên, dấu được xác định theo số lần đổi chỗ hàng (nếu số lần là lẻ thì phải đảo dấu của định thức). Như vậy, ta có thể dùng thuật toán Gauss để tính định thức ma trận với độ phức tạp $O(N^3)$.
 
-## Implementation
+Cần lưu ý rằng nếu tại một bước nào đó ta không tìm được ô khác 0 trong cột hiện tại, thuật toán phải dừng và trả về 0.
+
+## Cài đặt { #implementation }
 
 ```cpp
 const double EPS = 1E-9;
@@ -50,5 +54,5 @@ for (int i=0; i<n; ++i) {
 cout << det;
 ```
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 * [Codeforces - Wizards and Bets](http://codeforces.com/contest/167/problem/E)
