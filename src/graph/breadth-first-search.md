@@ -154,6 +154,9 @@ tiêu chí là điều kiện $d_a [v] + d_b [v] = d_a [b]$.
 * Tìm _walk_ ngắn nhất có độ dài chẵn từ một đỉnh nguồn $s$ đến đỉnh đích $t$ trong một đồ thị không trọng số:
 Cho việc này, ta phải xây dựng một đồ thị phụ, có các đỉnh là trạng thái $(v, c)$, trong đó $v$ - nút hiện tại, $c = 0$ hoặc $c = 1$ - tính chẵn lẻ hiện tại.
 Bất kỳ cạnh $(u, v)$ của đồ thị gốc trong đồ thị mới này sẽ biến thành hai cạnh $((u, 0), (v, 1))$ và $((u, 1), (v, 0))$.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Bản gốc viết "in this new column" ("trong cột mới này"); ngữ cảnh cho thấy ý là "đồ thị mới" nên bản dịch theo nghĩa đó.
+<!-- /vi:them -->
 Sau đó ta chạy một BFS để tìm _walk_ ngắn nhất từ đỉnh bắt đầu $(s, 0)$ đến đỉnh kết thúc $(t, 0)$.<br>**Lưu ý**: Mục này dùng thuật ngữ "_walk_" thay vì "_path_" vì một lý do, vì các đỉnh có thể lặp lại trong _walk_ tìm được để làm độ dài của nó chẵn. Bài toán tìm _path_ ngắn nhất có độ dài chẵn là NP-Complete trong các đồ thị có hướng, và [có thể giải trong thời gian tuyến tính](https://onlinelibrary.wiley.com/doi/abs/10.1002/net.3230140403) trong các đồ thị vô hướng, nhưng với cách tiếp cận phức tạp hơn nhiều.
 
 ## Bài tập { #practice-problems }
