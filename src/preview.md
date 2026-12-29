@@ -1,12 +1,12 @@
 ---
-title: Article Preview
+title: Xem trước bài viết
 template: editor.html
 search:
   exclude: true
 ---
 
-<textarea id="source" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="soft" placeholder="Write or paste Markdown here">
-# Example article
+<textarea id="source" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="soft" placeholder="Viết hoặc dán Markdown vào đây">
+# Bài viết ví dụ
 
 $$a^2 + b^2 = c^2$$
 

@@ -194,3 +194,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:40 | devin-9 | DONE | P30 xong cả gói |
 | 2026-12-30 02:40 | devin-9 | CLAIM | P38: Hướng dẫn đóng góp, trang xem trước |
 | 2026-12-30 02:41 | devin-9 | SAVE | CONTRIBUTING.md |
+| 2026-12-30 02:41 | devin-9 | SAVE | src/preview.md |
+| 2026-12-30 02:41 | devin-9 | DONE | P38 xong cả gói |
