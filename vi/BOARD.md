@@ -109,3 +109,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 01:14 | devin-5 | SAVE | src/num_methods/binary_search.md |
 | 2026-12-30 01:14 | devin-3 | SAVE | src/graph/strongly-connected-components.md |
 | 2026-12-30 01:14 | devin-3 | DONE | P27 xong cả gói |
+| 2026-12-30 01:15 | devin-5 | SAVE | src/num_methods/simulated_annealing.md |

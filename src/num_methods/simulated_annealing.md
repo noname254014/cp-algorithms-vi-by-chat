@@ -3,9 +3,9 @@ tags:
     - Original
 ---
 
-# Mô phỏng luyện kim (Simulated Annealing) { #simulated-annealing }
+# Mô phỏng ủ kim loại (Simulated Annealing) { #simulated-annealing }
 
-**Mô phỏng luyện kim (SA)** là một thuật toán ngẫu nhiên, xấp xỉ cực trị toàn cục của một hàm. Nó được gọi là thuật toán ngẫu nhiên, vì nó sử dụng một lượng ngẫu nhiên nhất định trong việc tìm kiếm và do đó đầu ra của nó có thể khác nhau cho cùng một đầu vào.
+**Mô phỏng ủ kim loại (SA)** là một thuật toán ngẫu nhiên, xấp xỉ cực trị toàn cục của một hàm. Nó được gọi là thuật toán ngẫu nhiên, vì nó sử dụng một lượng ngẫu nhiên nhất định trong việc tìm kiếm và do đó đầu ra của nó có thể khác nhau cho cùng một đầu vào.
 
 ## Bài toán { #the-problem }
 
@@ -16,9 +16,9 @@ Ta được cho một hàm $E(s)$, tính năng lượng của trạng thái $s$.
 Bạn được cho một tập các nút trong không gian 2 chiều. Mỗi nút được đặc trưng bởi tọa độ $x$ và $y$ của nó. Nhiệm vụ của bạn là tìm một thứ tự của các nút, sẽ tối thiểu hóa khoảng cách cần đi khi thăm các nút này theo thứ tự đó.
 
 ## Động lực { #motivation }
-Luyện kim (annealing) là một quá trình luyện kim, trong đó một vật liệu được nung nóng và để nguội, nhằm cho phép các nguyên tử bên trong sắp xếp lại chính chúng theo một cấu hình có năng lượng nội tại tối thiểu, điều này lần lượt khiến vật liệu có các tính chất khác nhau. Trạng thái là cấu hình của các nguyên tử và năng lượng nội tại là hàm đang được tối thiểu hóa. Ta có thể nghĩ trạng thái ban đầu của các nguyên tử như một cực tiểu địa phương cho năng lượng nội tại của nó. Để khiến vật liệu sắp xếp lại các nguyên tử của nó, ta cần thúc đẩy nó đi qua một vùng mà năng lượng nội tại của nó không được tối thiểu hóa để đạt đến cực tiểu toàn cục. Sự thúc đẩy này được cho bởi việc nung nóng vật liệu đến nhiệt độ cao hơn.
+Ủ kim loại (annealing) là một quá trình luyện kim, trong đó một vật liệu được nung nóng và để nguội, nhằm cho phép các nguyên tử bên trong sắp xếp lại chính chúng theo một cấu hình có năng lượng nội tại tối thiểu, điều này lần lượt khiến vật liệu có các tính chất khác nhau. Trạng thái là cấu hình của các nguyên tử và năng lượng nội tại là hàm đang được tối thiểu hóa. Ta có thể nghĩ trạng thái ban đầu của các nguyên tử như một cực tiểu địa phương cho năng lượng nội tại của nó. Để khiến vật liệu sắp xếp lại các nguyên tử của nó, ta cần thúc đẩy nó đi qua một vùng mà năng lượng nội tại của nó không được tối thiểu hóa để đạt đến cực tiểu toàn cục. Sự thúc đẩy này được cho bởi việc nung nóng vật liệu đến nhiệt độ cao hơn.
 
-Mô phỏng luyện kim, theo nghĩa đen, mô phỏng quá trình này. Ta bắt đầu với một trạng thái ngẫu nhiên nào đó (vật liệu) và đặt một nhiệt độ cao (nung nóng nó). Bây giờ, thuật toán sẵn sàng chấp nhận các trạng thái có năng lượng cao hơn trạng thái hiện tại, vì nó được thúc đẩy bởi nhiệt độ cao. Điều này ngăn thuật toán bị mắc kẹt trong các cực tiểu địa phương và di chuyển về phía cực tiểu toàn cục. Khi thời gian trôi qua, thuật toán nguội đi và từ chối các trạng thái có năng lượng cao hơn và di chuyển vào cực tiểu gần nhất mà nó đã tìm được.
+Mô phỏng ủ kim loại, theo nghĩa đen, mô phỏng quá trình này. Ta bắt đầu với một trạng thái ngẫu nhiên nào đó (vật liệu) và đặt một nhiệt độ cao (nung nóng nó). Bây giờ, thuật toán sẵn sàng chấp nhận các trạng thái có năng lượng cao hơn trạng thái hiện tại, vì nó được thúc đẩy bởi nhiệt độ cao. Điều này ngăn thuật toán bị mắc kẹt trong các cực tiểu địa phương và di chuyển về phía cực tiểu toàn cục. Khi thời gian trôi qua, thuật toán nguội đi và từ chối các trạng thái có năng lượng cao hơn và di chuyển vào cực tiểu gần nhất mà nó đã tìm được.
 
 ### Hàm năng lượng E(s) { #the-energy-function-es }
 
@@ -26,7 +26,7 @@ $E(s)$ là hàm cần được tối thiểu hóa (hoặc tối đa hóa). Nó �
 
 ### Trạng thái { #state }
 
-Không gian trạng thái là miền của hàm năng lượng, $E(s)$, và một trạng thái là bất kỳ phần tử nào thuộc không gian trạng thái. Trong trường hợp TSP, tất cả các đường đi có thể mà ta có thể thực hiện để thăm tất cả các nút là không gian trạng thái, và bất kỳ một trong các đường đi này có thể được coi là một trạng thái.
+Không gian trạng thái là miền của hàm năng lượng, $E(s)$, và một trạng thái là bất kỳ phần tử nào thuộc không gian trạng thái. Trong trường hợp TSP, tất cả các đường đi khả dĩ mà ta có thể đi để thăm hết các nút là không gian trạng thái, và bất kỳ một đường đi nào trong số đó cũng có thể được coi là một trạng thái.
 
 ### Trạng thái lân cận { #neighbouring-state }
 
@@ -34,20 +34,20 @@ Không gian trạng thái là miền của hàm năng lượng, $E(s)$, và mộ
 
 ## Thuật toán { #algorithm }
 
-Ta bắt đầu với một trạng thái ngẫu nhiên $s$. Ở mỗi bước, ta chọn một trạng thái lân cận $s_{next}$ của trạng thái hiện tại $s$. Nếu $E(s_{next}) < E(s)$, thì ta cập nhật $s = s_{next}$. Nếu không, ta dùng một hàm chấp nhận xác suất $P(E(s),E(s_{next}),T)$ quyết định xem ta có nên di chuyển đến $s_{next}$ hay ở lại $s$. $T$ ở đây là nhiệt độ, ban đầu được đặt ở giá trị cao và giảm chậm theo mỗi bước. Nhiệt độ càng cao, càng có khả năng di chuyển đến $s_{next}$.
+Ta bắt đầu với một trạng thái ngẫu nhiên $s$. Ở mỗi bước, ta chọn một trạng thái lân cận $s_{next}$ của trạng thái hiện tại $s$. Nếu $E(s_{next}) < E(s)$, thì ta cập nhật $s = s_{next}$. Nếu không, ta dùng một hàm chấp nhận xác suất $P(E(s),E(s_{next}),T)$ quyết định xem ta có nên di chuyển đến $s_{next}$ hay ở lại $s$. T ở đây là nhiệt độ, ban đầu được đặt ở giá trị cao và giảm chậm theo mỗi bước. Nhiệt độ càng cao, càng có khả năng di chuyển đến $s_{next}$.
 Đồng thời ta cũng theo dõi trạng thái tốt nhất $s_{best}$ qua tất cả các vòng lặp. Tiếp tục cho đến khi hội tụ hoặc hết thời gian.
 
 
 <center>
 <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Hill_Climbing_with_Simulated_Annealing.gif" width="800px">
 <br>
-<i>Một biểu diễn trực quan của mô phỏng luyện kim, tìm kiếm các cực đại của hàm này với nhiều cực đại địa phương.</i>
+<i>Một biểu diễn trực quan của mô phỏng ủ kim loại, tìm kiếm các cực đại của hàm này với nhiều cực đại địa phương.</i>
 <br>
 </center>
 
-### Nhiệt độ(T) và suy giảm(u) { #temperaturet-and-decayu }
+### Nhiệt độ (T) và hệ số suy giảm (u) { #temperaturet-and-decayu }
 
-Nhiệt độ của hệ thống lượng hóa mức độ sẵn sàng của thuật toán để chấp nhận một trạng thái có năng lượng cao hơn. Sự suy giảm là một hằng số lượng hóa “tốc độ làm nguội” của thuật toán. Tốc độ làm nguội chậm (giá trị $u$ lớn hơn) được biết là cho kết quả tốt hơn.
+Nhiệt độ của hệ thống lượng hóa mức độ sẵn sàng của thuật toán để chấp nhận một trạng thái có năng lượng cao hơn. Hệ số suy giảm là một hằng số lượng hóa “tốc độ làm nguội” của thuật toán. Tốc độ làm nguội chậm (giá trị $u$ lớn hơn) được biết là cho kết quả tốt hơn.
 
 ## Hàm Chấp nhận Xác suất (PAF) { #probability-acceptance-functionpaf }
 
@@ -57,7 +57,7 @@ $P(E,E_{next},T) =
        \text{False} &\quad\text{ngược lại}\\
      \end{cases}$
 
-Ở đây, $\mathcal{U}_{[0,1]}$ là một giá trị ngẫu nhiên đều liên tục trên $[0,1]$. Hàm này nhận trạng thái hiện tại, trạng thái tiếp theo và nhiệt độ, trả về một giá trị boolean, cho phép tìm kiếm của ta biết xem nó có nên di chuyển đến $s_{next}$ hay ở lại $s$. Lưu ý rằng với $E_{next} < E$ , hàm này sẽ luôn trả về True, nếu không nó vẫn có thể thực hiện bước đi với xác suất $\exp(-\frac{E_{next}-E}{T})$, tương ứng với [độ đo Gibbs](https://en.wikipedia.org/wiki/Gibbs_measure).
+Ở đây, $\mathcal{U}_{[0,1]}$ là một giá trị ngẫu nhiên đều liên tục trên $[0,1]$. Hàm này nhận trạng thái hiện tại, trạng thái tiếp theo và nhiệt độ, trả về một giá trị boolean cho biết tìm kiếm có nên di chuyển đến $s_{next}$ hay ở lại $s$. Lưu ý rằng với $E_{next} < E$ , hàm này sẽ luôn trả về True, nếu không nó vẫn có thể thực hiện bước đi với xác suất $\exp(-\frac{E_{next}-E}{T})$, tương ứng với [độ đo Gibbs](https://en.wikipedia.org/wiki/Gibbs_measure).
 
 ```cpp
 bool P(double E,double E_next,double T,mt19937 rng){
@@ -119,13 +119,13 @@ pair<double, state> simAnneal() {
 
 ### Các tham số { #parameters }
 - $T$ : Nhiệt độ ban đầu. Đặt nó ở giá trị cao hơn nếu bạn muốn tìm kiếm chạy lâu hơn.
-- $u$ : Sự suy giảm. Quyết định tốc độ làm nguội. Tốc độ làm nguội chậm hơn (giá trị u lớn hơn) thường cho kết quả tốt hơn, với cái giá là chạy lâu hơn. Đảm bảo $u < 1$.
+- $u$ : Hệ số suy giảm. Quyết định tốc độ làm nguội. Tốc độ làm nguội chậm hơn (giá trị u lớn hơn) thường cho kết quả tốt hơn, với cái giá là chạy lâu hơn. Đảm bảo $u < 1$.
 
-Số vòng lặp mà vòng lặp sẽ chạy là được cho bởi biểu thức
+Số vòng lặp mà thuật toán sẽ chạy được cho bởi biểu thức
 
 $N =   \lceil -\log_{u}{T} \rceil$
 
-Mẹo chọn $T$ và $u$ : Nếu có nhiều cực tiểu địa phương và không gian trạng thái rộng, đặt $u = 0.999$, cho tốc độ làm nguội chậm, sẽ cho phép thuật toán khám phá nhiều khả năng hơn. Mặt khác, nếu không gian trạng thái hẹp hơn, $u = 0.99$ sẽ đủ. Nếu bạn không chắc, hãy an toàn bằng cách đặt $u = 0.998$ hoặc cao hơn. Tính độ phức tạp thời gian của một vòng lặp đơn của thuật toán, và dùng nó để xấp xỉ một giá trị $N$ sẽ ngăn TLE, sau đó dùng công thức dưới đây để thu $T$.
+Mẹo chọn $T$ và $u$ : Nếu có nhiều cực tiểu địa phương và không gian trạng thái rộng, đặt $u = 0.999$, cho tốc độ làm nguội chậm, sẽ cho phép thuật toán khám phá nhiều khả năng hơn. Mặt khác, nếu không gian trạng thái hẹp hơn, $u = 0.99$ sẽ đủ. Nếu bạn không chắc, hãy an toàn bằng cách đặt $u = 0.998$ hoặc cao hơn. Tính độ phức tạp thời gian của một lần lặp của thuật toán, và dùng nó để xấp xỉ một giá trị $N$ sẽ ngăn TLE, sau đó dùng công thức dưới đây để thu $T$.
 
 $T = u^{-N}$
 
@@ -180,7 +180,7 @@ int main() {
 ## Các sửa đổi tiếp theo của thuật toán: { #further-modifications-to-the-algorithm }
 
 - Thêm điều kiện thoát dựa trên thời gian vào vòng lặp while để ngăn TLE
-- Sự suy giảm được cài đặt ở trên là suy giảm hàm mũ. Bạn luôn có thể thay nó bằng một hàm suy giảm theo nhu cầu của bạn.
+- Hệ số suy giảm được cài đặt ở trên là suy giảm hàm mũ. Bạn luôn có thể thay nó bằng một hàm suy giảm theo nhu cầu của bạn.
 - Hàm chấp nhận xác suất cho ở trên, ưu tiên chấp nhận các trạng thái có năng lượng thấp hơn vì hệ số $E_{next} - E$ trong tử số của số mũ. Bạn có thể đơn giản xóa hệ số này, để làm cho PAF độc lập với sự khác biệt trong các năng lượng.
 - Ảnh hưởng của sự khác biệt trong các năng lượng, $E_{next} - E$, lên PAF có thể được tăng/giảm bằng cách tăng/giảm cơ số của số mũ như hiển thị bên dưới:
 ```cpp
