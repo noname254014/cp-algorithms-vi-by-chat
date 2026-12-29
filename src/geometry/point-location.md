@@ -1,80 +1,80 @@
 ---
-title: Point location in O(log n)
+title: Định vị điểm trong O(log n)
 tags:
   - Original
 ---
-# Point location in $O(log n)$
+# Định vị điểm trong $O(log n)$ { #point-location-in-olog-n }
 
-Consider the following problem: you are given a [planar subdivision](https://en.wikipedia.org/wiki/Planar_straight-line_graph) without any vertices of degree one and zero, and a lot of queries.
-Each query is a point, for which we should determine the face of the subdivision it belongs to.
-We will answer each query in $O(\log n)$ offline.<br>
-This problem may arise when you need to locate some points in a Voronoi diagram or in some simple polygon.
+Xét bài toán sau: cho trước một [phân hoạch phẳng](https://en.wikipedia.org/wiki/Planar_straight-line_graph) không có đỉnh nào có bậc 1 hoặc bậc 0, cùng rất nhiều truy vấn.
+Mỗi truy vấn là một điểm, và ta phải xác định điểm đó thuộc mặt nào của phân hoạch.
+Ta sẽ trả lời mỗi truy vấn trong $O(\log n)$ theo kiểu ngoại tuyến.<br>
+Bài toán này có thể phát sinh khi bạn cần định vị một số điểm trong sơ đồ Voronoi hoặc trong một đa giác đơn nào đó.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-Firstly, for each query point $p\ (x_0, y_0)$ we want to find such an edge that if the point belongs to any edge, the point lies on the edge we found, otherwise this edge must intersect the line $x = x_0$ at some unique point $(x_0, y)$ where $y < y_0$ and this $y$ is maximum among all such edges.
-The following image shows both cases.
-
-<div style="text-align: center;">
-  <img src="point_location_goal.png" alt="Image of Goal">
-</div>
-
-We will solve this problem offline using the sweep line algorithm. Let's iterate over x-coordinates of query points and edges' endpoints in increasing order and keep a set of edges $s$. For each x-coordinate we will add some events beforehand.
-
-The events will be of four types: _add_, _remove_, _vertical_, _get_.
-For each vertical edge (both endpoints have the same x-coordinate) we will add one _vertical_ event for the corresponding x-coordinate.
-For every other edge we will add one _add_ event for the minimum of x-coordinates of the endpoints and one _remove_ event for the maximum of x-coordinates of the endpoints.
-Finally, for each query point we will add one _get_ event for its x-coordinate.
-
-For each x-coordinate we will sort the events by their types in order (_vertical_, _get_, _remove_, _add_).
-The following image shows all events in sorted order for each x-coordinate.
+Trước tiên, với mỗi điểm truy vấn $p\ (x_0, y_0)$, ta muốn tìm một cạnh sao cho: nếu điểm thuộc một cạnh nào đó thì điểm nằm trên cạnh ta tìm được; ngược lại, cạnh này phải cắt đường thẳng $x = x_0$ tại một điểm duy nhất $(x_0, y)$ với $y < y_0$, và $y$ này là lớn nhất trong tất cả các cạnh như vậy.
+Hình sau minh họa cả hai trường hợp.
 
 <div style="text-align: center;">
-  <img src="point_location_events.png" alt="Image of Events">
+  <img src="point_location_goal.png" alt="Hình minh họa mục tiêu">
 </div>
 
-We will keep two sets during the sweep-line process.
-A set $t$ for all non-vertical edges, and one set $vert$ especially for the vertical ones.
-We will clear the set $vert$ at the beginning of processing each x-coordinate.
+Ta sẽ giải bài này theo kiểu ngoại tuyến bằng thuật toán đường quét. Duyệt các tọa độ x của các điểm truy vấn và các đầu mút cạnh theo thứ tự tăng dần, đồng thời duy trì một tập hợp các cạnh $s$. Với mỗi tọa độ x, ta sẽ thêm sẵn một số sự kiện.
 
-Now let's process the events for a fixed x-coordinate.
+Các sự kiện có bốn loại: _add_ (thêm), _remove_ (xóa), _vertical_ (dọc), _get_ (lấy).
+Với mỗi cạnh thẳng đứng (hai đầu mút có cùng tọa độ x), ta thêm một sự kiện _vertical_ cho tọa độ x tương ứng.
+Với mỗi cạnh còn lại, ta thêm một sự kiện _add_ cho hoành độ nhỏ nhất của hai đầu mút và một sự kiện _remove_ cho hoành độ lớn nhất của hai đầu mút.
+Cuối cùng, với mỗi điểm truy vấn ta thêm một sự kiện _get_ cho tọa độ x của nó.
 
- - If we got a _vertical_ event, we will simply insert the minimum y-coordinate of the corresponding edge's endpoints to $vert$.
- - If we got a _remove_ or _add_ event, we will remove the corresponding edge from $t$ or add it to $t$.
- - Finally, for each _get_ event we must check if the point lies on some vertical edge by performing a binary search in $vert$.
-If the point doesn't lie on any vertical edge, we must find the answer for this query in $t$.
-To do this, we again make a binary search.
-In order to handle some degenerate cases (e.g. in case of the triangle $(0,~0)$, $(0,~2)$, $(1, 1)$ when we query the point $(0,~0)$), we must answer all _get_ events again after we processed all the events for this x-coordinate and choose the best of two answers.
+Với mỗi tọa độ x, ta sắp xếp các sự kiện theo loại theo thứ tự (_vertical_, _get_, _remove_, _add_).
+Hình sau cho thấy tất cả các sự kiện đã sắp xếp theo thứ tự cho mỗi tọa độ x.
 
-Now let's choose a comparator for the set $t$.
-This comparator should check if one edge doesn't lie above other for every x-coordinate they both cover. Suppose that we have two edges $(a, b)$ and $(c, d)$. Then the comparator is (in pseudocode):<br>
+<div style="text-align: center;">
+  <img src="point_location_events.png" alt="Hình minh họa các sự kiện">
+</div>
+
+Trong quá trình đường quét, ta duy trì hai tập hợp.
+Một tập $t$ chứa tất cả các cạnh không thẳng đứng, và một tập $vert$ dành riêng cho các cạnh thẳng đứng.
+Ta sẽ xóa sạch tập $vert$ ở đầu mỗi lần xử lý một tọa độ x.
+
+Bây giờ hãy xử lý các sự kiện cho một tọa độ x cố định.
+
+ - Nếu nhận sự kiện _vertical_, ta đơn giản chèn tung độ nhỏ nhất của hai đầu mút cạnh tương ứng vào $vert$.
+ - Nếu nhận sự kiện _remove_ hoặc _add_, ta xóa cạnh tương ứng khỏi $t$ hoặc thêm nó vào $t$.
+ - Cuối cùng, với mỗi sự kiện _get_, ta phải kiểm tra xem điểm có nằm trên một cạnh thẳng đứng nào đó không bằng cách tìm kiếm nhị phân trong $vert$.
+Nếu điểm không nằm trên cạnh thẳng đứng nào, ta phải tìm đáp án cho truy vấn này trong $t$.
+Để làm việc đó, ta lại thực hiện tìm kiếm nhị phân.
+Để xử lý một số trường hợp suy biến (ví dụ với tam giác $(0,~0)$, $(0,~2)$, $(1, 1)$ khi ta truy vấn điểm $(0,~0)$), ta phải trả lời lại tất cả các sự kiện _get_ sau khi đã xử lý hết sự kiện của tọa độ x này và chọn đáp án tốt hơn trong hai đáp án.
+
+Bây giờ hãy chọn một comparator cho tập $t$.
+Comparator này phải kiểm tra xem cạnh này có nằm phía trên cạnh kia hay không với mọi tọa độ x mà cả hai cùng bao phủ. Giả sử ta có hai cạnh $(a, b)$ và $(c, d)$. Khi đó comparator là (dạng mã giả):<br>
 
 $val = sgn((b - a)\times(c - a)) + sgn((b - a)\times(d - a))$<br>
-<b>if</b> $val \neq 0$<br>
-<b>then return</b> $val > 0$<br>
+<b>nếu</b> $val \neq 0$<br>
+<b>thì trả về</b> $val > 0$<br>
 $val = sgn((d - c)\times(a - c)) + sgn((d - c)\times(b - c))$<br>
-<b>return</b> $val < 0$<br>
+<b>trả về</b> $val < 0$<br>
 
-Now for every query we have the corresponding edge.
-How to find the face?
-If we couldn't find the edge it means that the point is in the outer face.
-If the point belongs to the edge we found, the face is not unique.
-Otherwise, there are two candidates - the faces that are bounded by this edge.
-How to check which one is the answer? Note that the edge is not vertical.
-Then the answer is the face that is above this edge.
-Let's find such a face for each non-vertical edge.
-Consider a counter-clockwise traversal of each face.
-If during this traversal we increased x-coordinate while passing through the edge, then this face is the face we need to find for this edge.
+Bây giờ với mỗi truy vấn, ta đã có cạnh tương ứng.
+Làm sao tìm mặt?
+Nếu ta không tìm được cạnh nào, nghĩa là điểm nằm ở mặt ngoài cùng.
+Nếu điểm thuộc cạnh ta tìm được, mặt không duy nhất.
+Ngược lại, có hai ứng viên — các mặt bị chặn bởi cạnh này.
+Kiểm tra xem cái nào là đáp án thế nào? Lưu ý rằng cạnh không thẳng đứng.
+Khi đó đáp án là mặt nằm phía trên cạnh này.
+Hãy tìm mặt như vậy cho mỗi cạnh không thẳng đứng.
+Xét một lần duyệt ngược chiều kim đồng hồ của mỗi mặt.
+Nếu trong lần duyệt này ta tăng tọa độ x khi đi qua cạnh, thì mặt đó chính là mặt ta cần tìm cho cạnh này.
 
-## Notes
+## Ghi chú { #notes }
 
-Actually, with persistent trees this approach can be used to answer the queries online.
+Thực tế, với các cây bền, cách tiếp cận này có thể dùng để trả lời truy vấn trực tuyến.
 
-## Implementation
+## Cài đặt { #implementation }
 
-The following code is implemented for integers, but it can be easily modified to work with doubles (by changing the compare methods and the point type).
-This implementation assumes that the subdivision is correctly stored inside a [DCEL](https://en.wikipedia.org/wiki/Doubly_connected_edge_list) and the outer face is numbered $-1$.<br>
-For each query a pair $(1, i)$ is returned if the point lies strictly inside the face number $i$, and a pair $(0, i)$ is returned if the point lies on the edge number $i$.
+Đoạn mã sau được cài đặt cho số nguyên, nhưng có thể dễ dàng sửa để chạy với số thực (bằng cách đổi các hàm so sánh và kiểu điểm).
+Cài đặt này giả định rằng phân hoạch được lưu đúng trong một [DCEL](https://en.wikipedia.org/wiki/Doubly_connected_edge_list) và mặt ngoài cùng được đánh số $-1$.<br>
+Với mỗi truy vấn, cặp $(1, i)$ được trả về nếu điểm nằm hoàn toàn trong mặt số $i$, và cặp $(0, i)$ được trả về nếu điểm nằm trên cạnh số $i$.
 
 ```{.cpp file=point-location}
 typedef long long ll;
@@ -295,6 +295,6 @@ vector<pair<int, int>> point_location(DCEL planar, vector<pt> queries)
 }
 ```
 
-## Problems
+## Bài toán { #problems }
  * [TIMUS 1848 Fly Hunt](http://acm.timus.ru/problem.aspx?space=1&num=1848&locale=en)
  * [UVA 12310 Point Location](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=297&page=show_problem&problem=3732)
