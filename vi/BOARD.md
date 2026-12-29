@@ -44,3 +44,5 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-29 13:05 | claude | DONE | P17 xong cả gói |
 | 2026-12-29 13:06 | claude | CLAIM | P18: Nền tảng |
 | 2026-12-29 13:06 | claude | SAVE | src/algebra/factorial-divisors.md |
+| 2026-12-29 18:57 | claude | SAVE | src/combinatorics/binomial-coefficients.md |
+| 2026-12-29 18:57 | claude | DONE | P18 xong cả gói |
