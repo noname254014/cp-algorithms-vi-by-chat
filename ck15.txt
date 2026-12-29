@@ -1,1 +1,0 @@
-src/others/15-puzzle.md: OK

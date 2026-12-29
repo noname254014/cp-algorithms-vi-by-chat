@@ -1,5 +1,0 @@
-E138: The search algorithm was already described in the proof that all fractions appear in the tree, but we will repeat it here. The algorithm is a binary search algorithm. Initially we stand at the root of the tree and we compare our target with the current fraction. If they are the same we are done and stop the process. If our target is smaller we move to the left child, otherwise we move to the right child.
-V138: Thuật toán tìm kiếm đã được mô tả trong chứng minh rằng tất cả các phân số xuất hiện trong cây, nhưng ta sẽ lặp lại nó ở đây. Thuật toán là một thuật toán tìm kiếm nhị phân. Ban đầu ta đứng ở gốc của cây và so sánh mục tiêu của ta với phân số hiện tại. Nếu chúng giống nhau ta xong và dừng quá trình. Nếu mục tiêu của ta nhỏ hơn ta di chuyển đến con bên trái, nếu không ta di chuyển đến con bên phải.
-    ⚠ THỪA PHỦ ĐỊNH
-
---- src/others/stern_brocot_tree_farey_sequences.md: 57 cặp, 1 cặp có cờ, 0 chỗ lệch.
