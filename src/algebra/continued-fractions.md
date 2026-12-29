@@ -19,7 +19,7 @@ Ngoài ra, liên phân số liên hệ chặt chẽ với thuật toán Euclid, 
 
     được gọi là **biểu diễn liên phân số** của số hữu tỷ $r$, ký hiệu gọn là $r=[a_0;a_1,a_2,\dots,a_k]$.
 
-??? example "Ví dụ"
+??? example
     Cho $r = \frac{5}{3}$. Có hai cách biểu diễn số này thành liên phân số:
 
     $$
@@ -53,7 +53,7 @@ Một nhận xét quan trọng khác: $\frac{1}{r}=[0;a_0, a_1, \dots]$ khi $a_0
 
     Tương ứng, mỗi $r_k = [a_0; a_1, \dots, a_k] = \frac{p_k}{q_k}$ được gọi là **giản phân** thứ $k$ của $r$.
 
-??? example "Ví dụ"
+??? example
     Xét $r = [1; 1, 1, 1, \dots]$. Có thể chứng minh bằng quy nạp rằng $r_k = \frac{F_{k+2}}{F_{k+1}}$, trong đó $F_k$ là dãy Fibonacci định nghĩa bởi $F_0 = 0$, $F_1 = 1$ và $F_{k} = F_{k-1} + F_{k-2}$. Theo công thức Binet,
 
     $$r_k = \frac{\phi^{k+2} - \psi^{k+2}}{\phi^{k+1} - \psi^{k+1}},$$
