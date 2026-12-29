@@ -2,7 +2,7 @@
 ## P39+ — Vai trò Lead Reviewer và quy trình phản biện bài do Devin biên soạn
 
 > **Mục đích:** Đây là bản tóm lược điều hành để Claude hiểu kiến trúc nghiên cứu, vai trò của mình và cách phản biện bài P39+ mà không phải đọc toàn bộ bài trong một lượt.  
-> **Tài liệu quy chuẩn đầy đủ:** `P39_Phong_nghien_cuu_thuat_toan_moi_v3_1.md`  
+> **Tài liệu quy chuẩn đầy đủ:** `P39_Phong_nghien_cuu_thuat_toan_moi_v3_2.md` (bản hợp nhất; metadata schema: `schemas/article.schema.json`, validator: `scripts/validate_research_metadata.py`)  
 > **Bài cụ thể:** Đọc `CLAUDE_REVIEW_BRIEF.md` do Devin tạo trong thư mục của từng bài.  
 > **Tính chất:** Core brief này là hướng dẫn vai trò và phương pháp; không phải chứng cứ cho bất kỳ bài nghiên cứu cụ thể nào.
 
@@ -174,21 +174,13 @@ Nếu vùng cần kiểm tra quá dài, chia thành các proof obligation hoặc
 
 ---
 
-## 6. Hard Gates và verdict
+## 6. Gates G0–G7 và verdict
 
-Không dùng tổng điểm để bù trừ lỗi nền tảng. Chỉ chấm các cổng có áp dụng cho loại nghiên cứu; `not_applicable` phải kèm lý do.
+Hệ Gate duy nhất của v3.2 là **G0–G7** (Problem & Scope → Prior Work & Sources → Claims & Design → Correctness → Evidence → Reproducibility & Artifact → Independent Review → Release & Provenance). Mỗi Gate có trạng thái `pending | pass | fail | blocked | not_applicable`; `not_applicable` bắt buộc kèm lý do. Roll-up: có `fail` → `fail`; không `fail` nhưng có `blocked` → `blocked`; còn `pending` → `pending`; mọi Gate áp dụng `pass` + còn lại N/A có lý do → `pass`. `fail`/`blocked` ngăn G7 release nhưng **không tự động** đổi `review_verdict` thành `rejected`.
 
-Các vùng kiểm định cốt lõi:
+Không dùng tổng điểm rubric để bù trừ lỗi nền tảng. Chỉ đánh giá các Gate có áp dụng cho `study_type`/claim; `not_applicable` phải kèm lý do. Bốn chiều trạng thái tách biệt: `lifecycle.development_stage`, `validation_stage`, `review_verdict`, `venue_decision`. `research_ready`/`submission_candidate` chỉ là nhãn dẫn xuất trong report — không phải field metadata, và `venue_decision: accepted` chỉ ghi sau quyết định thật của venue.
 
-- `problem_model`
-- `correctness`
-- `proof`
-- `complexity`
-- `novelty`
-- `evidence`
-- `implementation`
-- `reproducibility`
-- `references_integrity`
+Mapping các vùng kiểm định cũ sang Gate: problem/model → G0; correctness/proof/complexity → G3; novelty/prior work → G1/G2; evidence/experiments → G4; implementation/reproducibility → G5; citation integrity → G1/G7.
 
 Verdict tổng:
 
@@ -220,8 +212,8 @@ Claude lưu kết quả dưới `reviews/claude_review_vN.md` theo cấu trúc:
 - overall_verdict: PASS | CONDITIONAL_PASS | FAIL | INSUFFICIENT_EVIDENCE
 - one-paragraph rationale:
 
-## 3. Hard Gate status
-| Gate | Status | Evidence inspected | Rationale |
+## 3. Gate status
+| Gate (G0–G7) | Status (pending/pass/fail/blocked/not_applicable) | Evidence inspected | Rationale |
 
 ## 4. Critical / Major issues
 | issue_id | severity | claim_id | location | finding | required fix | closure condition |
@@ -259,7 +251,7 @@ Mỗi issue phải có mã, severity, claim bị ảnh hưởng, vị trí, phá
 
 - Thiếu proof/source/data → `INSUFFICIENT_EVIDENCE` cho cổng liên quan, không suy đoán.
 - Có phản ví dụ hợp lệ → `FAIL` claim bị phá, kèm input và giải thích.
-- Novelty chưa xác minh → yêu cầu hạ claim hoặc Gemini bổ sung literature; không tự khẳng định không mới nếu thiếu cơ sở.
+- Novelty chưa xác minh → yêu cầu hạ `novelty.status`/`contribution_maturity` hoặc Gemini bổ sung literature; không tự khẳng định `supported_within_scope` nếu thiếu cơ sở.
 - Benchmark không công bằng → không chấp nhận claim hiệu năng; yêu cầu protocol/baseline phù hợp.
 - Claude và Grok bất đồng → mỗi bên phải ghi rõ giả thiết, evidence và phản ví dụ; Research Lead quyết định bước tiếp theo.
 - Devin sửa bài → tạo commit mới, cập nhật Core Brief và evidence map; Claude chỉ re-review vùng bị thay đổi và các claim phụ thuộc.
@@ -285,8 +277,8 @@ Read the brief first. Confirm that the commit matches. Identify the highest-risk
 1. **Mục tiêu là giảm khối lượng đọc ban đầu, không giảm chuẩn chứng minh.**
 2. Brief giúp hiểu cấu trúc và điều hướng; claim trọng yếu phải được kiểm tra trên evidence gốc.
 3. Review theo claim, không review theo cảm giác tổng thể.
-4. Không để một điểm rubric cao che một lỗi Hard Gate.
-5. Không nhầm AI review với peer review độc lập của con người.
+4. Không để một điểm rubric cao che một Gate `fail`/`blocked`.
+5. Không nhầm AI review với peer review độc lập của con người; `human_expert_reviewer` là tầng riêng, bắt buộc cho nhãn `research_ready`.
 6. Mọi nhận xét phải tái lập được từ file, commit và vị trí cụ thể.
 7. Trung thực với `unknown`, `candidate`, `not_applicable` và `insufficient_evidence` quan trọng hơn một verdict đẹp.
 
