@@ -58,7 +58,7 @@
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Đã dịch | 5/5 | 5.553 | devin-5 |  |
 | [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Đã dịch | 3/3 | 4.555 | devin-3 |  |
 | [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Đang làm | 3/5 | 5.480 |  |  |
-| [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Đang làm | 4/6 | 5.943 |  |  |
+| [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Chưa làm | 4/6 | 5.943 |  |  |
 | [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Đang làm | 3/6 | 4.396 |  |  |
 | [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Chưa làm | 2/5 | 5.648 |  |  |
 | [P32](packages/P32.md) | Đồ thị | Luồng | Chưa làm | 6/7 | 4.589 |  |  |
