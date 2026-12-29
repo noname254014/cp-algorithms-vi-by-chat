@@ -4,57 +4,57 @@ tags:
 e_maxx_link: lca_linear_offline
 ---
 
-# Lowest Common Ancestor - Tarjan's off-line algorithm
+# Tổ tiên chung gần nhất — Thuật toán ngoại tuyến của Tarjan { #lowest-common-ancestor-tarjans-off-line-algorithm }
 
-We have a tree $G$ with $n$ nodes and we have $m$ queries of the form $(u, v)$.
-For each query $(u, v)$ we want to find the lowest common ancestor of the vertices $u$ and $v$, i.e. the node that is an ancestor of both $u$ and $v$ and has the greatest depth in the tree.
-The node $v$ is also an ancestor of $v$, so the LCA can also be one of the two nodes.
+Ta có một cây $G$ với $n$ nút và $m$ truy vấn có dạng $(u, v)$.
+Với mỗi truy vấn $(u, v)$, ta muốn tìm tổ tiên chung gần nhất của các đỉnh $u$ và $v$, tức là nút là tổ tiên của cả $u$ và $v$ và có độ sâu lớn nhất trong cây.
+Nút $v$ cũng là tổ tiên của $v$, nên LCA cũng có thể là một trong hai nút.
 
-In this article we will solve the problem off-line, i.e. we assume that all queries are known in advance, and we therefore answer the queries in any order we like.
-The following algorithm allows to answer all $m$ queries in $O(n + m)$ total time, i.e. for sufficiently large $m$ in $O(1)$ for each query.
+Trong bài viết này ta sẽ giải bài toán một cách ngoại tuyến (offline), tức là ta giả sử tất cả các truy vấn được biết trước, và do đó trả lời các truy vấn theo bất kỳ thứ tự nào ta muốn.
+Thuật toán sau cho phép trả lời tất cả $m$ truy vấn trong tổng thời gian $O(n + m)$, tức là với $m$ đủ lớn thì $O(1)$ cho mỗi truy vấn.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-The algorithm is named after Robert Tarjan, who discovered it in 1979 and also made many other contributions to the [Disjoint Set Union](../data_structures/disjoint_set_union.md) data structure, which will be heavily used in this algorithm.
+Thuật toán được đặt theo tên Robert Tarjan, người đã phát hiện ra nó năm 1979 và cũng đóng góp nhiều kết quả khác cho cấu trúc dữ liệu [Disjoint Set Union](../data_structures/disjoint_set_union.md), cấu trúc sẽ được sử dụng nhiều trong thuật toán này.
 
-The algorithm answers all queries with one [DFS](depth-first-search.md) traversal of the tree.
-Namely a query $(u, v)$ is answered at node $u$, if node $v$ has already been visited previously, or vice versa.
+Thuật toán trả lời tất cả các truy vấn chỉ bằng một lần duyệt [DFS](depth-first-search.md) của cây.
+Cụ thể, truy vấn $(u, v)$ được trả lời tại nút $u$, nếu nút $v$ đã được thăm trước đó, hoặc ngược lại.
 
-So let's assume we are currently at node $v$, we have already made recursive DFS calls, and also already visited the second node $u$ from the query $(u, v)$.
-Let's learn how to find the LCA of these two nodes.
+Vậy giả sử ta đang ở nút $v$, đã thực hiện các lời gọi DFS đệ quy, và cũng đã thăm nút thứ hai $u$ của truy vấn $(u, v)$.
+Hãy học cách tìm LCA của hai nút này.
 
-Note that $\text{LCA}(u, v)$ is either the node $v$ or one of its ancestors.
-So we need to find the lowest node among the ancestors of $v$ (including $v$), for which the node $u$ is a descendant. 
-Also note that for a fixed $v$ the visited nodes of the tree split into a set of disjoint sets. 
-Each ancestor $p$ of node $v$ has his own set containing this node and all subtrees with roots in those of its children who are not part of the path from $v$ to the root of the tree.
-The set which contains the node $u$ determines the $\text{LCA}(u, v)$:
-the LCA is the representative of the set, namely the node on lies on the path between $v$ and the root of the tree.
+Lưu ý rằng $\text{LCA}(u, v)$ hoặc là nút $v$ hoặc là một trong các tổ tiên của nó.
+Vậy ta cần tìm nút thấp nhất trong số các tổ tiên của $v$ (kể cả $v$), mà nút $u$ là con cháu của nó.
+Cũng lưu ý rằng với một $v$ cố định, các nút đã thăm của cây chia thành một tập hợp các tập rời nhau.
+Mỗi tổ tiên $p$ của nút $v$ có tập riêng của mình chứa nút này và tất cả các cây con có gốc tại những con của nó không nằm trên đường đi từ $v$ đến gốc cây.
+Tập chứa nút $u$ quyết định $\text{LCA}(u, v)$:
+LCA là phần tử đại diện của tập, cụ thể là nút nằm trên đường đi giữa $v$ và gốc của cây.
 
-We only need to learn to efficiently maintain all these sets.
-For this purpose we apply the data structure DSU.
-To be able to apply Union by rank, we store the real representative (the value on the path between $v$ and the root of the tree) of each set in the array `ancestor`.
+Ta chỉ cần học cách duy trì hiệu quả tất cả các tập này.
+Cho mục đích này ta áp dụng cấu trúc dữ liệu DSU.
+Để có thể áp dụng Union by rank, ta lưu phần tử đại diện thực sự (chính là đỉnh nằm trên đường đi từ $v$ đến gốc cây) của mỗi tập trong mảng `ancestor`.
 
-Let's discuss the implementation of the DFS.
-Let's assume we are currently visiting the node $v$.
-We place the node in a new set in the DSU, `ancestor[v] = v`.
-As usual we process all children of $v$.
-For this we must first recursively call DFS from that node, and then add this node with all its subtree to the set of $v$.
-This can be done with the function `union_sets` and the following assignment `ancestor[find_set(v)] = v` (this is necessary, because `union_sets` might change the representative of the set).
+Hãy bàn về cài đặt của DFS.
+Giả sử ta đang thăm nút $v$.
+Ta đặt nút vào một tập mới trong DSU, `ancestor[v] = v`.
+Như thường lệ, ta xử lý tất cả các con của $v$.
+Để làm điều này, trước tiên ta phải gọi DFS đệ quy từ nút đó, rồi gộp nút này cùng toàn bộ cây con của nó vào tập của $v$.
+Điều này có thể thực hiện bằng hàm `union_sets` và phép gán sau `ancestor[find_set(v)] = v` (điều này cần thiết, vì `union_sets` có thể thay đổi phần tử đại diện của tập).
 
-Finally after processing all children we can answer all queries of the form $(u, v)$ for which $u$ has been already visited.
-The answer to the query, i.e. the LCA of $u$ and $v$, will be the node `ancestor[find_set(u)]`.
-It is easy to see that a query will only be answered once.
+Cuối cùng, sau khi xử lý tất cả các con, ta có thể trả lời tất cả các truy vấn có dạng $(u, v)$ mà $u$ đã được thăm.
+Đáp án của truy vấn, tức LCA của $u$ và $v$, sẽ là nút `ancestor[find_set(u)]`.
+Dễ thấy rằng một truy vấn chỉ được trả lời đúng một lần.
 
-Let's us determine the time complexity of this algorithm. 
-Firstly we have $O(n)$ because of the DFS.
-Secondly  we have the function calls of `union_sets` which happen $n$ times, resulting also in $O(n)$.
-And thirdly we have the calls of `find_set` for every query, which gives $O(m)$.
-So in total the time complexity is $O(n + m)$, which means that for sufficiently large $m$ this corresponds to $O(1)$ for answering one query.
+Hãy xác định độ phức tạp thời gian của thuật toán này.
+Thứ nhất, ta có $O(n)$ do DFS.
+Thứ hai, ta có các lời gọi hàm `union_sets` xảy ra $n$ lần, cũng cho $O(n)$.
+Và thứ ba, ta có các lời gọi `find_set` cho mỗi truy vấn, cho $O(m)$.
+Như vậy tổng độ phức tạp thời gian là $O(n + m)$, nghĩa là với $m$ đủ lớn điều này tương ứng với $O(1)$ cho việc trả lời một truy vấn.
 
-## Implementation
+## Cài đặt { #implementation }
 
-Here is an implementation of this algorithm.
-The implementation of DSU has been not included, as it can be used without any modifications.
+Dưới đây là cài đặt thuật toán này.
+Phần cài đặt DSU không được đưa vào, vì nó có thể được dùng mà không cần thay đổi nào.
 
 ```cpp
 vector<vector<int>> adj;
