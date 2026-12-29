@@ -4,82 +4,82 @@ tags:
 e_maxx_link: strong_connected_components
 ---
 
-# Strongly connected components and the condensation graph
+# Các thành phần liên thông mạnh và đồ thị ngưng tụ { #strongly-connected-components-and-the-condensation-graph }
 
-## Definitions
-Let $G=(V,E)$ be a directed graph with vertices $V$ and edges $E \subseteq V \times V$. We denote with $n=|V|$ the number of vertices and with $m=|E|$ the number of edges in $G$. It is easy to extend all definitions in this article to multigraphs, but we will not focus on that.
+## Định nghĩa { #definitions }
+Gọi $G=(V,E)$ là một đồ thị có hướng với tập đỉnh $V$ và tập cạnh $E \subseteq V \times V$. Ta ký hiệu $n=|V|$ là số đỉnh và $m=|E|$ là số cạnh trong $G$. Việc mở rộng mọi định nghĩa trong bài viết này sang multigraph là dễ dàng, nhưng ta sẽ không tập trung vào điều đó.
 
-A subset of vertices $C \subseteq V$ is called a **strongly connected component** if the following conditions hold:
+Một tập con các đỉnh $C \subseteq V$ được gọi là một **thành phần liên thông mạnh** (strongly connected component) nếu các điều kiện sau thỏa mãn:
 
-- for all $u,v\in C$, if $u \neq v$ there exists a path from $u$ to $v$ and a path from $v$ to $u$, and
-- $C$ is maximal, in the sense that no vertex can be added without violating the above condition.
+- với mọi $u,v\in C$, nếu $u \neq v$ thì tồn tại một đường đi từ $u$ đến $v$ và một đường đi từ $v$ đến $u$, và
+- $C$ là cực đại, theo nghĩa không đỉnh nào có thể được thêm vào mà không vi phạm điều kiện trên.
 
-We denote with $\text{SCC}(G)$ the set of strongly connected components of $G$. These strongly connected components do not intersect with each other, and cover all vertices in the graph. Thus, the set $\text{SCC}(G)$ is a partition of $V$. 
+Ta ký hiệu $\text{SCC}(G)$ là tập các thành phần liên thông mạnh của $G$. Các thành phần liên thông mạnh này không giao nhau, và bao phủ tất cả các đỉnh trong đồ thị. Do đó, tập $\text{SCC}(G)$ là một phân hoạch của $V$.
 
-Consider this graph $G_\text{example}$, in which the strongly connected components are highlighted:
+Xét đồ thị $G_\text{example}$ này, trong đó các thành phần liên thông mạnh được tô sáng:
 
 <center><img src="strongly-connected-components-tikzpicture/graph.svg" alt="drawing" style="width:700px;"/></center>
 
-Here we have $\text{SCC}(G_\text{example})=\{\{0,7\},\{1,2,3,5,6\},\{4,9\},\{8\}\}.$ We can confirm that within each strongly connected component, all vertices are reachable from each other.
+Ở đây ta có $\text{SCC}(G_\text{example})=\{\{0,7\},\{1,2,3,5,6\},\{4,9\},\{8\}\}.$ Ta có thể xác nhận rằng trong mỗi thành phần liên thông mạnh, tất cả các đỉnh đều có thể đi tới nhau.
 
-We define the **condensation graph** $G^{\text{SCC}}=(V^{\text{SCC}}, E^{\text{SCC}})$ as follows:
+Ta định nghĩa **đồ thị ngưng tụ** (condensation graph) $G^{\text{SCC}}=(V^{\text{SCC}}, E^{\text{SCC}})$ như sau:
 
-- the vertices of $G^{\text{SCC}}$ are the strongly connected components of $G$; i.e., $V^{\text{SCC}} = \text{SCC}(G)$, and
-- for all vertices $C_i,C_j$ of the condensation graph, there is an edge from $C_i$ to $C_j$ if and only if $C_i \neq C_j$ and there exist $a\in C_i$ and $b\in C_j$ such that there is an edge from $a$ to $b$ in $G$.
+- các đỉnh của $G^{\text{SCC}}$ là các thành phần liên thông mạnh của $G$; tức là $V^{\text{SCC}} = \text{SCC}(G)$, và
+- với mọi đỉnh $C_i,C_j$ của đồ thị ngưng tụ, có một cạnh từ $C_i$ đến $C_j$ nếu và chỉ nếu $C_i \neq C_j$ và tồn tại $a\in C_i$ và $b\in C_j$ sao cho có một cạnh từ $a$ đến $b$ trong $G$.
 
-The condensation graph of $G_\text{example}$ looks as follows:
+Đồ thị ngưng tụ của $G_\text{example}$ trông như sau:
 
 <center><img src="strongly-connected-components-tikzpicture/cond_graph.svg" alt="drawing" style="width:600px;"/></center>
 
 
-The most important property of the condensation graph is that it is **acyclic**. Indeed, there are no 'self-loops' in the condensation graph by definition, and if there were a cycle going through two or more vertices (strongly connected components) in the condensation graph, then due to reachability, the union of these strongly connected components would have to be one strongly connected component itself: contradiction.
+Tính chất quan trọng nhất của đồ thị ngưng tụ là nó **không có chu trình**. Thật vậy, theo định nghĩa không có 'khuyên' trong đồ thị ngưng tụ, và nếu có một chu trình đi qua hai hoặc nhiều đỉnh (thành phần liên thông mạnh) trong đồ thị ngưng tụ, thì do tính chất với tới được, hợp của các thành phần liên thông mạnh này phải tự nó là một thành phần liên thông mạnh: mâu thuẫn.
 
-The algorithm described in the next section finds all strongly connected components in a given graph. After that, the condensation graph can be constructed.
+Thuật toán được mô tả trong phần tiếp theo sẽ tìm tất cả các thành phần liên thông mạnh trong một đồ thị cho trước. Sau đó, đồ thị ngưng tụ có thể được xây dựng.
 
-## Kosaraju's algorithm
+## Thuật toán của Kosaraju { #kosarajus-algorithm }
 
-### Description of the algorithm
-The described algorithm was independently suggested by Kosaraju and Sharir around 1980. It is based on two series of [depth first search](depth-first-search.md), with a runtime of $O(n + m)$.
+### Mô tả thuật toán { #description-of-the-algorithm }
+Thuật toán được mô tả được Kosaraju và Sharir đề xuất độc lập vào khoảng năm 1980. Nó dựa trên hai chuỗi [tìm kiếm theo chiều sâu](depth-first-search.md), với thời gian chạy $O(n + m)$.
 
-In the first step of the algorithm, we perform a sequence of depth first searches (`dfs`), visiting the entire graph. That is, as long as there are still unvisited vertices, we take one of them, and initiate a depth first search from that vertex. For each vertex, we keep track of the *exit time* $t_\text{out}[v]$. This is the 'timestamp' at which the execution of `dfs` on vertex $v$ finishes, i.e., the moment at which all vertices reachable from $v$ have been visited and the algorithm is back at $v$. The timestamp counter should *not* be reset between consecutive calls to `dfs`. The exit times play a key role in the algorithm, which will become clear when we discuss the following theorem.
+Trong bước đầu tiên của thuật toán, ta thực hiện một chuỗi các lần tìm kiếm theo chiều sâu (`dfs`), thăm toàn bộ đồ thị. Tức là, chừng nào còn đỉnh chưa được thăm, ta lấy một trong số chúng, và khởi động một tìm kiếm theo chiều sâu từ đỉnh đó. Với mỗi đỉnh, ta theo dõi *thời điểm ra* (exit time) $t_\text{out}[v]$. Đây là 'mốc thời gian' mà việc thực thi `dfs` trên đỉnh $v$ kết thúc, tức là thời điểm tất cả các đỉnh với tới được từ $v$ đã được thăm và thuật toán quay lại $v$. Bộ đếm mốc thời gian *không* được đặt lại giữa các lần gọi `dfs` liên tiếp. Các thời điểm ra đóng vai trò then chốt trong thuật toán, điều này sẽ trở nên rõ ràng khi ta thảo luận định lý sau.
 
-First, we define the exit time $t_\text{out}[C]$ of a strongly connected component $C$ as the maximum of the values $t_\text{out}[v]$ for all $v \in C.$ Furthermore, in the proof of the theorem, we will mention the *entry time* $t_{\text{in}}[v]$ for each vertex $v\in G$. The number $t_{\text{in}}[v]$ represents the 'timestamp' at which the recursive function `dfs` is called on vertex $v$ in the first step of the algorithm. For a strongly connected component $C$, we define $t_{\text{in}}[C]$ to be the minimum of the values $t_{\text{in}}[v]$ for all $v \in C$.
+Trước tiên, ta định nghĩa thời điểm ra $t_\text{out}[C]$ của một thành phần liên thông mạnh $C$ là giá trị lớn nhất trong các giá trị $t_\text{out}[v]$ với mọi $v \in C.$ Hơn nữa, trong chứng minh định lý, ta sẽ nhắc đến *thời điểm vào* (entry time) $t_{\text{in}}[v]$ cho mỗi đỉnh $v\in G$. Số $t_{\text{in}}[v]$ biểu diễn 'mốc thời gian' mà hàm đệ quy `dfs` được gọi trên đỉnh $v$ trong bước đầu tiên của thuật toán. Với một thành phần liên thông mạnh $C$, ta định nghĩa $t_{\text{in}}[C]$ là giá trị nhỏ nhất trong các giá trị $t_{\text{in}}[v]$ với mọi $v \in C$.
 
-!!! info "Theorem"
+!!! info "Định lý"
 
-    Let $C$ and $C'$ be two different strongly connected components, and let there be an edge from $C$ to $C'$ in the condensation graph. Then, $t_\text{out}[C] > t_\text{out}[C']$.
+    Gọi $C$ và $C'$ là hai thành phần liên thông mạnh khác nhau, và giả sử có một cạnh từ $C$ đến $C'$ trong đồ thị ngưng tụ. Khi đó, $t_\text{out}[C] > t_\text{out}[C']$.
 
-??? note "Proof"
+??? note "Chứng minh"
 
-    There are two different cases, depending on which component will first be reached by depth first search:
+    Có hai trường hợp khác nhau, tùy thuộc vào việc thành phần nào được tìm kiếm theo chiều sâu chạm tới trước:
 
-    - Case 1: the component $C$ was reached first (i.e., $t_{\text{in}}[C] < t_{\text{in}}[C']$). In this case, depth first search visits some vertex $v \in C$ at some moment at which all other vertices of the components $C$ and $C'$ are not visited yet. Since there is an edge from $C$ to $C'$ in the condensation graph, not only are all other vertices in $C$ reachable from $v$ in $G$, but all vertices in $C'$ are reachable as well. This means that this `dfs` execution, which is running from vertex $v$, will also visit all other vertices of the components $C$ and $C'$ in the future, so these vertices will be descendants of $v$ in the depth first search tree. This implies that for each vertex $u \in (C \cup C')\setminus \{v\},$ we have that $t_\text{out}[v] > t_\text{out}[u]$. Therefore, $t_\text{out}[C] > t_\text{out}[C']$, which completes this case of the proof.
+    - Trường hợp 1: thành phần $C$ được chạm tới trước (tức là $t_{\text{in}}[C] < t_{\text{in}}[C']$). Trong trường hợp này, tìm kiếm theo chiều sâu thăm một đỉnh $v \in C$ tại một thời điểm mà tất cả các đỉnh khác của các thành phần $C$ và $C'$ chưa được thăm. Vì có một cạnh từ $C$ đến $C'$ trong đồ thị ngưng tụ, không chỉ tất cả các đỉnh khác trong $C$ với tới được từ $v$ trong $G$, mà tất cả các đỉnh trong $C'$ cũng với tới được. Điều này có nghĩa là lần thực thi `dfs` này, đang chạy từ đỉnh $v$, cũng sẽ thăm tất cả các đỉnh khác của các thành phần $C$ và $C'$ trong tương lai, nên các đỉnh này sẽ là con cháu của $v$ trong cây tìm kiếm theo chiều sâu. Điều này kéo theo với mỗi đỉnh $u \in (C \cup C')\setminus \{v\},$ ta có $t_\text{out}[v] > t_\text{out}[u]$. Do đó, $t_\text{out}[C] > t_\text{out}[C']$, hoàn tất trường hợp này của chứng minh.
 
-    - Case 2: the component $C'$ was reached first (i.e., $t_{\text{in}}[C] > t_{\text{in}}[C']$). In this case, depth first search visits some vertex $v \in C'$ at some moment at which all other vertices of the components $C$ and $C'$ are not visited yet. Since there is an edge from $C$ to $C'$ in the condensation graph, $C$ is not reachable from $C'$, by the acyclicity property. Hence, the `dfs` execution that is running from vertex $v$ will not reach any vertices of $C$, but it will visit all vertices of $C'$. The vertices of $C$ will be visited by some `dfs` execution later during this step of the algorithm, so indeed we have $t_\text{out}[C] > t_\text{out}[C']$. This completes the proof.
+    - Trường hợp 2: thành phần $C'$ được chạm tới trước (tức là $t_{\text{in}}[C] > t_{\text{in}}[C']$). Trong trường hợp này, tìm kiếm theo chiều sâu thăm một đỉnh $v \in C'$ tại một thời điểm mà tất cả các đỉnh khác của các thành phần $C$ và $C'$ chưa được thăm. Vì có một cạnh từ $C$ đến $C'$ trong đồ thị ngưng tụ, $C$ không với tới được từ $C'$, theo tính chất không có chu trình. Do đó, lần thực thi `dfs` đang chạy từ đỉnh $v$ sẽ không chạm tới đỉnh nào của $C$, nhưng nó sẽ thăm tất cả các đỉnh của $C'$. Các đỉnh của $C$ sẽ được thăm bởi một lần thực thi `dfs` khác sau đó trong bước này của thuật toán, nên thực sự ta có $t_\text{out}[C] > t_\text{out}[C']$. Điều này hoàn tất chứng minh.
 
-The proved theorem is very important for finding strongly connected components. It means that any edge in the condensation graph goes from a component with a larger value of $t_\text{out}$ to a component with a smaller value.
+Định lý đã chứng minh rất quan trọng cho việc tìm các thành phần liên thông mạnh. Nó có nghĩa là mọi cạnh trong đồ thị ngưng tụ đều đi từ một thành phần có giá trị $t_\text{out}$ lớn hơn đến một thành phần có giá trị nhỏ hơn.
 
-If we sort all vertices $v \in V$ in decreasing order of their exit time $t_\text{out}[v]$, then the first vertex $u$ will belong to the "root" strongly connected component, which has no incoming edges in the condensation graph. Now we want to run some type of search from this vertex $u$ so that it will visit all vertices in its strongly connected component, but not other vertices. By repeatedly doing so, we can gradually find all strongly connected components: we remove all vertices belonging to the first found component, then we find the next remaining vertex with the largest value of $t_\text{out}$, and run this search from it, and so on. In the end, we will have found all strongly connected components. In order to find a search method that behaves like we want, we consider the following theorem:
+Nếu ta sắp xếp tất cả các đỉnh $v \in V$ theo thứ tự giảm dần của thời điểm ra $t_\text{out}[v]$, thì đỉnh đầu tiên $u$ sẽ thuộc về thành phần liên thông mạnh "gốc", thành phần không có cạnh đi vào trong đồ thị ngưng tụ. Bây giờ ta muốn chạy một loại tìm kiếm nào đó từ đỉnh $u$ này sao cho nó sẽ thăm tất cả các đỉnh trong thành phần liên thông mạnh của nó, nhưng không thăm các đỉnh khác. Bằng cách lặp lại việc này, ta có thể dần tìm ra tất cả các thành phần liên thông mạnh: ta xóa tất cả các đỉnh thuộc thành phần đầu tiên tìm được, rồi tìm đỉnh còn lại tiếp theo có giá trị $t_\text{out}$ lớn nhất, và chạy tìm kiếm này từ nó, và cứ thế. Cuối cùng, ta sẽ tìm được tất cả các thành phần liên thông mạnh. Để tìm một phương pháp tìm kiếm hoạt động như ta muốn, ta xét định lý sau:
 
-!!! info "Theorem"
+!!! info "Định lý"
 
-    Let $G^T$ denote the *transpose graph* of $G$, obtained by reversing the edge directions in $G$. Then, $\text{SCC}(G)=\text{SCC}(G^T)$. Furthermore, the condensation graph of $G^T$ is the transpose of the condensation graph of $G$.
+    Gọi $G^T$ là *đồ thị chuyển vị* (transpose graph) của $G$, thu được bằng cách đảo chiều các cạnh trong $G$. Khi đó, $\text{SCC}(G)=\text{SCC}(G^T)$. Hơn nữa, đồ thị ngưng tụ của $G^T$ là đồ thị chuyển vị của đồ thị ngưng tụ của $G$.
 
-The proof is omitted (but straightforward). As a consequence of this theorem, there will be no edges from the "root" component to the other components in the condensation graph of $G^T$. Thus, in order to visit the whole "root" strongly connected component, containing vertex $v$, we can just run a depth first search from vertex $v$ in the transpose graph $G^T$! This will visit precisely all vertices of this strongly connected component. As was mentioned before, we can then remove these vertices from the graph. Then, we find the next vertex with a maximal value of $t_\text{out}[v]$, and run the search in the transpose graph starting from that vertex to find the next strongly connected component. Repeating this, we find all strongly connected components.
+Chứng minh được bỏ qua (nhưng đơn giản). Như hệ quả của định lý này, sẽ không có cạnh nào từ thành phần "gốc" đến các thành phần khác trong đồ thị ngưng tụ của $G^T$. Do đó, để thăm toàn bộ thành phần liên thông mạnh "gốc", chứa đỉnh $v$, ta chỉ cần chạy một tìm kiếm theo chiều sâu từ đỉnh $v$ trong đồ thị chuyển vị $G^T$! Việc này sẽ thăm chính xác tất cả các đỉnh của thành phần liên thông mạnh này. Như đã đề cập trước đó, ta có thể xóa các đỉnh này khỏi đồ thị. Sau đó, ta tìm đỉnh tiếp theo có giá trị $t_\text{out}[v]$ lớn nhất, và chạy tìm kiếm trong đồ thị chuyển vị bắt đầu từ đỉnh đó để tìm thành phần liên thông mạnh tiếp theo. Lặp lại việc này, ta tìm được tất cả các thành phần liên thông mạnh.
 
-Thus, in summary, we discussed the following algorithm to find strongly connected components:
+Vậy, tóm lại, ta đã thảo luận thuật toán sau để tìm các thành phần liên thông mạnh:
 
- - Step 1. Run a sequence of depth first searches on $G$, which will yield some list (e.g. `order`) of vertices, sorted on increasing exit time $t_\text{out}$.
+ - Bước 1. Chạy một chuỗi các lần tìm kiếm theo chiều sâu trên $G$, cho ra một danh sách (ví dụ `order`) các đỉnh, được sắp xếp theo thời điểm ra $t_\text{out}$ tăng dần.
 
-- Step 2. Build the transpose graph $G^T$, and run a series of depth first searches on the vertices in reverse order (i.e., in decreasing order of exit times). Each depth first search will yield one strongly connected component.
+- Bước 2. Xây dựng đồ thị chuyển vị $G^T$, và chạy một chuỗi các lần tìm kiếm theo chiều sâu trên các đỉnh theo thứ tự ngược lại (tức là theo thứ tự giảm dần của thời điểm ra). Mỗi lần tìm kiếm theo chiều sâu sẽ cho ra một thành phần liên thông mạnh.
 
-- Step 3 (optional). Build the condensation graph.
+- Bước 3 (tùy chọn). Xây dựng đồ thị ngưng tụ.
 
-The runtime complexity of the algorithm is $O(n + m)$, because depth first search is performed twice. Building the condensation graph is also $O(n+m).$
+Độ phức tạp thời gian của thuật toán là $O(n + m)$, vì tìm kiếm theo chiều sâu được thực hiện hai lần. Việc xây dựng đồ thị ngưng tụ cũng là $O(n+m).$
 
-Finally, it is appropriate to mention [topological sort](topological-sort.md) here. In step 1, we find the vertices in the order of increasing exit time. If $G$ is acyclic, this corresponds to a (reversed) topological sort of $G$. In step 2, the algorithm finds strongly connected components in decreasing order of their exit times. Thus, it finds components - vertices of the condensation graph - in an order corresponding to a topological sort of the condensation graph.
+Cuối cùng, cũng thích hợp khi nhắc đến [sắp xếp topo](topological-sort.md) ở đây. Trong bước 1, ta tìm các đỉnh theo thứ tự thời điểm ra tăng dần. Nếu $G$ không có chu trình, điều này tương ứng với một phép sắp xếp topo (đảo ngược) của $G$. Trong bước 2, thuật toán tìm các thành phần liên thông mạnh theo thứ tự thời điểm ra giảm dần. Do đó, nó tìm các thành phần — các đỉnh của đồ thị ngưng tụ — theo một thứ tự tương ứng với phép sắp xếp topo của đồ thị ngưng tụ.
 
-### Implementation
+### Cài đặt { #implementation }
 ```{.cpp file=strongly_connected_components}
 vector<bool> visited; // keeps track of which vertices are already visited
 
@@ -142,150 +142,150 @@ void strongly_connected_components(vector<vector<int>> const& adj,
 }
 ```
 
-The function `dfs` implements depth first search. It takes as input an adjacency list and a starting vertex. It also takes a reference to the vector `output`: each visited vertex will be appended to `output` when `dfs` leaves that vertex.
+Hàm `dfs` cài đặt tìm kiếm theo chiều sâu. Nó nhận đầu vào một danh sách kề và một đỉnh bắt đầu. Nó cũng nhận một tham chiếu đến vector `output`: mỗi đỉnh được thăm sẽ được thêm vào `output` khi `dfs` rời đỉnh đó.
 
-Note that we use the function `dfs` both in the first and second step of the algorithm. In the first step, we pass in the adjacency list of $G$, and during consecutive calls to `dfs`, we keep passing in the same 'output vector' `order`, so that eventually we obtain a list of vertices in increasing order of exit times. In the second step, we pass in the adjacency list of $G^T$, and in each call, we pass in an empty 'output vector' `component`, which will give us one strongly connected component at a time.
+Lưu ý rằng ta dùng hàm `dfs` cả trong bước đầu tiên lẫn bước thứ hai của thuật toán. Trong bước đầu tiên, ta truyền vào danh sách kề của $G$, và trong các lần gọi `dfs` liên tiếp, ta luôn truyền cùng một 'vector đầu ra' `order`, sao cho cuối cùng ta thu được danh sách các đỉnh theo thứ tự thời điểm ra tăng dần. Trong bước thứ hai, ta truyền vào danh sách kề của $G^T$, và trong mỗi lần gọi, ta truyền một 'vector đầu ra' rỗng `component`, vector này sẽ chứa các đỉnh của một thành phần liên thông mạnh.
 
-## Tarjan's strongly connected components algorithm
+## Thuật toán các thành phần liên thông mạnh của Tarjan { #tarjans-strongly-connected-components-algorithm }
 
-### Description of the algorithm
+### Mô tả thuật toán { #description-of-the-algorithm_1 }
 
-The described algorithm was first suggested by Tarjan in 1972.
-It is based on performing a sequence of DFS calls, using information inherent to its structure to determine the strongly connected components (SCC), with a runtime of $O(n+m)$.
+Thuật toán được mô tả được Tarjan đề xuất lần đầu năm 1972.
+Nó dựa trên việc thực hiện một chuỗi các lần gọi DFS, sử dụng thông tin vốn có trong cấu trúc của nó để xác định các thành phần liên thông mạnh (SCC), với thời gian chạy $O(n+m)$.
 
-When applying the DFS on a vertex, we will traverse its adjacency list, and in case we find a vertex that hasn't been visited, we recursively apply the DFS to it.
+Khi áp dụng DFS trên một đỉnh, ta sẽ duyệt danh sách kề của nó, và nếu tìm thấy một đỉnh chưa được thăm, ta đệ quy áp dụng DFS lên nó.
 
-Let's consider the tree induced by the sequence of DFS calls, which we will call **DFS tree**.
-Once we first call a DFS on a vertex from an SCC, all the vertices of its SCC will be visited before this call ends, since they are all reachable from each other.
-In the DFS tree, this first vertex will be a common ancestor to all other vertices of the SCC; we define this vertex to be the **root of the SCC**.
+Hãy xét cây được cảm sinh bởi chuỗi các lần gọi DFS, ta sẽ gọi nó là **cây DFS**.
+Khi ta lần đầu gọi DFS trên một đỉnh thuộc một SCC, tất cả các đỉnh của SCC đó sẽ được thăm trước khi lần gọi này kết thúc, vì chúng đều với tới được lẫn nhau.
+Trong cây DFS, đỉnh đầu tiên này sẽ là tổ tiên chung của tất cả các đỉnh khác của SCC; ta định nghĩa đỉnh này là **gốc của SCC**.
 
-!!! info "Theorem"
+!!! info "Định lý"
 
-    All vertices of an SCC induce a connected subgraph of the DFS tree.
+    Tất cả các đỉnh của một SCC cảm sinh một đồ thị con liên thông của cây DFS.
 
-??? note "Proof"
+??? note "Chứng minh"
 
-    We have determined that all vertices of an SCC have a common ancestor, the first vertex to be visited by a DFS call.
-    Let's consider a vertex $v$ and its root, vertex $r$.
-    All the vertices in the path from $r$ to $v$ belong to the same SCC. All these vertices are reachable from $r$, and all of them reach $v$, and since by definition $v$ reaches $r$, all these vertices reach each other.
-    Since all paths from a root to every other vertex of the SCC belong to the same SCC, the subgraph formed is connected.
+    Ta đã xác định rằng tất cả các đỉnh của một SCC có một tổ tiên chung, là đỉnh đầu tiên được một lần gọi DFS thăm.
+    Hãy xét một đỉnh $v$ và gốc của nó, đỉnh $r$.
+    Tất cả các đỉnh trên đường đi từ $r$ đến $v$ thuộc cùng một SCC. Tất cả các đỉnh này với tới được từ $r$, và tất cả chúng đều với tới được $v$, và vì theo định nghĩa $v$ với tới được $r$, tất cả các đỉnh này với tới được lẫn nhau.
+    Vì tất cả các đường đi từ gốc đến mọi đỉnh khác của SCC đều thuộc cùng một SCC, đồ thị con được tạo thành là liên thông.
 
-Note that the SCCs perfectly split the DFS tree in connected subgraphs.
+Lưu ý rằng các SCC phân chia hoàn hảo cây DFS thành các đồ thị con liên thông.
 
-The idea of the algorithm is then the following:
+Ý tưởng của thuật toán sau đó là như sau:
 
-- We perform a sequence of DFS calls, recursively applying them to vertices of the adjacency lists.
+- Ta thực hiện một chuỗi các lần gọi DFS, áp dụng đệ quy chúng lên các đỉnh của các danh sách kề.
 
-- Once we finish traversing the adjacency list of a vertex, we somehow are able to determine whether it is a root or not.
-This method will be explained later.
+- Khi ta kết thúc duyệt danh sách kề của một đỉnh, ta bằng cách nào đó có thể xác định nó có phải là gốc hay không.
+Phương pháp này sẽ được giải thích sau.
 
-- In case the vertex is a root, we will then immediately find and claim all the vertices of its SCC.
+- Trong trường hợp đỉnh là gốc, ta sẽ ngay lập tức tìm và nhận diện (claim) tất cả các đỉnh của SCC của nó.
 
-When all calls finish, all roots will have been detected and all vertices will have been claimed as part of some SCC.
+Khi tất cả các lần gọi kết thúc, tất cả các gốc sẽ được phát hiện và tất cả các đỉnh sẽ được nhận diện như một phần của một SCC nào đó.
 
-Let's now analyze the properties of the DFS when this claiming process is introduced.
+Bây giờ ta phân tích các tính chất của DFS khi quá trình nhận diện này được đưa vào.
 
-!!! info "Theorem"
+!!! info "Định lý"
 
-    Let's consider vertex $v$ and let's consider we just finished traversing its adjacency list.
-    All unclaimed vertices in its subtree belong to the same SCC.
+    Hãy xét đỉnh $v$ và giả sử ta vừa kết thúc duyệt danh sách kề của nó.
+    Tất cả các đỉnh chưa được nhận diện trong cây con của nó thuộc cùng một SCC.
 
-??? note "Proof"
+??? note "Chứng minh"
 
-    The algorithm will claim the vertices of an SCC when its root is found.
-    Since the adjacency list of $v$ has been traversed, all DFS calls on its subtree have finished, the roots have been detected and the vertices belonging to their SCCs have been claimed.
-    The root of the remaining unclaimed vertices will be an ancestor whose claiming process has not yet executed, so it's either $v$ or an ancestor of $v$.
-    Since $v$ is in the path from all vertices to their root and SCCs must induce a connected subgraph of the tree, both $v$ and all the remaining vertices belong to the same SCC.
+    Thuật toán sẽ nhận diện các đỉnh của một SCC khi gốc của nó được tìm thấy.
+    Vì danh sách kề của $v$ đã được duyệt, tất cả các lần gọi DFS trên cây con của nó đã kết thúc, các gốc đã được phát hiện và các đỉnh thuộc các SCC của chúng đã được nhận diện.
+    Gốc của các đỉnh chưa được nhận diện còn lại sẽ là một tổ tiên mà quá trình nhận diện của nó chưa chạy, nên nó hoặc là $v$ hoặc là một tổ tiên của $v$.
+    Vì $v$ nằm trên đường đi từ tất cả các đỉnh đến gốc của chúng và các SCC phải cảm sinh một đồ thị con liên thông của cây, cả $v$ lẫn tất cả các đỉnh còn lại đều thuộc cùng một SCC.
 
-!!! info "Theorem"
+!!! info "Định lý"
 
-    Let's consider vertex $v$ and let's consider we are traversing it's adjacency list, currently processing edge $(v, u)$.
-    If $u$ was already visited by some DFS call and remains unclaimed, $v$ and $u$ belong to the same SCC.
+    Hãy xét đỉnh $v$ và giả sử ta đang duyệt danh sách kề của nó, hiện đang xử lý cạnh $(v, u)$.
+    Nếu $u$ đã được thăm bởi một lần gọi DFS nào đó và vẫn chưa được nhận diện, $v$ và $u$ thuộc cùng một SCC.
 
-??? note "Proof"
+??? note "Chứng minh"
 
-    There are different cases depending on the kind of edge:
+    Có các trường hợp khác nhau tùy thuộc vào loại cạnh:
 
-    - Tree-edge: if this is a tree-edge, this is the first time we are finding vertex $u$. This means we must first recursively apply the DFS call on $u$ and consider it after its DFS call has finished. If vertex $u$ remains unclaimed, its root is either $v$ or an ancestor of $v$, so they must belong to the same SCC.
+    - Cạnh cây (tree-edge): nếu đây là cạnh cây, đây là lần đầu tiên ta tìm thấy đỉnh $u$. Điều này có nghĩa là ta phải trước tiên đệ quy áp dụng lần gọi DFS trên $u$ và xét nó sau khi lần gọi DFS của nó kết thúc. Nếu đỉnh $u$ vẫn chưa được nhận diện, gốc của nó hoặc là $v$ hoặc là một tổ tiên của $v$, nên chúng phải thuộc cùng một SCC.
 
-    - Back-edge: this is the simpler case, if $u$ is an ancestor of $v$, they are reachable from each other and by definition belong to the same SCC.
+    - Cạnh ngược (back-edge): đây là trường hợp đơn giản hơn, nếu $u$ là tổ tiên của $v$, chúng với tới được lẫn nhau và theo định nghĩa thuộc cùng một SCC.
 
-    - Forward-edge: before this edge was processed, there was a sequence of DFS calls that finished without finding the root of $u$, having returned to $v$ whose DFS call proceeded.
-    The root of $u$ will then be an ancestor whose claiming process has not yet executed, so it's either $v$ or an ancestor of $v$, so they must belong to the same SCC.
+    - Cạnh xuôi (forward-edge): trước khi cạnh này được xử lý, đã có một chuỗi các lần gọi DFS kết thúc mà không tìm thấy gốc của $u$, đã quay lại $v$ mà lần gọi DFS của nó tiếp tục.
+    Gốc của $u$ sau đó sẽ là một tổ tiên mà quá trình nhận diện của nó chưa chạy, nên nó hoặc là $v$ hoặc là một tổ tiên của $v$, nên chúng phải thuộc cùng một SCC.
 
-    - Cross-edge: similarly, before this edge was processed, there was a sequence of DFS calls that finished without finding the root of $u$, having returned to a common ancestor of $u$ and $v$ whose DFS call proceeded and initiated a new sequence of DFS calls that lead to a call on $v$.
-    The root of $u$ will then be an ancestor whose claiming process has not yet executed, and all of the possible candidates are common ancestors with $v$.
-    Since the root of $u$ is an ancestor of $v$, it reaches $v$, and since $v$ now reaches $u$, they must belong to the same SCC.
+    - Cạnh ngang (cross-edge): tương tự, trước khi cạnh này được xử lý, đã có một chuỗi các lần gọi DFS kết thúc mà không tìm thấy gốc của $u$, đã quay lại một tổ tiên chung của $u$ và $v$ mà lần gọi DFS của nó tiếp tục và khởi động một chuỗi các lần gọi DFS mới dẫn đến một lần gọi trên $v$.
+    Gốc của $u$ sau đó sẽ là một tổ tiên mà quá trình nhận diện của nó chưa chạy, và tất cả các ứng viên có thể đều là tổ tiên chung với $v$.
+    Vì gốc của $u$ là một tổ tiên của $v$, nó với tới được $v$, và vì $v$ bây giờ với tới được $u$, chúng phải thuộc cùng một SCC.
 
-Note, when two vertices belong to the same component, their root must be a common ancestor of both vertices.
+Lưu ý, khi hai đỉnh thuộc cùng một thành phần, gốc của chúng phải là một tổ tiên chung của cả hai đỉnh.
 
-!!! info "Theorem"
+!!! info "Định lý"
 
-    Let $v$ be a vertex. The following statements are equivalent:
+    Gọi $v$ là một đỉnh. Các phát biểu sau là tương đương:
 
-    1. Some vertex in the subtree of $v$ reaches an unclaimed vertex outside of the subtree.
-    2. $v$ is not the root of an SCC.
+    1. Một số đỉnh trong cây con của $v$ với tới được một đỉnh chưa được nhận diện ngoài cây con.
+    2. $v$ không phải là gốc của một SCC.
 
-??? note "Proof"
+??? note "Chứng minh"
 
     - $1. \implies 2.$:
-    Let's assume some vertex $u$ in the subtree of $v$ reaches an unclaimed vertex $w$ outside of the subtree.
-    We have established that $u$ and $w$ belong to the same SCC and that their root must be a common ancestor to both of them.
-    This common ancestor is necessarily outside of the subtree, and it will also be an ancestor of $v$.
-    Since $v$ is in the path from the root to $u$, it must belong to the same SCC, the root of which is not $v$.
+    Giả sử một đỉnh $u$ nào đó trong cây con của $v$ với tới được một đỉnh chưa được nhận diện $w$ ngoài cây con.
+    Ta đã thiết lập rằng $u$ và $w$ thuộc cùng một SCC và gốc của chúng phải là một tổ tiên chung của cả hai.
+    Tổ tiên chung này nhất thiết nằm ngoài cây con, và nó cũng sẽ là một tổ tiên của $v$.
+    Vì $v$ nằm trên đường đi từ gốc đến $u$, nó phải thuộc cùng một SCC, mà gốc của SCC đó không phải là $v$.
 
     - $\neg 1. \implies \neg 2.$:
-    Let's assume no vertex in the subtree of $v$ reaches an unclaimed vertex outside of the subtree.
-    This must mean that no vertex in the subtree of $v$ reaches an ancestor of $v$.
-    The only possible edges to vertices outside of the subtree are cross-edges to vertices that have already been claimed;
-    these vertices cannot reach an ancestor of $v$, since if they did, they would belong to the same SCC as $v$, which is impossible since their SCC has already been determined.
-    Since no ancestor of $v$ is reachable from its subtree, the root of $v$ must be $v$ itself.
+    Giả sử không đỉnh nào trong cây con của $v$ với tới được một đỉnh chưa được nhận diện ngoài cây con.
+    Điều này phải có nghĩa là không đỉnh nào trong cây con của $v$ với tới được một tổ tiên của $v$.
+    Các cạnh duy nhất có thể đến các đỉnh ngoài cây con là các cạnh ngang đến các đỉnh đã được nhận diện;
+    các đỉnh này không thể với tới một tổ tiên của $v$, vì nếu chúng làm được, chúng sẽ thuộc cùng một SCC với $v$, điều bất khả thi vì SCC của chúng đã được xác định.
+    Vì không tổ tiên nào của $v$ với tới được từ cây con của nó, gốc của $v$ phải là chính $v$.
 
-Now, we must find the method that lets us determine if a vertex is a root or not, and the claiming process properties are necessary for its correctness.
-To this end, we define the entry time $t_{in}[v]$ for each vertex $v \in G$ which corresponds to the 'timestamp' at which the DFS was called on $v$.
-By definition, the root is the first vertex of an SCC to be visited by the DFS so it will have the minimal value of $t_{in}$ of its SCC.
+Bây giờ, ta phải tìm phương pháp cho phép xác định một đỉnh có phải là gốc hay không, và các tính chất của quá trình nhận diện là cần thiết cho tính đúng đắn của nó.
+Để làm điều này, ta định nghĩa thời điểm vào $t_{in}[v]$ cho mỗi đỉnh $v \in G$ tương ứng với 'mốc thời gian' mà DFS được gọi trên $v$.
+Theo định nghĩa, gốc là đỉnh đầu tiên của một SCC được DFS thăm, nên nó sẽ có giá trị $t_{in}$ nhỏ nhất trong SCC của nó.
 
-Let $v$ be a vertex and let's consider its subtree.
-At the moment we finish traversing its adjacency list, any vertex already visited by a DFS outside of the subtree will have a smaller value of $t_{in}$, since the DFS was first called on them before it started on $v$.
+Gọi $v$ là một đỉnh và hãy xét cây con của nó.
+Tại thời điểm ta kết thúc duyệt danh sách kề của nó, bất kỳ đỉnh nào đã được một DFS ngoài cây con thăm sẽ có giá trị $t_{in}$ nhỏ hơn, vì DFS được gọi trên chúng trước khi nó bắt đầu trên $v$.
 
-When considering the claiming process, the value of $t_{in}$ of all unclaimed vertices outside of the subtree of $v$ is smaller than $t_{in}[v]$.
-Now we can see how to use $t_{in}$ to determine the roots.
-We consider the minimal value of $t_{in}$ of the unclaimed vertices we can reach and we propagate this information to the ancestors through tree-edges.
-We will call the propagated value $t_{low}$.
+Khi xét quá trình nhận diện, giá trị $t_{in}$ của tất cả các đỉnh chưa được nhận diện ngoài cây con của $v$ đều nhỏ hơn $t_{in}[v]$.
+Bây giờ ta có thể thấy cách dùng $t_{in}$ để xác định các gốc.
+Ta xét giá trị nhỏ nhất của $t_{in}$ trong các đỉnh chưa được nhận diện mà ta có thể với tới và ta truyền thông tin này lên các tổ tiên qua các cạnh cây.
+Ta sẽ gọi giá trị được truyền này là $t_{low}$.
 
-More formally, we define $t_{low}[v]$ to be the lowest value of $t_{in}$ a vertex in the subtree of $v$ can reach through a direct edge.
-We therefore can detect whether a vertex $v$ is a root or not by checking if $t_{low}[v] < t_{in}[v]$.
+Chính xác hơn, ta định nghĩa $t_{low}[v]$ là giá trị thấp nhất của $t_{in}$ mà một đỉnh trong cây con của $v$ có thể với tới qua một cạnh trực tiếp.
+Do đó ta có thể phát hiện một đỉnh $v$ có phải là gốc hay không bằng cách kiểm tra $t_{low}[v] < t_{in}[v]$.
 
-Lastly, to claim the vertices, there are many ways to do it, such as another graph traversal algorithm, but it's also possible to use a simple data structure to keep track of the unclaimed vertices.
-To determine the data structure from first principles, let's go through the methods it must implement, which are only two:
+Cuối cùng, để nhận diện các đỉnh, có nhiều cách để làm, chẳng hạn một thuật toán duyệt đồ thị khác, nhưng cũng có thể dùng một cấu trúc dữ liệu đơn giản để theo dõi các đỉnh chưa được nhận diện.
+Để xác định cấu trúc dữ liệu từ nguyên lý đầu tiên, hãy đi qua các phương thức mà nó phải cài đặt, chỉ có hai:
 
-- When we first visit a vertex, we must simply insert it in the data structure, since this vertex is unclaimed.
+- Khi ta lần đầu thăm một đỉnh, ta chỉ cần chèn nó vào cấu trúc dữ liệu, vì đỉnh này chưa được nhận diện.
 
-- When we find a root, we must find all the remaining unclaimed vertices in its subtree and remove them from the data structure.
+- Khi ta tìm thấy một gốc, ta phải tìm tất cả các đỉnh chưa được nhận diện còn lại trong cây con của nó và xóa chúng khỏi cấu trúc dữ liệu.
 
-We can find an alternative way to describe the removal operation by noticing that immediately after traversing the adjacency list of a vertex $v$, all the vertices placed in the data structure after $v$ all belong to its subtree.
-If $v$ is a root, all the vertices remaining that were inserted after $v$ must be removed.
-So the removal operation can instead be described as:
+Ta có thể tìm một cách khác để mô tả phép toán xóa bằng cách nhận ra rằng ngay sau khi duyệt danh sách kề của một đỉnh $v$, tất cả các đỉnh được đặt vào cấu trúc dữ liệu sau $v$ đều thuộc cây con của nó.
+Nếu $v$ là gốc, tất cả các đỉnh còn lại được chèn sau $v$ phải được xóa.
+Vậy phép toán xóa có thể được mô tả lại như sau:
 
-- When we find a root, we must find and remove all the remaining vertices that were inserted after it.
+- Khi ta tìm thấy một gốc, ta phải tìm và xóa tất cả các đỉnh còn lại được chèn sau nó.
 
-We can now see that this can be implemented with a stack:
+Bây giờ ta có thể thấy điều này có thể được cài đặt bằng một ngăn xếp:
 
-- When we first visit a vertex, we push it onto the stack.
+- Khi ta lần đầu thăm một đỉnh, ta đẩy nó lên ngăn xếp.
 
-- When we find a root, we pop all the elements until we pop the root itself.
+- Khi ta tìm thấy một gốc, ta lấy ra tất cả các phần tử cho đến khi lấy ra chính gốc.
 
-This finally lets us implement the algorithm.
+Điều này cuối cùng cho phép ta cài đặt thuật toán.
 
-The runtime complexity of the sequence of DFS calls is $O(n + m)$.
-Considering the stack, its complexity amortizes to $O(n)$ since each node is only pushed and popped once.
-The total runtime complexity is therefore $O(n + m)$.
+Độ phức tạp thời gian của chuỗi các lần gọi DFS là $O(n + m)$.
+Xét ngăn xếp, độ phức tạp của nó được khấu hao thành $O(n)$ vì mỗi nút chỉ được đẩy và lấy ra một lần.
+Tổng độ phức tạp thời gian do đó là $O(n + m)$.
 
-As an additional remark, the roots are found in reversed topological order.
-In the algorithm, the vertex is a root if there are no edges to unclaimed vertices outside of its subtree, meaning all other reachable components are either in its subtree (and therefore their roots were already found) or they connect to already claimed vertices outside of the subtree (whose roots were also already found).
-So all reachable components were already found, meaning they are introduced in a valid reversed topological ordering of the condensation graph.
+Như một nhận xét bổ sung, các gốc được tìm thấy theo thứ tự topo đảo ngược.
+Trong thuật toán, đỉnh là gốc nếu không có cạnh nào đến các đỉnh chưa được nhận diện ngoài cây con của nó, nghĩa là tất cả các thành phần khác với tới được đều hoặc nằm trong cây con của nó (và do đó các gốc của chúng đã được tìm thấy) hoặc chúng kết nối đến các đỉnh đã được nhận diện ngoài cây con (mà gốc của chúng cũng đã được tìm thấy).
+Vậy tất cả các thành phần với tới được đều đã được tìm thấy, nghĩa là chúng được giới thiệu theo một thứ tự topo đảo ngược hợp lệ của đồ thị ngưng tụ.
 
-### Implementation
+### Cài đặt { #implementation_1 }
 
 ```{.cpp file=tarjan_scc}
 vector<int> st;    // - stack holding the unclaimed vertices
@@ -358,10 +358,10 @@ void strongly_connected_components(vector<vector<int>> const &adj,
 }
 ```
 
-We have an [accepted submission](https://judge.yosupo.jp/submission/334251) with this code in Library Checker.
+Ta có một [lời nộp được chấp nhận](https://judge.yosupo.jp/submission/334251) với mã này trên Library Checker.
 
-As a last remark, there's an alternative way to iterate through the adjacency list.
-Currently, we are doing the following:
+Như nhận xét cuối cùng, có một cách khác để duyệt danh sách kề.
+Hiện tại, ta đang làm như sau:
 
 ```c++
 for (auto u : adj[v]) {
@@ -374,7 +374,7 @@ for (auto u : adj[v]) {
 }
 ```
 
-Alternatively, we could do:
+Một cách khác, ta có thể làm:
 
 ```c++
 for (auto u : adj[v]) {
@@ -385,23 +385,23 @@ for (auto u : adj[v]) {
 }
 ```
 
-$t_{low}$ is used to propagate the information to the root, and when we perform `t_low[v] = min(t_low[v], t_in[u])`, we know that $u$ and $v$ belong to the same SCC.
-If $t_{low}[u]$ is propagated until the root of $u$, it can also be propagated through $v$ since the root is the same.
-Since $t_{low}[u] \leq t_{in}[u]$, this does not introduce any conflicts, instead only improving the bound on the root of $v$.
+$t_{low}$ được dùng để truyền thông tin đến gốc, và khi ta thực hiện `t_low[v] = min(t_low[v], t_in[u])`, ta biết rằng $u$ và $v$ thuộc cùng một SCC.
+Nếu $t_{low}[u]$ được truyền cho đến gốc của $u$, nó cũng có thể được truyền qua $v$ vì gốc là giống nhau.
+Vì $t_{low}[u] \leq t_{in}[u]$, điều này không gây ra xung đột nào, mà chỉ cải thiện giới hạn trên gốc của $v$.
 
-## Building the Condensation Graph
+## Xây dựng đồ thị ngưng tụ { #building-the-condensation-graph }
 
-When building the adjacency list of the condensation graph, we select the *root* of each component as the first vertex in its list of vertices (this is an arbitrary choice). This root vertex represents its entire SCC. For each vertex `v`, the value `roots[v]` indicates the root vertex of the SCC which `v` belongs to.
+Khi xây dựng danh sách kề của đồ thị ngưng tụ, ta chọn *gốc* của mỗi thành phần làm đỉnh đầu tiên trong danh sách các đỉnh của nó (đây là một lựa chọn tùy ý). Đỉnh gốc này đại diện cho toàn bộ SCC của nó. Với mỗi đỉnh `v`, giá trị `roots[v]` chỉ đỉnh gốc của SCC mà `v` thuộc về.
 
-Our condensation graph is now given by the vertices `components` (one strongly connected component corresponds to one vertex in the condensation graph), and the adjacency list is given by `adj_cond`, using only the root vertices of the strongly connected components. Notice that we generate one edge from $C$ to $C'$ in $G^\text{SCC}$ for each edge from some $a\in C$ to some $b\in C'$ in $G$ (if $C\neq C'$). This implies that in our implementation, we can have multiple edges between two components in the condensation graph.
+Đồ thị ngưng tụ của ta bây giờ được cho bởi các đỉnh `components` (một thành phần liên thông mạnh tương ứng với một đỉnh trong đồ thị ngưng tụ), và danh sách kề được cho bởi `adj_cond`, chỉ dùng các đỉnh gốc của các thành phần liên thông mạnh. Lưu ý rằng ta sinh một cạnh từ $C$ đến $C'$ trong $G^\text{SCC}$ cho mỗi cạnh từ một $a\in C$ nào đó đến một $b\in C'$ nào đó trong $G$ (nếu $C\neq C'$). Điều này kéo theo trong cài đặt của ta, ta có thể có nhiều cạnh giữa hai thành phần trong đồ thị ngưng tụ.
 
-## Literature
+## Tài liệu tham khảo { #literature }
 
 * Thomas Cormen, Charles Leiserson, Ronald Rivest, Clifford Stein. Introduction to Algorithms [2005].
 * M. Sharir. A strong-connectivity algorithm and its applications in data-flow analysis [1979].
 * Robert Tarjan. Depth-first search and linear graph algorithms [1972].
 
-## Practice Problems
+## Bài tập { #practice-problems }
 
 * [SPOJ - Good Travels](http://www.spoj.com/problems/GOODA/)
 * [SPOJ - Lego](http://www.spoj.com/problems/LEGO/)
