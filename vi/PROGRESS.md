@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 82,7%** (157.100 / 190.068 từ, 146 / 171 file)
+**Đã dịch: 83,0%** (157.840 / 190.068 từ, 147 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -21,7 +21,7 @@
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 14,9% | 2/5 |
 | Hình học | 93,7% | 25/26 |
-| Đồ thị | 51,9% | 30/47 |
+| Đồ thị | 53,4% | 31/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
 
@@ -57,7 +57,7 @@
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Đã dịch | 3/3 | 6.048 | devin-1 |  |
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Đã dịch | 5/5 | 5.553 | devin-1 |  |
 | [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Đã dịch | 3/3 | 4.555 | devin-1 |  |
-| [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Đang làm | 2/5 | 5.480 |  |  |
+| [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Đang làm | 3/5 | 5.480 |  |  |
 | [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Chưa làm | 3/6 | 5.943 |  |  |
 | [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Chưa làm | 3/6 | 4.396 |  |  |
 | [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Chưa làm | 2/5 | 5.648 |  |  |

@@ -3,19 +3,19 @@ tags:
   - Original
 ---
 
-# 0-1 BFS
+# BFS 0-1 { #0-1-bfs }
 
-It is well-known, that you can find the shortest paths between a single source and all other vertices in $O(|E|)$ using [Breadth First Search](breadth-first-search.md) in an **unweighted graph**, i.e. the distance is the minimal number of edges that you need to traverse from the source to another vertex.
-We can interpret such a graph also as a weighted graph, where every edge has the weight $1$.
-If not all edges in graph have the same weight, then we need a more general algorithm, like [Dijkstra](dijkstra.md) which runs in $O(|V|^2 + |E|)$ or $O(|E| \log |V|)$ time.
+Ai cũng biết rằng ta có thể tìm các đường đi ngắn nhất từ một nguồn duy nhất đến tất cả các đỉnh khác trong $O(|E|)$ bằng [Tìm kiếm theo chiều rộng](breadth-first-search.md) trên một **đồ thị không trọng số**, tức là khoảng cách là số cạnh tối thiểu mà ta cần đi qua từ nguồn đến một đỉnh khác.
+Ta cũng có thể diễn giải đồ thị như vậy như một đồ thị có trọng số, trong đó mọi cạnh đều có trọng số $1$.
+Nếu không phải tất cả các cạnh trong đồ thị đều có cùng trọng số, thì ta cần một thuật toán tổng quát hơn, như [Dijkstra](dijkstra.md) chạy trong thời gian $O(|V|^2 + |E|)$ hoặc $O(|E| \log |V|)$.
 
-However if the weights are more constrained, we can often do better.
-In this article we demonstrate how we can use BFS to solve the SSSP (single-source shortest path) problem in $O(|E|)$, if the weight of each edge is either $0$ or $1$.
+Tuy nhiên, nếu các trọng số bị ràng buộc chặt hơn, ta thường có thể làm tốt hơn.
+Trong bài viết này, ta trình bày cách dùng BFS để giải bài toán SSSP (đường đi ngắn nhất một nguồn) trong $O(|E|)$, nếu trọng số của mỗi cạnh là $0$ hoặc $1$.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-We can develop the algorithm by closely studying Dijkstra's algorithm and thinking about the consequences that our special graph implies.
-The general form of Dijkstra's algorithm is (here a `set` is used for the priority queue):
+Ta có thể phát triển thuật toán bằng cách nghiên cứu kỹ thuật toán của Dijkstra và suy nghĩ về các hệ quả mà đồ thị đặc biệt của ta hàm ý.
+Dạng tổng quát của thuật toán Dijkstra là (ở đây một `set` được dùng làm hàng đợi ưu tiên):
 
 ```cpp
 d.assign(n, INF);
@@ -39,20 +39,20 @@ while (!q.empty()) {
 }
 ```
 
-We can notice that the difference between the distances between the source `s` and two other vertices in the queue differs by at most one.
-Especially, we know that $d[v] \le d[u] \le d[v] + 1$ for each $u \in Q$.
-The reason for this is, that we only add vertices with equal distance or with distance plus one to the queue during each iteration.
-Assuming there exists a $u$ in the queue with $d[u] - d[v] > 1$, then $u$ must have been inserted into the queue via a different vertex $t$ with $d[t] \ge d[u] - 1 > d[v]$.
-However this is impossible, since Dijkstra's algorithm iterates over the vertices in increasing order.
+Ta có thể nhận ra rằng hiệu giữa các khoảng cách từ nguồn `s` đến hai đỉnh khác trong hàng đợi chênh nhau tối đa một.
+Đặc biệt, ta biết rằng $d[v] \le d[u] \le d[v] + 1$ với mỗi $u \in Q$.
+Lý do là, ta chỉ thêm các đỉnh có cùng khoảng cách hoặc có khoảng cách cộng một vào hàng đợi trong mỗi lần lặp.
+Giả sử tồn tại một $u$ trong hàng đợi với $d[u] - d[v] > 1$, thì $u$ phải đã được chèn vào hàng đợi qua một đỉnh khác $t$ với $d[t] \ge d[u] - 1 > d[v]$.
+Tuy nhiên điều này bất khả thi, vì thuật toán Dijkstra duyệt qua các đỉnh theo thứ tự tăng dần.
 
-This means, that the order of the queue looks like this:
+Điều này có nghĩa là, thứ tự của hàng đợi trông như sau:
 
 $$Q = \underbrace{v}_{d[v]}, \dots, \underbrace{u}_{d[v]}, \underbrace{m}_{d[v]+1} \dots \underbrace{n}_{d[v]+1}$$
 
-This structure is so simple, that we don't need an actual priority queue, i.e. using a balanced binary tree would be an overkill.
-Since the queue only ever holds two distinct distances, we can keep them in two separate vectors: $q_0$ for the vertices at distance $d[v]$, and $q_1$ for those at distance $d[v] + 1$.
-An edge of weight $0$ appends to $q_0$, an edge of weight $1$ to $q_1$.
-Once $q_0$ runs out, every vertex at the current distance has been processed, so we swap the two vectors and the current distance increases by one.
+Cấu trúc này đơn giản đến mức ta không cần một hàng đợi ưu tiên thực sự, tức là dùng một cây nhị phân cân bằng là quá mức cần thiết.
+Vì hàng đợi chỉ từng chứa hai khoảng cách khác nhau, ta có thể giữ chúng trong hai vector riêng: $q_0$ cho các đỉnh ở khoảng cách $d[v]$, và $q_1$ cho các đỉnh ở khoảng cách $d[v] + 1$.
+Một cạnh có trọng số $0$ được thêm vào $q_0$, một cạnh có trọng số $1$ được thêm vào $q_1$.
+Khi $q_0$ cạn, mọi đỉnh ở khoảng cách hiện tại đã được xử lý, nên ta hoán đổi hai vector và khoảng cách hiện tại tăng thêm một.
 
 ```cpp
 vector<int> d(n, INF);
@@ -78,23 +78,23 @@ while (!q0.empty()) {
 }
 ```
 
-Written this way the two levels are explicit: a vertex is appended to $q_0$ when it is reached at the current distance and to $q_1$ when it is reached one step further, so the structure of $Q$ shown above is built into the code rather than maintained by hand.
-A vertex that was appended to $q_1$ and is then improved to the current distance leaves its old copy behind, but the stale copy is harmless: when it is finally popped, the test `d[v] + w < d[u]` finds nothing left to improve.
-Note that $q_0$ is used as a stack rather than a queue, which is harmless: all of its vertices share the same distance, so the order in which they are processed does not matter.
+Viết theo cách này, hai mức được thể hiện tường minh: một đỉnh được thêm vào $q_0$ khi nó được với tới ở khoảng cách hiện tại và vào $q_1$ khi nó được với tới xa hơn một bước, nên cấu trúc của $Q$ hiển thị ở trên được xây sẵn trong mã thay vì được duy trì thủ công.
+Một đỉnh được thêm vào $q_1$ rồi sau đó được cải thiện về khoảng cách hiện tại sẽ để lại bản sao cũ của nó, nhưng bản sao lỗi thời đó vô hại: khi cuối cùng nó được lấy ra, phép thử `d[v] + w < d[u]` không còn gì để cải thiện.
+Lưu ý rằng $q_0$ được dùng như một ngăn xếp thay vì một hàng đợi, điều này vô hại: tất cả các đỉnh của nó có cùng khoảng cách, nên thứ tự chúng được xử lý không quan trọng.
 
-The same algorithm is more commonly written with a single `deque`, pushing to the front for weight $0$ and to the back for weight $1$, so that `push_front` and `push_back` play the roles of $q_0$ and $q_1$.
-Two vectors are preferable in practice because they avoid the deque's chunked storage: on graphs small enough to stay in cache this measures about $1.15$ times faster, falling to roughly $1.06$ times on graphs of millions of vertices, where memory latency dominates and the choice of container matters much less (see this [benchmark](https://github.com/ahhz/zero-one-bfs-queue)).
+Cùng thuật toán này thường được viết hơn bằng một `deque` duy nhất, đẩy vào đầu cho trọng số $0$ và vào cuối cho trọng số $1$, sao cho `push_front` và `push_back` đóng vai trò của $q_0$ và $q_1$.
+Hai vector được ưu tiên hơn trong thực tế vì chúng tránh được bộ nhớ phân mảnh của deque: trên các đồ thị đủ nhỏ để nằm trong cache, cách này nhanh hơn khoảng $1.15$ lần, giảm xuống khoảng $1.06$ lần trên các đồ thị hàng triệu đỉnh, nơi độ trễ bộ nhớ chiếm ưu thế và việc chọn container ít quan trọng hơn nhiều (xem [benchmark](https://github.com/ahhz/zero-one-bfs-queue) này).
 
-If no edge has weight $0$, the algorithm degenerates into an ordinary BFS, and in that case a plain [BFS](breadth-first-search.md) is both simpler and slightly faster.
+Nếu không cạnh nào có trọng số $0$, thuật toán thoái hóa thành một BFS thông thường, và trong trường hợp đó một [BFS](breadth-first-search.md) đơn giản vừa đơn giản hơn vừa nhanh hơn đôi chút.
 
-## Dial's algorithm
+## Thuật toán của Dial { #dials-algorithm }
 
-We can extend this even further if we allow the weights of the edges to be even bigger.
-If every edge in the graph has a weight $\le k$, then the distances of vertices in the queue will differ by at most $k$ from the distance of $v$ to the source.
-So we can keep $k + 1$ buckets for the vertices in the queue, and whenever the bucket corresponding to the smallest distance gets empty, we make a cyclic shift to get the bucket with the next higher distance.
-This extension is called **Dial's algorithm**.
+Ta có thể mở rộng điều này hơn nữa nếu cho phép trọng số của các cạnh lớn hơn.
+Nếu mọi cạnh trong đồ thị có trọng số $\le k$, thì các khoảng cách của các đỉnh trong hàng đợi sẽ chênh nhau tối đa $k$ so với khoảng cách của $v$ đến nguồn.
+Vậy ta có thể giữ $k + 1$ bucket cho các đỉnh trong hàng đợi, và mỗi khi bucket tương ứng với khoảng cách nhỏ nhất trở nên rỗng, ta thực hiện một phép dịch vòng để lấy bucket có khoảng cách cao hơn tiếp theo.
+Phần mở rộng này được gọi là **thuật toán của Dial** (Dial's algorithm).
 
-## Practice problems
+## Bài tập { #practice-problems }
 
 - [Labyrinth](https://codeforces.com/contest/1063/problem/B)
 - [KATHTHI](http://www.spoj.com/problems/KATHTHI/)
