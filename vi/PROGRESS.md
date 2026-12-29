@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 98,6%** (187.386 / 190.068 từ, 168 / 171 file)
+**Đã dịch: 99,6%** (189.222 / 190.068 từ, 169 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -21,7 +21,7 @@
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 100,0% | 5/5 |
 | Hình học | 100,0% | 26/26 |
-| Đồ thị | 96,4% | 46/47 |
+| Đồ thị | 100,0% | 47/47 |
 | Khác | 100,0% | 13/13 |
 | Trang phụ | 0,0% | 0/2 |
 
@@ -59,7 +59,7 @@
 | [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Đã dịch | 3/3 | 4.555 | devin-3 |  |
 | [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Đã dịch | 5/5 | 5.480 | devin-3 |  |
 | [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Đã dịch | 6/6 | 5.943 | devin-7 |  |
-| [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Đang làm | 5/6 | 4.396 |  |  |
+| [P30](packages/P30.md) | Đồ thị | Cây khung, Chu trình, Tổ tiên chung gần nhất | Đã dịch | 6/6 | 4.396 | devin-9 |  |
 | [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Đã dịch | 5/5 | 5.648 | devin-5 |  |
 | [P32](packages/P32.md) | Đồ thị | Luồng | Đã dịch | 7/7 | 4.589 | devin-7 |  |
 | [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Đã dịch | 3/3 | 3.940 | devin-3 |  |
