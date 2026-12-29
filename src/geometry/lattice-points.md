@@ -3,7 +3,7 @@ tags:
   - Original
 ---
 
-# Các điểm lưới bên trong đa giác không thuộc lưới
+# Các điểm lưới bên trong đa giác không thuộc lưới { #lattice-points-inside-non-lattice-polygon }
 
 Đối với các đa giác lưới, có công thức Pick để liệt kê các điểm lưới bên trong đa giác.
 Còn đối với các đa giác có đỉnh tùy ý thì sao?
@@ -58,7 +58,7 @@ Ta có hai trường hợp:
 </div>
     Như bạn thấy, trong hệ quy chiếu mới, hàm tuyến tính sẽ có hệ số $\tfrac 1 k$ và điểm không của nó sẽ ở điểm $\lfloor k\cdot n + b \rfloor-(k\cdot n+b)$, điều này làm cho công thức trên trở nên đúng.
 
-## Phân tích độ phức tạp
+## Phân tích độ phức tạp { #complexity-analysis }
 
 Ta phải đếm tối đa $\dfrac{(k(n-1)+2b)n}{2}$ điểm.
 Trong số đó, ta sẽ đếm $\dfrac{\lfloor k \rfloor (n-1)+2\lfloor b \rfloor}{2}$ ở bước đầu tiên.
@@ -66,7 +66,7 @@ Ta có thể coi $b$ là không đáng kể vì ta có thể bắt đầu bằng
 Trong trường hợp đó, ta có thể nói rằng ta đếm khoảng $\dfrac{\lfloor k \rfloor}{k} \geq \dfrac 1 2$ tổng số điểm.
 Do đó ta sẽ kết thúc trong $O(\log n)$ bước.
 
-## Cài đặt
+## Cài đặt { #implementation }
 
 Đây là hàm đơn giản tính số điểm nguyên $(x;y)$ sao cho $0 \leq x < n$ và $0 < y \leq \lfloor k x+b\rfloor$:
 
