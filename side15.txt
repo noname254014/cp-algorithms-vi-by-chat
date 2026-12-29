@@ -1,0 +1,21 @@
+E7: 15 Puzzle Game: Existence Of The Solution
+V7: Trò chơi 15 Puzzle: Tồn tại nghiệm hay không
+    ⚠ THỪA PHỦ ĐỊNH
+
+E9: This game is played on a $4 \times 4$ board. On this board there are $15$ playing tiles numbered from 1 to 15. One cell is left empty (denoted by 0). You need to get the board to the position presented below by repeatedly moving one of the tiles to the free space:
+V9: Trò chơi này chơi trên bàn cờ $4 \times 4$. Trên bàn cờ này có $15$ quân bài đánh số từ 1 đến 15 và một ô trống (ký hiệu bằng 0). Ta cần đưa bàn cờ về vị trí trình bày dưới đây bằng cách liên tục di chuyển một trong các quân bài vào ô trống:
+    ⚠ TRÁI
+
+E17: Let's consider this problem: given a position on the board, determine whether a sequence of moves which leads to a solution exists.
+V17: Hãy xét bài toán sau: cho một vị trí trên bàn cờ, xác định xem có tồn tại một chuỗi nước đi dẫn đến nghiệm hay không.
+    ⚠ THỪA PHỦ ĐỊNH
+
+E23: where one of the elements equals zero and indicates an empty cell $a_z  = 0$
+V23: trong đó một trong các phần tử bằng không và ô trống $a_z  = 0$
+    ⚠ THỪA PHỦ ĐỊNH
+
+E61: In 1879 Johnson proved that if $N + K$ is odd, then the solution doesn’t exist, and in the same year Story proved that all positions when $N + K$ is even have a solution.
+V61: Năm 1879 Johnson chứng minh rằng nếu $N + K$ là số lẻ thì nghiệm không tồn tại, và cùng năm đó Story chứng minh rằng mọi vị trí mà $N + K$ là số chẵn đều có nghiệm.
+    ⚠ THỪA PHỦ ĐỊNH
+
+--- src/others/15-puzzle.md: 19 cặp, 5 cặp có cờ, 0 chỗ lệch.
