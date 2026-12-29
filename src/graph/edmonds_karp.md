@@ -69,13 +69,13 @@ Ta có thể tạo một **mạng dư** từ tất cả các cạnh này, đó c
 
 Phương pháp Ford-Fulkerson hoạt động như sau.
 Đầu tiên, ta đặt luồng của mỗi cạnh bằng không.
-Sau đó ta tìm một **đường đi tăng luồng** (augmenting path) từ $s$ đến $t$.
+Sau đó ta tìm một **đường đi tăng cường** (augmenting path) từ $s$ đến $t$.
 Đường đi tăng luồng là một đường đi đơn giản trong đồ thị dư mà dung lượng dư dương trên tất cả các cạnh dọc đường đi đó.
 Nếu tìm được đường đi như vậy, ta có thể tăng luồng dọc theo các cạnh này.
-Ta tiếp tục tìm các đường đi tăng luồng và tăng luồng.
-Khi không còn đường đi tăng luồng nào nữa, luồng đó là cực đại.
+Ta tiếp tục tìm các đường đi tăng cường và tăng luồng.
+Khi không còn đường đi tăng cường nào nữa, luồng đó là cực đại.
 
-Hãy cụ thể hóa hơn, việc tăng luồng dọc theo một đường đi tăng luồng nghĩa là gì.
+Hãy cụ thể hóa hơn, việc tăng luồng dọc theo một đường đi tăng cường nghĩa là gì.
 Gọi $C$ là dung lượng dư nhỏ nhất của các cạnh trên đường đi.
 Sau đó ta tăng luồng theo cách sau:
 ta cập nhật $f((u, v)) ~\text{+=}~ C$ và $f((v, u)) ~\text{-=}~ C$ cho mỗi cạnh $(u, v)$ trên đường đi.
@@ -95,7 +95,7 @@ Giá trị nhỏ nhất của chúng là 5, do đó ta có thể tăng luồng d
   <img src="Flow3.png" alt="Mạng sau đường đi thứ nhất">
 </div>
 
-Lại ta tìm một đường đi tăng luồng, lần này ta tìm được $s - D - A - C - t$ với các dung lượng dư 4, 3, 3 và 5.
+Lại ta tìm một đường đi tăng cường, lần này ta tìm được $s - D - A - C - t$ với các dung lượng dư 4, 3, 3 và 5.
 Do đó ta có thể tăng luồng thêm 3 và ta được luồng bằng 8 cho mạng.
 <div style="text-align: center;">
   <img src="Flow4.png" alt="Đường đi thứ hai">
@@ -108,7 +108,7 @@ Lần này ta tìm được đường đi $s - D - C - B - t$ với các dung l�
   <img src="Flow7.png" alt="Mạng sau đường đi thứ ba">
 </div>
 
-Lần này ta tìm được đường đi tăng luồng $s - A - D - C - t$ với các dung lượng dư 2, 3, 1 và 2.
+Lần này ta tìm được đường đi tăng cường $s - A - D - C - t$ với các dung lượng dư 2, 3, 1 và 2.
 Ta có thể tăng luồng thêm 1.
 Nhưng đường đi này rất thú vị.
 Nó bao gồm cạnh ngược $(A, D)$.
@@ -121,30 +121,30 @@ Thay vì gửi luồng bằng 3 từ $D$ đến $A$, ta chỉ gửi 2 và bù l�
   <img src="Flow9.png" alt="Mạng sau đường đi thứ tư">
 </div>
 
-Bây giờ, không thể tìm được đường đi tăng luồng nào giữa $s$ và $t$, do đó luồng bằng $10$ này là lớn nhất có thể.
+Bây giờ, không thể tìm được đường đi tăng cường nào giữa $s$ và $t$, do đó luồng bằng $10$ này là lớn nhất có thể.
 Ta đã tìm được luồng cực đại.
 
-Cần lưu ý rằng phương pháp Ford-Fulkerson không chỉ định phương pháp tìm đường đi tăng luồng.
+Cần lưu ý rằng phương pháp Ford-Fulkerson không chỉ định phương pháp tìm đường đi tăng cường.
 Các cách tiếp cận khả thi là dùng [DFS](depth-first-search.md) hoặc [BFS](breadth-first-search.md), cả hai đều chạy trong $O(E)$.
-Nếu tất cả dung lượng của mạng là số nguyên, thì với mỗi đường đi tăng luồng, luồng của mạng tăng ít nhất 1 (để biết thêm chi tiết xem [Định lý luồng nguyên](#integral-theorem)).
+Nếu tất cả dung lượng của mạng là số nguyên, thì với mỗi đường đi tăng cường, luồng của mạng tăng ít nhất 1 (để biết thêm chi tiết xem [Định lý luồng nguyên](#integral-theorem)).
 Do đó, độ phức tạp của Ford-Fulkerson là $O(E F)$, với $F$ là luồng cực đại của mạng.
 Trong trường hợp dung lượng hữu tỉ, thuật toán cũng sẽ kết thúc, nhưng độ phức tạp không bị chặn trên.
 Trong trường hợp dung lượng vô tỉ, thuật toán có thể không bao giờ kết thúc, và thậm chí có thể không hội tụ về luồng cực đại.
 
 ## Thuật toán Edmonds-Karp { #edmonds-karp-algorithm }
 
-Thuật toán Edmonds-Karp chỉ là một cách cài đặt phương pháp Ford-Fulkerson dùng [BFS](breadth-first-search.md) để tìm các đường đi tăng luồng.
+Thuật toán Edmonds-Karp chỉ là một cách cài đặt phương pháp Ford-Fulkerson dùng [BFS](breadth-first-search.md) để tìm các đường đi tăng cường.
 Thuật toán này được Yefim Dinitz công bố lần đầu năm 1970, và sau đó được Jack Edmonds và Richard Karp độc lập công bố năm 1972.
 
 Độ phức tạp có thể được đưa ra độc lập với luồng cực đại.
 Thuật toán chạy trong thời gian $O(V E^2)$, ngay cả với dung lượng vô tỉ.
-Trực giác là, mỗi lần ta tìm được một đường đi tăng luồng thì một trong các cạnh trở nên bão hòa, và khoảng cách từ cạnh đó đến $s$ sẽ dài hơn nếu nó xuất hiện lại sau đó trong một đường đi tăng luồng khác.
+Trực giác là, mỗi lần ta tìm được một đường đi tăng cường thì một trong các cạnh trở nên bão hòa, và khoảng cách từ cạnh đó đến $s$ sẽ dài hơn nếu nó xuất hiện lại sau đó trong một đường đi tăng cường khác.
 Độ dài của các đường đi đơn giản bị chặn trên bởi $V$.
 
 ### Cài đặt { #implementation }
 
 Ma trận `capacity` lưu dung lượng cho mọi cặp đỉnh.
-`adj` là danh sách kề của **đồ thị vô hướng**, vì ta cũng phải dùng các cạnh ngược của cạnh có hướng khi tìm đường đi tăng luồng.
+`adj` là danh sách kề của **đồ thị vô hướng**, vì ta cũng phải dùng các cạnh ngược của cạnh có hướng khi tìm đường đi tăng cường.
 
 Hàm `maxflow` sẽ trả về giá trị của luồng cực đại.
 Trong quá trình thuật toán, ma trận `capacity` thực tế sẽ lưu dung lượng dư của mạng.
