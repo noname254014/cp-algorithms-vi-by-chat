@@ -4,44 +4,44 @@ tags:
 e_maxx_link: lca_simpler
 ---
 
-# Lowest Common Ancestor - Binary Lifting
+# Tổ tiên chung thấp nhất - Binary Lifting { #lowest-common-ancestor-binary-lifting }
 
-Let $G$ be a tree.
-For every query of the form `(u, v)` we want to find the lowest common ancestor of the nodes `u` and `v`, i.e. we want to find a node `w` that lies on the path from `u` to the root node, that lies on the path from `v` to the root node, and if there are multiple nodes we pick the one that is farthest away from the root node.
-In other words the desired node `w` is the lowest ancestor of `u` and `v`.
-In particular if `u` is an ancestor of `v`, then `u` is their lowest common ancestor.
+Cho $G$ là một cây.
+Với mỗi truy vấn có dạng `(u, v)` ta muốn tìm tổ tiên chung thấp nhất của các nút `u` và `v`, tức là tìm một nút `w` nằm trên đường từ `u` đến nút gốc, nằm trên đường từ `v` đến nút gốc, và nếu có nhiều nút thì chọn nút xa gốc nhất.
+Nói cách khác, nút mong muốn `w` là tổ tiên thấp nhất của `u` và `v`.
+Cụ thể nếu `u` là tổ tiên của `v`, thì `u` là tổ tiên chung thấp nhất của chúng.
 
-The algorithm described in this article will need $O(N \log N)$ for preprocessing the tree, and then $O(\log N)$ for each LCA query.
+Thuật toán mô tả trong bài này cần $O(N \log N)$ để tiền xử lý cây, và sau đó $O(\log N)$ cho mỗi truy vấn LCA.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-For each node we will precompute its ancestor above it, its ancestor two nodes above, its ancestor four above, etc.
-Let's store them in the array `up`, i.e. `up[i][j]` is the `2^j`-th ancestor above the node `i` with `i=1...N`, `j=0...ceil(log(N))`.
-This information allows us to jump from any node to any ancestor above it in $O(\log N)$ time.
-We can compute this array using a [DFS](depth-first-search.md) traversal of the tree.
+Với mỗi nút, ta sẽ tính trước tổ tiên ngay trên nó, tổ tiên cách nó hai bậc, tổ tiên cách nó bốn bậc, v.v.
+Ta lưu chúng trong mảng `up`, tức là `up[i][j]` là tổ tiên thứ `2^j` phía trên nút `i` với `i=1...N`, `j=0...ceil(log(N))`.
+Thông tin này cho phép ta nhảy từ bất kỳ nút nào đến bất kỳ tổ tiên nào phía trên nó trong thời gian $O(\log N)$.
+Ta có thể tính mảng này bằng cách duyệt cây bằng [DFS](depth-first-search.md).
 
-For each node we will also remember the time of the first visit of this node (i.e. the time when the DFS discovers the node), and the time when we left it (i.e. after we visited all children and exit the DFS function).
-We can use this information to determine in constant time if a node is an ancestor of another node.
+Với mỗi nút ta cũng sẽ ghi nhớ thời điểm thăm nút lần đầu (tức thời điểm DFS phát hiện nút), và thời điểm rời nó (tức sau khi ta đã thăm tất cả các con và thoát hàm DFS).
+Ta có thể dùng thông tin này để xác định trong thời gian hằng số xem một nút có phải là tổ tiên của nút khác hay không.
 
-Suppose now we received a query `(u, v)`.
-We can immediately check whether one node is the ancestor of the other.
-In this case this node is already the LCA.
-If `u` is not the ancestor of `v`, and `v` not the ancestor of `u`, we climb the ancestors of `u` until we find the highest (i.e. closest to the root) node, which is not an ancestor of `v` (i.e. a node `x`, such that `x` is not an ancestor of `v`, but `up[x][0]` is).
-We can find this node `x` in $O(\log N)$ time using the array `up`.
+Giả sử bây giờ ta nhận được truy vấn `(u, v)`.
+Ta có thể kiểm tra ngay xem một nút có phải tổ tiên của nút kia không.
+Trong trường hợp này, nút đó chính là LCA.
+Nếu `u` không phải tổ tiên của `v`, và `v` không phải tổ tiên của `u`, ta leo lên các tổ tiên của `u` cho đến khi tìm được nút cao nhất (tức gần gốc nhất) không phải tổ tiên của `v` (tức một nút `x` sao cho `x` không phải tổ tiên của `v`, nhưng `up[x][0]` thì có).
+Ta có thể tìm nút `x` này trong thời gian $O(\log N)$ bằng mảng `up`.
 
-We will describe this process in more detail.
-Let `L = ceil(log(N))`.
-Suppose first that `i = L`.
-If `up[u][i]` is not an ancestor of `v`, then we can assign `u = up[u][i]` and decrement `i`.
-If `up[u][i]` is an ancestor, then we just decrement `i`.
-Clearly after doing this for all non-negative `i` the node `u` will be the desired node - i.e. `u` is still not an ancestor of `v`, but `up[u][0]` is.
+Ta sẽ mô tả quá trình này chi tiết hơn.
+Gọi `L = ceil(log(N))`.
+Trước tiên giả sử `i = L`.
+Nếu `up[u][i]` không phải tổ tiên của `v`, thì ta gán `u = up[u][i]` và giảm `i`.
+Nếu `up[u][i]` là tổ tiên, ta chỉ giảm `i`.
+Rõ ràng sau khi làm điều này cho mọi `i` không âm, nút `u` sẽ là nút mong muốn — tức là `u` vẫn không phải tổ tiên của `v`, nhưng `up[u][0]` thì có.
 
-Now, obviously, the answer to LCA will be `up[u][0]` - i.e., the smallest node among the ancestors of the node `u`, which is also an ancestor of `v`.
+Bây giờ, rõ ràng, đáp án LCA sẽ là `up[u][0]` — tức là nút nhỏ nhất trong số các tổ tiên của nút `u`, mà cũng là tổ tiên của `v`.
 
-So answering a LCA query will iterate `i` from `ceil(log(N))` to `0` and check in each iteration if one node is the ancestor of the other.
-Consequently each query can be answered in $O(\log N)$.
+Như vậy trả lời một truy vấn LCA sẽ duyệt `i` từ `ceil(log(N))` đến `0` và kiểm tra ở mỗi lần lặp xem một nút có phải tổ tiên của nút kia không.
+Do đó mỗi truy vấn có thể được trả lời trong $O(\log N)$.
 
-## Implementation
+## Cài đặt { #implementation }
 
 ```cpp
 int n, l;
@@ -94,26 +94,26 @@ void preprocess(int root) {
 }
 ```
 
-## Binary Lifting on a dynamic tree
-This is another method of doing LCA, that also accepts adding a leaf node to node `v`.
+## Binary Lifting trên cây động { #binary-lifting-on-a-dynamic-tree }
+Đây là một phương pháp khác để làm LCA, cũng chấp nhận thêm một nút lá vào nút `v`.
 
-The earlier method struggles with these updates, since adding a leaf will potentially modify the time of entry and exit for the entire graph.
+Phương pháp trước gặp khó khăn với các cập nhật này, vì thêm một nút lá có thể sửa đổi thời điểm vào và ra của toàn bộ đồ thị.
 
-Let's create an array `depth[u]`, containing the distance of node `u` from the root. This can be done with a DFS-traversal of the tree. Similarly to the earlier approach we precompute an array `up[u][j]`.
+Ta tạo mảng `depth[u]`, chứa khoảng cách của nút `u` từ gốc. Điều này có thể làm bằng duyệt DFS của cây. Tương tự cách tiếp cận trước, ta tính trước mảng `up[u][j]`.
 
-We handle LCA queries as follows: Let `(u, v)` be the pair that we want to find the answer to. From now on let `depth[u] ≥ depth[v]` (if `depth[v] > depth[u]`, we can just swap `u` and `v`). Now let's try and make `depth[u] = depth[v]`, by moving `u` up to an ancestor.
-The ancestor of `u` that satisfies this requirement is exactly `depth[u]-depth[v]` nodes higher. So using our `up[u][j]` table and the binary representation of `depth[u]-depth[v]`, let's change the value of `u` to the specified ancestor.
+Ta xử lý truy vấn LCA như sau: Cho `(u, v)` là cặp mà ta muốn tìm đáp án. Từ giờ cho `depth[u] ≥ depth[v]` (nếu `depth[v] > depth[u]`, ta chỉ cần hoán đổi `u` và `v`). Bây giờ hãy cố làm cho `depth[u] = depth[v]`, bằng cách đưa `u` lên tổ tiên.
+Tổ tiên của `u` thỏa mãn yêu cầu này chính xác là nút cao hơn `depth[u]-depth[v]` bậc. Vậy dùng bảng `up[u][j]` và biểu diễn nhị phân của `depth[u]-depth[v]`, ta đổi giá trị `u` thành tổ tiên chỉ định đó.
 
-Now we have another problem: Find the LCA of two vertices `(u, v)`, that have the same depth. First, let's check the trivial case if `u = v`, where the LCA of the two values is `u`. If not, then we find the highest vertex, that isn't a common ancestor of `(u, v)`.
+Bây giờ ta có một bài toán khác: Tìm LCA của hai đỉnh `(u, v)` có cùng độ sâu. Trước tiên, hãy kiểm tra trường hợp tầm thường nếu `u = v`, khi đó LCA của hai giá trị là `u`. Nếu không, ta tìm đỉnh cao nhất không phải tổ tiên chung của `(u, v)`.
 
-Suppose that `L=ceil(log(N))`, where `N` is the maximum number of vertices the graph will have. Let `i = L`. If `up[u][i]=up[v][i]`, we just decrement `i`. If that is not the case, then we set `u = up[u][i]` and `v = up[v][i]`, then we decrement `i`.
-After all these operations, we have two vertices `u` and `v`, that aren't the LCA of the original pair, but `up[u][0]` and `up[v][0]` are. We again are using $O(N \log N)$ preprocessing complexity and a $O( \log N)$ query one.
+Giả sử `L=ceil(log(N))`, trong đó `N` là số đỉnh tối đa mà đồ thị sẽ có. Gọi `i = L`. Nếu `up[u][i]=up[v][i]`, ta chỉ giảm `i`. Nếu không phải trường hợp đó, ta gán `u = up[u][i]` và `v = up[v][i]`, rồi giảm `i`.
+Sau tất cả các phép toán này, ta có hai đỉnh `u` và `v` không phải LCA của cặp ban đầu, nhưng `up[u][0]` và `up[v][0]` thì có. Ta lại sử dụng độ phức tạp tiền xử lý $O(N \log N)$ và độ phức tạp truy vấn $O( \log N)$.
 
-Why does this work well in this dynamic environment? During the algorithm we only need to know the `up[u][j]` array for all vertices and the distance of each node from the root, both of which can be trivially obtained from the add leaf query in $O(\log n)$ time.
+Tại sao nó hoạt động tốt trong môi trường động này? Trong thuật toán ta chỉ cần biết mảng `up[u][j]` cho tất cả các đỉnh và khoảng cách của mỗi nút từ gốc, cả hai đều có thể lấy dễ dàng từ truy vấn thêm lá trong thời gian $O(\log n)$.
 
-The trade-off is query speed. The earlier method settles a query in a single descending loop, because its ancestor test covers the depth difference and the split at the same time. This one needs two loops, and the second climbs both vertices, so it reads `up` roughly three times as often: on a tree of $10^6$ vertices, 64 reads per query against 22.
+Đánh đổi là tốc độ truy vấn. Phương pháp trước trả lời một truy vấn trong một vòng lặp giảm dần duy nhất, vì phép thử tổ tiên của nó xử lý đồng thời hiệu số độ sâu và điểm rẽ. Cách này cần hai vòng lặp, và vòng thứ hai leo cả hai đỉnh, nên nó đọc `up` nhiều hơn khoảng ba lần: trên một cây có $10^6$ đỉnh, 64 lần đọc mỗi truy vấn so với 22.
 
-### Implementation
+### Cài đặt { #implementation_1 }
 
 ```cpp
 int n, l;
@@ -177,17 +177,17 @@ void preprocess(int root, int max_nodes)
 }
 ```
 
-## LCA with $O(n)$ space and preprocessing time
+## LCA với không gian và thời gian tiền xử lý $O(n)$ { #lca-with-on-space-and-preprocessing-time }
 
-This method allows us to calculate the LCA while only using $O(n)$ space. It is also possible to extend it so it will work for a dynamic tree. It was first proposed by Harel and Tarjan in 1984.
+Phương pháp này cho phép ta tính LCA trong khi chỉ dùng $O(n)$ không gian. Cũng có thể mở rộng nó để hoạt động với cây động. Phương pháp này được Harel và Tarjan đề xuất lần đầu năm 1984.
 
-Create an array `depth[]` which will store the depth of each node in the tree.
-For each node we will define only **small** and **big** jumps. Small jumps will always point to the immediate ancestor (except for the root, which will point to itself). The big jumps have a more complicated definition. Denote `big[v]` as the node that we will be in after we do a big jump from node `v`. Let `big[root] = root`. 
+Tạo mảng `depth[]` sẽ lưu độ sâu của mỗi nút trong cây.
+Với mỗi nút ta chỉ định nghĩa nhảy **nhỏ** và **lớn**. Các nhảy nhỏ luôn trỏ tới tổ tiên ngay (trừ gốc, sẽ trỏ tới chính nó). Các nhảy lớn có định nghĩa phức tạp hơn. Ký hiệu `big[v]` là nút mà ta sẽ ở sau khi thực hiện một nhảy lớn từ nút `v`. Gọi `big[root] = root`.
 
-After that we create a recursive definition. Write $\ell(v) = \mathtt{depth}[v] - \mathtt{depth}[\mathtt{big}[v]]$ for the size of the big jump from $v$, and let $p$ be the parent of $u$.
+Sau đó ta tạo một định nghĩa đệ quy. Viết $\ell(v) = \mathtt{depth}[v] - \mathtt{depth}[\mathtt{big}[v]]$ cho kích thước nhảy lớn từ $v$, và gọi $p$ là cha của $u$.
 
-$$\mathtt{big}[u] = \begin{cases} \mathtt{big}[\mathtt{big}[p]] & \text{if } \ell(p) = \ell(\mathtt{big}[p]) \\
-p & \text{otherwise}\end{cases}$$
+$$\mathtt{big}[u] = \begin{cases} \mathtt{big}[\mathtt{big}[p]] & \text{nếu } \ell(p) = \ell(\mathtt{big}[p]) \\
+p & \text{ngược lại}\end{cases}$$
 
 <figure style="margin:1.2em auto">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 26 700 134" width="700" height="134" style="max-width:100%;height:auto" font-family="Georgia,'Times New Roman',serif" role="img" aria-label="Two equal big jumps, one from p and one from big of p, combine into a single jump of size two ell plus one for u">
@@ -213,13 +213,12 @@ p & \text{otherwise}\end{cases}$$
     <text x="410" y="46" fill="#ec407a">2&#8467; + 1</text>
   </g>
 </svg>
-<figcaption>Two equal jumps merge, so every jump skips one less than a power of two.</figcaption>
+<figcaption>Hai nhảy bằng nhau gộp lại, nên mọi nhảy bỏ qua ít hơn một bậc lũy thừa hai một.</figcaption>
 </figure>
 
-We have to evaluate this array in an order, such that for every node, we have computed the values for all of its ancestors. We can use the preorder ordering here, since it satisfies this property.
+Ta phải đánh giá mảng này theo một thứ tự sao cho với mọi nút, ta đã tính giá trị cho tất cả tổ tiên của nó. Ta có thể dùng thứ tự tiền duyệt ở đây, vì nó thỏa mãn tính chất này.
 
-
-Now after all of that preprocessing, answering queries is easy. We first balance the nodes to an equal depth and then we try to find the lowest node that isn't a common ancestor. This is very similar to what has been done in the Dynamic LCA algorithm, but now we just check if we can perform a big jump and if not, then we do a small one. The time complexity is logarithmic, as Harel and Tarjan proved in their paper that we will use at most $6\lfloor{\log(d+1)}\rfloor-4$ jumps. The space complexity is linear.
+Bây giờ sau tất cả tiền xử lý đó, trả lời truy vấn là dễ dàng. Trước tiên ta cân bằng các nút về cùng độ sâu rồi cố tìm nút thấp nhất không phải tổ tiên chung. Điều này rất giống những gì đã làm trong thuật toán Dynamic LCA, nhưng bây giờ ta chỉ kiểm tra xem có thể thực hiện nhảy lớn không, và nếu không thì ta làm nhảy nhỏ. Độ phức tạp thời gian là logarit, như Harel và Tarjan đã chứng minh trong bài báo của họ rằng ta sẽ dùng tối đa $6\lfloor{\log(d+1)}\rfloor-4$ nhảy. Độ phức tạp không gian là tuyến tính.
 
 <figure style="margin:1.2em auto">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 12 700 200" width="700" height="200" style="max-width:100%;height:auto" font-family="Georgia,'Times New Roman',serif" role="img" aria-label="The big jump of every vertex on a path of 17 vertices; sizes 1, 3, 7 and 15 alternate above and below the path">
@@ -247,12 +246,12 @@ Now after all of that preprocessing, answering queries is easy. We first balance
   </g>
   <g fill="#9575cd" font-size="15" font-style="italic" text-anchor="middle"><text x="179" y="205">7</text><text x="483" y="85">3</text><text x="331" y="27">15</text><text x="635" y="173">1</text></g>
 </svg>
-<figcaption>Every big jump on a path. The sizes nest, so a few jumps reach the root from anywhere.</figcaption>
+<figcaption>Mọi nhảy lớn trên một đường. Các kích thước lồng nhau, nên vài nhảy tới gốc từ bất kỳ đâu.</figcaption>
 </figure>
 
-Adding a leaf is cheaper here than in the previous section. Both pointers of a new vertex are determined by its parent alone, and no existing vertex changes, so an insertion is $O(1)$ and there is no table to extend.
+Thêm một lá rẻ hơn ở đây so với mục trước. Cả hai con trỏ của một đỉnh mới đều được xác định chỉ bởi cha của nó, và không đỉnh nào hiện có thay đổi, nên chèn mới tốn $O(1)$ và không có bảng nào cần mở rộng.
 
-### Implementation
+### Cài đặt { #implementation_2 }
 
 ```cpp
 int n, l;
@@ -330,9 +329,7 @@ void preprocess(int root)
 }
 ```
 
-
-
-## Practice Problems
+## Bài tập { #practice-problems }
 
 * [LeetCode -  Kth Ancestor of a Tree Node](https://leetcode.com/problems/kth-ancestor-of-a-tree-node)
 * [Codechef - Longest Good Segment](https://www.codechef.com/problems/LGSEG)
