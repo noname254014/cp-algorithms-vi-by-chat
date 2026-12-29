@@ -53,7 +53,7 @@
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Đang làm | 2/5 | 5.455 |  |  |
 | [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Đang làm | 12/13 | 5.986 |  |  |
 | [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đã dịch | 6/6 | 5.251 | devin-1 |  |
-| [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Chưa làm | 0/4 | 5.047 |  |  |
+| [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Đang làm | 0/4 | 5.047 |  |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Chưa làm | 0/3 | 6.048 |  |  |
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Chưa làm | 3/5 | 5.553 |  |  |
 | [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Chưa làm | 2/3 | 4.555 |  |  |
