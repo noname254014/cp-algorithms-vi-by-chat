@@ -4,23 +4,23 @@ tags:
 e_maxx_link: segments_intersection_checking
 ---
 
-# Check if two segments intersect
+# Kiểm tra hai đoạn thẳng có cắt nhau { #check-if-two-segments-intersect }
 
-You are given two segments $(a, b)$ and $(c, d)$.
-You have to check if they intersect.
-Of course, you may find their intersection and check if it isn't empty, but this can't be done in integers for segments with integer coordinates.
-The approach described here can work in integers.
+Cho hai đoạn thẳng $(a, b)$ và $(c, d)$.
+Ta phải kiểm tra xem chúng có cắt nhau không.
+Đương nhiên, ta có thể tìm giao của chúng và kiểm tra xem giao có rỗng không, nhưng cách này không thực hiện được bằng số nguyên với các đoạn có tọa độ nguyên.
+Cách tiếp cận mô tả ở đây có thể làm việc với số nguyên.
 
-## Algorithm
+## Thuật toán { #algorithm }
 
-Firstly, consider the case when the segments are part of the same line.
-In this case it is sufficient to check if their projections on $Ox$ and $Oy$ intersect.
-In the other case $a$ and $b$ must not lie on the same side of line $(c, d)$, and $c$ and $d$ must not lie on the same side of line $(a, b)$.
-It can be checked with a couple of cross products.
+Trước hết, xét trường hợp hai đoạn nằm trên cùng một đường thẳng.
+Trong trường hợp này, chỉ cần kiểm tra xem hình chiếu của chúng trên $Ox$ và $Oy$ có giao nhau không.
+Trong trường hợp còn lại, $a$ và $b$ không được nằm cùng một phía của đường thẳng $(c, d)$, và $c$ và $d$ không được nằm cùng một phía của đường thẳng $(a, b)$.
+Điều này có thể kiểm tra bằng vài tích có hướng.
 
-## Implementation
+## Cài đặt { #implementation }
 
-The given algorithm is implemented for integer points. Of course, it can be easily modified to work with doubles.
+Thuật toán đã cho được cài đặt cho các điểm nguyên. Đương nhiên, có thể dễ dàng sửa để làm việc với kiểu double.
 
 ```{.cpp file=check-segments-inter}
 struct pt {
@@ -49,6 +49,6 @@ bool check_inter(const pt& a, const pt& b, const pt& c, const pt& d) {
            sgn(c.cross(d, a)) != sgn(c.cross(d, b));
 }
 ```
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
 * [CSES - Line Segment Intersection](https://cses.fi/problemset/task/2190)
