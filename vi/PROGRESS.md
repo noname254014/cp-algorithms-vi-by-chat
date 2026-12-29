@@ -55,7 +55,7 @@
 | [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đã dịch | 6/6 | 5.251 | devin-1 |  |
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Đã dịch | 4/4 | 5.047 | devin-1 |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Đã dịch | 3/3 | 6.048 | devin-1 |  |
-| [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Chưa làm | 3/5 | 5.553 |  |  |
+| [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Đang làm | 3/5 | 5.553 |  |  |
 | [P27](packages/P27.md) | Đồ thị | Liên thông, cầu, khớp | Chưa làm | 2/3 | 4.555 |  |  |
 | [P28](packages/P28.md) | Đồ thị | Đường đi ngắn nhất một nguồn | Chưa làm | 2/5 | 5.480 |  |  |
 | [P29](packages/P29.md) | Đồ thị | Đường đi ngắn nhất mọi cặp, Cây khung | Chưa làm | 3/6 | 5.943 |  |  |
