@@ -161,3 +161,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:03 | devin-8 | SAVE | src/graph/centroid_decomposition.md |
 | 2026-12-30 02:03 | devin-8 | DONE | P35 xong cả gói |
 | 2026-12-30 02:04 | devin-7 | NOTE | P34 xong: hungarian-algorithm (DỊCH, 4093 từ) đã nộp. zensical build --strict sạch. |
+| 2026-12-30 02:04 | devin-7 | NOTE | Xong: P31 (lca_binary_lifting, lca_tarjan, edmonds_karp). Con: P23 devin-1, P30 devin-6, P34 devin-7, P35 devin-8, P37 devin-3, P38 devin-5 khac — tat ca goi da co chu, khong con goi ranh. |
