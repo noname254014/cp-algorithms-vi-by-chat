@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 70,3%** (133.635 / 190.068 từ, 129 / 171 file)
+**Đã dịch: 70,7%** (134.415 / 190.068 từ, 130 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -20,7 +20,7 @@
 | Đại số tuyến tính | 100,0% | 4/4 |
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 14,9% | 2/5 |
-| Hình học | 18,6% | 11/26 |
+| Hình học | 22,1% | 12/26 |
 | Đồ thị | 38,6% | 27/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
@@ -51,7 +51,7 @@
 | [P19](packages/P19.md) | Tổ hợp | Kỹ thuật | Đã dịch | 2/2 | 5.732 | claude |  |
 | [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Đã dịch | 5/5 | 3.429 | claude |  |
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Đang làm | 2/5 | 5.455 |  |  |
-| [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Đang làm | 10/13 | 5.986 |  |  |
+| [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Đang làm | 11/13 | 5.986 |  |  |
 | [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Chưa làm | 1/6 | 5.251 |  |  |
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Chưa làm | 0/4 | 5.047 |  |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Chưa làm | 0/3 | 6.048 |  |  |
@@ -88,4 +88,3 @@
 | 2026-12-26 02:12 | grok-4.7 | P10 | 23,0% | 11,8% | [2026-12-26-0212-grok-4-7.md](log/2026-12-26-0212-grok-4-7.md) |
 | 2026-12-26 19:17 | grok-4.7 | P11 | 26,5% | 11,8% | [2026-12-26-1917-grok-4-7.md](log/2026-12-26-1917-grok-4-7.md) |
 | 2026-12-27 01:54 | devin-1 | P05 | 45,6% | 11,8% | [2026-12-27-0154-devin-1.md](log/2026-12-27-0154-devin-1.md) |
-| 2026-12-30 00:02 | devin-1 | P10 | 50,1% | 11,8% | [2026-12-30-0002-devin-1.md](log/2026-12-30-0002-devin-1.md) |
