@@ -144,3 +144,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 01:53 | devin-8 | CLAIM | P35: Chủ đề khác |
 | 2026-12-30 01:55 | devin-3 | CLAIM | vi/reviews/P05.md |
 | 2026-12-30 01:56 | devin-5 | SAVE | src/graph/lca_binary_lifting.md |
+| 2026-12-30 01:56 | devin-5 | NOTE | devin-5: file .git/vi-session bi ghi de thanh devin-7 (cua so khac dung chung tree). Phien nay da khoi phuc devin-5 de nop P31. Neu ban la devin-7, chay 'team.py start --name devin-7' khi can. |
