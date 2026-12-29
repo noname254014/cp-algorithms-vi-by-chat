@@ -4,44 +4,41 @@ tags:
 e_maxx_link: convex_hull_graham
 ---
 
-# Convex Hull construction
+# Dựng bao lồi { #convex-hull-construction }
 
-In this article we will discuss the problem of constructing a convex hull from a set of points.
+Trong bài viết này, ta sẽ bàn bài toán dựng bao lồi từ một tập điểm.
 
-Consider $N$ points given on a plane, and the objective is to generate a convex hull, i.e. the smallest
-convex polygon that contains all the given points.
+Cho $N$ điểm trên mặt phẳng, mục tiêu là tạo ra bao lồi, tức là đa giác lồi nhỏ nhất
+chứa tất cả các điểm đã cho.
 
-We will see the **Graham's scan** algorithm published in 1972 by Graham, and
-also the **Monotone chain** algorithm published in 1979 by Andrew. Both
-are $\mathcal{O}(N \log N)$, and are asymptotically optimal (as it is proven that there
-is no algorithm asymptotically better), with the exception of a few problems where
-parallel or online processing is involved.
+Ta sẽ xem thuật toán **Graham's scan** được Graham công bố năm 1972, và cả thuật toán
+**Monotone chain** được Andrew công bố năm 1979. Cả hai đều có độ phức tạp
+$\mathcal{O}(N \log N)$ và là tối ưu về mặt tiệm cận (vì đã có chứng minh rằng
+không tồn tại thuật toán nào tốt hơn về tiệm cận), ngoại trừ một số ít bài toán liên quan đến xử lý song song hoặc trực tuyến.
 
-## Graham's scan Algorithm
-The algorithm first finds the bottom-most point $P_0$. If there are multiple points
-with the same Y coordinate, the one with the smaller X coordinate is considered. This
-step takes $\mathcal{O}(N)$ time.
+## Thuật toán Graham's scan { #grahams-scan-algorithm }
+Thuật toán đầu tiên tìm điểm thấp nhất $P_0$. Nếu có nhiều điểm
+cùng tọa độ Y, điểm có tọa độ X nhỏ hơn được chọn. Bước này mất $\mathcal{O}(N)$ thời gian.
 
-Next, all the other points are sorted by polar angle in clockwise order.
-If the polar angle between two or more points is the same, the tie should be broken by distance from $P_0$, in increasing order.
+Tiếp theo, tất cả các điểm còn lại được sắp xếp theo góc cực theo chiều kim đồng hồ.
+Nếu góc cực của hai hay nhiều điểm bằng nhau, hòa được phân định theo khoảng cách tới $P_0$, theo thứ tự tăng dần.
 
-Then we iterate through each point one by one, and make sure that the current
-point and the two before it make a clockwise turn, otherwise the previous
-point is discarded, since it would make a non-convex shape. Checking for clockwise or anticlockwise
-nature can be done by checking the [orientation](oriented-triangle-area.md).
+Sau đó ta duyệt qua từng điểm một, và đảm bảo rằng điểm hiện tại
+cùng hai điểm trước nó tạo thành một bước ngoặt theo chiều kim đồng hồ; nếu không, điểm trước đó
+bị loại bỏ, vì nó sẽ tạo ra hình không lồi. Việc kiểm tra tính chất
+thuận hay nghịch chiều kim đồng hồ có thể thực hiện bằng cách kiểm tra [hướng](oriented-triangle-area.md).
 
-We use a stack to store the points, and once we reach the original point $P_0$,
-the algorithm is done and we return the stack containing all the points of the
-convex hull in clockwise order.
+Ta dùng một ngăn xếp để lưu các điểm, và khi quay lại điểm ban đầu $P_0$,
+thuật toán kết thúc và ta trả về ngăn xếp chứa tất cả các điểm của
+bao lồi theo thứ tự kim đồng hồ.
 
-If you need to include the collinear points while doing a Graham scan, you need
-another step after sorting. You need to get the last group of the sorted vector, that is the points collinear with $P_0$ and the final point.
-The points on this ray should be reversed so that we can output all the
-collinear points, otherwise the algorithm would get the nearest point in this
-line and bail. This step shouldn't be included in the non-collinear version
-of the algorithm, otherwise you wouldn't get the smallest convex hull.
+Nếu bạn cần bao gồm cả các điểm thẳng hàng khi chạy Graham scan, bạn cần
+một bước nữa sau khi sắp xếp. Bạn cần lấy nhóm cuối cùng của vector đã sắp xếp, tức là các điểm thẳng hàng với $P_0$ và điểm cuối.
+Các điểm trên tia này cần được đảo ngược để ta có thể xuất ra tất cả các
+điểm thẳng hàng, nếu không thuật toán sẽ lấy điểm gần nhất trên đường này rồi dừng. Bước này không nên có trong phiên bản
+không thẳng hàng của thuật toán, nếu không bạn sẽ không nhận được bao lồi nhỏ nhất.
 
-### Implementation
+### Cài đặt { #implementation }
 
 ```{.cpp file=graham_scan}
 struct pt {
@@ -95,41 +92,41 @@ void convex_hull(vector<pt>& a, bool include_collinear = false) {
 }
 ```
 
-## Monotone chain Algorithm
-The algorithm first finds the leftmost and rightmost points A and B. In the event multiple such points exist,
-the lowest among the left (lowest Y-coordinate) is taken as A, and the highest among the right (highest Y-coordinate)
-is taken as B. Clearly, A and B must both belong to the convex hull because no point lies farther left than A or farther right than B.
+## Thuật toán Monotone chain { #monotone-chain-algorithm }
+Thuật toán đầu tiên tìm điểm ngoài cùng bên trái và bên phải A và B. Trong trường hợp tồn tại nhiều điểm như vậy,
+điểm thấp nhất trong số các điểm bên trái (tọa độ Y nhỏ nhất) được chọn làm A, và điểm cao nhất trong số các điểm bên phải (tọa độ Y lớn nhất)
+được chọn làm B. Rõ ràng, A và B đều phải thuộc bao lồi vì không có điểm nào nằm xa bên trái hơn A hay xa bên phải hơn B.
 
-Now, draw a line through AB. This divides all the other points into two sets, S1 and S2, where S1 contains all the points
-above the line connecting A and B, and S2 contains all the points below the line joining A and B. The points that lie on
-the line joining A and B may belong to either set. The points A and B belong to both sets. Now the algorithm
-constructs the upper set S1 and the lower set S2 and then combines them to obtain the answer. 
+Bây giờ, vẽ một đường thẳng qua AB. Đường này chia tất cả các điểm còn lại thành hai tập, S1 và S2, trong đó S1 chứa tất cả các điểm
+phía trên đường nối A và B, và S2 chứa tất cả các điểm phía dưới đường nối A và B. Các điểm nằm trên
+đường nối A và B có thể thuộc tập nào cũng được. Các điểm A và B thuộc cả hai tập. Giờ thuật toán
+dựng tập trên S1 và tập dưới S2 rồi kết hợp chúng để có đáp án.
 
-To get the upper set, we sort all points by the x-coordinate. For each point we check if either - the current point is the last point,
-(which we defined as B), or if the orientation between the line between A and the current point and the line between the current point and B is clockwise. In those cases the 
-current point belongs to the upper set S1. Checking for clockwise or anticlockwise nature can be done by checking the [orientation](oriented-triangle-area.md).
+Để có tập trên, ta sắp xếp tất cả các điểm theo tọa độ x. Với mỗi điểm, ta kiểm tra xem hoặc - điểm hiện tại là điểm cuối cùng,
+(ta đã định nghĩa là B), hoặc hướng giữa đường nối A và điểm hiện tại với đường nối điểm hiện tại và B là thuận chiều kim đồng hồ. Trong những trường hợp đó
+điểm hiện tại thuộc tập trên S1. Việc kiểm tra tính chất thuận hay nghịch chiều kim đồng hồ có thể thực hiện bằng cách kiểm tra [hướng](oriented-triangle-area.md).
 
-If the given point belongs to the upper set, we check the angle made by the line connecting the second last point and the last point in the upper convex hull,
-with the line connecting the last point in the upper convex hull and the current point. If the angle is not clockwise, we remove the most recent point added
-to the upper convex hull as the current point will be able to contain the previous point once it is added to the convex
-hull.
+Nếu điểm đã cho thuộc tập trên, ta kiểm tra góc tạo bởi đường nối điểm áp chót và điểm cuối cùng trong bao lồi trên,
+với đường nối điểm cuối cùng trong bao lồi trên và điểm hiện tại. Nếu góc đó không thuận chiều kim đồng hồ, ta loại bỏ điểm được thêm gần nhất
+vào bao lồi trên, vì điểm hiện tại sẽ chứa được điểm trước đó khi nó được thêm vào bao
+lồi.
 
-The same logic applies for the lower set S2. If either - the current point is B, or the orientation of the lines, formed by A and the 
-current point and the current point and B, is counterclockwise - then it belongs to S2.
+Cùng logic đó áp dụng cho tập dưới S2. Nếu hoặc - điểm hiện tại là B, hoặc hướng của các đường, tạo bởi A và
+điểm hiện tại cùng điểm hiện tại và B, là nghịch chiều kim đồng hồ - thì nó thuộc S2.
 
-If the given point belongs to the lower set, we act similarly as for a point on the upper set except we check for a counterclockwise
-orientation instead of a clockwise orientation. Thus, if the angle made by the line connecting the second last point and the last point in the lower convex hull,
-with the line connecting the last point in the lower convex hull and the current point is not counterclockwise, we remove the most recent point added to the lower convex hull as the current point will be able to contain
-the previous point once added to the hull.
+Nếu điểm đã cho thuộc tập dưới, ta làm tương tự như với điểm ở tập trên, chỉ khác là kiểm tra hướng nghịch chiều kim đồng hồ
+thay vì thuận chiều kim đồng hồ. Như vậy, nếu góc tạo bởi đường nối điểm áp chót và điểm cuối cùng trong bao lồi dưới,
+với đường nối điểm cuối cùng trong bao lồi dưới và điểm hiện tại không nghịch chiều kim đồng hồ, ta loại bỏ điểm được thêm gần nhất vào bao lồi dưới, vì điểm hiện tại sẽ chứa được
+điểm trước đó khi được thêm vào bao lồi.
 
-The final convex hull is obtained from the union of the upper and lower convex hull, forming a clockwise hull, and the implementation is as follows.
+Bao lồi cuối cùng thu được từ hợp của bao lồi trên và bao lồi dưới, tạo thành một bao lồi theo chiều kim đồng hồ, và cài đặt như sau.
 
-If you need collinear points, you just need to check for them in the clockwise/counterclockwise routines.
-However, this allows for a degenerate case where all the input points are collinear in a single line, and the algorithm would output repeated points.
-To solve this, we check whether the upper hull contains all the points, and if it does, we just return the points in reverse, as that
-is what Graham's implementation would return in this case.
+Nếu bạn cần các điểm thẳng hàng, bạn chỉ cần kiểm tra chúng trong các hàm thuận/nghịch chiều kim đồng hồ.
+Tuy nhiên, điều này cho phép trường hợp suy biến khi tất cả các điểm đầu vào thẳng hàng trên một đường, và thuật toán sẽ xuất ra các điểm lặp lại.
+Để xử lý, ta kiểm tra xem bao lồi trên có chứa tất cả các điểm hay không, và nếu có, ta chỉ trả về các điểm theo thứ tự ngược lại, vì đó
+là những gì cài đặt Graham sẽ trả về trong trường hợp này.
 
-### Implementation
+### Cài đặt { #implementation_1 }
 
 ```{.cpp file=monotone_chain}
 struct pt {
@@ -188,7 +185,7 @@ void convex_hull(vector<pt>& a, bool include_collinear = false) {
 }
 ```
 
-## Practice Problems
+## Bài tập luyện tập { #practice-problems }
 
 * [Kattis - Convex Hull](https://open.kattis.com/problems/convexhull)
 * [Kattis - Keep the Parade Safe](https://open.kattis.com/problems/parade)

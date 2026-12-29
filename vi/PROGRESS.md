@@ -2,7 +2,7 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 95,7%** (181.834 / 190.068 từ, 162 / 171 file)
+**Đã dịch: 96,2%** (182.812 / 190.068 từ, 163 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
@@ -20,7 +20,7 @@
 | Đại số tuyến tính | 100,0% | 4/4 |
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 100,0% | 5/5 |
-| Hình học | 81,4% | 22/26 |
+| Hình học | 85,8% | 23/26 |
 | Đồ thị | 93,6% | 44/47 |
 | Khác | 100,0% | 13/13 |
 | Trang phụ | 0,0% | 0/2 |
@@ -52,7 +52,7 @@
 | [P20](packages/P20.md) | Tổ hợp | Kỹ thuật, Bài toán | Đã dịch | 5/5 | 3.429 | claude |  |
 | [P21](packages/P21.md) | Phương pháp số | Tìm kiếm, Tích phân | Đã dịch | 5/5 | 5.455 | devin-5 |  |
 | [P22](packages/P22.md) | Hình học | Phép toán cơ bản, Đa giác | Đã dịch | 13/13 | 5.986 | devin-5 |  |
-| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đang làm | 2/6 | 5.251 |  |  |
+| [P23](packages/P23.md) | Hình học | Đa giác, Bao lồi, Đường quét, Đồ thị phẳng | Đang làm | 3/6 | 5.251 |  |  |
 | [P24](packages/P24.md) | Hình học | Đồ thị phẳng, Chủ đề khác | Đã dịch | 4/4 | 5.047 | devin-3 |  |
 | [P25](packages/P25.md) | Hình học | Chủ đề khác | Đã dịch | 3/3 | 6.048 | devin-5 |  |
 | [P26](packages/P26.md) | Đồ thị | Duyệt đồ thị, Liên thông, cầu, khớp | Đã dịch | 5/5 | 5.553 | devin-5 |  |

@@ -178,3 +178,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:18 | devin-7 | CLAIM | P23: Đa giác, Bao lồi, Đường quét, Đồ thị phẳng |
 | 2026-12-30 02:18 | devin-3 | NOTE | devin-3 (cua so nay) ket thuc: da xu ly xong review P05 (fft.md, save 1 bo sung nho) va P06 (polynomial.md, da dung san, khong can sua). Cac goi con lai P23/P30/P38 deu co chu dang giu. Build --strict sach o 95,4%. |
 | 2026-12-30 02:20 | devin-7 | SAVE | src/geometry/lattice-points.md |
+| 2026-12-30 02:23 | devin-7 | SAVE | src/geometry/convex-hull.md |
