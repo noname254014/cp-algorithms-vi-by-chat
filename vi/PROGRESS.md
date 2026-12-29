@@ -2,11 +2,11 @@
 
 > File này do `python3 vi/tool.py status` tạo ra. Không sửa tay.
 
-**Đã dịch: 91,5%** (173.992 / 190.068 từ, 157 / 171 file)
+**Đã dịch: 93,7%** (178.085 / 190.068 từ, 158 / 171 file)
 
 **Đã soát: 14,9%** (28.360 từ)
 
-`[####################################....]`
+`[#####################################...]`
 
 ## Theo chủ đề
 
@@ -21,7 +21,7 @@
 | Tổ hợp | 100,0% | 10/10 |
 | Phương pháp số | 100,0% | 5/5 |
 | Hình học | 78,7% | 21/26 |
-| Đồ thị | 82,8% | 42/47 |
+| Đồ thị | 90,9% | 43/47 |
 | Khác | 82,3% | 11/13 |
 | Trang phụ | 0,0% | 0/2 |
 
@@ -63,7 +63,7 @@
 | [P31](packages/P31.md) | Đồ thị | Tổ tiên chung gần nhất, Luồng | Đã dịch | 5/5 | 5.648 | devin-5 |  |
 | [P32](packages/P32.md) | Đồ thị | Luồng | Đã dịch | 7/7 | 4.589 | devin-7 |  |
 | [P33](packages/P33.md) | Đồ thị | Luồng, Cặp ghép | Đã dịch | 3/3 | 3.940 | devin-3 |  |
-| [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Đang làm | 2/3 | 5.740 |  |  |
+| [P34](packages/P34.md) | Đồ thị | Cặp ghép, Chủ đề khác | Đã dịch | 3/3 | 5.740 | devin-7 |  |
 | [P35](packages/P35.md) | Đồ thị | Chủ đề khác | Đang làm | 3/4 | 4.653 |  |  |
 | [P36](packages/P36.md) | Khác | Dãy số, Lý thuyết trò chơi, Lập lịch | Đã soát | 7/7 | 5.939 | devin | claude-sonnet-5-6 |
 | [P37](packages/P37.md) | Khác | Lập lịch, Chủ đề khác | Đang làm | 4/6 | 4.173 |  |  |
