@@ -4,23 +4,23 @@ tags:
 e_maxx_link: length_of_segments_union
 ---
 
-# Length of the union of segments
+# Độ dài hợp của các đoạn thẳng { #length-of-the-union-of-segments }
 
-Given $n$ segments on a line, each described by a pair of coordinates $(a_{i1}, a_{i2})$.
-We have to find the length of their union.
+Cho $n$ đoạn thẳng trên một đường thẳng, mỗi đoạn được mô tả bởi cặp tọa độ $(a_{i1}, a_{i2})$.
+Ta phải tìm độ dài hợp của chúng.
 
-The following algorithm was proposed by Klee in 1977.
-It works in $O(n\log n)$ and has been proven asymptotically optimal.
+Thuật toán sau do Klee đề xuất năm 1977.
+Nó chạy trong $O(n\log n)$ và đã được chứng minh là tối ưu về tiệm cận.
 
-## Solution
+## Lời giải { #solution }
 
-We store in an array $x$ the endpoints of all the segments sorted by their values.
-And additionally we store whether it is a left end or a right end of a segment.
-Now we iterate over the array, keeping a counter $c$ of currently opened segments.
-Whenever the current element is a left end, we increase this counter, and otherwise we decrease it.
-To compute the answer, we take the length between the last two $x$ values $x_i - x_{i-1}$ whenever we come to a new coordinate and at least one segment is currently open.
+Ta lưu các đầu mút của mọi đoạn thẳng vào mảng $x$, sắp xếp theo giá trị.
+Đồng thời lưu thêm thông tin đó là đầu mút trái hay đầu mút phải của đoạn.
+Bây giờ ta duyệt qua mảng, giữ một bộ đếm $c$ số đoạn đang mở.
+Khi phần tử hiện tại là đầu mút trái, ta tăng bộ đếm này, ngược lại ta giảm nó.
+Để tính đáp án, ta lấy độ dài giữa hai giá trị $x$ liên tiếp cuối cùng $x_i - x_{i-1}$ mỗi khi tới một tọa độ mới và có ít nhất một đoạn đang mở.
 
-## Implementation
+## Cài đặt { #implementation }
 
 ```cpp
 int length_union(const vector<pair<int, int>> &a) {
