@@ -170,7 +170,7 @@ pair<int, int> solve(const vector<seg>& a) {
 
 Hàm chính ở đây là `solve()`, trả về các đoạn thẳng giao nhau nếu tồn tại, hoặc $(-1, -1)$ nếu không có giao nhau.
 
-Việc kiểm tra giao nhau của hai đoạn thẳng được thực hiện bởi hàm `intersect()`, sử dụng một **thuật toán dựa trên diện tích có hướng của tam giác**.
+Việc kiểm tra giao nhau của hai đoạn thẳng được thực hiện bởi hàm `intersect ()`, sử dụng một **thuật toán dựa trên diện tích có hướng của tam giác**.
 
 Hàng đợi các đoạn thẳng là biến toàn cục `s`, một `set<event>`. Các iterator chỉ định vị trí của mỗi đoạn thẳng trong hàng đợi (để xóa các đoạn thẳng khỏi hàng đợi một cách thuận tiện) được lưu trong mảng toàn cục `where`.
 
