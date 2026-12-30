@@ -1,0 +1,8 @@
+citation_key,year,title,used_for,status,verification_scope,url,notes
+clrs2022,2022,"Introduction to Algorithms, 4th edition","mục 2, 3",metadata_verified,metadata,https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/,Trang nhà xuất bản; chưa đọc chương liên quan.
+pohl1972,1972,A sorting problem and its complexity,C3; mục 5.2,metadata_verified,metadata_and_content,https://doi.org/10.1145/361405.361423,Đối chiếu tóm tắt và phát biểu cận ceil(3n/2)-2 trong arXiv:1002.0562.
+benor1983,1983,Lower bounds for algebraic computation trees,C5; mục 6,metadata_verified,metadata_and_content,https://doi.org/10.1145/800061.808735,Đối chiếu tóm tắt.
+yao1979,1979,Some complexity questions related to distributive computing,mục 7,metadata_verified,metadata,https://dblp.uni-trier.de/rec/conf/stoc/Yao79.html,Mở đầu mô hình giao tiếp.
+kushilevitz1997,1997,Communication Complexity,mục 7,metadata_verified,metadata,https://www.cambridge.org/gb/universitypress/subjects/computer-science/algorithmics-complexity-computer-algebra-and-computational-g/communication-complexity,Sách giáo trình; chưa đọc.
+vassilevska2018,2018,Fine-grained algorithms and complexity,C7; mục 8,metadata_verified,metadata_and_content,https://doi.org/10.4230/LIPIcs.ICDT.2018.1,Đối chiếu tóm tắt.
+arora2009,2009,Computational Complexity: A Modern Approach,đọc thêm,metadata_verified,metadata,https://www.cambridge.org/core/product/identifier/9780511804090/type/book,Đọc thêm; chưa đọc.
