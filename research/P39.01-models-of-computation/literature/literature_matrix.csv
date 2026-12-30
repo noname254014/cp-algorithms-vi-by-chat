@@ -1,0 +1,12 @@
+citation_key,year,title,used_for,status,verification_scope,url,notes
+cook1973,1973,Time bounded random access machines,C12; mục 4,content_verified,metadata_and_content,https://doi.org/10.1016/S0022-0000(73)80029-7,Đối chiếu phần định nghĩa hàm chi phí l(n) trên bản PDF ở trang tác giả.
+andersson1998,1998,Sorting in linear time?,C6; mục 5.2,metadata_verified,metadata_and_content,https://doi.org/10.1006/jcss.1998.1580,Đối chiếu phát biểu trong tóm tắt; chưa đọc chứng minh.
+hagerup1998,1998,Sorting and searching on the word RAM,mục 5.2,metadata_verified,metadata,https://doi.org/10.1007/BFb0028575,Chỉ dùng làm tài liệu đọc thêm.
+patrascu2006,2006,Logarithmic lower bounds in the cell-probe model,C7; mục 8,content_verified,metadata_and_content,https://arxiv.org/abs/cs/0502041,Đối chiếu Định lý 2.1-2.3 trên bản arXiv qua công cụ đọc trang (bản trích bị lỗi định dạng); chưa đọc chứng minh.
+yao1981,1981,Should tables be sorted?,mục 8,metadata_verified,metadata,https://doi.org/10.1145/322261.322274,Vai trò mở đầu mô hình cell-probe đối chiếu qua nguồn thứ cấp.
+fredman1989,1989,The cell probe complexity of dynamic data structures,C8; mục 8,metadata_verified,metadata,https://dblp.uni-trier.de/rec/conf/stoc/FredmanS89.html,Cận DSU đối chiếu qua trích dẫn lại trong arXiv:0711.1682 và arXiv:2003.01203; chưa đọc bài gốc.
+aggarwal1988,1988,The input/output complexity of sorting and related problems,C9; mục 9,metadata_verified,metadata_and_content,https://cacm.acm.org/?p=10814,"Đối chiếu tóm tắt (cận khớp nhau, merge sort tối ưu khi P=1). Công thức lấy từ nguồn thứ cấp; giả thiết của cận dưới chưa đối chiếu."
+brent1974,1974,The parallel evaluation of general arithmetic expressions,mục 10,metadata_verified,metadata_and_content,https://maths-people.anu.edu.au/~brent/pd/rpb022.pdf,Đối chiếu tóm tắt và ghi chú của tác giả về bổ đề mô phỏng.
+tarjan1979,1979,A class of algorithms which require nonlinear time to maintain disjoint sets,C10; mục 7,metadata_verified,metadata_and_content,https://doi.org/10.1016/0022-0000(79)90042-4,Đối chiếu tóm tắt.
+benor1983,1983,Lower bounds for algebraic computation trees,C11; mục 6.3,metadata_verified,metadata_and_content,https://doi.org/10.1145/800061.808735,Đối chiếu tóm tắt.
+carter1979,1979,Universal classes of hash functions,mục 6.3,metadata_verified,metadata,https://doi.org/10.1016/0022-0000(79)90044-8,Dùng cho họ hàm băm phổ dụng.

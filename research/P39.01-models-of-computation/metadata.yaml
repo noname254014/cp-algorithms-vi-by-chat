@@ -1,0 +1,477 @@
+schema_version: '3.2'
+article_id: P39.01
+chapter_id: P39
+title:
+  vi: Mô hình tính toán và cách đo chi phí thuật toán
+  en: Models of Computation and Cost Models
+track: research
+study_type:
+  primary: survey_synthesis
+  secondary: []
+content_origin: synthesis
+contribution_class: educational_reference
+contribution_maturity: not_applicable
+contribution_maturity_reason: Bài tổng hợp giáo dục; không đề xuất kết quả hay phương pháp mới.
+novelty:
+  status: not_applicable
+  not_applicable_reason: Không tuyên bố tính mới.
+  review_level: not_started
+lifecycle:
+  development_stage: complete_draft
+  validation_stage: partially_checked
+  review_verdict: not_reviewed
+  venue_decision: not_submitted
+rubric:
+  profile: track_b
+  score_0_100: null
+  applicable_weight_total: null
+  hard_gate_rollup: pending
+  gates:
+  - gate_id: G0
+    status: pending
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: &id001
+    - C1
+    - C2
+    - C3
+    - C4
+    - C5
+    - C6
+    - C7
+    - C8
+    - C9
+    - C10
+    - C11
+    - C12
+    evidence_paths:
+    - article_plan.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G1
+    status: pending
+    owner_role: literature_researcher
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - literature/literature_protocol.md
+    - literature/literature_matrix.csv
+    - references.bib
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G2
+    status: pending
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - claim_evidence_matrix.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G3
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - article.md
+    - src/subset_sum.hpp
+    - tests/test_subset_sum.cpp
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G4
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - claim_evidence_matrix.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G5
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - README.md
+    - src/subset_sum.hpp
+    - tests/test_subset_sum.cpp
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G6
+    status: pending
+    owner_role: proof_reviewer
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - CLAUDE_REVIEW_BRIEF.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G7
+    status: pending
+    owner_role: release_owner
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - metadata.yaml
+    reviewer: null
+    reviewed_at: null
+claims:
+- claim_id: C1
+  type: theoretical
+  content_origin: established
+  statement: Tìm khóa trong mảng đã sắp n khóa phân biệt bằng so sánh ba kết quả cần ít nhất ceil(lg(n+1))
+    phép so sánh.
+  assumptions:
+  - Miền khóa trù mật
+  evidence_paths:
+  - article.md
+  status: supported
+- claim_id: C2
+  type: theoretical
+  content_origin: established
+  statement: Sắp n khóa phân biệt bằng so sánh cần ít nhất ceil(lg n!) phép so sánh.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  status: supported
+- claim_id: C3
+  type: theoretical
+  content_origin: established
+  statement: Cận dưới số ô truy cập trong cell-probe là cận dưới thời gian trên word-RAM cùng w.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  status: supported
+- claim_id: C4
+  type: theoretical
+  content_origin: established
+  statement: Lịch tham lam có T_p <= (T_1 - T_inf)/p + T_inf.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - references.bib
+  status: supported
+- claim_id: C5
+  type: engineering
+  content_origin: synthesis
+  statement: reachable_sums trả đúng tập tổng con bị chặn bởi MaxSum với phần tử không âm.
+  assumptions:
+  - Phần tử không âm
+  evidence_paths:
+  - src/subset_sum.hpp
+  - tests/test_subset_sum.cpp
+  - article.md
+  status: supported
+- claim_id: C6
+  type: theoretical
+  content_origin: established
+  statement: Word-RAM sắp n số nguyên w bit trong O(n log log n); thời gian kỳ vọng tuyến tính khi w >=
+    (lg n)^(2+eps).
+  assumptions:
+  - w >= lg n
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C7
+  type: theoretical
+  content_origin: established
+  statement: 'Tổng tiền tố động với b = Omega(lg n), delta = Theta(b): max(t_u, t_q) = Omega(lg n) trong
+    cell-probe.'
+  assumptions:
+  - Nhóm Z/2^delta
+  - Khấu hao, Las Vegas được phép
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C8
+  type: theoretical
+  content_origin: established
+  statement: Một dãy m find xen kẽ unite cần Omega(m alpha(m,n)) trong cell-probe.
+  assumptions:
+  - Ô O(log n) bit
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C9
+  type: theoretical
+  content_origin: established
+  statement: Sắp xếp ngoài cần Theta((n/B) log_{M/B}(n/B)) lần chuyển khối (một đĩa).
+  assumptions:
+  - Mô hình của bài gốc; giả thiết di chuyển bản ghi chưa đối chiếu toàn văn
+  evidence_paths:
+  - references.bib
+  status: unverified
+- claim_id: C10
+  type: theoretical
+  content_origin: established
+  statement: Một lớp thuật toán con trỏ duy trì tập rời nhau cần thời gian phi tuyến trong trường hợp
+    xấu nhất.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C11
+  type: theoretical
+  content_origin: established
+  statement: Phần tử phân biệt cần Omega(n log n) trong cây tính toán đại số.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C12
+  type: definitional
+  content_origin: established
+  statement: Cook-Reckhow tính giá lệnh RAM qua hàm l(n); hai lựa chọn tự nhiên là hằng số và logarit.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+literature:
+  method: targeted_review
+  protocol_path: literature/literature_protocol.md
+  matrix_path: literature/literature_matrix.csv
+  last_search_date: '2026-12-30'
+  sources:
+  - citation_key: cook1973
+    title: Time bounded random access machines
+    authors:
+    - Stephen A. Cook
+    - Robert A. Reckhow
+    year: 1973
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1016/S0022-0000(73)80029-7
+    doi: 10.1016/S0022-0000(73)80029-7
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Đối chiếu phần định nghĩa hàm chi phí l(n) trên bản PDF ở trang tác giả.
+  - citation_key: andersson1998
+    title: Sorting in linear time?
+    authors:
+    - Arne Andersson
+    - Torben Hagerup
+    - Stefan Nilsson
+    - Rajeev Raman
+    year: 1998
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1006/jcss.1998.1580
+    doi: 10.1006/jcss.1998.1580
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Đối chiếu phát biểu trong tóm tắt; chưa đọc chứng minh.
+  - citation_key: hagerup1998
+    title: Sorting and searching on the word RAM
+    authors:
+    - Torben Hagerup
+    year: 1998
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1007/BFb0028575
+    doi: 10.1007/BFb0028575
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: survey
+    notes: Chỉ dùng làm tài liệu đọc thêm.
+  - citation_key: patrascu2006
+    title: Logarithmic lower bounds in the cell-probe model
+    authors:
+    - Mihai Patrascu
+    - Erik D. Demaine
+    year: 2006
+    source_type: peer_reviewed_article
+    canonical_url: https://arxiv.org/abs/cs/0502041
+    doi: 10.1137/S0097539705447256
+    arxiv_id: cs/0502041
+    version_status: preprint_and_published_linked
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Đối chiếu Định lý 2.1-2.3 trên bản arXiv qua công cụ đọc trang (bản trích bị lỗi định dạng);
+      chưa đọc chứng minh.
+  - citation_key: yao1981
+    title: Should tables be sorted?
+    authors:
+    - Andrew Chi-Chih Yao
+    year: 1981
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/322261.322274
+    doi: 10.1145/322261.322274
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Vai trò mở đầu mô hình cell-probe đối chiếu qua nguồn thứ cấp.
+  - citation_key: fredman1989
+    title: The cell probe complexity of dynamic data structures
+    authors:
+    - Michael L. Fredman
+    - Michael E. Saks
+    year: 1989
+    source_type: peer_reviewed_article
+    canonical_url: https://dblp.uni-trier.de/rec/conf/stoc/FredmanS89.html
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Cận DSU đối chiếu qua trích dẫn lại trong arXiv:0711.1682 và arXiv:2003.01203; chưa đọc bài
+      gốc.
+  - citation_key: aggarwal1988
+    title: The input/output complexity of sorting and related problems
+    authors:
+    - Alok Aggarwal
+    - Jeffrey Scott Vitter
+    year: 1988
+    source_type: peer_reviewed_article
+    canonical_url: https://cacm.acm.org/?p=10814
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Đối chiếu tóm tắt (cận khớp nhau, merge sort tối ưu khi P=1). Công thức lấy từ nguồn thứ cấp;
+      giả thiết của cận dưới chưa đối chiếu.
+  - citation_key: brent1974
+    title: The parallel evaluation of general arithmetic expressions
+    authors:
+    - Richard P. Brent
+    year: 1974
+    source_type: peer_reviewed_article
+    canonical_url: https://maths-people.anu.edu.au/~brent/pd/rpb022.pdf
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Đối chiếu tóm tắt và ghi chú của tác giả về bổ đề mô phỏng.
+  - citation_key: tarjan1979
+    title: A class of algorithms which require nonlinear time to maintain disjoint sets
+    authors:
+    - Robert Endre Tarjan
+    year: 1979
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1016/0022-0000(79)90042-4
+    doi: 10.1016/0022-0000(79)90042-4
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Đối chiếu tóm tắt.
+  - citation_key: benor1983
+    title: Lower bounds for algebraic computation trees
+    authors:
+    - Michael Ben-Or
+    year: 1983
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/800061.808735
+    doi: 10.1145/800061.808735
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Đối chiếu tóm tắt.
+  - citation_key: carter1979
+    title: Universal classes of hash functions
+    authors:
+    - J. Lawrence Carter
+    - Mark N. Wegman
+    year: 1979
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1016/0022-0000(79)90044-8
+    doi: 10.1016/0022-0000(79)90044-8
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-30'
+    source_role: foundational
+    notes: Dùng cho họ hàm băm phổ dụng.
+problem:
+  model: RAM, word-RAM, so sánh, pointer machine, cell-probe, I/O, công việc–độ sâu
+  input_domain: Bài tổng hợp; đầu vào tùy từng bài toán minh họa (khóa phân biệt, số nguyên không âm)
+  objective: Định nghĩa các mô hình và điều kiện chuyển cận giữa chúng
+  assumptions:
+  - w >= lg n trong word-RAM
+  adversary_model: không áp dụng (phân tích xấu nhất tất định)
+proof:
+  applicability: true
+  status: draft
+  artifact_paths:
+  - article.md
+  checked_by: []
+experiments:
+  applicable: false
+  not_applicable_reason: Không có claim thực nghiệm; test chỉ kiểm tính đúng của mã mẫu.
+reproducibility:
+  level: runnable
+  environment: g++ 13.3.0, -std=c++17 -O2 -Wall -Wextra -fsanitize=address,undefined
+  seed_policy: seed cố định 12345
+repo:
+  repository: noname254014/cp-algorithms-vi-by-chat
+  article_path: research/P39.01-models-of-computation/article.md
+  branch: research/p39
+  commit_sha: 26e0764
+ai_use:
+  roles_used:
+  - technical_author
+  - literature_researcher
+  runs:
+  - run_id: claude-2026-12-30-P39.01
+    agent_role: technical_author
+    provider: Anthropic
+    model_name: Claude Sonnet 5.6
+    model_id: claude-sonnet-5-6
+    model_version: unknown
+    run_date: '2026-12-30'
+    input_commit: 66542d0
+    configuration: phiên Claude trên web, có tìm kiếm web và chạy mã
+    output_artifact: article.md
+  log_path: ai_use_log.md
+review:
+  reviewer_reports: []
+  unresolved_objections: []
+audit:
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  schema_validated: true
+human_approver: null
+last_verified: '2026-12-30'
+open_problems:
+- Đối chiếu toàn văn giả thiết cận dưới của Aggarwal-Vitter (C9).
+- Đọc bài gốc Fredman-Saks cho cận DSU (C8).
+- Cần phản biện độc lập.
