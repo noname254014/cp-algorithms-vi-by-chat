@@ -36,7 +36,7 @@ Nếu bạn cần bao gồm cả các điểm thẳng hàng khi chạy Graham sc
 một bước nữa sau khi sắp xếp. Bạn cần lấy nhóm cuối cùng của vector đã sắp xếp, tức là các điểm thẳng hàng với $P_0$ và điểm cuối.
 Các điểm trên tia này cần được đảo ngược để ta có thể xuất ra tất cả các
 điểm thẳng hàng, nếu không thuật toán sẽ lấy điểm gần nhất trên đường này rồi dừng. Bước này không nên có trong phiên bản
-không thẳng hàng của thuật toán, nếu không bạn sẽ không nhận được bao lồi nhỏ nhất.
+không lấy các điểm thẳng hàng của thuật toán, nếu không bạn sẽ không nhận được bao lồi nhỏ nhất.
 
 ### Cài đặt { #implementation }
 

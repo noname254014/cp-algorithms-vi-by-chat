@@ -79,7 +79,7 @@ Câu trả lời là có. Hãy giả sử hai điều sau:
 1. Mỗi kích thước khối là lũy thừa của hai.
 2. Tất cả các khối đều bằng nhau trên mỗi lớp.
 
-Để đạt được điều này, chúng ta có thể thêm một số phần tử không vào mảng của mình sao cho kích thước của nó trở thành lũy thừa của hai.
+Để đạt được điều này, chúng ta có thể thêm một số phần tử bằng 0 vào mảng của mình sao cho kích thước của nó trở thành lũy thừa của hai.
 
 Khi chúng ta sử dụng điều này, một số kích thước khối có thể trở nên lớn gấp đôi để là lũy thừa của hai, nhưng nó vẫn là $O(\sqrt{k})$ về kích thước và chúng ta giữ độ phức tạp tuyến tính để xây dựng các mảng trong một đoạn.
 

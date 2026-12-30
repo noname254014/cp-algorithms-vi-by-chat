@@ -6,13 +6,13 @@ e_maxx_link: pick_grid_theorem
 
 # Định lý Pick { #picks-theorem }
 
-Một đa giác không tự cắt là **đa giác lưới** nếu tất cả các đỉnh của nó có tọa độ nguyên trên một lưới 2D nào đó. Định lý Pick cung cấp cách tính diện tích của đa giác này thông qua số điểm lưới nằm trên biên và số điểm lưới nằm hoàn toàn bên trong đa giác.
+Một đa giác không tự cắt là **đa giác lưới** nếu tất cả các đỉnh của nó có tọa độ nguyên trên một lưới 2D nào đó. Định lý Pick cung cấp cách tính diện tích của đa giác này thông qua số điểm nguyên nằm trên biên và số điểm nguyên nằm hoàn toàn bên trong đa giác.
 
 ## Công thức { #formula }
 
 Cho một đa giác lưới có diện tích khác 0.
 
-Ta ký hiệu diện tích của nó là $S$, số điểm có tọa độ nguyên nằm hoàn toàn bên trong đa giác là $I$ và số điểm lưới nằm trên các cạnh của đa giác là $B$.
+Ta ký hiệu diện tích của nó là $S$, số điểm có tọa độ nguyên nằm hoàn toàn bên trong đa giác là $I$ và số điểm nguyên nằm trên các cạnh của đa giác là $B$.
 
 Khi đó, **công thức Pick** khẳng định:
 

@@ -28,7 +28,7 @@ Trước tiên ta chỉ tìm **độ dài** của dãy con tăng dài nhất, sa
 
 Để làm việc này, ta định nghĩa mảng $d[0 \dots n-1]$, trong đó $d[i]$ là độ dài của dãy con tăng dài nhất kết thúc tại phần tử có chỉ số $i$.
 
-!!! example
+!!! example "Ví dụ"
 
     $$\begin{array}{ll}
     a &= \{8, 3, 4, 6, 5, 2, 0, 7, 9, 1\} \\
@@ -152,7 +152,7 @@ Ban đầu ta đặt $d[0] = -\infty$, còn với mọi độ dài khác $d[l] =
 
 Ta lại xử lý lần lượt các số, trước tiên là $a[0]$, rồi $a[1]$, v.v., và ở mỗi bước duy trì mảng $d[]$ sao cho nó luôn được cập nhật.
 
-!!! example
+!!! example "Ví dụ"
 
     Với mảng $a = \{8, 3, 4, 6, 5, 2, 0, 7, 9, 1\}$, dưới đây là mọi tiền tố của nó cùng mảng quy hoạch động tương ứng.
     Lưu ý rằng các giá trị của mảng không phải lúc nào cũng thay đổi ở cuối.

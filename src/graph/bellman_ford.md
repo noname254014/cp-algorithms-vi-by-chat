@@ -141,7 +141,7 @@ Nói cách khác, với bất kỳ đỉnh $a$ nào hãy ký hiệu $k$ là số
 **Chứng minh**:
 Xét một đỉnh $a$ tùy ý mà có đường đi từ đỉnh bắt đầu $v$, và xét một đường đi ngắn nhất tới nó $(p_0=v, p_1, \ldots, p_k=a)$. Trước pha đầu tiên, đường đi ngắn nhất tới đỉnh $p_0 = v$ đã được tìm đúng. Trong pha đầu tiên, cạnh $(p_0,p_1)$ đã được thuật toán kiểm tra, và do đó, khoảng cách tới đỉnh $p_1$ đã được tính đúng sau pha đầu tiên. Lặp lại phát biểu này $k$ lần, ta thấy rằng sau pha thứ $k_{th}$ khoảng cách tới đỉnh $p_k = a$ được tính đúng, điều ta muốn chứng minh.
 
-Điều cuối cùng cần lưu ý là bất kỳ đường đi ngắn nhất nào cũng không thể có quá $n - 1$ cạnh. Vì vậy, thuật toán đi tới đủ pha thứ $(n-1)_{th}$. Sau đó, được đảm bảo rằng không phép thư giãn nào sẽ cải thiện khoảng cách tới một đỉnh nào đó.
+Điều cuối cùng cần lưu ý là bất kỳ đường đi ngắn nhất nào cũng không thể có quá $n - 1$ cạnh. Vì vậy, thuật toán chỉ cần chạy đến pha thứ $(n-1)_{th}$ là đủ. Sau đó, được đảm bảo rằng không phép thư giãn nào sẽ cải thiện khoảng cách tới một đỉnh nào đó.
 
 ## Trường hợp có chu trình âm { #the-case-of-a-negative-cycle }
 

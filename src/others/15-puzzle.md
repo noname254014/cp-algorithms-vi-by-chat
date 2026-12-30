@@ -6,7 +6,7 @@ e_maxx_link: 15_puzzle
 
 # Trò chơi 15 Puzzle: Tồn tại nghiệm hay không { #15-puzzle-game-existence-of-the-solution }
 
-Trò chơi này chơi trên bàn cờ $4 \times 4$. Trên bàn cờ này có $15$ quân bài đánh số từ 1 đến 15 và một ô trống (ký hiệu bằng 0). Ta cần đưa bàn cờ về vị trí trình bày dưới đây bằng cách liên tục di chuyển một trong các quân bài vào ô trống:
+Trò chơi này chơi trên bàn cờ $4 \times 4$. Trên bàn cờ này có $15$ mảnh đánh số từ 1 đến 15 và một ô trống (ký hiệu bằng 0). Ta cần đưa bàn cờ về vị trí trình bày dưới đây bằng cách liên tục di chuyển một trong các mảnh vào ô trống:
 
 $$\begin{matrix} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 & 12 \\ 13 & 14 & 15 & 0 \end{matrix}$$
 

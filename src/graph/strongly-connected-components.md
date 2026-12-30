@@ -77,7 +77,7 @@ Vậy, tóm lại, ta đã bàn thuật toán sau để tìm các thành phần 
 
 Độ phức tạp thời gian của thuật toán là $O(n + m)$, vì tìm kiếm theo chiều sâu được thực hiện hai lần. Xây dựng đồ thị ngưng tụ cũng là $O(n+m).$
 
-Cuối cùng, thích hợp khi nhắc tới [sắp xếp topo](topological-sort.md) ở đây. Ở bước 1, ta tìm các đỉnh theo thứ tự thời điểm ra tăng dần. Nếu $G$ không có chu trình, điều này tương ứng với phép sắp xếp topo (đảo ngược) của $G$. Ở bước 2, thuật toán tìm các thành phần liên thông mạnh theo thứ tự thời điểm ra giảm dần. Vì vậy, nó tìm các thành phần — các đỉnh của đồ thị ngưng tụ — theo một thứ tự tương ứng với phép sắp xếp topo của đồ thị ngưng tụ.
+Cuối cùng, thích hợp khi nhắc tới [sắp xếp tô pô](topological-sort.md) ở đây. Ở bước 1, ta tìm các đỉnh theo thứ tự thời điểm ra tăng dần. Nếu $G$ không có chu trình, điều này tương ứng với phép sắp xếp tô pô (đảo ngược) của $G$. Ở bước 2, thuật toán tìm các thành phần liên thông mạnh theo thứ tự thời điểm ra giảm dần. Vì vậy, nó tìm các thành phần — các đỉnh của đồ thị ngưng tụ — theo một thứ tự tương ứng với phép sắp xếp tô pô của đồ thị ngưng tụ.
 
 ### Cài đặt { #implementation }
 ```{.cpp file=strongly_connected_components}
@@ -281,9 +281,9 @@ Bây giờ ta có thể thấy điều này có thể được cài đặt bằn
 Xét ngăn xếp, độ phức tạp của nó là $O(n)$ tổng hợp vì mỗi đỉnh chỉ được đẩy và lấy ra một lần.
 Tổng độ phức tạp thời gian do đó là $O(n + m)$.
 
-Như một nhận xét thêm, các gốc được tìm theo thứ tự topo đảo ngược.
+Như một nhận xét thêm, các gốc được tìm theo thứ tự tô pô đảo ngược.
 Trong thuật toán, đỉnh là gốc nếu không có cạnh nào tới các đỉnh chưa được chiếm hữu ngoài cây con của nó, nghĩa là mọi thành phần khác đến được đều hoặc nằm trong cây con của nó (và do đó gốc của chúng đã được tìm thấy) hoặc chúng nối tới các đỉnh đã được chiếm hữu ngoài cây con (mà gốc của chúng cũng đã được tìm thấy).
-Vậy mọi thành phần đến được đều đã được tìm thấy, nghĩa là chúng được giới thiệu theo một thứ tự topo đảo ngược hợp lệ của đồ thị ngưng tụ.
+Vậy mọi thành phần đến được đều đã được tìm thấy, nghĩa là chúng được giới thiệu theo một thứ tự tô pô đảo ngược hợp lệ của đồ thị ngưng tụ.
 
 ### Cài đặt { #implementation_1 }
 

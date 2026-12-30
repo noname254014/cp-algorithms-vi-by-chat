@@ -126,7 +126,7 @@ Giờ ta **tính lại thế năng** theo cách này:
 
 Do bổ đề cuối cùng, **không quá $n$ lần tính lại thế năng có thể xảy ra** trước khi một đường đi tăng cường được tìm thấy và lực lượng ghép cặp của $M$ được tăng.
 Như vậy, sớm hay muộn, một thế năng tương ứng với ghép cặp hoàn hảo $M^*$ sẽ được tìm thấy, và $M^*$ sẽ là đáp án của bài toán.
-Nếu nói về độ phức tạp của thuật toán, thì nó là $\mathcal{O}(n^4)$: tổng cộng tối đa nên có $n$ lần tăng ghép cặp, trước mỗi lần có không quá $n$ lần tính lại thế năng, mỗi lần được thực hiện trong thời gian $\mathcal{O}(n^2)$.
+Nếu nói về độ phức tạp của thuật toán, thì nó là $\mathcal{O}(n^4)$: tổng cộng có nhiều nhất $n$ lần tăng ghép cặp, trước mỗi lần có không quá $n$ lần tính lại thế năng, mỗi lần được thực hiện trong thời gian $\mathcal{O}(n^2)$.
 
 Ta sẽ không đưa cài đặt cho thuật toán $\mathcal{O}(n^4)$ ở đây, vì nó sẽ không ngắn hơn cài đặt cho thuật toán $\mathcal{O}(n^3)$, được mô tả dưới đây.
 

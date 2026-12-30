@@ -76,6 +76,9 @@ class TeamTest(unittest.TestCase):
         for name in ("vi/BOARD.md", "vi/GLOSSARY.md", ".gitattributes"):
             if (REPO / name).exists():
                 shutil.copy(REPO / name, work / name)
+        board = work / "vi" / "BOARD.md"  # bảng trống để test đếm dòng từ đầu
+        text = board.read_text(encoding="utf-8")
+        board.write_text(text[:text.index("\n", text.index("|---|")) + 1], encoding="utf-8")
         base = (work / "vi" / "BASE").read_text().strip()
         for path in FILES:
             (work / path).write_bytes(
