@@ -451,7 +451,7 @@ repo:
   repository: noname254014/cp-algorithms-vi-by-chat
   article_path: research/P39.03-amortized-analysis/article.md
   branch: research/p39
-  commit_sha: null
+  commit_sha: a364823
 ai_use:
   roles_used:
   - technical_author
