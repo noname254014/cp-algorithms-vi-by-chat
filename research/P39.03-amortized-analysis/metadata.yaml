@@ -1,0 +1,483 @@
+schema_version: '3.2'
+article_id: P39.03
+chapter_id: P39
+title:
+  vi: Phân tích khấu hao và cấu trúc dữ liệu tự điều chỉnh
+  en: Amortized Analysis and Self-Adjusting Data Structures
+track: research
+study_type:
+  primary: survey_synthesis
+  secondary:
+  - theory
+content_origin: synthesis
+contribution_class: educational_reference
+contribution_maturity: not_applicable
+contribution_maturity_reason: Bài tổng hợp giáo dục; không đề xuất kết quả hay phương pháp mới.
+novelty:
+  status: not_applicable
+  not_applicable_reason: Không tuyên bố tính mới.
+  review_level: not_started
+lifecycle:
+  development_stage: complete_draft
+  validation_stage: partially_checked
+  review_verdict: not_reviewed
+  venue_decision: not_submitted
+rubric:
+  profile: track_b
+  score_0_100: null
+  applicable_weight_total: null
+  hard_gate_rollup: pending
+  gates:
+  - gate_id: G0
+    status: pending
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: &id001
+    - C1
+    - C2
+    - C3
+    - C4
+    - C5
+    - C6
+    - C7
+    - C8
+    - C9
+    - C10
+    - C11
+    evidence_paths:
+    - article_plan.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G1
+    status: pending
+    owner_role: literature_researcher
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - literature/literature_protocol.md
+    - literature/literature_matrix.csv
+    - references.bib
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G2
+    status: pending
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - claim_evidence_matrix.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G3
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - article.md
+    - src/amortized.hpp
+    - src/splay_tree.hpp
+    - tests/test_amortized.cpp
+    - tests/test_splay_tree.cpp
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G4
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - claim_evidence_matrix.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G5
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - README.md
+    - src/amortized.hpp
+    - src/splay_tree.hpp
+    - tests/test_amortized.cpp
+    - tests/test_splay_tree.cpp
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G6
+    status: pending
+    owner_role: proof_reviewer
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - CLAUDE_REVIEW_BRIEF.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G7
+    status: pending
+    owner_role: release_owner
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - metadata.yaml
+    reviewer: null
+    reviewed_at: null
+claims:
+- claim_id: C1
+  type: theoretical
+  content_origin: established
+  statement: 'Gấp đôi khi đầy: m lần đẩy tốn đúng m + C - 1 < 3m đơn vị, C là dung lượng cuối.'
+  assumptions:
+  - Dung lượng đầu bằng 1
+  - Ghi một phần tử tốn 1
+  evidence_paths:
+  - article.md
+  - tests/test_amortized.cpp
+  status: supported
+- claim_id: C2
+  type: theoretical
+  content_origin: established
+  statement: 'Gấp đôi khi đầy và co khi còn 1/4: với thế năng |2s - C| mỗi phép đẩy, lấy có chi phí khấu
+    hao <= 3; m thao tác tốn <= 3m+1.'
+  assumptions:
+  - Xin vùng nhớ không khởi tạo tốn O(1)
+  evidence_paths:
+  - article.md
+  - src/amortized.hpp
+  - tests/test_amortized.cpp
+  status: supported
+- claim_id: C3
+  type: theoretical
+  content_origin: established
+  statement: 'Bộ đếm nhị phân: m phép tăng từ 0 lật đúng 2m - b(m) bit; nếu có phép giảm thì có dãy mà
+    mỗi phép lật k+1 bit.'
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - tests/test_amortized.cpp
+  status: supported
+- claim_id: C4
+  type: theoretical
+  content_origin: established
+  statement: 'Move-to-root trên đường thẳng tạo bởi chèn 1..n: truy cập 1..n tốn đúng n(n-1)/2 + n - 1
+    phép quay.'
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - tests/test_splay_tree.cpp
+  status: supported
+- claim_id: C5
+  type: theoretical
+  content_origin: established
+  statement: 'Bổ đề truy cập: splay x trong cây gốc t có chi phí khấu hao <= 3(r(t) - r(x)) + 1.'
+  assumptions:
+  - Trọng số mỗi nút bằng 1
+  evidence_paths:
+  - article.md
+  - references.bib
+  - tests/test_splay_tree.cpp
+  status: supported
+- claim_id: C6
+  type: theoretical
+  content_origin: established
+  statement: m truy cập trên cây splay n khóa tốn <= m(3 lg n + 1) + n lg n phép quay (mỗi truy cập tính
+    ít nhất 1).
+  assumptions: []
+  evidence_paths:
+  - article.md
+  status: supported
+- claim_id: C7
+  type: theoretical
+  content_origin: established
+  statement: Cây splay thỏa các cận tối ưu tĩnh, ngón tay tĩnh, tập làm việc và truy cập tuần tự.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C8
+  type: interpretive
+  content_origin: established
+  statement: Giả thuyết tối ưu động chưa được chứng minh; Tango tree là O(log log n)-cạnh tranh.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C9
+  type: theoretical
+  content_origin: established
+  statement: Splay tree O(log log n * log^2 log log n)-cạnh tranh (tuyên bố của bản thảo).
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: unverified
+- claim_id: C10
+  type: theoretical
+  content_origin: established
+  statement: 'DSU tốn Theta(m alpha(m,n)) trong trường hợp xấu nhất; heap Fibonacci: chèn, giảm khóa O(1),
+    xóa min O(log n) khấu hao.'
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C11
+  type: interpretive
+  content_origin: established
+  statement: Cận khấu hao kiểu thế năng không tự động giữ khi cấu trúc được dùng bền.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - references.bib
+  status: supported
+literature:
+  method: targeted_review
+  protocol_path: literature/literature_protocol.md
+  matrix_path: literature/literature_matrix.csv
+  last_search_date: '2026-12-31'
+  sources:
+  - citation_key: clrs2022
+    title: Introduction to Algorithms, 4th edition
+    authors:
+    - Thomas H. Cormen
+    - Charles E. Leiserson
+    - Ronald L. Rivest
+    - Clifford Stein
+    year: 2022
+    source_type: book
+    canonical_url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Trang nhà xuất bản; chưa đọc chương liên quan.
+  - citation_key: tarjan1985
+    title: Amortized computational complexity
+    authors:
+    - Robert Endre Tarjan
+    year: 1985
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1137/0606031
+    doi: 10.1137/0606031
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Trang ACM DL cho số trang và DOI; đoạn trích trang 307 nói hai cách nhìn tương đương.
+  - citation_key: sleator1985
+    title: Self-adjusting binary search trees
+    authors:
+    - Daniel Dominic Sleator
+    - Robert Endre Tarjan
+    year: 1985
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/3828.3835
+    doi: 10.1145/3828.3835
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: 'Bổ đề truy cập (tr. 658), các định lý (tr. 659), giả thuyết (tr. 684): đối chiếu qua câu trả
+      lời của công cụ đọc web trên PDF bài báo, không đọc từng trang.'
+  - citation_key: tarjan1985seq
+    title: Sequential access in splay trees takes linear time
+    authors:
+    - Robert Endre Tarjan
+    year: 1985
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1007/BF02579253
+    doi: 10.1007/BF02579253
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đối chiếu tiêu đề, tóm tắt và số trang; chưa đọc chứng minh.
+  - citation_key: allen1978
+    title: Self-organizing binary search trees
+    authors:
+    - Brian Allen
+    - J. Ian Munro
+    year: 1978
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/322092.322094
+    doi: 10.1145/322092.322094
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Thư mục theo dblp; phát biểu dùng trong bài đối chiếu gián tiếp qua sleator1985.
+  - citation_key: demaine2007
+    title: Dynamic optimality --- almost
+    authors:
+    - Erik D. Demaine
+    - Dion Harmon
+    - John Iacono
+    - Mihai Patrascu
+    year: 2007
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1137/S0097539705447347
+    doi: 10.1137/S0097539705447347
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đối chiếu trang đầu (tóm tắt, số trang, DOI).
+  - citation_key: chmel2026
+    title: Splay trees are almost dynamically optimal
+    authors:
+    - Petr Chmel
+    - Bernhard Haeupler
+    - Richard Hladík
+    - Michal Koucký
+    - Antti Roeyskoe
+    - Václav Rozhoň
+    - Ondřej Sladký
+    - Robert E. Tarjan
+    year: 2026
+    source_type: preprint
+    canonical_url: https://arxiv.org/abs/2607.18498
+    doi: null
+    arxiv_id: '2607.18498'
+    version_status: preprint_only
+    status: metadata_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: closest_prior_work
+    notes: Chỉ đọc tóm tắt (bản công cụ lưu ngày 2026-10-07). Không kiểm chứng minh. Chưa thấy bản đã
+      bình duyệt.
+  - citation_key: tarjan1975
+    title: Efficiency of a good but not linear set union algorithm
+    authors:
+    - Robert Endre Tarjan
+    year: 1975
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/321879.321884
+    doi: 10.1145/321879.321884
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đối chiếu tóm tắt.
+  - citation_key: fredman1987
+    title: Fibonacci heaps and their uses in improved network optimization algorithms
+    authors:
+    - Michael L. Fredman
+    - Robert Endre Tarjan
+    year: 1987
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/28869.28874
+    doi: 10.1145/28869.28874
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Chưa đọc toàn văn; các cận là kết quả giáo trình quen thuộc.
+  - citation_key: okasaki1998
+    title: Purely Functional Data Structures
+    authors:
+    - Chris Okasaki
+    year: 1998
+    source_type: book
+    canonical_url: https://www.cambridge.org/core/books/purely-functional-data-structures/amortization-and-persistence-via-lazy-evaluation/95B424557EF683F5EB579544A645EF6A
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: survey
+    notes: Đối chiếu tóm tắt chương 5 và 6 trên trang nhà xuất bản.
+  - citation_key: cppreference
+    title: std::vector<T,Allocator>::push_back
+    authors:
+    - cppreference.com
+    year: 2026
+    source_type: official_docs
+    canonical_url: https://www.cppreference.com/cpp/container/vector/push_back
+    doi: null
+    arxiv_id: null
+    version_status: official_current_version
+    status: content_verified
+    verification_scope: content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: implementation
+    notes: Mục Complexity ghi 'Amortized constant'; tra qua Context7.
+problem:
+  model: Đếm phần tử ghi, bit lật hoặc phép quay
+  input_domain: Dãy thao tác hữu hạn bất kỳ
+  objective: Trình bày ba phương pháp phân tích khấu hao và chứng minh Bổ đề truy cập
+  assumptions:
+  - Trường hợp xấu nhất trên cả dãy
+  adversary_model: dãy thao tác do đối thủ chọn; thuật toán tất định
+proof:
+  applicability: true
+  status: draft
+  artifact_paths:
+  - article.md
+  checked_by: []
+experiments:
+  applicable: false
+  not_applicable_reason: Không có claim hiệu năng; số phép quay là số đếm xác định minh họa định lý.
+reproducibility:
+  level: runnable
+  environment: g++ 13.3.0, -std=c++17 -O2 -Wall -Wextra -fsanitize=address,undefined
+  seed_policy: seed cố định 2025, 11, 5, 7
+repo:
+  repository: noname254014/cp-algorithms-vi-by-chat
+  article_path: research/P39.03-amortized-analysis/article.md
+  branch: research/p39
+  commit_sha: null
+ai_use:
+  roles_used:
+  - technical_author
+  - literature_researcher
+  runs:
+  - run_id: claude-2026-12-31-P39.03
+    agent_role: technical_author
+    provider: Anthropic
+    model_name: Claude Sonnet 5.6
+    model_id: claude-sonnet-5-6
+    model_version: unknown
+    run_date: '2026-12-31'
+    input_commit: 1d873ad
+    configuration: phiên Claude trên web, có tìm kiếm web và chạy mã
+    output_artifact: article.md
+  log_path: ai_use_log.md
+review:
+  reviewer_reports: []
+  unresolved_objections: []
+audit:
+  created_at: '2026-12-31'
+  updated_at: '2026-12-31'
+  schema_validated: true
+human_approver: null
+last_verified: '2026-12-31'
+open_problems:
+- Đối chiếu mục 7.3 và 7.5 với toàn văn sleator1985.
+- Theo dõi tình trạng bình duyệt của arXiv:2607.18498.
+- Cần phản biện độc lập.

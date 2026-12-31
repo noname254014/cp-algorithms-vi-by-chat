@@ -1,0 +1,12 @@
+citation_key,year,title,used_for,status,verification_scope,url,notes
+clrs2022,2022,"Introduction to Algorithms, 4th edition",mục 6,metadata_verified,metadata,https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/,Trang nhà xuất bản; chưa đọc chương liên quan.
+tarjan1985,1985,Amortized computational complexity,mục 5,content_verified,metadata_and_content,https://doi.org/10.1137/0606031,Trang ACM DL cho số trang và DOI; đoạn trích trang 307 nói hai cách nhìn tương đương.
+sleator1985,1985,Self-adjusting binary search trees,"C5-C8; mục 7, 8",content_verified,metadata_and_content,https://doi.org/10.1145/3828.3835,"Bổ đề truy cập (tr. 658), các định lý (tr. 659), giả thuyết (tr. 684): đối chiếu qua câu trả lời của công cụ đọc web trên PDF bài báo, không đọc từng trang."
+tarjan1985seq,1985,Sequential access in splay trees takes linear time,C7; mục 7.5,metadata_verified,metadata_and_content,https://doi.org/10.1007/BF02579253,"Đối chiếu tiêu đề, tóm tắt và số trang; chưa đọc chứng minh."
+allen1978,1978,Self-organizing binary search trees,mục 7.1,metadata_verified,metadata,https://doi.org/10.1145/322092.322094,Thư mục theo dblp; phát biểu dùng trong bài đối chiếu gián tiếp qua sleator1985.
+demaine2007,2007,Dynamic optimality --- almost,C8; mục 8,content_verified,metadata_and_content,https://doi.org/10.1137/S0097539705447347,"Đối chiếu trang đầu (tóm tắt, số trang, DOI)."
+chmel2026,2026,Splay trees are almost dynamically optimal,C9; mục 8,metadata_verified,metadata_and_content,https://arxiv.org/abs/2607.18498,Chỉ đọc tóm tắt (bản công cụ lưu ngày 2026-10-07). Không kiểm chứng minh. Chưa thấy bản đã bình duyệt.
+tarjan1975,1975,Efficiency of a good but not linear set union algorithm,C10; mục 9,metadata_verified,metadata_and_content,https://doi.org/10.1145/321879.321884,Đối chiếu tóm tắt.
+fredman1987,1987,Fibonacci heaps and their uses in improved network optimization algorithms,C10; mục 9,metadata_verified,metadata,https://doi.org/10.1145/28869.28874,Chưa đọc toàn văn; các cận là kết quả giáo trình quen thuộc.
+okasaki1998,1998,Purely Functional Data Structures,C11; mục 10,content_verified,metadata_and_content,https://www.cambridge.org/core/books/purely-functional-data-structures/amortization-and-persistence-via-lazy-evaluation/95B424557EF683F5EB579544A645EF6A,Đối chiếu tóm tắt chương 5 và 6 trên trang nhà xuất bản.
+cppreference,2026,"std::vector<T,Allocator>::push_back",mục 1,content_verified,content,https://www.cppreference.com/cpp/container/vector/push_back,Mục Complexity ghi 'Amortized constant'; tra qua Context7.
