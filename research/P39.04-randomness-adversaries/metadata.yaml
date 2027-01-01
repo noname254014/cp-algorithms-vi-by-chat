@@ -1,0 +1,494 @@
+schema_version: '3.2'
+article_id: P39.04
+chapter_id: P39
+title:
+  vi: Ngẫu nhiên hóa, kỳ vọng và đối kháng
+  en: Randomization, Expectations and Adversaries
+track: research
+study_type:
+  primary: survey_synthesis
+  secondary:
+  - theory
+content_origin: synthesis
+contribution_class: educational_reference
+contribution_maturity: not_applicable
+contribution_maturity_reason: Bài tổng hợp giáo dục; không đề xuất kết quả hay phương pháp mới.
+novelty:
+  status: not_applicable
+  not_applicable_reason: Không tuyên bố tính mới.
+  review_level: not_started
+lifecycle:
+  development_stage: complete_draft
+  validation_stage: partially_checked
+  review_verdict: not_reviewed
+  venue_decision: not_submitted
+rubric:
+  profile: track_b
+  score_0_100: null
+  applicable_weight_total: null
+  hard_gate_rollup: pending
+  gates:
+  - gate_id: G0
+    status: pending
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: &id001
+    - C1
+    - C2
+    - C3
+    - C4
+    - C5
+    - C6
+    - C7
+    - C8
+    - C9
+    - C10
+    - C11
+    - C12
+    - C13
+    - C14
+    evidence_paths:
+    - article_plan.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G1
+    status: pending
+    owner_role: literature_researcher
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - literature/literature_protocol.md
+    - literature/literature_matrix.csv
+    - references.bib
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G2
+    status: pending
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - claim_evidence_matrix.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G3
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - article.md
+    - src/freivalds.hpp
+    - src/quicksort_adversary.hpp
+    - src/anti_hash.hpp
+    - tests/test_randomized.cpp
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G4
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - claim_evidence_matrix.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G5
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - README.md
+    - src/freivalds.hpp
+    - src/quicksort_adversary.hpp
+    - src/anti_hash.hpp
+    - tests/test_randomized.cpp
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G6
+    status: pending
+    owner_role: proof_reviewer
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - CLAUDE_REVIEW_BRIEF.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G7
+    status: pending
+    owner_role: release_owner
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - metadata.yaml
+    reviewer: null
+    reviewed_at: null
+claims:
+- claim_id: C1
+  type: theoretical
+  content_origin: established
+  statement: Las Vegas với E[T] <= f(n) đổi thành Monte Carlo sai <= 1/k sau k f(n) bước; Monte Carlo
+    sai <= eps kèm bộ kiểm chứng đổi thành Las Vegas có thời gian kỳ vọng <= (t+v)/(1-eps).
+  assumptions:
+  - Các lần chạy dùng bit độc lập
+  evidence_paths:
+  - article.md
+  status: supported
+- claim_id: C2
+  type: theoretical
+  content_origin: established
+  statement: Đa số của k vòng độc lập, mỗi vòng đúng >= 2/3, sai với xác suất <= exp(-k/18).
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - references.bib
+  status: supported
+- claim_id: C3
+  type: theoretical
+  content_origin: established
+  statement: 'Freivalds: nếu AB != C và r đều trên {0,1}^n thì Pr[A(Br)=Cr] <= 1/2, trong mọi vành.'
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - src/freivalds.hpp
+  - tests/test_randomized.cpp
+  status: supported
+- claim_id: C4
+  type: theoretical
+  content_origin: established
+  statement: Quicksort chốt ngẫu nhiên đều trên n phần tử khác nhau tốn kỳ vọng đúng 2(n+1)H_n - 4n phép
+    so sánh.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - src/quicksort_adversary.hpp
+  - tests/test_randomized.cpp
+  status: supported
+- claim_id: C5
+  type: theoretical
+  content_origin: established
+  statement: Phân hoạch hai phần trong bài tốn n(n-1)/2 phép so sánh khi mọi phần tử bằng nhau, với mọi
+    hạt giống.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - tests/test_randomized.cpp
+  status: supported
+- claim_id: C6
+  type: theoretical
+  content_origin: established
+  statement: Với mọi c >= 1, quicksort ngẫu nhiên tốn <= a n ln n phép so sánh với xác suất >= 1 - n^(-c).
+  assumptions:
+  - Phần tử khác nhau đôi một
+  - Bit ngẫu nhiên độc lập, đều
+  evidence_paths:
+  - article.md
+  status: supported
+- claim_id: C7
+  type: empirical
+  content_origin: established
+  statement: 'n = 1000, 4000 hạt giống: số phép so sánh nằm trong [9485, 14196] (đã sắp) và [9570, 13775]
+    (đã xáo).'
+  assumptions:
+  - std::mt19937 và std::uniform_int_distribution của libstdc++, g++ 13.3.0
+  evidence_paths:
+  - tests/test_randomized.cpp
+  status: supported
+- claim_id: C8
+  type: theoretical
+  content_origin: established
+  statement: Đối thủ McIlroy ép quicksort thành bậc hai; đo được > n^2/8 với n = 1000, 4000, 16000, và
+    chạy lại cùng hạt giống trên mảng thu được cho đúng số phép so sánh.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  - src/quicksort_adversary.hpp
+  - tests/test_randomized.cpp
+  status: supported
+- claim_id: C9
+  type: theoretical
+  content_origin: established
+  statement: Trước đối thủ thích nghi ngoại tuyến, nếu có thuật toán trực tuyến ngẫu nhiên c-cạnh tranh
+    thì có thuật toán tất định c-cạnh tranh.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C10
+  type: theoretical
+  content_origin: established
+  statement: Modulo 2^64, T_10 và xâu đảo va chạm với mọi cơ số lẻ; T_9 không va chạm với B = 3; với B
+    chẵn, ký tự từ vị trí 64 không ảnh hưởng.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - src/anti_hash.hpp
+  - tests/test_randomized.cpp
+  status: supported
+- claim_id: C11
+  type: theoretical
+  content_origin: established
+  statement: Modulo nguyên tố p với B đều trong [0,p), hai xâu khác nhau dài <= n, mã trong [1,p), va
+    chạm với xác suất <= (n-1)/p.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  status: supported
+- claim_id: C12
+  type: interpretive
+  content_origin: established
+  statement: Crosby và Wallach trình diễn tấn công từ chối dịch vụ qua va chạm băm trên Perl, Squid và
+    Bro, và khuyến nghị băm phổ dụng.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C13
+  type: theoretical
+  content_origin: established
+  statement: Chiều dễ của nguyên lý Yao; tìm một số 1 trong n ô cần kỳ vọng đúng (n+1)/2 lần đọc ở trường
+    hợp xấu nhất.
+  assumptions: []
+  evidence_paths:
+  - article.md
+  - references.bib
+  status: supported
+- claim_id: C14
+  type: theoretical
+  content_origin: established
+  statement: Nếu E có bài toán cần mạch cỡ 2^Omega(n) thì P = BPP; bản thân P = BPP còn mở.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+literature:
+  method: targeted_review
+  protocol_path: literature/literature_protocol.md
+  matrix_path: literature/literature_matrix.csv
+  last_search_date: '2026-12-31'
+  sources:
+  - citation_key: motwani1995
+    title: Randomized Algorithms
+    authors:
+    - Rajeev Motwani
+    - Prabhakar Raghavan
+    year: 1995
+    source_type: book
+    canonical_url: https://www.cambridge.org/9780521474658
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Thư mục; chưa đọc chương liên quan.
+  - citation_key: yao1977
+    title: 'Probabilistic computations: toward a unified measure of complexity'
+    authors:
+    - Andrew Chi-Chih Yao
+    year: 1977
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1109/SFCS.1977.24
+    doi: 10.1109/SFCS.1977.24
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đối chiếu thư mục; chưa đọc toàn văn.
+  - citation_key: freivalds1977
+    title: Probabilistic machines can use less running time
+    authors:
+    - Rūsiņš Freivalds
+    year: 1977
+    source_type: other
+    canonical_url: null
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: unverified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Chỉ biết qua nguồn thứ cấp; chưa xem bản gốc, không ghi số trang. Định lý 1 được chứng minh
+      trong bài.
+  - citation_key: hoeffding1963
+    title: Probability inequalities for sums of bounded random variables
+    authors:
+    - Wassily Hoeffding
+    year: 1963
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1080/01621459.1963.10500830
+    doi: 10.1080/01621459.1963.10500830
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đối chiếu thư mục; bất đẳng thức là kết quả giáo trình.
+  - citation_key: mcilroy1999
+    title: A killer adversary for quicksort
+    authors:
+    - M. D. McIlroy
+    year: 1999
+    source_type: peer_reviewed_article
+    canonical_url: https://www.cs.dartmouth.edu/~doug/mdmspe.pdf
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đọc tóm tắt trên bản PDF của tác giả qua công cụ đọc web.
+  - citation_key: bendavid1994
+    title: On the power of randomization in on-line algorithms
+    authors:
+    - Shai Ben-David
+    - Allan Borodin
+    - Richard M. Karp
+    - Gábor Tardos
+    - Avi Wigderson
+    year: 1994
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1007/BF01294260
+    doi: 10.1007/BF01294260
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Định lý 2.1 đối chiếu qua công cụ đọc web trên bản PDF; số trang theo dblp.
+  - citation_key: carter1979
+    title: Universal classes of hash functions
+    authors:
+    - J. Lawrence Carter
+    - Mark N. Wegman
+    year: 1979
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1016/0022-0000(79)90044-8
+    doi: 10.1016/0022-0000(79)90044-8
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đối chiếu thư mục; chưa đọc toàn văn.
+  - citation_key: crosby2003
+    title: Denial of service via algorithmic complexity attacks
+    authors:
+    - Scott A. Crosby
+    - Dan S. Wallach
+    year: 2003
+    source_type: peer_reviewed_article
+    canonical_url: https://www.usenix.org/conference/12th-usenix-security-symposium/denial-service-algorithmic-complexity-attacks
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đối chiếu tóm tắt trên trang USENIX; số trang theo nguồn thư mục.
+  - citation_key: impagliazzo1997
+    title: 'P = BPP if E requires exponential circuits: derandomizing the XOR lemma'
+    authors:
+    - Russell Impagliazzo
+    - Avi Wigderson
+    year: 1997
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/258533.258590
+    doi: 10.1145/258533.258590
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: foundational
+    notes: Đối chiếu tóm tắt, số trang và DOI; không đọc chứng minh.
+  - citation_key: zlobober
+    title: Anti-hash test
+    authors:
+    - Zlobober
+    year: null
+    source_type: other
+    canonical_url: https://codeforces.com/blog/entry/4898
+    doi: null
+    arxiv_id: null
+    version_status: not_applicable
+    status: content_verified
+    verification_scope: content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2026-12-31'
+    source_role: other
+    notes: Bài blog, dùng để ghi công ý tưởng; chứng minh trong bài là tự viết. Không ghi năm.
+problem:
+  model: RAM với bit ngẫu nhiên; đếm phép so sánh và số ô đọc
+  input_domain: Ma trận n×n, dãy phần tử khác nhau, cặp xâu, mảng n ô
+  objective: Phân biệt các loại bảo đảm ngẫu nhiên và đối thủ mà mỗi loại chịu được
+  assumptions:
+  - Bit ngẫu nhiên độc lập và đều
+  adversary_model: đối thủ mù; đối thủ thích nghi ở mục 7
+proof:
+  applicability: true
+  status: draft
+  artifact_paths:
+  - article.md
+  checked_by: []
+experiments:
+  applicable: false
+  not_applicable_reason: Không có thí nghiệm hiệu năng; claim C7 và C8 dùng số đếm xác định theo hạt giống
+    do test in ra.
+reproducibility:
+  level: runnable
+  environment: g++ 13.3.0, -std=c++17 -O2 -Wall -Wextra -fsanitize=address,undefined
+  seed_policy: seed cố định 1, 3, 4, 8, 0-3999, 100-119
+repo:
+  repository: noname254014/cp-algorithms-vi-by-chat
+  article_path: research/P39.04-randomness-adversaries/article.md
+  branch: research/p39
+  commit_sha: null
+ai_use:
+  roles_used:
+  - technical_author
+  - literature_researcher
+  runs:
+  - run_id: claude-2026-12-31-P39.04
+    agent_role: technical_author
+    provider: Anthropic
+    model_name: Claude Sonnet 5.6
+    model_id: claude-sonnet-5-6
+    model_version: unknown
+    run_date: '2026-12-31'
+    input_commit: 192d0d5
+    configuration: phiên Claude trên web, có tìm kiếm web và chạy mã
+    output_artifact: article.md
+  log_path: ai_use_log.md
+review:
+  reviewer_reports: []
+  unresolved_objections: []
+audit:
+  created_at: '2026-12-31'
+  updated_at: '2026-12-31'
+  schema_validated: true
+human_approver: null
+last_verified: '2026-12-31'
+open_problems:
+- Xem bản gốc của freivalds1977; đọc toàn văn yao1977.
+- Cần phản biện độc lập.
+- Chưa bàn đối thủ thích nghi trong thuật toán động và streaming.

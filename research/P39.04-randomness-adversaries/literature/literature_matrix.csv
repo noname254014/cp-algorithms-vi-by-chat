@@ -1,0 +1,11 @@
+citation_key,year,title,used_for,status,verification_scope,url,notes
+motwani1995,1995,Randomized Algorithms,"đọc thêm, mục 2",metadata_verified,metadata,https://www.cambridge.org/9780521474658,Thư mục; chưa đọc chương liên quan.
+yao1977,1977,Probabilistic computations: toward a unified measure of complexity,C13; mục 9,metadata_verified,metadata,https://doi.org/10.1109/SFCS.1977.24,Đối chiếu thư mục; chưa đọc toàn văn.
+freivalds1977,1977,Probabilistic machines can use less running time,C3; mục 4,unverified,metadata,,"Chỉ biết qua nguồn thứ cấp; chưa xem bản gốc, không ghi số trang. Định lý 1 được chứng minh trong bài."
+hoeffding1963,1963,Probability inequalities for sums of bounded random variables,"C2, C6; mục 3, 6",metadata_verified,metadata,https://doi.org/10.1080/01621459.1963.10500830,Đối chiếu thư mục; bất đẳng thức là kết quả giáo trình.
+mcilroy1999,1999,A killer adversary for quicksort,C8; mục 7,content_verified,metadata_and_content,https://www.cs.dartmouth.edu/~doug/mdmspe.pdf,Đọc tóm tắt trên bản PDF của tác giả qua công cụ đọc web.
+bendavid1994,1994,On the power of randomization in on-line algorithms,C9; mục 7,content_verified,metadata_and_content,https://doi.org/10.1007/BF01294260,Định lý 2.1 đối chiếu qua công cụ đọc web trên bản PDF; số trang theo dblp.
+carter1979,1979,Universal classes of hash functions,mục 8.2,metadata_verified,metadata,https://doi.org/10.1016/0022-0000(79)90044-8,Đối chiếu thư mục; chưa đọc toàn văn.
+crosby2003,2003,Denial of service via algorithmic complexity attacks,C12; mục 8.2,content_verified,metadata_and_content,https://www.usenix.org/conference/12th-usenix-security-symposium/denial-service-algorithmic-complexity-attacks,Đối chiếu tóm tắt trên trang USENIX; số trang theo nguồn thư mục.
+impagliazzo1997,1997,P = BPP if E requires exponential circuits: derandomizing the XOR lemma,C14; mục 10,content_verified,metadata_and_content,https://doi.org/10.1145/258533.258590,"Đối chiếu tóm tắt, số trang và DOI; không đọc chứng minh."
+zlobober,,Anti-hash test,mục 8.1,content_verified,content,https://codeforces.com/blog/entry/4898,"Bài blog, dùng để ghi công ý tưởng; chứng minh trong bài là tự viết. Không ghi năm."
