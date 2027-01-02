@@ -1,0 +1,7 @@
+bench/dce.cpp: g++ -std=c++17 -O0 rồi -O2, mỗi bản chạy một lần
+== -O0
+kết quả bỏ đi:   240.107 ms
+kết quả được in: 232.587 ms (tổng = 662921401752298880)
+== -O2
+kết quả bỏ đi:   6.8e-05 ms
+kết quả được in: 31.6437 ms (tổng = 662921401752298880)

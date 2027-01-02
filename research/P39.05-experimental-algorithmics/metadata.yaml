@@ -1,0 +1,500 @@
+schema_version: '3.2'
+article_id: P39.05
+chapter_id: P39
+title:
+  vi: Thực nghiệm thuật toán và khả năng tái lập
+  en: Experimental Algorithmics and Reproducible Research
+track: research
+study_type:
+  primary: survey_synthesis
+  secondary:
+  - empirical
+content_origin: synthesis
+contribution_class: educational_reference
+contribution_maturity: not_applicable
+contribution_maturity_reason: Bài tổng hợp giáo dục; không đề xuất kết quả hay phương pháp mới.
+novelty:
+  status: not_applicable
+  not_applicable_reason: Không tuyên bố tính mới.
+  review_level: not_started
+lifecycle:
+  development_stage: complete_draft
+  validation_stage: partially_checked
+  review_verdict: not_reviewed
+  venue_decision: not_submitted
+rubric:
+  profile: track_b
+  score_0_100: null
+  applicable_weight_total: null
+  hard_gate_rollup: pending
+  gates:
+  - gate_id: G0
+    status: pending
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: &id001
+    - C1
+    - C2
+    - C3
+    - C4
+    - C5
+    - C6
+    - C7
+    - C8
+    - C9
+    - C10
+    - C11
+    - C12
+    evidence_paths:
+    - article_plan.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G1
+    status: pending
+    owner_role: literature_researcher
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - literature/literature_protocol.md
+    - literature/literature_matrix.csv
+    - references.bib
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G2
+    status: pending
+    owner_role: research_architect
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - claim_evidence_matrix.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G3
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - article.md
+    - src/merge_sort.hpp
+    - src/stats.py
+    - src/analyze.py
+    - bench/bench_sort.cpp
+    - bench/dce.cpp
+    - bench/run.sh
+    - tests/test_sorts.cpp
+    - tests/test_stats.py
+    - tests/test_analysis.py
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G4
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - claim_evidence_matrix.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G5
+    status: pending
+    owner_role: technical_author
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - README.md
+    - src/merge_sort.hpp
+    - src/stats.py
+    - src/analyze.py
+    - bench/bench_sort.cpp
+    - bench/dce.cpp
+    - bench/run.sh
+    - tests/test_sorts.cpp
+    - tests/test_stats.py
+    - tests/test_analysis.py
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G6
+    status: pending
+    owner_role: proof_reviewer
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - CLAUDE_REVIEW_BRIEF.md
+    reviewer: null
+    reviewed_at: null
+  - gate_id: G7
+    status: pending
+    owner_role: release_owner
+    approver_role: research_lead
+    claim_ids: *id001
+    evidence_paths:
+    - metadata.yaml
+    reviewer: null
+    reviewed_at: null
+claims:
+- claim_id: C1
+  type: theoretical
+  content_origin: established
+  statement: Nếu trong mỗi khối Pr[r>1] = Pr[r<1] và các khối độc lập thì, với N khối không hòa đã biết,
+    u ~ Bin(N,1/2); p hai phía thỏa Pr[p <= t] <= t.
+  assumptions:
+  - Các khối độc lập
+  evidence_paths:
+  - article.md
+  - src/stats.py
+  - tests/test_stats.py
+  status: supported
+- claim_id: C2
+  type: theoretical
+  content_origin: established
+  statement: Thủ tục Holm giữ xác suất bác bỏ nhầm ít nhất một giả thuyết đúng không quá alpha, không
+    cần độc lập.
+  assumptions:
+  - Mỗi giả thuyết đúng có Pr[p <= t] <= t
+  evidence_paths:
+  - article.md
+  - src/stats.py
+  - references.bib
+  status: supported
+- claim_id: C3
+  type: empirical
+  content_origin: established
+  statement: 'Đối chứng A/A, phiên 1: p thô của cả sáu đối chiếu lớn hơn 0,05, nhưng độ lệch theo khối
+    có trung vị 1,1-6,8% và lớn nhất 30,6%.'
+  assumptions: []
+  evidence_paths:
+  - bench/results/run1.csv
+  - bench/results/run2.csv
+  - src/analyze.py
+  status: supported
+- claim_id: C4
+  type: empirical
+  content_origin: synthesis
+  statement: 'Bỏ sắp chèn làm chậm trên cả ba loại đầu vào ở cả bốn lượt: tỉ số 1,116-1,123 (ngẫu nhiên),
+    1,233-1,260 (gần sắp), 2,70-3,27 (đã sắp).'
+  assumptions:
+  - Một cấu hình máy ảo, g++ 13.3.0 -O2, n = 200000
+  evidence_paths:
+  - bench/results/run1.csv
+  - bench/results/session2/run1.csv
+  - src/analyze.py
+  status: supported
+- claim_id: C5
+  type: empirical
+  content_origin: synthesis
+  statement: 'Bỏ kiểm tra trước khi trộn: tỉ số 4,74-5,11 trên mảng đã sắp; không kết luận được trên mảng
+    ngẫu nhiên; 3 trong 4 lượt thấy chậm hơn trên mảng gần sắp.'
+  assumptions:
+  - Một cấu hình máy ảo, g++ 13.3.0 -O2, n = 200000
+  evidence_paths:
+  - bench/results/run1.csv
+  - bench/results/session2/run1.csv
+  - src/analyze.py
+  status: supported
+- claim_id: C6
+  type: empirical
+  content_origin: synthesis
+  statement: std::stable_sort của libstdc++ nhanh hơn 6-7% trên mảng ngẫu nhiên và chậm hơn 4,3-5,1 lần
+    trên mảng đã sắp; trên mảng gần sắp hai trong bốn lượt chưa kết luận được.
+  assumptions:
+  - libstdc++ của g++ 13.3.0
+  evidence_paths:
+  - bench/results/run1.csv
+  - bench/results/session2/run1.csv
+  - src/analyze.py
+  status: supported
+- claim_id: C7
+  type: empirical
+  content_origin: synthesis
+  statement: 'Trên đầu vào khối 1: bỏ sắp chèn dùng ít hơn 8,8% phép so sánh trên mảng ngẫu nhiên; trên
+    mảng đã sắp cả hai bản làm n-1 phép so sánh.'
+  assumptions: []
+  evidence_paths:
+  - bench/results/counts.csv
+  - src/analyze.py
+  - tests/test_sorts.cpp
+  status: supported
+- claim_id: C8
+  type: empirical
+  content_origin: synthesis
+  statement: Giữa hai phiên cách nhau năm giờ, tỉ số trên mảng đã sắp đổi tới 16%, ra ngoài khoảng bootstrap
+    95% của phiên đầu.
+  assumptions: []
+  evidence_paths:
+  - bench/results/run1.csv
+  - bench/results/session2/run1.csv
+  - src/analyze.py
+  status: supported
+- claim_id: C9
+  type: empirical
+  content_origin: synthesis
+  statement: Với g++ 13.3.0 -O2, vòng lặp có kết quả không dùng bị xóa khỏi vùng đo (khoảng 70 ns so với
+    khoảng 32 ms).
+  assumptions: []
+  evidence_paths:
+  - bench/results/dce.txt
+  - bench/dce.cpp
+  status: supported
+- claim_id: C10
+  type: interpretive
+  content_origin: established
+  statement: Mytkowicz và cộng sự báo cáo sai lệch đo lường do thiết lập thí nghiệm là đáng kể và phổ
+    biến, và đề nghị ngẫu nhiên hóa thiết lập.
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C11
+  type: definitional
+  content_origin: established
+  statement: 'ACM v1.1: lặp lại là cùng nhóm, cùng thiết lập; tái lập là nhóm khác, cùng thiết lập; kiểm
+    chứng độc lập là nhóm khác, thiết lập khác.'
+  assumptions: []
+  evidence_paths:
+  - references.bib
+  status: supported
+- claim_id: C12
+  type: engineering
+  content_origin: established
+  statement: Mọi bảng số của bài tính lại được xác định từ số liệu thô; số phép so sánh xác định theo
+    hạt giống (riêng std::stable_sort theo thư viện).
+  assumptions: []
+  evidence_paths:
+  - src/analyze.py
+  - tests/test_analysis.py
+  - bench/results/counts.csv
+  - references.bib
+  status: supported
+literature:
+  method: targeted_review
+  protocol_path: literature/literature_protocol.md
+  matrix_path: literature/literature_matrix.csv
+  last_search_date: '2027-01-01'
+  sources:
+  - citation_key: acm-badging
+    title: Artifact Review and Badging, version 1.1
+    authors:
+    - Association for Computing Machinery
+    year: 2020
+    source_type: standard
+    canonical_url: https://www.acm.org/publications/policies/artifact-review-and-badging-current
+    doi: null
+    arxiv_id: null
+    version_status: official_current_version
+    status: content_verified
+    verification_scope: content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: other
+    notes: Đọc định nghĩa ba thuật ngữ và ngày phiên bản qua công cụ đọc web.
+  - citation_key: cppstd
+    title: Working Draft, Standard for Programming Language C++ (N4659), [rand.predef]
+    authors:
+    - ISO/IEC JTC1/SC22/WG21
+    year: 2017
+    source_type: standard
+    canonical_url: https://www.ece.uvic.ca/~frodo/cppdraft/n4659/html/rand.predef
+    doi: null
+    arxiv_id: null
+    version_status: official_current_version
+    status: content_verified
+    verification_scope: content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: other
+    notes: Đoạn yêu cầu giá trị của mt19937 thấy trong trích đoạn kết quả tìm kiếm; bản dựng lại của bên
+      thứ ba.
+  - citation_key: efron1979
+    title: 'Bootstrap methods: another look at the jackknife'
+    authors:
+    - Bradley Efron
+    year: 1979
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1214/aos/1176344552
+    doi: 10.1214/aos/1176344552
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: foundational
+    notes: Đối chiếu thư mục và tóm tắt trên Project Euclid.
+  - citation_key: googlebench
+    title: Benchmark user guide
+    authors:
+    - Google
+    year: null
+    source_type: official_docs
+    canonical_url: https://github.com/google/benchmark/blob/main/docs/user_guide.md
+    doi: null
+    arxiv_id: null
+    version_status: official_current_version
+    status: content_verified
+    verification_scope: content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: implementation
+    notes: Đọc qua Context7 phần DoNotOptimize, lặp lại và xáo thứ tự.
+  - citation_key: hoefler2015
+    title: 'Scientific benchmarking of parallel computing systems: twelve ways to tell the masses when
+      reporting performance results'
+    authors:
+    - Torsten Hoefler
+    - Roberto Belli
+    year: 2015
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/2807591.2807644
+    doi: 10.1145/2807591.2807644
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: foundational
+    notes: Đọc các quy tắc 5, 6, 7 và 9 trên một bản PDF công khai.
+  - citation_key: holm1979
+    title: A simple sequentially rejective multiple test procedure
+    authors:
+    - Sture Holm
+    year: 1979
+    source_type: peer_reviewed_article
+    canonical_url: https://www.jstor.org/stable/4615733
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: foundational
+    notes: Đối chiếu thư mục và tóm tắt; chứng minh trong bài là tự viết.
+  - citation_key: johnson2002
+    title: A theoretician's guide to the experimental analysis of algorithms
+    authors:
+    - David S. Johnson
+    year: 2002
+    source_type: other
+    canonical_url: null
+    doi: null
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: foundational
+    notes: Chỉ đối chiếu thư mục; hai nguồn ghi số trang khác nhau nên bỏ số trang.
+  - citation_key: mcgeoch2012
+    title: A Guide to Experimental Algorithmics
+    authors:
+    - Catherine C. McGeoch
+    year: 2012
+    source_type: book
+    canonical_url: https://doi.org/10.1017/CBO9780511843747
+    doi: 10.1017/CBO9780511843747
+    arxiv_id: null
+    version_status: published_version
+    status: metadata_verified
+    verification_scope: metadata
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: foundational
+    notes: Chỉ đối chiếu thư mục; chưa đọc chương nào.
+  - citation_key: mytkowicz2009
+    title: Producing wrong data without doing anything obviously wrong!
+    authors:
+    - Todd Mytkowicz
+    - Amer Diwan
+    - Matthias Hauswirth
+    - Peter F. Sweeney
+    year: 2009
+    source_type: peer_reviewed_article
+    canonical_url: https://doi.org/10.1145/1508244.1508275
+    doi: 10.1145/1508244.1508275
+    arxiv_id: null
+    version_status: published_version
+    status: content_verified
+    verification_scope: metadata_and_content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: foundational
+    notes: Đọc tóm tắt; không đọc toàn văn.
+  - citation_key: pythonrandom
+    title: 'random: Notes on reproducibility'
+    authors:
+    - Python Software Foundation
+    year: null
+    source_type: official_docs
+    canonical_url: https://docs.python.org/3/library/random.html#notes-on-reproducibility
+    doi: null
+    arxiv_id: null
+    version_status: official_current_version
+    status: content_verified
+    verification_scope: content
+    verified_by: Claude (AI, tác giả bản nháp)
+    checked_at: '2027-01-01'
+    source_role: other
+    notes: Đọc qua Context7.
+problem:
+  model: Thời gian đo trên máy thật; số phép so sánh khóa
+  input_domain: 'Mảng int, n = 200000, ba phân bố: ngẫu nhiên, gần sắp, đã sắp'
+  objective: Quyết định một biến thể có chậm hơn bản đầy đủ không, chậm bao nhiêu, và kết quả đó tái lập
+    đến đâu
+  assumptions:
+  - Các khối độc lập
+  adversary_model: không áp dụng
+proof:
+  applicability: true
+  status: draft
+  artifact_paths:
+  - article.md
+  checked_by: []
+experiments:
+  applicable: true
+  not_applicable_reason: null
+  protocol_path: article.md
+  dataset_manifest: null
+  baseline_commit_ids: []
+  raw_results_path: bench/results
+  analysis_script: src/analyze.py
+reproducibility:
+  level: runnable
+  environment: KVM 2 vCPU Xeon 2.10GHz; g++ 13.3.0 -O2; Python 3.13.18
+  seed_policy: 'đầu vào: hạt giống = số khối; thứ tự chạy: 1000*khối + loại; bootstrap: 1; mô phỏng: 4'
+repo:
+  repository: noname254014/cp-algorithms-vi-by-chat
+  article_path: research/P39.05-experimental-algorithmics/article.md
+  branch: research/p39
+  commit_sha: null
+ai_use:
+  roles_used:
+  - technical_author
+  - literature_researcher
+  runs:
+  - run_id: claude-2027-01-01-P39.05
+    agent_role: technical_author
+    provider: Anthropic
+    model_name: Claude Sonnet 5.6
+    model_id: claude-sonnet-5-6
+    model_version: unknown
+    run_date: '2027-01-01'
+    input_commit: 374d794
+    configuration: phiên Claude trên web, có tìm kiếm web và chạy mã
+    output_artifact: article.md
+  log_path: ai_use_log.md
+review:
+  reviewer_reports: []
+  unresolved_objections: []
+audit:
+  created_at: '2027-01-01'
+  updated_at: '2027-01-01'
+  schema_validated: true
+human_approver: null
+last_verified: '2027-01-01'
+open_problems:
+- Đo trên máy khác và trên máy vật lý không ảo hóa.
+- Tìm nguyên nhân tỉ số trên mảng đã sắp đổi giữa hai phiên.
+- Cần phản biện độc lập.

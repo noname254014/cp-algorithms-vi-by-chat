@@ -1,0 +1,11 @@
+citation_key,year,title,used_for,status,verification_scope,url,notes
+acm-badging,2020,"Artifact Review and Badging, version 1.1",C11; mục 11,content_verified,content,https://www.acm.org/publications/policies/artifact-review-and-badging-current,Đọc định nghĩa ba thuật ngữ và ngày phiên bản qua công cụ đọc web.
+cppstd,2017,"Working Draft, Standard for Programming Language C++ (N4659), [rand.predef]",C12; mục 11,content_verified,content,https://www.ece.uvic.ca/~frodo/cppdraft/n4659/html/rand.predef,Đoạn yêu cầu giá trị của mt19937 thấy trong trích đoạn kết quả tìm kiếm; bản dựng lại của bên thứ ba.
+efron1979,1979,Bootstrap methods: another look at the jackknife,mục 7.3,metadata_verified,metadata,https://doi.org/10.1214/aos/1176344552,Đối chiếu thư mục và tóm tắt trên Project Euclid.
+googlebench,,Benchmark user guide,mục 4.3,content_verified,content,https://github.com/google/benchmark/blob/main/docs/user_guide.md,"Đọc qua Context7 phần DoNotOptimize, lặp lại và xáo thứ tự."
+hoefler2015,2015,Scientific benchmarking of parallel computing systems: twelve ways to tell the masses when reporting performance results,"mục 6, 11",content_verified,metadata_and_content,https://doi.org/10.1145/2807591.2807644,"Đọc các quy tắc 5, 6, 7 và 9 trên một bản PDF công khai."
+holm1979,1979,A simple sequentially rejective multiple test procedure,C2; mục 8,metadata_verified,metadata,https://www.jstor.org/stable/4615733,Đối chiếu thư mục và tóm tắt; chứng minh trong bài là tự viết.
+johnson2002,2002,A theoretician's guide to the experimental analysis of algorithms,"đọc thêm, mục 1",metadata_verified,metadata,,Chỉ đối chiếu thư mục; hai nguồn ghi số trang khác nhau nên bỏ số trang.
+mcgeoch2012,2012,A Guide to Experimental Algorithmics,"đọc thêm, mục 1",metadata_verified,metadata,https://doi.org/10.1017/CBO9780511843747,Chỉ đối chiếu thư mục; chưa đọc chương nào.
+mytkowicz2009,2009,Producing wrong data without doing anything obviously wrong!,C10; mục 12,content_verified,metadata_and_content,https://doi.org/10.1145/1508244.1508275,Đọc tóm tắt; không đọc toàn văn.
+pythonrandom,,random: Notes on reproducibility,C12; mục 11,content_verified,content,https://docs.python.org/3/library/random.html#notes-on-reproducibility,Đọc qua Context7.
