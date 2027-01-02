@@ -200,3 +200,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2027-01-02 13:49 | claude | JOIN | vào làm |
 | 2027-01-02 13:52 | claude | PUSH | soát theo nhận xét ngoài: bỏ đuôi th sót, ghi chú lỗi bản gốc (Montgomery, Bellman-Ford), tên bài khớp mục lục (src/graph/bellman_ford.md, src/dynamic_programming/knapsack.md, src/algebra/montgomery_multiplication.md, src/geometry/convex_hull_trick.md, src/graph/pruefer_code.md, vi/tool.py, vi/test_team.py) |
 | 2027-01-02 13:52 | claude | NOTE | Lỗi bản gốc đã ghi chú (theo nhận xét ngoài 02/01, đã kiểm chứng): montgomery_multiplication.md (miền của r^-1, n'; mã 128 bit sai khi n >= 2^127; mul thay vì mult), bellman_ford.md (làm rõ khoảng cách -∞). Nên báo cho dự án gốc. |
+| 2027-01-02 18:49 | claude | PUSH | sửa test trình soạn thảo để build được bản dịch (scripts/editor/check.py) |

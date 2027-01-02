@@ -11,6 +11,23 @@ from playwright.sync_api import expect, sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from article_previews import EDITOR, publish
 
+SRC = Path(__file__).resolve().parents[2] / "src"
+
+
+def from_source(pattern, name):
+    """Read expected text from an article, so that translating it keeps the test valid."""
+    return re.search(pattern, (SRC / name).read_text(), re.M)[1]
+
+
+def heading(name):
+    return from_source(r"^# (.+?)(?: +\{ *#[^}]*\})?$", name)
+
+
+STARTER = heading("preview.md")
+BINARY_EXP = heading("algebra/binary-exp.md")
+FRACTIONS = heading("algebra/continued-fractions.md")
+DEFINITION = from_source(r'^!!! info "([^"]+)"', "algebra/continued-fractions.md")
+
 
 def check_source(source):
     expect(source).to_be_visible()
@@ -71,7 +88,7 @@ def check(browser, root, path, width, interrupt=False):
     page.on("console", lambda msg: unexpected.append(msg.text) if msg.text.startswith("Blocked in editor:") else None)
     page.goto("https://editor.test/" + path)
     source = page.locator("#source")
-    expect(source).to_have_value(re.compile("Example article"))
+    expect(source).to_have_value(re.compile(re.escape(STARTER)))
     assert page.locator("header img").evaluate("image => image.naturalWidth > 0")
     expect(page.locator("#example")).to_be_enabled()
     expect(page.locator("[data-mode=result]")).to_be_enabled()
@@ -85,7 +102,7 @@ def check(browser, root, path, width, interrupt=False):
         expect(status).to_have_attribute("data-kind", "error", timeout=15000)
         # The sample should already be visible before Python begins loading.
         assert sample_ready == ["ok"], sample_ready
-        expect(source).to_have_value(re.compile("Example article"))
+        expect(source).to_have_value(re.compile(re.escape(STARTER)))
         page.locator("#retry").click()
     expect(status).to_have_attribute("data-kind", "ok", timeout=35000)
     check_source(source)
@@ -102,7 +119,7 @@ def check(browser, root, path, width, interrupt=False):
         window.print = () => { body.dataset.printed = document.querySelector('h1').textContent; };
     }""")
     printer.click()
-    expect(frame.locator("body")).to_have_attribute("data-printed", "Example article")
+    expect(frame.locator("body")).to_have_attribute("data-printed", STARTER)
     if page.evaluate("!!CSS.highlights"):
         assert page.evaluate("""() => {
             const [first] = CSS.highlights.get("keyword");
@@ -123,7 +140,7 @@ def check(browser, root, path, width, interrupt=False):
     expect(search).to_be_hidden()
 
     page.select_option("#example", index=1)
-    expect(frame.locator("h1")).to_have_text("Binary Exponentiation")
+    expect(frame.locator("h1")).to_have_text(BINARY_EXP)
     if width > 720:
         check_source(source)
         assert source.evaluate("""el => el.value === Array.from(
@@ -143,7 +160,7 @@ def check(browser, root, path, width, interrupt=False):
         };
     }""")
     page.select_option("#example", label="Continued fractions")
-    expect(frame.locator(".admonition.info").first).to_contain_text("Definition", timeout=25000)
+    expect(frame.locator(".admonition.info").first).to_contain_text(DEFINITION, timeout=25000)
     frame.locator("body").evaluate("() => delete performance.now")
     expect(frame.locator(".arithmatex:not(:has(mjx-container))")).to_have_count(0)
     # Even the longest example should appear before Python is available.
@@ -160,7 +177,7 @@ def check(browser, root, path, width, interrupt=False):
             const words = name => Array.from(CSS.highlights.get(name),
                 r => r.startContainer.data.slice(r.startOffset, r.endOffset));
             return words("tag").includes("<img") && words("attribute").includes("src")
-                && words("comment").some(text => text.startsWith("# check if a < b"))
+                && words("comment").some(text => text.startsWith("#") && text.includes("a < b"))
                 && words("call").includes("less");
         }""")
     frame.locator("details.example summary").first.click()
@@ -184,7 +201,7 @@ def check(browser, root, path, width, interrupt=False):
     page.locator("label[for=__palette_0]").click()
     # Draft the next cases in another example. Continued fractions is reopened unchanged below.
     page.select_option("#example", index=1)
-    expect(frame.locator("h1")).to_have_text("Binary Exponentiation")
+    expect(frame.locator("h1")).to_have_text(BINARY_EXP)
 
     page.get_by_role("button", name="Markdown", exact=True).click()
     long_formula = "$" + "x" * 4001 + "$"
@@ -284,7 +301,7 @@ def check(browser, root, path, width, interrupt=False):
     expect(frame.locator("summary").first).to_be_visible()
     expect(printer).to_be_enabled()
     frame.locator("summary").first.press("Meta+p")
-    expect(frame.locator("body")).to_have_attribute("data-printed", "Continued fractions")
+    expect(frame.locator("body")).to_have_attribute("data-printed", FRACTIONS)
     if width > 720:
         page.locator("#split").click()
         source.evaluate("el => el.scrollTop = el.scrollHeight")
