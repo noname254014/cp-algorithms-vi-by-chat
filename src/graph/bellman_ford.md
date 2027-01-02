@@ -134,24 +134,28 @@ void solve()
 
 Trước tiên, lưu ý rằng với mọi đỉnh $u$ không đến được thuật toán sẽ hoạt động đúng, nhãn $d[u]$ sẽ vẫn bằng vô cực (vì thuật toán Bellman-Ford sẽ tìm được một đường nào đó tới tất cả các đỉnh đến được từ đỉnh bắt đầu $v$, và phép thư giãn cho tất cả các đỉnh còn lại sẽ không bao giờ xảy ra).
 
-Bây giờ hãy chứng minh khẳng định sau: Sau khi thực thi pha thứ $i_{th}$, thuật toán Bellman-Ford tìm đúng tất cả các đường đi ngắn nhất mà số cạnh không vượt quá $i$.
+Bây giờ hãy chứng minh khẳng định sau: Sau khi thực thi pha thứ $i$, thuật toán Bellman-Ford tìm đúng tất cả các đường đi ngắn nhất mà số cạnh không vượt quá $i$.
 
-Nói cách khác, với bất kỳ đỉnh $a$ nào hãy ký hiệu $k$ là số cạnh trong đường đi ngắn nhất tới nó (nếu có nhiều đường đi như vậy, có thể lấy bất kỳ). Theo phát biểu này, thuật toán đảm bảo rằng sau pha thứ $k_{th}$ đường đi ngắn nhất cho đỉnh $a$ sẽ được tìm thấy.
+Nói cách khác, với bất kỳ đỉnh $a$ nào hãy ký hiệu $k$ là số cạnh trong đường đi ngắn nhất tới nó (nếu có nhiều đường đi như vậy, có thể lấy bất kỳ). Theo phát biểu này, thuật toán đảm bảo rằng sau pha thứ $k$, đường đi ngắn nhất cho đỉnh $a$ sẽ được tìm thấy.
 
 **Chứng minh**:
-Xét một đỉnh $a$ tùy ý mà có đường đi từ đỉnh bắt đầu $v$, và xét một đường đi ngắn nhất tới nó $(p_0=v, p_1, \ldots, p_k=a)$. Trước pha đầu tiên, đường đi ngắn nhất tới đỉnh $p_0 = v$ đã được tìm đúng. Trong pha đầu tiên, cạnh $(p_0,p_1)$ đã được thuật toán kiểm tra, và do đó, khoảng cách tới đỉnh $p_1$ đã được tính đúng sau pha đầu tiên. Lặp lại phát biểu này $k$ lần, ta thấy rằng sau pha thứ $k_{th}$ khoảng cách tới đỉnh $p_k = a$ được tính đúng, điều ta muốn chứng minh.
+Xét một đỉnh $a$ tùy ý mà có đường đi từ đỉnh bắt đầu $v$, và xét một đường đi ngắn nhất tới nó $(p_0=v, p_1, \ldots, p_k=a)$. Trước pha đầu tiên, đường đi ngắn nhất tới đỉnh $p_0 = v$ đã được tìm đúng. Trong pha đầu tiên, cạnh $(p_0,p_1)$ đã được thuật toán kiểm tra, và do đó, khoảng cách tới đỉnh $p_1$ đã được tính đúng sau pha đầu tiên. Lặp lại phát biểu này $k$ lần, ta thấy rằng sau pha thứ $k$, khoảng cách tới đỉnh $p_k = a$ được tính đúng, điều ta muốn chứng minh.
 
-Điều cuối cùng cần lưu ý là bất kỳ đường đi ngắn nhất nào cũng không thể có quá $n - 1$ cạnh. Vì vậy, thuật toán chỉ cần chạy đến pha thứ $(n-1)_{th}$ là đủ. Sau đó, được đảm bảo rằng không phép thư giãn nào sẽ cải thiện khoảng cách tới một đỉnh nào đó.
+Điều cuối cùng cần lưu ý là bất kỳ đường đi ngắn nhất nào cũng không thể có quá $n - 1$ cạnh. Vì vậy, thuật toán chỉ cần chạy đến pha thứ $(n-1)$ là đủ. Sau đó, được đảm bảo rằng không phép thư giãn nào sẽ cải thiện khoảng cách tới bất kỳ đỉnh nào.
 
 ## Trường hợp có chu trình âm { #the-case-of-a-negative-cycle }
 
 Ở mọi nơi phía trên ta xét rằng không có chu trình âm trong đồ thị (chính xác hơn, ta quan tâm tới chu trình âm đến được từ đỉnh bắt đầu $v$, và với các chu trình không đến được thì không có gì trong thuật toán trên thay đổi). Khi có (các) chu trình âm, có thêm các phức tạp liên quan tới việc khoảng cách tới tất cả các đỉnh trong chu trình này, cũng như khoảng cách tới các đỉnh đến được từ chu trình này, không được định nghĩa — chúng phải bằng âm vô cực $(- \infty)$.
 
-Dễ thấy rằng thuật toán Bellman-Ford có thể thư giãn vô hạn giữa tất cả các đỉnh của chu trình này và các đỉnh đến được từ nó. Vì vậy, nếu không giới hạn số pha ở $n - 1$, thuật toán sẽ chạy vô hạn, liên tục cải thiện khoảng cách từ các đỉnh này.
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Nói chính xác hơn, với các đỉnh này không tồn tại đường đi ngắn nhất: càng đi nhiều vòng quanh chu trình âm thì độ dài càng giảm, không có cận dưới. Theo quy ước, người ta gán khoảng cách bằng $-\infty$.
+<!-- /vi:them -->
 
-Do đó ta thu được **tiêu chí cho sự tồn tại của một chu trình trọng số âm đến được từ đỉnh nguồn $v$**: sau pha thứ $(n-1)_{th}$, nếu ta chạy thuật toán thêm một pha nữa, và nó thực hiện ít nhất một phép thư giãn nữa, thì đồ thị chứa một chu trình trọng số âm đến được từ $v$; ngược lại, chu trình như vậy không tồn tại.
+Dễ thấy rằng thuật toán Bellman-Ford có thể thư giãn vô hạn giữa tất cả các đỉnh của chu trình này và các đỉnh đến được từ nó. Vì vậy, nếu không giới hạn số pha ở $n - 1$, thuật toán sẽ chạy vô hạn, liên tục cải thiện khoảng cách của các đỉnh này.
 
-Hơn nữa, nếu tìm thấy chu trình như vậy, thuật toán Bellman-Ford có thể được sửa đổi để nó truy xuất chu trình này dưới dạng chuỗi các đỉnh chứa trong nó. Để làm việc đó, chỉ cần ghi nhớ đỉnh cuối cùng $x$ mà có phép thư giãn trong pha thứ $n_{th}$. Đỉnh này hoặc nằm trên một chu trình trọng số âm, hoặc đến được từ nó. Để lấy các đỉnh được đảm bảo nằm trên chu trình âm, bắt đầu từ đỉnh $x$, đi qua các đỉnh trước $n$ lần. Bằng cách này, ta sẽ tới đỉnh $y$, đỉnh được đảm bảo nằm trên chu trình âm. Ta phải đi từ đỉnh này, qua các đỉnh trước, cho tới khi quay lại chính đỉnh $y$ (và điều đó sẽ xảy ra, vì phép thư giãn trong chu trình trọng số âm diễn ra theo vòng tròn).
+Do đó ta thu được **tiêu chí cho sự tồn tại của một chu trình trọng số âm đến được từ đỉnh nguồn $v$**: sau pha thứ $(n-1)$, nếu ta chạy thuật toán thêm một pha nữa, và nó thực hiện ít nhất một phép thư giãn nữa, thì đồ thị chứa một chu trình trọng số âm đến được từ $v$; ngược lại, chu trình như vậy không tồn tại.
+
+Hơn nữa, nếu tìm thấy chu trình như vậy, thuật toán Bellman-Ford có thể được sửa đổi để nó truy xuất chu trình này dưới dạng chuỗi các đỉnh chứa trong nó. Để làm việc đó, chỉ cần ghi nhớ đỉnh cuối cùng $x$ mà có phép thư giãn trong pha thứ $n$. Đỉnh này hoặc nằm trên một chu trình trọng số âm, hoặc đến được từ nó. Để lấy các đỉnh được đảm bảo nằm trên chu trình âm, bắt đầu từ đỉnh $x$, đi qua các đỉnh trước $n$ lần. Bằng cách này, ta sẽ tới đỉnh $y$, đỉnh được đảm bảo nằm trên chu trình âm. Ta phải đi từ đỉnh này, qua các đỉnh trước, cho tới khi quay lại chính đỉnh $y$ (và điều đó sẽ xảy ra, vì phép thư giãn trong chu trình trọng số âm diễn ra theo vòng tròn).
 
 ### Cài đặt: { #implementation_1 }
 

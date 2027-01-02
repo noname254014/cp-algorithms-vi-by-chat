@@ -4,34 +4,34 @@ tags:
 e_maxx_link: prufer_code_cayley_formula
 ---
 
-# Prüfer code { #prufer-code }
+# Mã Prüfer { #prufer-code }
 
-Trong bài viết này ta sẽ xem xét cái gọi là **Prüfer code** (hay dãy Prüfer), một cách mã hóa cây có nhãn thành một dãy số một cách duy nhất.
+Trong bài viết này ta sẽ xem xét cái gọi là **mã Prüfer** (Prüfer code, còn gọi là dãy Prüfer), một cách mã hóa cây có nhãn thành một dãy số một cách duy nhất.
 
-Nhờ Prüfer code, ta sẽ chứng minh **công thức Cayley** (cho biết số cây khung của đồ thị đầy đủ).
+Nhờ mã Prüfer, ta sẽ chứng minh **công thức Cayley** (cho biết số cây khung của đồ thị đầy đủ).
 Đồng thời ta cũng trình bày lời giải cho bài toán đếm số cách thêm cạnh vào một đồ thị để làm nó liên thông.
 
 **Lưu ý:** ta sẽ không xét các cây chỉ gồm một đỉnh — đây là trường hợp đặc biệt khiến nhiều khẳng định bị xung đột.
 
-## Prüfer code { #prufer-code_1 }
+## Mã Prüfer { #prufer-code_1 }
 
-Prüfer code là cách mã hóa một cây có nhãn gồm $n$ đỉnh bằng một dãy gồm $n - 2$ số nguyên trong khoảng $[0; n-1]$.
+Mã Prüfer là cách mã hóa một cây có nhãn gồm $n$ đỉnh bằng một dãy gồm $n - 2$ số nguyên trong khoảng $[0; n-1]$.
 Phép mã hóa này cũng là một **song ánh** giữa mọi cây khung của đồ thị đầy đủ và các dãy số.
 
-Tuy việc dùng Prüfer code để lưu trữ và thao tác trên cây là không thực tế do dạng biểu diễn của nó, Prüfer code vẫn được dùng thường xuyên: chủ yếu trong các bài toán tổ hợp.
+Tuy việc dùng mã Prüfer để lưu trữ và thao tác trên cây là không thực tế do dạng biểu diễn của nó, mã Prüfer vẫn được dùng thường xuyên: chủ yếu trong các bài toán tổ hợp.
 
 Người đề xuất — Heinz Prüfer — đưa ra mã này năm 1918 như một chứng minh cho công thức Cayley.
 
-### Dựng Prüfer code cho một cây cho trước { #building-the-prufer-code-for-a-given-tree }
+### Dựng mã Prüfer cho một cây cho trước { #building-the-prufer-code-for-a-given-tree }
 
-Prüfer code được dựng như sau.
+Mã Prüfer được dựng như sau.
 Ta lặp lại thủ tục sau $n - 2$ lần:
 chọn lá của cây có số nhỏ nhất, xóa nó khỏi cây, và ghi lại số của đỉnh đã nối với nó.
 Sau $n - 2$ lần lặp chỉ còn lại $2$ đỉnh, và thuật toán kết thúc.
 
-Như vậy, Prüfer code của một cây cho trước là một dãy $n - 2$ số, trong đó mỗi số là số của đỉnh kề, tức số đó nằm trong khoảng $[0, n-1]$.
+Như vậy, mã Prüfer của một cây cho trước là một dãy $n - 2$ số, trong đó mỗi số là số của đỉnh kề, tức số đó nằm trong khoảng $[0, n-1]$.
 
-Thuật toán tính Prüfer code có thể cài đặt dễ dàng với độ phức tạp $O(n \log n)$, chỉ cần dùng một cấu trúc dữ liệu để lấy phần tử nhỏ nhất (chẳng hạn `set` hoặc `priority_queue` trong C++), chứa danh sách tất cả các lá hiện tại.
+Thuật toán tính mã Prüfer có thể cài đặt dễ dàng với độ phức tạp $O(n \log n)$, chỉ cần dùng một cấu trúc dữ liệu để lấy phần tử nhỏ nhất (chẳng hạn `set` hoặc `priority_queue` trong C++), chứa danh sách tất cả các lá hiện tại.
 
 ```{.cpp file=pruefer_code_slow}
 vector<vector<int>> adj;
@@ -71,11 +71,11 @@ vector<int> pruefer_code() {
 Tuy nhiên cách dựng này cũng có thể cài đặt trong thời gian tuyến tính.
 Cách tiếp cận đó được mô tả ở mục tiếp theo.
 
-### Dựng Prüfer code cho một cây cho trước trong thời gian tuyến tính { #building-the-prufer-code-for-a-given-tree-in-linear-time }
+### Dựng mã Prüfer cho một cây cho trước trong thời gian tuyến tính { #building-the-prufer-code-for-a-given-tree-in-linear-time }
 
 Bản chất của thuật toán là dùng một **con trỏ di chuyển**, luôn trỏ tới đỉnh lá hiện tại mà ta muốn xóa.
 
-Thoạt nhìn có vẻ không thể, vì trong quá trình dựng Prüfer code, số của lá có thể tăng rồi giảm.
+Thoạt nhìn có vẻ không thể, vì trong quá trình dựng mã Prüfer, số của lá có thể tăng rồi giảm.
 Nhưng nhìn kỹ hơn thì thực ra không đúng.
 Số lượng lá sẽ không tăng. Hoặc nó giảm đi một (ta xóa một đỉnh lá và không có lá mới), hoặc giữ nguyên (ta xóa một đỉnh lá và có một lá khác thay thế).
 Trong trường hợp thứ nhất, không còn cách nào khác ngoài tìm đỉnh lá nhỏ nhất tiếp theo.
@@ -150,29 +150,29 @@ Ta sẽ gán cho đỉnh lá hiện tại giá trị `next`, nếu đỉnh đó 
 
 Dễ thấy code này có độ phức tạp $O(n)$.
 
-### Một số tính chất của Prüfer code { #some-properties-of-the-prufer-code }
+### Một số tính chất của mã Prüfer { #some-properties-of-the-prufer-code }
 
-- Sau khi dựng Prüfer code sẽ còn lại hai đỉnh.
+- Sau khi dựng mã Prüfer sẽ còn lại hai đỉnh.
   Một trong số đó là đỉnh lớn nhất $n-1$, nhưng không thể nói gì thêm về đỉnh còn lại.
-- Mỗi đỉnh xuất hiện trong Prüfer code đúng một số lần cố định — bằng bậc của nó trừ đi một.
+- Mỗi đỉnh xuất hiện trong mã Prüfer đúng một số lần cố định — bằng bậc của nó trừ đi một.
   Điều này dễ kiểm tra, vì bậc sẽ giảm đi mỗi lần ta ghi nhãn của nó vào code, và ta xóa nó khi bậc bằng $1$.
   Với hai đỉnh còn lại, khẳng định này cũng đúng.
 
-### Khôi phục cây từ Prüfer code { #restoring-the-tree-using-the-prufer-code }
+### Khôi phục cây từ mã Prüfer { #restoring-the-tree-using-the-prufer-code }
 
 Để khôi phục cây, ta chỉ cần tập trung vào tính chất đã bàn ở mục trước.
 Ta đã biết bậc của mọi đỉnh trong cây mong muốn.
 Do đó ta có thể tìm tất cả các đỉnh lá, và cả đỉnh lá đầu tiên bị xóa ở bước đầu (nó phải là lá nhỏ nhất).
-Đỉnh lá này đã nối với đỉnh tương ứng với số ở ô đầu tiên của Prüfer code.
+Đỉnh lá này đã nối với đỉnh tương ứng với số ở ô đầu tiên của mã Prüfer.
 
-Như vậy ta đã tìm được cạnh đầu tiên bị xóa khi Prüfer code được tạo ra.
+Như vậy ta đã tìm được cạnh đầu tiên bị xóa khi mã Prüfer được tạo ra.
 Ta có thể thêm cạnh này vào đáp án và giảm bậc ở cả hai đầu mút của cạnh.
 
-Ta lặp lại thao tác này cho đến khi dùng hết mọi số của Prüfer code:
-tìm đỉnh nhỏ nhất có bậc bằng $1$, nối nó với đỉnh tiếp theo trong Prüfer code, và giảm bậc.
+Ta lặp lại thao tác này cho đến khi dùng hết mọi số của mã Prüfer:
+tìm đỉnh nhỏ nhất có bậc bằng $1$, nối nó với đỉnh tiếp theo trong mã Prüfer, và giảm bậc.
 
 Cuối cùng chỉ còn hai đỉnh có bậc bằng $1$.
-Đây là các đỉnh không bị quá trình Prüfer code xóa.
+Đây là các đỉnh không bị quá trình tạo mã Prüfer xóa.
 Ta nối chúng để có cạnh cuối cùng của cây.
 Một trong hai sẽ luôn là đỉnh $n-1$.
 
@@ -207,9 +207,9 @@ vector<pair<int, int>> pruefer_decode(vector<int> const& code) {
 }
 ```
 
-### Khôi phục cây từ Prüfer code trong thời gian tuyến tính { #restoring-the-tree-using-the-prufer-code-in-linear-time }
+### Khôi phục cây từ mã Prüfer trong thời gian tuyến tính { #restoring-the-tree-using-the-prufer-code-in-linear-time }
 
-Để có được cây trong thời gian tuyến tính, ta có thể áp dụng cùng kỹ thuật đã dùng để có Prüfer code trong thời gian tuyến tính.
+Để có được cây trong thời gian tuyến tính, ta có thể áp dụng cùng kỹ thuật đã dùng để có mã Prüfer trong thời gian tuyến tính.
 
 Ta không cần cấu trúc dữ liệu để lấy phần tử nhỏ nhất.
 Thay vào đó ta nhận ra rằng, sau khi xử lý cạnh hiện tại, chỉ có một đỉnh trở thành lá.
@@ -244,14 +244,14 @@ vector<pair<int, int>> pruefer_decode(vector<int> const& code) {
 }
 ```
 
-### Song ánh giữa cây và Prüfer code { #bijection-between-trees-and-prufer-codes }
+### Song ánh giữa cây và mã Prüfer { #bijection-between-trees-and-prufer-codes }
 
-Với mỗi cây tồn tại một Prüfer code tương ứng.
-Và với mỗi Prüfer code ta có thể khôi phục cây ban đầu.
+Với mỗi cây tồn tại một mã Prüfer tương ứng.
+Và với mỗi mã Prüfer ta có thể khôi phục cây ban đầu.
 
-Suy ra rằng mọi Prüfer code (tức một dãy $n-2$ số trong khoảng $[0; n - 1]$) cũng tương ứng với một cây.
+Suy ra rằng mọi mã Prüfer (tức một dãy $n-2$ số trong khoảng $[0; n - 1]$) cũng tương ứng với một cây.
 
-Do đó tất cả các cây và tất cả các Prüfer code tạo thành một song ánh (tương ứng **một-một**).
+Do đó tất cả các cây và tất cả các mã Prüfer tạo thành một song ánh (tương ứng **một-một**).
 
 ## Công thức Cayley { #cayleys-formula }
 
@@ -260,15 +260,15 @@ Công thức Cayley khẳng định rằng **số cây khung của đồ thị �
 $$n^{n-2}$$
 
 Có nhiều chứng minh cho công thức này.
-Nhờ khái niệm Prüfer code, khẳng định này trở nên không có gì bất ngờ.
+Nhờ khái niệm mã Prüfer, khẳng định này trở nên không có gì bất ngờ.
 
-Thật vậy, bất kỳ Prüfer code nào gồm $n-2$ số trong khoảng $[0; n-1]$ đều tương ứng với một cây nào đó có $n$ đỉnh.
-Vậy ta có $n^{n-2}$ Prüfer code khác nhau như vậy.
+Thật vậy, bất kỳ mã Prüfer nào gồm $n-2$ số trong khoảng $[0; n-1]$ đều tương ứng với một cây nào đó có $n$ đỉnh.
+Vậy ta có $n^{n-2}$ mã Prüfer khác nhau như vậy.
 Vì mỗi cây như vậy là một cây khung của đồ thị đầy đủ $n$ đỉnh, số cây khung như vậy cũng là $n^{n-2}$.
 
 ## Số cách làm cho đồ thị liên thông { #number-of-ways-to-make-a-graph-connected }
 
-Khái niệm Prüfer code còn mạnh hơn nữa.
+Khái niệm mã Prüfer còn mạnh hơn nữa.
 Nó cho phép tạo ra nhiều công thức tổng quát hơn hẳn công thức Cayley.
 
 Trong bài toán này, ta được cho một đồ thị có $n$ đỉnh và $m$ cạnh.
@@ -290,8 +290,8 @@ Tổng các bậc bằng hai lần số cạnh:
 
 $$\sum_{i=1}^k d_i = 2k - 2$$
 
-Nếu đỉnh $i$ có bậc $d_i$, thì nó xuất hiện $d_i - 1$ lần trong Prüfer code.
-Prüfer code của cây có $k$ đỉnh có độ dài $k-2$.
+Nếu đỉnh $i$ có bậc $d_i$, thì nó xuất hiện $d_i - 1$ lần trong mã Prüfer.
+Mã Prüfer của cây có $k$ đỉnh có độ dài $k-2$.
 Vậy số cách chọn một code gồm $k-2$ số mà số $i$ xuất hiện đúng $d_i - 1$ lần bằng **hệ số đa thức**
 
 $$\binom{k-2}{d_1-1, d_2-1, \dots, d_k-1} = \frac{(k-2)!}{(d_1-1)! (d_2-1)! \cdots (d_k-1)!}.$$

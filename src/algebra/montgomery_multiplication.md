@@ -63,6 +63,10 @@ $$r \cdot r^{-1} + n \cdot n^{\prime} = 1.$$
 
 Cả $r^{-1}$ và $n^{\prime}$ đều có thể được tính bằng [thuật toán Euclid mở rộng](extended-euclid-algorithm.md).
 
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Điều kiện $0 < r^{-1}, n^{\prime} < n$ của bản gốc không thể đúng, vì khi đó vế trái lớn hơn $1$. Hai số này trái dấu: chọn được $0 < r^{-1} < n$, và khi đó $n^{\prime} = (1 - r \cdot r^{-1}) / n$ thỏa $-r < n^{\prime} < 0$. Thuật toán dưới đây chỉ cần $n^{\prime} \bmod r$, chính là $n^{-1} \bmod r$.
+<!-- /vi:them -->
+
 Sử dụng đẳng thức này ta có thể viết $x \cdot r^{-1}$ dưới dạng:
 
 $$\begin{aligned}
@@ -122,6 +126,10 @@ long long result = (__int128)x * y % n;
 
 Tuy nhiên không có kiểu cho số nguyên 256 bit.
 Do đó ở đây ta sẽ trình bày một cài đặt cho phép nhân 128 bit.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Cài đặt dưới đây chỉ đúng khi $n < 2^{127}$. Khi $n \geq 2^{127}$, phép `x <<= 1` trong `init` và biến `i128 a` trong `reduce` bị tràn: thử với mô-đun 128 bit ngẫu nhiên, cả hai hàm đều cho kết quả sai.
+<!-- /vi:them -->
 
 ```cpp
 using u64 = uint64_t;
@@ -194,6 +202,10 @@ Do đó ta có thể tiền tính $r^2 \bmod n$ và chỉ cần thực hiện m�
 Trong đoạn mã sau ta khởi tạo `r2` với `-n % n`, tương đương với $r - n \equiv r \bmod n$, dịch nó 4 lần để được $r \cdot 2^4 \bmod n$.
 Số này có thể được diễn giải là $2^4$ trong không gian Montgomery.
 Nếu ta bình phương nó $5$ lần, ta được $(2^4)^{2^5} = (2^4)^{32} = 2^{128} = r$ trong không gian Montgomery, chính xác là $r^2 \bmod n$.
+
+<!-- vi:them -->
+> **Ghi chú của người dịch:** Đoạn mã dưới gọi `mul`; đó là hàm `mult` trong struct ở mục trên (lỗi gõ của bản gốc).
+<!-- /vi:them -->
 
 ```
 struct Montgomery {

@@ -20,11 +20,11 @@ Trong ví dụ trên, mỗi đồ vật chỉ có hai trạng thái có thể (l
 
 ### Giải thích { #explanation }
 
-Trong ví dụ trên, đầu vào của bài toán gồm: trọng lượng của đồ vật $i^{th}$ là $w_{i}$, giá trị của đồ vật $i^{th}$ là $v_{i}$, và sức chứa của túi là $W$.
+Trong ví dụ trên, đầu vào của bài toán gồm: trọng lượng của đồ vật thứ $i$ là $w_{i}$, giá trị của đồ vật thứ $i$ là $v_{i}$, và sức chứa của túi là $W$.
 
 Gọi $f_{i, j}$ là trạng thái quy hoạch động lưu tổng giá trị lớn nhất mà túi có thể mang với sức chứa $j$, khi chỉ xét $i$ đồ vật đầu tiên.
 
-Giả sử mọi trạng thái của $i-1$ đồ vật đầu tiên đã được xử lý, ta có những lựa chọn nào cho đồ vật $i^{th}$?
+Giả sử mọi trạng thái của $i-1$ đồ vật đầu tiên đã được xử lý, ta có những lựa chọn nào cho đồ vật thứ $i$?
 
 - Nếu không bỏ nó vào túi, sức chứa còn lại giữ nguyên và tổng giá trị không đổi. Vậy giá trị lớn nhất trong trường hợp này là $f_{i-1, j}$
 - Nếu bỏ nó vào túi, sức chứa còn lại giảm đi $w_{i}$ và tổng giá trị tăng thêm $v_{i}$,
@@ -122,7 +122,7 @@ $$f_{i, j} = \max_{k=0}^{k_i}(f_{i-1,j-k\cdot w_i} + k\cdot v_i)$$
 
 Ta vẫn xét việc chuyển mô hình cái túi giới hạn số lượng thành cái túi 0-1 để tối ưu. Phần $O(Wn)$ trong độ phức tạp không thể tối ưu thêm bằng cách làm trên, nên ta tập trung vào thành phần $O(\sum k_i)$.
 
-Gọi $A_{i, j}$ là đồ vật $j^{th}$ được tách ra từ đồ vật $i^{th}$. Trong cách làm trực tiếp nói trên, $A_{i, j}$ biểu diễn cùng một đồ vật với mọi $j \leq k_i$. Nguyên nhân chính khiến hiệu suất thấp là ta đang làm rất nhiều việc lặp lại. Ví dụ, xét việc chọn $\{A_{i, 1},A_{i, 2}\}$ và việc chọn $\{A_{i, 2}, A_{i, 3}\}$. Hai trường hợp này hoàn toàn tương đương. Vì vậy, tối ưu cách tách sẽ giảm mạnh độ phức tạp thời gian.
+Gọi $A_{i, j}$ là đồ vật thứ $j$ được tách ra từ đồ vật thứ $i$. Trong cách làm trực tiếp nói trên, $A_{i, j}$ biểu diễn cùng một đồ vật với mọi $j \leq k_i$. Nguyên nhân chính khiến hiệu suất thấp là ta đang làm rất nhiều việc lặp lại. Ví dụ, xét việc chọn $\{A_{i, 1},A_{i, 2}\}$ và việc chọn $\{A_{i, 2}, A_{i, 3}\}$. Hai trường hợp này hoàn toàn tương đương. Vì vậy, tối ưu cách tách sẽ giảm mạnh độ phức tạp thời gian.
 
 Việc chia nhóm trở nên hiệu quả hơn khi dùng cách tách nhóm nhị phân.
 

@@ -45,10 +45,12 @@ MATH = re.compile(
     re.S,
 )
 TEXT_CMD = re.compile(r"\\(text|textrm|textit|textbf|mbox)\s*\{(?:[^{}]|\{[^{}]*\})*\}")
-# Đuôi số thứ tự tiếng Anh (n^{th}) không có trong bản tiếng Việt.
+# Đuôi số thứ tự tiếng Anh (n^{th}, hay i_{th} như ở bellman_ford) không có trong bản tiếng Việt.
+# Chỉ số dưới chỉ bỏ "th": c_{st} là cạnh s → t.
 ORDINAL = re.compile(
     r"\^(?:\{\s*(?:\\(?:text|textrm|mathrm)\s*\{\s*(?:st|nd|rd|th)\s*\}|(?:st|nd|rd|th))\s*\}"
     r"|\\(?:text|textrm|mathrm)\s*\{\s*(?:st|nd|rd|th)\s*\})"
+    r"|_\{\s*th\s*\}"
 )
 MD_LINK = re.compile(r"\]\(\s*<?([^\s<>()]+(?:\([^\s()]*\)[^\s<>()]*)*)>?(?:\s+\"[^\"\n]*\")?\s*\)")
 HTML_LINK = re.compile(r"\b(?:href|src)\s*=\s*[\"']([^\"']*)[\"']")

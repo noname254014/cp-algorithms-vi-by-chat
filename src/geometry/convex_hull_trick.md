@@ -3,7 +3,7 @@ tags:
   - Original
 ---
 
-# Convex hull trick và Li Chao tree { #convex-hull-trick-and-li-chao-tree }
+# Kỹ thuật bao lồi (Convex Hull Trick) và cây Li Chao { #convex-hull-trick-and-li-chao-tree }
 
 Xét bài toán sau. Có $n$ thành phố. Bạn muốn đi từ thành phố $1$ đến thành phố $n$ bằng ô tô. Để làm điều này bạn phải mua xăng. Người ta biết rằng một lít xăng có giá $cost_k$ ở thành phố thứ $k$. Ban đầu bình xăng của bạn rỗng và bạn tốn một lít xăng cho mỗi kilômét. Các thành phố nằm trên cùng một đường thẳng theo thứ tự tăng dần, thành phố thứ $k$ có tọa độ $x_k$. Ngoài ra bạn phải trả $toll_k$ để vào thành phố thứ $k$. Nhiệm vụ của bạn là thực hiện chuyến đi với chi phí nhỏ nhất có thể. Rõ ràng nghiệm có thể tính bằng quy hoạch động:
 
@@ -11,7 +11,7 @@ $$dp_i = toll_i+\min\limits_{j<i}(cost_j \cdot (x_i - x_j)+dp_j)$$
 
 Cách tiếp cận ngây thơ sẽ cho độ phức tạp $O(n^2)$, có thể cải thiện thành $O(n \log n)$ hoặc $O(n \log [C \varepsilon^{-1}])$, trong đó $C$ là $|x_i|$ lớn nhất có thể và $\varepsilon$ là độ chính xác mà $x_i$ được xét ($\varepsilon = 1$ với số nguyên, trường hợp thường gặp). Để làm điều này, ta cần lưu ý rằng bài toán có thể quy về việc thêm các hàm tuyến tính $k \cdot x + b$ vào một tập hợp và tìm giá trị nhỏ nhất của các hàm tại một điểm $x$ cụ thể. Có hai cách tiếp cận chính ta có thể dùng ở đây.
 
-## Convex hull trick { #convex-hull-trick }
+## Kỹ thuật bao lồi (Convex Hull Trick) { #convex-hull-trick }
 
 Ý tưởng của cách tiếp cận này là duy trì bao lồi dưới của các hàm tuyến tính.
 Thực ra sẽ tiện hơn một chút nếu ta không xét chúng như các hàm tuyến tính, mà như các điểm $(k;b)$ trên mặt phẳng, sao cho ta phải tìm điểm có tích vô hướng nhỏ nhất với một điểm $(x;1)$ cho trước, tức là tại điểm này $kx+b$ đạt giá trị nhỏ nhất — giống hệt bài toán ban đầu.
@@ -30,7 +30,7 @@ Cách tiếp cận này hữu ích khi các truy vấn thêm hàm tuyến tính 
 Vì vậy ta không thể giải bài toán thành phố/xăng bằng cách này.
 Điều đó đòi hỏi xử lý truy vấn trực tuyến.
 Tuy nhiên, khi phải đối phó với truy vấn trực tuyến, mọi thứ sẽ khó khăn và ta phải dùng một kiểu cấu trúc dữ liệu tập hợp nào đó để cài đặt bao lồi đúng đắn.
-Cách tiếp cận trực tuyến sẽ không được xét trong bài viết này do độ khó của nó và vì cách tiếp cận thứ hai (Li Chao tree) cho phép giải bài toán đơn giản hơn nhiều.
+Cách tiếp cận trực tuyến sẽ không được xét trong bài viết này do độ khó của nó và vì cách tiếp cận thứ hai (cây Li Chao) cho phép giải bài toán đơn giản hơn nhiều.
 Đáng nói là ta vẫn có thể dùng cách tiếp cận này trực tuyến mà không phức tạp bằng chia căn bậc hai.
 Tức là dựng lại bao lồi từ đầu sau mỗi $\sqrt n$ đường thẳng mới.
 
@@ -84,7 +84,7 @@ int get(ftype x) {
 }
 ```
 
-## Li Chao tree { #li-chao-tree }
+## Cây Li Chao { #li-chao-tree }
 
 Giả sử bạn được cho một tập các hàm sao cho mỗi cặp hai hàm giao nhau tối đa một lần. Hãy giữ trong mỗi đỉnh của một cây phân đoạn một hàm nào đó, sao cho nếu đi từ gốc đến lá, ta được đảm bảo rằng một trong các hàm gặp trên đường đi sẽ là hàm cho giá trị nhỏ nhất tại lá đó. Ta xem cách xây dựng nó.
 

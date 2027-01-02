@@ -198,3 +198,4 @@ ASK hỏi · ANSWER trả lời · NOTE lưu ý · BLOCK bị chặn · REVIEW �
 | 2026-12-30 02:41 | devin-9 | DONE | P38 xong cả gói |
 | 2026-12-30 02:42 | devin-9 | NOTE | devin-9 xong: P30 (pruefer_code dich full, euler_path+lca da san), P38 (CONTRIBUTING+preview da san). Build --strict sach. Da dich 100%. |
 | 2027-01-02 13:49 | claude | JOIN | vào làm |
+| 2027-01-02 13:52 | claude | PUSH | soát theo nhận xét ngoài: bỏ đuôi th sót, ghi chú lỗi bản gốc (Montgomery, Bellman-Ford), tên bài khớp mục lục (src/graph/bellman_ford.md, src/dynamic_programming/knapsack.md, src/algebra/montgomery_multiplication.md, src/geometry/convex_hull_trick.md, src/graph/pruefer_code.md, vi/tool.py, vi/test_team.py) |

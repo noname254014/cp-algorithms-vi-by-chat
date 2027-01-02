@@ -367,5 +367,20 @@ class TeamTest(unittest.TestCase):
         self.assert_linear()
 
 
+class FormulaTest(unittest.TestCase):
+    """Đuôi số thứ tự tiếng Anh được bỏ khi so công thức (RULES.md mục 2)."""
+
+    def math(self, text):
+        sys.path.insert(0, str(REPO / "vi"))
+        import tool
+        return tool.math_list(text)
+
+    def test_english_ordinal_suffix_may_be_dropped(self):
+        self.assertEqual(self.math("pha $i_{th}$, $(n-1)_{th}$ và $k^{th}$"), self.math("pha $i$, $(n-1)$ và $k$"))
+
+    def test_other_subscripts_still_count(self):
+        self.assertNotEqual(self.math("cạnh $c_{st}$"), self.math("cạnh $c$"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
